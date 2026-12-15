@@ -2,6 +2,8 @@ import xbmc
 import xbmcgui
 import xbmcvfs
 
+from resources.lib.texts import S, T, toast
+
 # --- CONSTANTS ---
 PROP_RUNNING = "Madnox.IntroPreview.Running"
 PROP_SHOW_PLAYER = "ShowIntroPreview"
@@ -34,7 +36,7 @@ class IntroPlayer:
         # If focus was held, proceed. Check if file exists.
         if not xbmcvfs.exists(self.video_path):
             xbmc.log(f"IntroPreview: Video file not found at path: {self.video_path}", xbmc.LOGWARNING)
-            xbmc.executebuiltin(f'Notification({xbmc.getLocalizedString(31474)}, File not found, 3000, error)')
+            toast(S(31474), T(32472), 3000, error=True)
             return
 
         # Show the video player window and set our flag.

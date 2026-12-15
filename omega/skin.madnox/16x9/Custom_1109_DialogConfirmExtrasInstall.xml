@@ -41,7 +41,7 @@
 				<height>180</height>
 				<font>Font28_Reg</font>
 				<align>center</align>
-				<label>$LOCALIZE[31520]</label>
+				<label>$ADDON[script.madnox.strings 32563]</label>
 			</control>
 
 			<control type="grouplist" id="9000">
@@ -55,19 +55,21 @@
 
 				<!-- Yes Button -->
 				<control type="button" id="9500">
+					<include condition="Skin.HasSetting(SettingsModern)">SettingsModernActionButton</include>
 					<onright>9501</onright>
 					<width>400</width>
 					<include>DialogButton</include>
 					<label>$LOCALIZE[107], [LOWERCASE]$LOCALIZE[24038] $LOCALIZE[40211][/LOWERCASE]</label>
 					<align>center</align>
 					<onclick>Close</onclick>
-					<onclick>Skin.SetBoolSetting(Madnox.ExtrasInstalled)</onclick>
+					<onclick>Skin.SetBool(Madnox.ExtrasInstalled)</onclick>
 					<onclick>Skin.ToggleSetting(Madnox.ExtrasInstalled)</onclick>
-					<onclick>RunScript(script.skin.madnox,action=install_extras)</onclick>
+					<onclick>RunScript(script.skin.madnox,action=install_extras,confirmed=1)</onclick>
 				</control>
 
 				<!-- No Button -->
 				<control type="button" id="9501">
+					<include condition="Skin.HasSetting(SettingsModern)">SettingsModernActionButton</include>
 					<onleft>9500</onleft>
 					<width>400</width>
 					<include>DialogButton</include>

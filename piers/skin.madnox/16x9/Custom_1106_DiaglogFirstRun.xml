@@ -52,6 +52,7 @@
 
 				<!-- Yes Button -->
 				<control type="button" id="10">
+					<include condition="Skin.HasSetting(SettingsModern)">SettingsModernActionButton</include>
 					<width>350</width>
 					<include>DialogButton</include>
 					<label>$LOCALIZE[107]</label>
@@ -66,6 +67,7 @@
 
 				<!-- No Button -->
 				<control type="button" id="11">
+					<include condition="Skin.HasSetting(SettingsModern)">SettingsModernActionButton</include>
 					<width>350</width>
 					<include>DialogButton</include>
 					<label>$LOCALIZE[106]</label>

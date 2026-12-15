@@ -1,10 +1,26 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <includes>
 	<include name="View521SquareIcon">
+		<control type="group">
+			<visible>!Window.IsVisible(MyFavourites.xml)</visible>
+			<!-- Modern style background (View521Modern) -->
+			<include content="ModernBackdrop">
+				<param name="id">521</param>
+				<param name="fanart">55FFFFFF</param>
+			</include>
+		</control>
 		<!-- Floor -->
 		<include content="Floor">
 			<param name="visible">Skin.HasSetting(View521HideFloor) + Control.IsVisible(521)</param>
 			<param name="highlight">FloorHighlightMiddle</param>
+		</include>
+		<!-- Modern: info strip under the wall -->
+		<include content="ModernWallStrip">
+			<param name="id">521</param>
+			<param name="logo">Skin.HasSetting(View521Logo)</param>
+			<param name="logovisible">true</param>
+			<param name="metaleft">720</param>
+			<param name="visible">Skin.HasSetting(View521Modern) + !Window.IsVisible(MyFavourites.xml) + !Container.Content(genres)</param>
 		</include>
 		<!-- Panel -->
 		<control type="group">
@@ -14,7 +30,7 @@
 			<!-- Large backing: in non-Favourites, toggles with setting.
 			     In Favourites, always shown (521 = large view only) -->
 			<include content="PanelDefault">
-				<param name="visible">!Skin.HasSetting(View521SmallIcons) | Window.IsVisible(MyFavourites.xml)</param>
+				<param name="visible">[!Skin.HasSetting(View521SmallIcons) | Window.IsVisible(MyFavourites.xml)] + [![Skin.HasSetting(View521Modern) + !Window.IsVisible(MyFavourites.xml)] | Container.Content(genres)]</param>
 				<param name="top">150</param>
 				<param name="height">820</param>
 				<param name="toptexture">170</param>
@@ -24,7 +40,7 @@
 			</include>
 			<!-- Small backing: only shown in non-Favourites when setting is on -->
 			<include content="PanelDefault">
-				<param name="visible">Skin.HasSetting(View521SmallIcons) + !Window.IsVisible(MyFavourites.xml)</param>
+				<param name="visible">[Skin.HasSetting(View521SmallIcons) + !Window.IsVisible(MyFavourites.xml)] + [![Skin.HasSetting(View521Modern) + !Window.IsVisible(MyFavourites.xml)] | Container.Content(genres)]</param>
 				<param name="top">101</param>
 				<param name="height">869</param>
 				<param name="toptexture">121</param>
@@ -44,21 +60,41 @@
 				<pagecontrol>60512</pagecontrol>
 				<include>ContainerScrollTime</include>
 				<viewtype label="$LOCALIZE[31260]">bigicon</viewtype>
+				<include content="ModernColourOnFocus">
+					<param name="id">521</param>
+				</include>
 				<!-- Large layout: in non-Favourites gated by setting; in Favourites always active -->
-				<itemlayout height="340" width="340" condition="!Skin.HasSetting(View521SmallIcons) | Window.IsVisible(MyFavourites.xml)">
+				<itemlayout height="340" width="340" condition="[!Skin.HasSetting(View521SmallIcons) | Window.IsVisible(MyFavourites.xml)] + [![Skin.HasSetting(View521Modern) + !Window.IsVisible(MyFavourites.xml)] | Container.Content(genres)]">
+<control type="group"><!-- TMDb not-in-library dim --><include>TMDbNotInLibraryDim</include>
 					<include content="ViewArtwork">
 						<param name="aspect">keep</param>
 						<param name="texturefadetime">0</param>
 						<param name="diffuse">diffuse/rounded5-320x320.png</param>
 						<param name="labelvisible">Container.Content(artists) + !Skin.HasSetting(View521DisableArtistLabel)</param>
 					</include>
-				</itemlayout>
-				<focusedlayout height="340" width="340" condition="!Skin.HasSetting(View521SmallIcons) | Window.IsVisible(MyFavourites.xml)">
+					<!-- Videos window (file mode): watched/resume badge + resume bar on the 16:9 band of the keep-aspect art -->
+					<include content="ViewWatchedStatus">
+						<param name="top">88</param>
+						<param name="visible">Window.IsActive(Videos) + !Skin.HasSetting(View521DisableWatchedStatus)</param>
+					</include>
+					<control type="group">
+						<visible>Window.IsActive(Videos)</visible>
+						<include content="Object_ProgressBar">
+							<param name="left" value="25" />
+							<param name="right" value="25" />
+							<param name="bottom" value="90" />
+							<param name="height" value="8" />
+						</include>
+					</control>
+				</control>
+</itemlayout>
+				<focusedlayout height="340" width="340" condition="[!Skin.HasSetting(View521SmallIcons) | Window.IsVisible(MyFavourites.xml)] + [![Skin.HasSetting(View521Modern) + !Window.IsVisible(MyFavourites.xml)] | Container.Content(genres)]">
+<control type="group"><!-- TMDb not-in-library dim --><include>TMDbNotInLibraryDimFocused</include>
 					<control type="image">
 						<texture colordiffuse="$VAR[PanelHighlightColorVar]" border="10">buttons/thumb-select-focus.png</texture>
 					</control>
 					<control type="group">
-						<animation type="Focus" reversible="false">
+						<animation type="Focus" reversible="false" condition="$EXP[MotionFull]">
 							<effect type="zoom" start="95" end="100" time="240" center="auto" />
 						</animation>
 						<include content="ViewArtwork">
@@ -68,10 +104,26 @@
 							<param name="labeltextcolor">$VAR[PanelTextColorVar]</param>
 							<param name="labelvisible">Container.Content(artists) + !Skin.HasSetting(View521DisableArtistLabel)</param>
 						</include>
+						<!-- Videos window (file mode): watched/resume badge + resume bar on the 16:9 band of the keep-aspect art -->
+						<include content="ViewWatchedStatus">
+							<param name="top">88</param>
+							<param name="visible">Window.IsActive(Videos) + !Skin.HasSetting(View521DisableWatchedStatus)</param>
+						</include>
+						<control type="group">
+							<visible>Window.IsActive(Videos)</visible>
+							<include content="Object_ProgressBar">
+								<param name="left" value="25" />
+								<param name="right" value="25" />
+								<param name="bottom" value="90" />
+								<param name="height" value="8" />
+							</include>
+						</control>
 					</control>
-				</focusedlayout>
+				</control>
+</focusedlayout>
 				<!-- Small layout: only active in non-Favourites -->
-				<itemlayout height="243" width="242.85" condition="Skin.HasSetting(View521SmallIcons) + !Window.IsVisible(MyFavourites.xml)">
+				<itemlayout height="243" width="242.85" condition="[Skin.HasSetting(View521SmallIcons) + !Window.IsVisible(MyFavourites.xml)] + [![Skin.HasSetting(View521Modern) + !Window.IsVisible(MyFavourites.xml)] | Container.Content(genres)]">
+<control type="group"><!-- TMDb not-in-library dim --><include>TMDbNotInLibraryDim</include>
 					<control type="group">
 						<include content="ViewArtwork">
 							<param name="aspect">keep</param>
@@ -80,16 +132,32 @@
 							<param name="labelvisible">Container.Content(artists) + !Skin.HasSetting(View521DisableArtistLabel)</param>
 							<param name="labelfont">Font26_Cond_07</param>
 						</include>
+						<!-- Videos window (file mode): watched/resume badge + resume bar on the 16:9 band of the keep-aspect art -->
+						<include content="ViewWatchedStatus">
+							<param name="top">67</param>
+							<param name="visible">Window.IsActive(Videos) + !Skin.HasSetting(View521DisableWatchedStatus)</param>
+						</include>
+						<control type="group">
+							<visible>Window.IsActive(Videos)</visible>
+							<include content="Object_ProgressBar">
+								<param name="left" value="25" />
+								<param name="right" value="25" />
+								<param name="bottom" value="67" />
+								<param name="height" value="6" />
+							</include>
+						</control>
 					</control>
-				</itemlayout>
-				<focusedlayout height="243" width="242.85" condition="Skin.HasSetting(View521SmallIcons) + !Window.IsVisible(MyFavourites.xml)">
+				</control>
+</itemlayout>
+				<focusedlayout height="243" width="242.85" condition="[Skin.HasSetting(View521SmallIcons) + !Window.IsVisible(MyFavourites.xml)] + [![Skin.HasSetting(View521Modern) + !Window.IsVisible(MyFavourites.xml)] | Container.Content(genres)]">
+<control type="group"><!-- TMDb not-in-library dim --><include>TMDbNotInLibraryDimFocused</include>
 					<control type="group">
 						<top>3.2</top>
 						<control type="image">
 							<texture colordiffuse="$VAR[PanelHighlightColorVar]" border="10">buttons/thumb-select-focus.png</texture>
 						</control>
 						<control type="group">
-							<animation type="Focus" reversible="false">
+							<animation type="Focus" reversible="false" condition="$EXP[MotionFull]">
 								<effect type="zoom" start="95" end="100" time="240" center="auto" />
 							</animation>
 							<include content="ViewArtwork">
@@ -100,9 +168,92 @@
 								<param name="labelvisible">Container.Content(artists) + !Skin.HasSetting(View521DisableArtistLabel)</param>
 								<param name="labelfont">Font26_Cond_07</param>
 							</include>
+							<!-- Videos window (file mode): watched/resume badge + resume bar on the 16:9 band of the keep-aspect art -->
+							<include content="ViewWatchedStatus">
+								<param name="top">67</param>
+								<param name="visible">Window.IsActive(Videos) + !Skin.HasSetting(View521DisableWatchedStatus)</param>
+							</include>
+							<control type="group">
+								<visible>Window.IsActive(Videos)</visible>
+								<include content="Object_ProgressBar">
+									<param name="left" value="25" />
+									<param name="right" value="25" />
+									<param name="bottom" value="67" />
+									<param name="height" value="6" />
+								</include>
+							</control>
 						</control>
 					</control>
-				</focusedlayout>
+				</control>
+</focusedlayout>
+				<!-- Modern (View521Modern): rounded, ring + tight glow on focus -->
+				<itemlayout height="340" width="340" condition="Skin.HasSetting(View521Modern) + !Window.IsVisible(MyFavourites.xml) + !Container.Content(genres) + !Skin.HasSetting(View521SmallIcons)">
+<control type="group"><!-- TMDb not-in-library dim --><include>TMDbNotInLibraryDim</include>
+					<include content="ModernCoverItem">
+						<param name="edge">01000000</param>
+						<param name="diffuse">diffuse/rounded10-320x320.png</param>
+						<param name="aspect">keep</param>
+						<param name="tile">true</param>
+						<param name="watchedstatusvisible">!Skin.HasSetting(View521DisableWatchedStatus)</param>
+					</include>
+				</control>
+</itemlayout>
+				<focusedlayout height="340" width="340" condition="Skin.HasSetting(View521Modern) + !Window.IsVisible(MyFavourites.xml) + !Container.Content(genres) + !Skin.HasSetting(View521SmallIcons)">
+<control type="group"><!-- TMDb not-in-library dim --><include>TMDbNotInLibraryDimFocused</include>
+					<control type="group">
+							<include content="ModernHalo">
+								<param name="id">521</param>
+								<param name="left">-44</param>
+								<param name="top">-44</param>
+								<param name="width">429</param>
+								<param name="height">429</param>
+								<param name="opacity">70</param>
+							</include>
+							<include content="ModernCoverItem">
+								<param name="diffuse">diffuse/rounded10-320x320.png</param>
+								<param name="aspect">keep</param>
+								<param name="tile">true</param>
+								<param name="watchedstatusvisible">!Skin.HasSetting(View521DisableWatchedStatus)</param>
+								<param name="edge">$VAR[ModernAccentVar]</param>
+								<param name="color">FFFFFFFF</param>
+							</include>
+					</control>
+				</control>
+</focusedlayout>
+				<!-- Modern (View521Modern): rounded, ring + tight glow on focus -->
+				<itemlayout height="243" width="242.85" condition="Skin.HasSetting(View521Modern) + !Window.IsVisible(MyFavourites.xml) + !Container.Content(genres) + Skin.HasSetting(View521SmallIcons)">
+<control type="group"><!-- TMDb not-in-library dim --><include>TMDbNotInLibraryDim</include>
+					<include content="ModernCoverItem">
+						<param name="edge">01000000</param>
+						<param name="diffuse">diffuse/rounded10-223x223.png</param>
+						<param name="aspect">keep</param>
+						<param name="tile">true</param>
+						<param name="watchedstatusvisible">!Skin.HasSetting(View521DisableWatchedStatus)</param>
+					</include>
+				</control>
+</itemlayout>
+				<focusedlayout height="243" width="242.85" condition="Skin.HasSetting(View521Modern) + !Window.IsVisible(MyFavourites.xml) + !Container.Content(genres) + Skin.HasSetting(View521SmallIcons)">
+<control type="group"><!-- TMDb not-in-library dim --><include>TMDbNotInLibraryDimFocused</include>
+					<control type="group">
+							<include content="ModernHalo">
+								<param name="id">521</param>
+								<param name="left">-28</param>
+								<param name="top">-28</param>
+								<param name="width">299</param>
+								<param name="height">299</param>
+								<param name="opacity">70</param>
+							</include>
+							<include content="ModernCoverItem">
+								<param name="diffuse">diffuse/rounded10-223x223.png</param>
+								<param name="aspect">keep</param>
+								<param name="tile">true</param>
+								<param name="watchedstatusvisible">!Skin.HasSetting(View521DisableWatchedStatus)</param>
+								<param name="edge">$VAR[ModernAccentVar]</param>
+								<param name="color">FFFFFFFF</param>
+							</include>
+					</control>
+				</control>
+</focusedlayout>
 			</control>
 			<control type="scrollbar" id="60512">
 				<right>80</right>
@@ -119,10 +270,16 @@
 			<include content="AnimationSlideBottomWindow">
 				<param name="slide">220</param>
 			</include>
-			<include content="ViewCoverFlowBottomInfo">
-				<param name="logovisible">View521Logo</param>
-			</include>
-			<include condition="Window.IsVisible(MyMusicNav.xml)">MediaFlagsPanelAudio</include>
+			<control type="group">
+				<visible>![Skin.HasSetting(View521Modern) + !Window.IsVisible(MyFavourites.xml)] | Container.Content(genres)</visible>
+				<include content="ViewCoverFlowBottomInfo">
+					<param name="logovisible">View521Logo</param>
+				</include>
+			</control>
+			<control type="group">
+				<visible>![Skin.HasSetting(View521Modern) + !Window.IsVisible(MyFavourites.xml)] | Container.Content(genres)</visible>
+				<include condition="Window.IsVisible(MyMusicNav.xml)">MediaFlagsPanelAudio</include>
+			</control>
 			<include condition="Window.IsVisible(MyMusicNav.xml)">MediaFlagsPanelVideos</include>
 		</control>
 
@@ -159,6 +316,7 @@
 				<include>ContainerScrollTime</include>
 				<viewtype label="$LOCALIZE[31260]">bigicon</viewtype>
 				<itemlayout height="243" width="242.85">
+<control type="group"><!-- TMDb not-in-library dim --><include>TMDbNotInLibraryDim</include>
 					<control type="group">
 						<include content="ViewArtwork">
 							<param name="aspect">keep</param>
@@ -168,15 +326,17 @@
 							<param name="labelfont">Font26_Cond_07</param>
 						</include>
 					</control>
-				</itemlayout>
+				</control>
+</itemlayout>
 				<focusedlayout height="243" width="242.85">
+<control type="group"><!-- TMDb not-in-library dim --><include>TMDbNotInLibraryDimFocused</include>
 					<control type="group">
 						<top>3.2</top>
 						<control type="image">
 							<texture colordiffuse="$VAR[PanelHighlightColorVar]" border="10">buttons/thumb-select-focus.png</texture>
 						</control>
 						<control type="group">
-							<animation type="Focus" reversible="false">
+							<animation type="Focus" reversible="false" condition="$EXP[MotionFull]">
 								<effect type="zoom" start="95" end="100" time="240" center="auto" />
 							</animation>
 							<include content="ViewArtwork">
@@ -189,7 +349,8 @@
 							</include>
 						</control>
 					</control>
-				</focusedlayout>
+				</control>
+</focusedlayout>
 			</control>
 			<!-- Candidate for removal after refactor -->
 			<!-- <control type="scrollbar" id="65211">

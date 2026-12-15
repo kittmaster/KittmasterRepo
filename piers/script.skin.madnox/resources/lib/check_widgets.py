@@ -4,6 +4,8 @@ import xbmc
 import xbmcgui
 import xbmcvfs
 
+from resources.lib.texts import T, toast
+
 LOG_PREFIX = "check_widgets"
 
 _USERDATA_JSON = "special://profile/addon_data/script.skinshortcuts/skin.madnox.userdata.json"
@@ -12,12 +14,22 @@ _V2_PROPERTIES = "special://profile/addon_data/script.skinshortcuts/skin.madnox.
 
 
 def run(params=None):
+    params = params or {}
+    # Setup wizard: the choice was made in the wizard (confirmed=1); force=1 replaces an existing file
+    confirmed_by_wizard = params.get("confirmed") == "1"
+    force = params.get("force") == "1"
+    if not confirmed_by_wizard:
+        # An Omega menu restore may be asking its own question: wait for it. Restored menus then count as present below
+        monitor = xbmc.Monitor()
+        while xbmcgui.Window(10000).getProperty("Madnox.V2MenusBusy"):
+            if monitor.waitForAbort(1):
+                return
     json_path  = xbmcvfs.translatePath(_USERDATA_JSON)
     props_path = xbmcvfs.translatePath(_V2_PROPERTIES)
     src_path   = xbmcvfs.translatePath(_DEFAULT_JSON)
 
     # Already has v3 userdata — nothing to do
-    if os.path.isfile(json_path):
+    if os.path.isfile(json_path) and not force:
         xbmc.executebuiltin('Skin.SetBool(Madnox_Widgets_Initialized)')
         xbmc.log("{}: userdata.json already present — skipping.".format(LOG_PREFIX), xbmc.LOGINFO)
         return
@@ -25,24 +37,12 @@ def run(params=None):
     has_v2 = os.path.isfile(props_path)
 
     if has_v2:
-        message = (
-            "Your previous Madnox widget setup was detected but needs updating "
-            "for the new skin shortcuts format.[CR][CR]"
-            "Select Yes to apply recommended defaults now — your previous data "
-            "remains on disk and can be fully restored using the Madnox Migrator "
-            "tool on Windows.[CR][CR]"
-            "Select No to skip and configure manually later."
-        )
+        message = T(32470)
     else:
-        message = (
-            "No widget configuration was found.[CR][CR]"
-            "Select Yes to set up your home screen with recommended defaults "
-            "(Movies and TV Shows: Recently Added).[CR][CR]"
-            "Select No to skip and configure manually via Skin Shortcuts."
-        )
+        message = T(32469)
 
     dialog = xbmcgui.Dialog()
-    confirmed = dialog.yesno("Madnox — Widget Setup", message)
+    confirmed = confirmed_by_wizard or dialog.yesno("Madnox", message)
 
     # Set the bool regardless so this never auto-fires again.
     # The button in Advanced Settings > Restore Default Widgets serves as
@@ -55,7 +55,7 @@ def run(params=None):
 
     if not os.path.isfile(src_path):
         xbmc.log("{}: Default widget file not found at '{}'.".format(LOG_PREFIX, src_path), xbmc.LOGERROR)
-        dialog.ok("Madnox — Widget Setup", "Default file not found. Please reinstall the skin.")
+        dialog.ok("Madnox", T(32468))
         return
 
     dst_dir = os.path.dirname(json_path)
@@ -65,6 +65,12 @@ def run(params=None):
         except (IOError, OSError) as e:
             xbmc.log("{}: Could not create destination directory: {}".format(LOG_PREFIX, e), xbmc.LOGERROR)
             return
+
+    if os.path.isfile(json_path):
+        try:
+            shutil.copy2(json_path, json_path + ".bak")
+        except (IOError, OSError) as e:
+            xbmc.log("{}: Could not back up existing file: {}".format(LOG_PREFIX, e), xbmc.LOGWARNING)
 
     try:
         shutil.copy2(src_path, json_path)
@@ -78,11 +84,4 @@ def run(params=None):
     )
     xbmc.sleep(2000)
 
-    if has_v2:
-        xbmc.executebuiltin(
-            'Notification("Madnox", "Defaults applied. Use the Madnox Migrator to restore your previous setup.", 9000, "info")'
-        )
-    else:
-        xbmc.executebuiltin(
-            'Notification("Madnox", "Home screen defaults applied", 7000, "info")'
-        )
+    toast("Madnox", T(32466), 7000)

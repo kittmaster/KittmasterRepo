@@ -30,6 +30,8 @@
 		<label2 />
 		<icon />
 		<thumb />
+		<!-- Next Aired needs TMDb Helper 6+ when installed (5.x crashes the list on Kodi 22, 2026-12-09) -->
+		<visible>!System.HasAddon(plugin.video.themoviedb.helper) | !String.StartsWith(System.AddonVersion(plugin.video.themoviedb.helper),5.)</visible>
 		<action condition="System.HasAddon(plugin.video.themoviedb.helper)">ActivateWindow(1102)</action>
 		<action condition="!System.HasAddon(plugin.video.themoviedb.helper)">InstallAddon(plugin.video.themoviedb.helper)</action>
 	</shortcut>

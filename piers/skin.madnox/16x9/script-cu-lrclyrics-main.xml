@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8" ?>
+<?xml version="1.0" encoding="utf-8" ?>
 <window>
 	<defaultcontrol always="true">110</defaultcontrol>
 	<zorder>0</zorder>
@@ -6,7 +6,9 @@
 		<!-- Default Lyrics -->
 		<control type="group">
 			<visible>Player.HasAudio</visible>
-			<animation effect="slide" end="0,202" time="480" tween="cubic" easing="out" condition="!Player.ShowInfo + !Skin.String(MusicOSDInfo,persistant)">conditional</animation>
+			<animation effect="slide" end="0,202" time="480" tween="cubic" easing="out" condition="[!Player.ShowInfo + !Skin.String(MusicOSDInfo,persistant)] + $EXP[MotionFull]">conditional</animation>
+			<animation type="conditional" condition="[!Player.ShowInfo + !Skin.String(MusicOSDInfo,persistant)] + $EXP[MotionReduced]"><effect type="slide" end="0,202" tween="cubic" easing="out" time="1" /></animation>
+			<animation type="conditional" condition="[!Player.ShowInfo + !Skin.String(MusicOSDInfo,persistant)] + $EXP[MotionStill]"><effect type="slide" end="0,202" tween="cubic" easing="out" time="1" /></animation>
 			<include>AnimationVisibleFade</include>
 			<control type="list" id="110">
 				<top>50</top>
@@ -55,7 +57,9 @@
 		<control type="group">
 			<visible>Player.HasAudio + !Skin.HasSetting(MusicOSDDisableAnimatedLyrics)</visible>
 			<include>AnimationVisibleFade</include>
-			<animation effect="slide" end="0,202" time="480" tween="cubic" easing="out" condition="!Player.ShowInfo + !Skin.String(MusicOSDInfo,persistant)">conditional</animation>
+			<animation effect="slide" end="0,202" time="480" tween="cubic" easing="out" condition="[!Player.ShowInfo + !Skin.String(MusicOSDInfo,persistant)] + $EXP[MotionFull]">conditional</animation>
+			<animation type="conditional" condition="[!Player.ShowInfo + !Skin.String(MusicOSDInfo,persistant)] + $EXP[MotionReduced]"><effect type="slide" end="0,202" tween="cubic" easing="out" time="1" /></animation>
+			<animation type="conditional" condition="[!Player.ShowInfo + !Skin.String(MusicOSDInfo,persistant)] + $EXP[MotionStill]"><effect type="slide" end="0,202" tween="cubic" easing="out" time="1" /></animation>
 			<!-- Line 1 -->
 			<control type="group">
 				<visible>String.IsEqual(Container(110).Currentitem,1) | String.EndsWith(Container(110).Currentitem,16) | String.EndsWith(Container(110).Currentitem,31) | String.EndsWith(Container(110).Currentitem,46) | String.EndsWith(Container(110).Currentitem,61) | String.EndsWith(Container(110).Currentitem,76) | String.EndsWith(Container(110).Currentitem,91) | String.EndsWith(Container(110).Currentitem,06)</visible>
@@ -110,10 +114,11 @@
 					<top>102</top>
 					<control type="label">
 						<visible>!Container(110).OnNext + !Container(110).OnPrevious</visible>
-						<animation type="Visible" reversible="false">
+						<animation type="Visible" reversible="false" condition="$EXP[MotionFull]">
 							<effect type="fade" end="100" delay="200" time="200" />
 							<effect type="zoom" center="auto" delay="200" start="25" end="100" time="600" />
 						</animation>
+						<animation type="Visible" reversible="false" condition="$EXP[MotionReduced]"><effect type="fade" end="100" delay="200" time="200" /></animation>
 						<top>5</top>
 						<left>365</left>
 						<width>1200</width>
@@ -127,10 +132,11 @@
 					</control>
 					<control type="label">
 						<visible>!Container(110).OnNext + !Container(110).OnPrevious</visible>
-						<animation type="Visible" reversible="false">
+						<animation type="Visible" reversible="false" condition="$EXP[MotionFull]">
 							<effect type="fade" end="100" delay="200" time="200" />
 							<effect type="zoom" center="auto" delay="200" start="25" end="100" time="600" />
 						</animation>
+						<animation type="Visible" reversible="false" condition="$EXP[MotionReduced]"><effect type="fade" end="100" delay="200" time="200" /></animation>
 						<left>360</left>
 						<width>1200</width>
 						<height>180</height>
@@ -190,10 +196,11 @@
 						</include>
 						<control type="label">
 							<visible>!Container(110).OnNext + !Container(110).OnPrevious</visible>
-							<animation type="Visible" reversible="false">
+							<animation type="Visible" reversible="false" condition="$EXP[MotionFull]">
 								<effect type="fade" end="100" time="200" />
 								<effect type="zoom" center="480,200" start="0" end="100" time="800" />
 							</animation>
+							<animation type="Visible" reversible="false" condition="$EXP[MotionReduced]"><effect type="fade" end="100" time="200" /></animation>
 							<animation effect="slide" end="0,12" condition="true">Conditional</animation>
 							<width max="700">auto</width>
 							<height>250</height>
@@ -216,10 +223,11 @@
 						</include>
 						<control type="label">
 							<visible>!Container(110).OnNext + !Container(110).OnPrevious</visible>
-							<animation type="Visible" reversible="false">
+							<animation type="Visible" reversible="false" condition="$EXP[MotionFull]">
 								<effect type="fade" end="100" time="200" />
 								<effect type="zoom" center="480,200" start="0" end="100" time="800" />
 							</animation>
+							<animation type="Visible" reversible="false" condition="$EXP[MotionReduced]"><effect type="fade" end="100" time="200" /></animation>
 							<animation effect="slide" end="0,12" condition="true">Conditional</animation>
 							<width max="700">auto</width>
 							<height>250</height>
@@ -277,11 +285,12 @@
 					<top>102</top>
 					<control type="label">
 						<visible>!Container(110).OnNext + !Container(110).OnPrevious</visible>
-						<animation type="Visible" reversible="false">
+						<animation type="Visible" reversible="false" condition="$EXP[MotionFull]">
 							<effect type="fade" end="100" delay="300" time="200" />
 							<effect type="slide" delay="300" start="0,250" end="0" time="250" />
 							<effect type="rotate" delay="300" center="auto" start="4" end="0" time="500" tween="bounce" easing="out" />
 						</animation>
+						<animation type="Visible" reversible="false" condition="$EXP[MotionReduced]"><effect type="fade" end="100" delay="300" time="200" /></animation>
 						<top>5</top>
 						<left>365</left>
 						<width>1200</width>
@@ -295,11 +304,12 @@
 					</control>
 					<control type="label">
 						<visible>!Container(110).OnNext + !Container(110).OnPrevious</visible>
-						<animation type="Visible" reversible="false">
+						<animation type="Visible" reversible="false" condition="$EXP[MotionFull]">
 							<effect type="fade" end="100" delay="300" time="200" />
 							<effect type="slide" delay="300" start="0,250" end="0" time="250" />
 							<effect type="rotate" delay="300" center="auto" start="4" end="0" time="500" tween="bounce" easing="out" />
 						</animation>
+						<animation type="Visible" reversible="false" condition="$EXP[MotionReduced]"><effect type="fade" end="100" delay="300" time="200" /></animation>
 						<left>360</left>
 						<width>1200</width>
 						<height>180</height>
@@ -352,10 +362,11 @@
 				<control type="label">
 					<visible>!Container(110).OnNext + !Container(110).OnPrevious</visible>
 					<animation effect="rotate" center="auto" start="5" end="5" condition="true">Conditional</animation>
-					<animation type="Visible" reversible="false">
+					<animation type="Visible" reversible="false" condition="$EXP[MotionFull]">
 						<effect type="fade" end="100" delay="500" time="200" />
 						<effect type="slide" delay="500" start="0,160" time="300" />
 					</animation>
+					<animation type="Visible" reversible="false" condition="$EXP[MotionReduced]"><effect type="fade" end="100" delay="500" time="200" /></animation>
 					<top>241</top>
 					<left>360</left>
 					<width>1200</width>
@@ -370,11 +381,13 @@
 				<control type="label">
 					<visible>!Container(110).OnNext + !Container(110).OnPrevious</visible>
 					<animation effect="rotate" center="auto" start="5" end="5" condition="true">Conditional</animation>
-					<animation type="Visible" reversible="false">
+					<animation type="Visible" reversible="false" condition="$EXP[MotionFull]">
 						<effect type="fade" end="100" delay="500" time="200" />
 						<effect type="slide" delay="500" start="0,160" time="300" />
 						<effect type="slide" end="-5" />
 					</animation>
+					<animation type="Conditional" condition="!$EXP[MotionFull]"><effect type="slide" end="-5" time="0" /></animation>
+					<animation type="Visible" reversible="false" condition="$EXP[MotionReduced]"><effect type="fade" end="100" delay="500" time="200" /></animation>
 					<top>236</top>
 					<left>360</left>
 					<width>1200</width>
@@ -434,10 +447,11 @@
 						</include>
 						<control type="label">
 							<visible>!Container(110).OnNext + !Container(110).OnPrevious</visible>
-							<animation type="Visible" reversible="false">
+							<animation type="Visible" reversible="false" condition="$EXP[MotionFull]">
 								<effect type="fade" delay="500" end="100" time="200" />
 								<effect type="slide" delay="500" start="1950,0" time="300" />
 							</animation>
+							<animation type="Visible" reversible="false" condition="$EXP[MotionReduced]"><effect type="fade" delay="500" end="100" time="200" /></animation>
 							<width>700</width>
 							<height>250</height>
 							<aligny>top</aligny>
@@ -458,10 +472,11 @@
 						</include>
 						<control type="label">
 							<visible>!Container(110).OnNext + !Container(110).OnPrevious</visible>
-							<animation type="Visible" reversible="false">
+							<animation type="Visible" reversible="false" condition="$EXP[MotionFull]">
 								<effect type="fade" delay="500" end="100" time="200" />
 								<effect type="slide" delay="500" start="1950,0" time="300" />
 							</animation>
+							<animation type="Visible" reversible="false" condition="$EXP[MotionReduced]"><effect type="fade" delay="500" end="100" time="200" /></animation>
 							<width>700</width>
 							<height>250</height>
 							<aligny>top</aligny>
@@ -520,10 +535,11 @@
 					<top>102</top>
 					<control type="label">
 						<visible>!Container(110).OnNext + !Container(110).OnPrevious</visible>
-						<animation type="Visible" reversible="false">
+						<animation type="Visible" reversible="false" condition="$EXP[MotionFull]">
 							<effect type="fade" delay="300" end="100" time="200" />
 							<effect type="slide" delay="300" start="0,200" end="0,0" time="500" />
 						</animation>
+						<animation type="Visible" reversible="false" condition="$EXP[MotionReduced]"><effect type="fade" delay="300" end="100" time="200" /></animation>
 						<top>5</top>
 						<left>365</left>
 						<width>1200</width>
@@ -537,10 +553,11 @@
 					</control>
 					<control type="label">
 						<visible>!Container(110).OnNext + !Container(110).OnPrevious</visible>
-						<animation type="Visible" reversible="false">
+						<animation type="Visible" reversible="false" condition="$EXP[MotionFull]">
 							<effect type="fade" delay="300" end="100" time="200" />
 							<effect type="slide" delay="300" start="0,200" end="0,0" time="500" />
 						</animation>
+						<animation type="Visible" reversible="false" condition="$EXP[MotionReduced]"><effect type="fade" delay="300" end="100" time="200" /></animation>
 						<left>360</left>
 						<width>1200</width>
 						<height>180</height>
@@ -607,11 +624,12 @@
 					<top>112</top>
 					<control type="label">
 						<visible>!Container(110).OnNext + !Container(110).OnPrevious</visible>
-						<animation type="Visible" reversible="false">
+						<animation type="Visible" reversible="false" condition="$EXP[MotionFull]">
 							<effect type="fade" delay="300" start="0" time="200" />
 							<effect type="zoom" delay="300" center="auto" start="0" end="100" time="300" />
 							<effect type="rotate" delay="300" center="auto" start="4" end="0" time="500" tween="bounce" easing="out" />
 						</animation>
+						<animation type="Visible" reversible="false" condition="$EXP[MotionReduced]"><effect type="fade" delay="300" start="0" time="200" /></animation>
 						<top>5</top>
 						<left>975</left>
 						<width>700</width>
@@ -624,11 +642,12 @@
 					</control>
 					<control type="label">
 						<visible>!Container(110).OnNext + !Container(110).OnPrevious</visible>
-						<animation type="Visible" reversible="false">
+						<animation type="Visible" reversible="false" condition="$EXP[MotionFull]">
 							<effect type="fade" delay="300" start="0" time="200" />
 							<effect type="zoom" delay="300" center="auto" start="0" end="100" time="300" />
 							<effect type="rotate" delay="300" center="auto" start="4" end="0" time="500" tween="bounce" easing="out" />
 						</animation>
+						<animation type="Visible" reversible="false" condition="$EXP[MotionReduced]"><effect type="fade" delay="300" start="0" time="200" /></animation>
 						<left>975</left>
 						<width>700</width>
 						<height>250</height>
@@ -694,11 +713,12 @@
 					<top>102</top>
 					<control type="label">
 						<visible>!Container(110).OnNext + !Container(110).OnPrevious</visible>
-						<animation type="Visible" reversible="false">
+						<animation type="Visible" reversible="false" condition="$EXP[MotionFull]">
 							<effect type="fade" start="0" delay="400" time="200" />
 							<effect type="slide" delay="400" start="-800,0" end="0,0" time="400" />
 							<effect type="rotate" delay="400" center="auto" start="3" end="0" time="400" tween="bounce" easing="out" />
 						</animation>
+						<animation type="Visible" reversible="false" condition="$EXP[MotionReduced]"><effect type="fade" start="0" delay="400" time="200" /></animation>
 						<top>5</top>
 						<left>365</left>
 						<width>1200</width>
@@ -712,11 +732,12 @@
 					</control>
 					<control type="label">
 						<visible>!Container(110).OnNext + !Container(110).OnPrevious</visible>
-						<animation type="Visible" reversible="false">
+						<animation type="Visible" reversible="false" condition="$EXP[MotionFull]">
 							<effect type="fade" start="0" delay="400" time="200" />
 							<effect type="slide" delay="400" start="-800,0" end="0,0" time="400" />
 							<effect type="rotate" delay="400" center="auto" start="3" end="0" time="400" tween="bounce" easing="out" />
 						</animation>
+						<animation type="Visible" reversible="false" condition="$EXP[MotionReduced]"><effect type="fade" start="0" delay="400" time="200" /></animation>
 						<left>365</left>
 						<width>1200</width>
 						<height>180</height>
@@ -773,11 +794,12 @@
 					<top>121</top>
 					<control type="label">
 						<visible>!Container(110).OnNext + !Container(110).OnPrevious</visible>
-						<animation type="Visible" reversible="false">
+						<animation type="Visible" reversible="false" condition="$EXP[MotionFull]">
 							<effect type="fade" start="0" delay="400" time="200" />
 							<effect type="slide" delay="400" start="600,0" end="0,0" time="300" />
 							<effect type="rotate" delay="400" center="auto" start="4" end="0" time="400" tween="bounce" easing="out" />
 						</animation>
+						<animation type="Visible" reversible="false" condition="$EXP[MotionReduced]"><effect type="fade" start="0" delay="400" time="200" /></animation>
 						<top>5</top>
 						<left>975</left>
 						<width>700</width>
@@ -790,11 +812,12 @@
 					</control>
 					<control type="label">
 						<visible>!Container(110).OnNext + !Container(110).OnPrevious</visible>
-						<animation type="Visible" reversible="false">
+						<animation type="Visible" reversible="false" condition="$EXP[MotionFull]">
 							<effect type="fade" start="0" delay="400" time="200" />
 							<effect type="slide" delay="400" start="600,0" end="0,0" time="300" />
 							<effect type="rotate" delay="400" center="auto" start="4" end="0" time="400" tween="bounce" easing="out" />
 						</animation>
+						<animation type="Visible" reversible="false" condition="$EXP[MotionReduced]"><effect type="fade" start="0" delay="400" time="200" /></animation>
 						<left>975</left>
 						<width>700</width>
 						<height>250</height>
@@ -859,11 +882,12 @@
 					<top>228</top>
 					<control type="label">
 						<visible>!Container(110).OnNext + !Container(110).OnPrevious</visible>
-						<animation type="Visible" reversible="false">
+						<animation type="Visible" reversible="false" condition="$EXP[MotionFull]">
 							<effect type="fade" start="0" delay="500" time="200" />
 							<effect type="slide" delay="500" start="400,0" end="0,0" time="200" tween="cubic" easing="out" />
 							<effect type="rotate" delay="500" center="auto" start="4" end="0" time="300" tween="bounce" easing="out" />
 						</animation>
+						<animation type="Visible" reversible="false" condition="$EXP[MotionReduced]"><effect type="fade" start="0" delay="500" time="200" /></animation>
 						<top>5</top>
 						<left>360</left>
 						<width>1200</width>
@@ -877,11 +901,12 @@
 					</control>
 					<control type="label">
 						<visible>!Container(110).OnNext + !Container(110).OnPrevious</visible>
-						<animation type="Visible" reversible="false">
+						<animation type="Visible" reversible="false" condition="$EXP[MotionFull]">
 							<effect type="fade" start="0" delay="500" time="200" />
 							<effect type="slide" delay="500" start="400,0" end="0,0" time="200" tween="cubic" easing="out" />
 							<effect type="rotate" delay="500" center="auto" start="4" end="0" time="300" tween="bounce" easing="out" />
 						</animation>
+						<animation type="Visible" reversible="false" condition="$EXP[MotionReduced]"><effect type="fade" start="0" delay="500" time="200" /></animation>
 						<left>360</left>
 						<width>1200</width>
 						<height>180</height>
@@ -944,10 +969,11 @@
 						</include>
 						<control type="label">
 							<visible>!Container(110).OnNext + !Container(110).OnPrevious</visible>
-							<animation type="Visible" reversible="false">
+							<animation type="Visible" reversible="false" condition="$EXP[MotionFull]">
 								<effect type="fade" delay="500" start="0" time="300" />
 								<effect type="slide" delay="500" start="0,300" end="0" time="300" />
 							</animation>
+							<animation type="Visible" reversible="false" condition="$EXP[MotionReduced]"><effect type="fade" delay="500" start="0" time="300" /></animation>
 							<animation effect="slide" end="0,10" condition="true">Conditional</animation>
 							<width max="700">auto</width>
 							<height>250</height>
@@ -971,10 +997,11 @@
 						</include>
 						<control type="label">
 							<visible>!Container(110).OnNext + !Container(110).OnPrevious</visible>
-							<animation type="Visible" reversible="false">
+							<animation type="Visible" reversible="false" condition="$EXP[MotionFull]">
 								<effect type="fade" delay="500" start="0" time="300" />
 								<effect type="slide" delay="500" start="0,300" end="0" time="300" />
 							</animation>
+							<animation type="Visible" reversible="false" condition="$EXP[MotionReduced]"><effect type="fade" delay="500" start="0" time="300" /></animation>
 							<animation effect="slide" end="0,10" condition="true">Conditional</animation>
 							<width max="700">auto</width>
 							<height>250</height>
@@ -1051,10 +1078,11 @@
 					<top>221</top>
 					<control type="label">
 						<visible>!Container(110).OnNext + !Container(110).OnPrevious</visible>
-						<animation type="Visible" reversible="false">
+						<animation type="Visible" reversible="false" condition="$EXP[MotionFull]">
 							<effect type="fade" start="0" delay="500" time="200" />
 							<effect type="zoom" delay="500" center="960,400" start="0" end="100" time="300" />
 						</animation>
+						<animation type="Visible" reversible="false" condition="$EXP[MotionReduced]"><effect type="fade" start="0" delay="500" time="200" /></animation>
 						<left>365</left>
 						<top>5</top>
 						<width>1200</width>
@@ -1068,10 +1096,11 @@
 					</control>
 					<control type="label">
 						<visible>!Container(110).OnNext + !Container(110).OnPrevious</visible>
-						<animation type="Visible" reversible="false">
+						<animation type="Visible" reversible="false" condition="$EXP[MotionFull]">
 							<effect type="fade" start="0" delay="500" time="200" />
 							<effect type="zoom" delay="500" center="960,400" start="0" end="100" time="300" />
 						</animation>
+						<animation type="Visible" reversible="false" condition="$EXP[MotionReduced]"><effect type="fade" start="0" delay="500" time="200" /></animation>
 						<left>360</left>
 						<width>1200</width>
 						<height>180</height>
@@ -1132,10 +1161,11 @@
 					<top>102</top>
 					<control type="label">
 						<visible>!Container(110).OnNext + !Container(110).OnPrevious</visible>
-						<animation type="Visible" reversible="false">
+						<animation type="Visible" reversible="false" condition="$EXP[MotionFull]">
 							<effect type="fade" start="0" delay="500" time="200" />
 							<effect type="zoom" center="450,370" delay="500" start="25" time="300" />
 						</animation>
+						<animation type="Visible" reversible="false" condition="$EXP[MotionReduced]"><effect type="fade" start="0" delay="500" time="200" /></animation>
 						<top>5</top>
 						<left>365</left>
 						<width>1200</width>
@@ -1149,10 +1179,11 @@
 					</control>
 					<control type="label">
 						<visible>!Container(110).OnNext + !Container(110).OnPrevious</visible>
-						<animation type="Visible" reversible="false">
+						<animation type="Visible" reversible="false" condition="$EXP[MotionFull]">
 							<effect type="fade" start="0" delay="500" time="200" />
 							<effect type="zoom" center="450,370" delay="500" start="25" time="300" />
 						</animation>
+						<animation type="Visible" reversible="false" condition="$EXP[MotionReduced]"><effect type="fade" start="0" delay="500" time="200" /></animation>
 						<left>360</left>
 						<width>1200</width>
 						<height>180</height>
@@ -1219,10 +1250,12 @@
 					<top>125</top>
 					<control type="label">
 						<visible>!Container(110).OnNext + !Container(110).OnPrevious</visible>
-						<animation type="Visible" reversible="false">
+						<animation type="Visible" reversible="false" condition="$EXP[MotionFull]">
 							<effect type="fade" start="0" delay="500" time="200" />
 							<effect type="zoom" center="auto" delay="500" start="0" end="105" time="300" />
 						</animation>
+						<animation type="Conditional" condition="!$EXP[MotionFull]"><effect type="zoom" center="auto" end="105" time="0" /></animation>
+						<animation type="Visible" reversible="false" condition="$EXP[MotionReduced]"><effect type="fade" start="0" delay="500" time="200" /></animation>
 						<top>5</top>
 						<left>365</left>
 						<width>1200</width>
@@ -1236,10 +1269,12 @@
 					</control>
 					<control type="label">
 						<visible>!Container(110).OnNext + !Container(110).OnPrevious</visible>
-						<animation type="Visible" reversible="false">
+						<animation type="Visible" reversible="false" condition="$EXP[MotionFull]">
 							<effect type="fade" start="0" delay="500" time="200" />
 							<effect type="zoom" center="auto" delay="500" start="0" end="105" time="300" />
 						</animation>
+						<animation type="Conditional" condition="!$EXP[MotionFull]"><effect type="zoom" center="auto" end="105" time="0" /></animation>
+						<animation type="Visible" reversible="false" condition="$EXP[MotionReduced]"><effect type="fade" start="0" delay="500" time="200" /></animation>
 						<left>365</left>
 						<width>1200</width>
 						<height>180</height>
@@ -1294,10 +1329,11 @@
 					<top>128</top>
 					<control type="label">
 						<visible>!Container(110).OnNext + !Container(110).OnPrevious</visible>
-						<animation type="Visible" reversible="false">
+						<animation type="Visible" reversible="false" condition="$EXP[MotionFull]">
 							<effect type="fade" start="0" delay="500" time="200" />
 							<effect type="slide" delay="500" start="0,-400" end="0,0" time="300" tween="bounce" easing="out" />
 						</animation>
+						<animation type="Visible" reversible="false" condition="$EXP[MotionReduced]"><effect type="fade" start="0" delay="500" time="200" /></animation>
 						<top>5</top>
 						<left>975</left>
 						<width>700</width>
@@ -1310,10 +1346,11 @@
 					</control>
 					<control type="label">
 						<visible>!Container(110).OnNext + !Container(110).OnPrevious</visible>
-						<animation type="Visible" reversible="false">
+						<animation type="Visible" reversible="false" condition="$EXP[MotionFull]">
 							<effect type="fade" start="0" delay="500" time="200" />
 							<effect type="slide" delay="500" start="0,-400" end="0,0" time="300" tween="bounce" easing="out" />
 						</animation>
+						<animation type="Visible" reversible="false" condition="$EXP[MotionReduced]"><effect type="fade" start="0" delay="500" time="200" /></animation>
 						<left>975</left>
 						<width>700</width>
 						<height>250</height>
@@ -1338,7 +1375,7 @@
 			<height>45</height>
 			<label>$LOCALIZE[31205] - $INFO[Control.GetLabel(200)]</label>
 			<align>right</align>
-			<textcolor>grey2</textcolor>
+			<textcolor>FF999999</textcolor>
 			<visible>false</visible>
 		</control>
 	</controls>

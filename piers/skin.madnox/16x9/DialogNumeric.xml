@@ -1,12 +1,12 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="utf-8" ?>
 <window>
 	<defaultcontrol>21</defaultcontrol>
 	<include>AnimationDialogPopupWindow</include>
 	<controls>
 		<control type="group">
 			<include content="DialogBackground">
-				<param name="width" value="355"/>
-				<param name="height" value="490"/>
+				<param name="width" value="355" />
+				<param name="height" value="490" />
 				<param name="diffusetexture">diffuse/rounded10-315x450.png</param>
 			</include>
 			<control type="label" id="1">
@@ -17,7 +17,7 @@
 				<align>center</align>
 				<font>Font25_Bold</font>
 				<wrapmultiline>true</wrapmultiline>
-				<textcolor>$VAR[PanelHighlightColorVar]</textcolor>
+				<textcolor>$VAR[SettingsModernDialogHeadVar]</textcolor>
 			</control>
 			<control type="image">
 				<bottom>84</bottom>

@@ -8,7 +8,8 @@ SUPPORTED_VIEWS = {
     53:  "View53VideoPreviewWindow",   54:  "View54VideoPreviewWindow",   55:  "View55VideoPreviewWindow",
     56:  "View56VideoPreviewWindow",   57:  "View57VideoPreviewWindow",   58:  "View58VideoPreviewWindow",
     59:  "View59VideoPreviewWindow",   60:  "View60VideoPreviewWindow",   61:  "View61VideoPreviewWindow",
-    62:  "View62VideoPreviewWindow",   63:  "View63VideoPreviewWindow",   500: "View500VideoPreviewWindow",
+    62:  "View62VideoPreviewWindow",   63:  "View63VideoPreviewWindow",   64:  "View64VideoPreviewWindow",   65:  "View65VideoPreviewWindow",   66:  "View66VideoPreviewWindow",   67:  "View67VideoPreviewWindow",   68:  "View68VideoPreviewWindow",   69:  "View69VideoPreviewWindow",   515: "View515VideoPreviewWindow",
+    500: "View500VideoPreviewWindow",
     502: "View502VideoPreviewWindow",  503: "View503VideoPreviewWindow",  504: "View504VideoPreviewWindow",
     505: "View505VideoPreviewWindow",  506: "View506VideoPreviewWindow",  507: "View507VideoPreviewWindow",
     508: "View508VideoPreviewWindow",  510: "View510VideoPreviewWindow",  511: "View511VideoPreviewWindow",
@@ -22,6 +23,7 @@ SUPPORTED_VIEWS = {
 PROP_RUNNING = "Madnox.TrailerRolling.Running"
 PROP_IS_TRAILER = "IsPlayingTrailer"
 SKIN_SETTING_DEBUG = "trailer_rolling_debug"
+SKIN_SETTING_DISABLED = "TrailersDisabled"
 
 # CORRECTED WINDOW IDS
 VIDEOS_WINDOW_ID = 10025        # MyVideoNav.xml
@@ -37,9 +39,22 @@ def log_error(msg):
     """Always logs errors."""
     xbmc.log(f"[TrailerRolling ERROR] {msg}", xbmc.LOGERROR)
 
+def is_playing_file(path):
+    """True if Kodi is currently playing exactly this file. Uses the infolabel instead of
+    Player().getPlayingFile(), which throws (and logs an exception) while playback is ending."""
+    return bool(path) and xbmc.getInfoLabel('Player.FilenameAndPath') == path
+
+def is_busy():
+    """True while Kodi's busy spinner is up (e.g. a cold NFS trailer start). It is a modal dialog,
+    and getCondVisibility() evaluates Control.* against the topmost modal dialog, so while it is
+    shown the view reads as not visible / not focused even though nothing changed."""
+    return xbmc.getCondVisibility('Window.IsActive(busydialog) | Window.IsActive(busydialognocancel)')
+
 class TrailerMonitor(xbmc.Monitor):
     def run(self):
         last_path = ""
+        trailer_started_at = 0.0
+        trailer_seen_playing = False
         try:
             # Main loop: Continue as long as the main videos window is visible
             while not self.abortRequested() and xbmc.getCondVisibility(f'Window.IsVisible({VIDEOS_WINDOW_ID})'):
@@ -58,6 +73,13 @@ class TrailerMonitor(xbmc.Monitor):
                         last_path = "" # Force re-eval when we return
                     
                     xbmc.sleep(500) # Wait loop while Info Dialog is up
+                    continue
+
+                # Busy spinner up (cold NFS start of the trailer we just launched): the view/focus checks
+                # below would all read false against the modal busy dialog and stop the trailer ~1s in.
+                # Just wait it out; nothing can change underneath a modal dialog.
+                if is_busy():
+                    xbmc.sleep(100)
                     continue
 
                 # If we aren't in the Info Dialog, but we also aren't in MyVideoNav (e.g. Settings), pause.
@@ -82,7 +104,7 @@ class TrailerMonitor(xbmc.Monitor):
                     continue
 
                 # If the active view container does not have focus
-                if not xbmc.getCondVisibility(f'Container({active_view}).HasFocus'):
+                if not xbmc.getCondVisibility(f'Control.HasFocus({active_view})'):
                     if xbmcgui.Window(10000).getProperty(PROP_IS_TRAILER):
                         log_debug(f"Active view {active_view} lost focus. Cleaning up.")
                         self.cleanup()
@@ -119,13 +141,37 @@ class TrailerMonitor(xbmc.Monitor):
                         log_debug(f"UI Stable. Trailer detected: {trailer_url}")
                         if trailer_url:
                             trailer_url = trailer_url.strip('"')
+                        # Plugin trailers (e.g. plugin://plugin.video.youtube/...) need that add-on installed;
+                        # without it Kodi pops an "Add-on required - download?" dialog every time.
+                        if trailer_url.startswith('plugin://'):
+                            plugin_id = trailer_url[len('plugin://'):].split('/', 1)[0]
+                            if not xbmc.getCondVisibility(f'System.HasAddon({plugin_id})'):
+                                log_debug(f"Skipping trailer, {plugin_id} not installed: {trailer_url}")
+                                trailer_url = ""
+                        if trailer_url:
                             log_debug(f"Attempting to play: {trailer_url}")
                             # Store the exact URL so we only kill this trailer, not a full movie
                             xbmcgui.Window(10000).setProperty(PROP_IS_TRAILER, trailer_url)
                             xbmc.executebuiltin(f'PlayMedia("{trailer_url}",1,noresume)')
+                            trailer_started_at = time.time()
+                            trailer_seen_playing = False
                             xbmc.sleep(1000)
                     else:
                         last_path = "" # Retry next loop
+
+                # Trailer finished on its own: nothing else clears the property, which would leave every
+                # view stuck in its trailer layout. Only treat it as ended once it has actually been seen
+                # playing: a cold NFS reconnect can take well over 5s to start, and a fixed grace period
+                # cleared the property before playback began (pop-up vanished, looked "cancelled").
+                # 30s fallback covers a start that never happens.
+                trailer_prop = xbmcgui.Window(10000).getProperty(PROP_IS_TRAILER)
+                if trailer_prop:
+                    if is_playing_file(trailer_prop):
+                        trailer_seen_playing = True
+                    elif trailer_seen_playing or time.time() - trailer_started_at > 30:
+                        log_debug("Trailer no longer playing (ended or never started). Clearing property.")
+                        xbmcgui.Window(10000).clearProperty(PROP_IS_TRAILER)
+                        trailer_seen_playing = False
 
                 xbmc.sleep(100)
                 
@@ -139,11 +185,14 @@ class TrailerMonitor(xbmc.Monitor):
     def get_active_view(self):
         if xbmcgui.getCurrentWindowId() != VIDEOS_WINDOW_ID:
             return None
-            
+        # Global master (Skin settings > Furniture) overrides every per-view trailer setting
+        if xbmc.getCondVisibility(f'Skin.HasSetting({SKIN_SETTING_DISABLED})'):
+            return None
+
         for view_id, setting_name in SUPPORTED_VIEWS.items():
             if xbmc.getCondVisibility(f'Control.IsVisible({view_id})') and \
             xbmc.getCondVisibility(f'Skin.HasSetting({setting_name})') and \
-            xbmc.getCondVisibility(f'Container({view_id}).HasFocus'):  # <-- FIXED
+            xbmc.getCondVisibility(f'Control.HasFocus({view_id})'):
                 return view_id
         return None
 
@@ -153,10 +202,8 @@ class TrailerMonitor(xbmc.Monitor):
             log_debug("Cleanup triggered: Stopping player and clearing property.")
             try:
                 # Prevent stopping a movie if the user clicked play!
-                if xbmc.Player().isPlaying():
-                    playing_file = xbmc.Player().getPlayingFile()
-                    if playing_file == trailer_url:
-                        xbmc.Player().stop()
+                if is_playing_file(trailer_url):
+                    xbmc.Player().stop()
             except Exception as e:
                 log_debug(f"Cleanup error checking player: {e}")
                 
@@ -180,6 +227,12 @@ def run(params=None):
         monitor = TrailerMonitor()
         monitor.run()
 
+    # NOTE (2026-10-02): INACTIVE / UNREACHABLE. default.py only routes action=trailer_rolling and
+    # calls run() with no params, so this branch never executes, and no skin XML calls it.
+    # Kept for reference only. Stopping is handled elsewhere: the main loop cleans up on item
+    # change / focus loss / leaving the window / trailer ending, and skin controls can use
+    # PlayerControl(Stop) directly (see View_062 mouse catcher). To use it, route
+    # "trailer_cleanup" in default.py and pass params through to run(params).
     elif action == 'trailer_cleanup':
         # This is our new, targeted cleanup action
         log_debug("Cleanup action called directly from XML.")

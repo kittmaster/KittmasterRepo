@@ -1,21 +1,48 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <includes>
+	<variable name="Modern523ArtVar">
+		<value condition="Container.Content(images) | Container.Content(episodes)">$VAR[FanartVar]</value>
+		<value condition="Skin.String(View523Art,clearlogo)">$VAR[ClearLogoVar]</value>
+		<value condition="Skin.String(View523Art,clearart)">$VAR[ClearArtVar]</value>
+		<value condition="!String.IsEmpty(ListItem.Art(landscape)) | !String.IsEmpty(ListItem.Art(tvshow.landscape))">$VAR[LandscapeVar]</value>
+		<value>$VAR[FanartVar]</value>
+	</variable>
 	<include name="View523LandscapeIcon">
+		<!-- Mouse catcher: stops the trailer when the mouse leaves the view (see Includes_Views.xml) -->
+		<include content="ViewTrailerMouseCatcher">
+			<param name="id">523</param>
+		</include>
+		<!-- Modern style background (View523Modern) -->
+		<include content="ModernBackdrop">
+			<param name="id">523</param>
+			<param name="fanart">55FFFFFF</param>
+		</include>
 		<!-- Floor -->
 		<include content="Floor">
 			<param name="visible">Skin.HasSetting(View523HideFloor) + Control.IsVisible(523)</param>
 			<param name="highlight">FloorHighlightMiddle</param>
 		</include>
+		<!-- Modern: info strip under the wall -->
+		<include content="ModernWallStrip">
+			<param name="id">523</param>
+			<param name="logo">Skin.HasSetting(View523Logo)</param>
+			<param name="logovisible">true</param>
+			<param name="metaleft">720</param>
+			<param name="visible">Skin.HasSetting(View523Modern) + !Container.Content(genres)</param>
+		</include>
 		<!-- Panel -->
 		<control type="group">
 			<visible>Control.IsVisible(523)</visible>
 			<!-- Animation To Slide Wall Left When Trailer Plays -->
-			<animation type="Conditional" condition="!String.IsEmpty(Window(Home).Property(IsPlayingTrailer))" reversible="true">
+			<animation type="Conditional" condition="[!String.IsEmpty(Window(Home).Property(IsPlayingTrailer))] + $EXP[MotionFull]" reversible="true">
 				<effect type="slide" end="-680,0" time="400" tween="cubic" easing="out" />
 			</animation>
+			<animation type="Conditional" reversible="true" condition="[!String.IsEmpty(Window(Home).Property(IsPlayingTrailer))] + $EXP[MotionReduced]"><effect type="slide" end="-680,0" tween="cubic" easing="out" time="1" /></animation>
+			<animation type="Conditional" reversible="true" condition="[!String.IsEmpty(Window(Home).Property(IsPlayingTrailer))] + $EXP[MotionStill]"><effect type="slide" end="-680,0" tween="cubic" easing="out" time="1" /></animation>
 			<include>AnimationZoomWindow</include>
 			<include>AnimationZoomVisible</include>
 			<include content="PanelDefault">
+				<param name="visible">![Skin.HasSetting(View523Modern)] | Container.Content(genres)</param>
 				<param name="height">890</param>
 				<param name="heighttexture">850</param>
 				<param name="reflecttop">935</param>
@@ -31,13 +58,16 @@
 				<!-- Global Collection View Sync: backup enforcer fires when list gains focus -->
 				<onfocus>RunScript(script.skin.madnox, action=collection_view_sync, mode=focus)</onfocus>
 				<onleft>9050</onleft>
-				<onunfocus>RunScript(script.skin.madnox, action=trailer_cleanup)</onunfocus>
 				<onright>60513</onright>
 				<pagecontrol>60513</pagecontrol>
 				<include>ContainerScrollTime</include>
 				<viewtype label="$LOCALIZE[31250]">bigicon</viewtype>
+				<include content="ModernColourOnFocus">
+					<param name="id">523</param>
+				</include>
 				<!-- Episodes Large -->
-				<itemlayout height="250" width="425" condition="!Skin.HasSetting(View523SmallIcons) + [Container.Content(images) | Container.Content(episodes)]">
+				<itemlayout height="250" width="425" condition="[!Skin.HasSetting(View523SmallIcons) + [Container.Content(images) | Container.Content(episodes)]] + [![Skin.HasSetting(View523Modern)] | Container.Content(genres)]">
+<control type="group"><!-- TMDb not-in-library dim --><include>TMDbNotInLibraryDim</include>
 					<include content="ViewArtwork">
 						<param name="aspect">scale</param>
 						<param name="art">$VAR[FanartVar]</param>
@@ -52,13 +82,15 @@
 						<param name="bottom" value="24" />
 						<param name="height" value="8" />
 					</include>
-				</itemlayout>
-				<focusedlayout height="250" width="425" condition="!Skin.HasSetting(View523SmallIcons) + [Container.Content(images) | Container.Content(episodes)]">
+				</control>
+</itemlayout>
+				<focusedlayout height="250" width="425" condition="[!Skin.HasSetting(View523SmallIcons) + [Container.Content(images) | Container.Content(episodes)]] + [![Skin.HasSetting(View523Modern)] | Container.Content(genres)]">
+<control type="group"><!-- TMDb not-in-library dim --><include>TMDbNotInLibraryDimFocused</include>
 					<control type="image">
 						<texture colordiffuse="$VAR[PanelHighlightColorVar]" border="10">buttons/thumb-select-focus.png</texture>
 					</control>
 					<control type="group">
-						<animation type="Focus" reversible="false">
+						<animation type="Focus" reversible="false" condition="$EXP[MotionFull]">
 							<effect type="zoom" start="95" end="100" time="240" center="auto" />
 						</animation>
 						<include content="ViewArtwork">
@@ -77,9 +109,11 @@
 							<param name="height" value="8" />
 						</include>
 					</control>
-				</focusedlayout>
+				</control>
+</focusedlayout>
 				<!-- Episodes Small -->
-				<itemlayout height="187.5" width="340" condition="Skin.HasSetting(View523SmallIcons) + [Container.Content(images) | Container.Content(episodes)]">
+				<itemlayout height="187.5" width="340" condition="[Skin.HasSetting(View523SmallIcons) + [Container.Content(images) | Container.Content(episodes)]] + [![Skin.HasSetting(View523Modern)] | Container.Content(genres)]">
+<control type="group"><!-- TMDb not-in-library dim --><include>TMDbNotInLibraryDim</include>
 					<include content="ViewArtwork">
 						<param name="aspect">scale</param>
 						<param name="art">$VAR[FanartVar]</param>
@@ -95,13 +129,15 @@
 						<param name="bottom" value="24" />
 						<param name="height" value="8" />
 					</include>
-				</itemlayout>
-				<focusedlayout height="187.5" width="340" condition="Skin.HasSetting(View523SmallIcons) + [Container.Content(images) | Container.Content(episodes)]">
+				</control>
+</itemlayout>
+				<focusedlayout height="187.5" width="340" condition="[Skin.HasSetting(View523SmallIcons) + [Container.Content(images) | Container.Content(episodes)]] + [![Skin.HasSetting(View523Modern)] | Container.Content(genres)]">
+<control type="group"><!-- TMDb not-in-library dim --><include>TMDbNotInLibraryDimFocused</include>
 					<control type="image">
 						<texture colordiffuse="$VAR[PanelHighlightColorVar]" border="10">buttons/thumb-select-focus.png</texture>
 					</control>
 					<control type="group">
-						<animation type="Focus" reversible="false">
+						<animation type="Focus" reversible="false" condition="$EXP[MotionFull]">
 							<effect type="zoom" start="95" end="100" time="240" center="auto" />
 						</animation>
 						<include content="ViewArtwork">
@@ -121,9 +157,11 @@
 							<param name="height" value="8" />
 						</include>
 					</control>
-				</focusedlayout>
+				</control>
+</focusedlayout>
 				<!-- Art Large -->
-				<itemlayout height="250" width="425" condition="!Skin.HasSetting(View523SmallIcons) + String.IsEmpty(Skin.String(View523Art))">
+				<itemlayout height="250" width="425" condition="[!Skin.HasSetting(View523SmallIcons) + String.IsEmpty(Skin.String(View523Art))] + [![Skin.HasSetting(View523Modern)] | Container.Content(genres)]">
+<control type="group"><!-- TMDb not-in-library dim --><include>TMDbNotInLibraryDim</include>
 					<control type="group">
 						<visible>!String.IsEmpty(ListItem.Art(landscape)) | !String.IsEmpty(ListItem.Art(tvshow.landscape))</visible>
 						<include content="ViewArtwork">
@@ -148,14 +186,16 @@
 						<param name="bottom" value="24" />
 						<param name="height" value="8" />
 					</include>
-				</itemlayout>
+				</control>
+</itemlayout>
 				<!-- Art Large -->
-				<focusedlayout height="250" width="425" condition="!Skin.HasSetting(View523SmallIcons) + String.IsEmpty(Skin.String(View523Art))">
+				<focusedlayout height="250" width="425" condition="[!Skin.HasSetting(View523SmallIcons) + String.IsEmpty(Skin.String(View523Art))] + [![Skin.HasSetting(View523Modern)] | Container.Content(genres)]">
+<control type="group"><!-- TMDb not-in-library dim --><include>TMDbNotInLibraryDimFocused</include>
 					<control type="image">
 						<texture colordiffuse="$VAR[PanelHighlightColorVar]" border="10">buttons/thumb-select-focus.png</texture>
 					</control>
 					<control type="group">
-						<animation type="Focus" reversible="false">
+						<animation type="Focus" reversible="false" condition="$EXP[MotionFull]">
 							<effect type="zoom" start="95" end="100" time="240" center="auto" />
 						</animation>
 						<control type="group">
@@ -183,9 +223,11 @@
 							<param name="height" value="8" />
 						</include>
 					</control>
-				</focusedlayout>
+				</control>
+</focusedlayout>
 				<!-- Art Small -->
-				<itemlayout height="187.5" width="340" condition="Skin.HasSetting(View523SmallIcons) + String.IsEmpty(Skin.String(View523Art))">
+				<itemlayout height="187.5" width="340" condition="[Skin.HasSetting(View523SmallIcons) + String.IsEmpty(Skin.String(View523Art))] + [![Skin.HasSetting(View523Modern)] | Container.Content(genres)]">
+<control type="group"><!-- TMDb not-in-library dim --><include>TMDbNotInLibraryDim</include>
 					<control type="group">
 						<visible>!String.IsEmpty(ListItem.Art(landscape)) | !String.IsEmpty(ListItem.Art(tvshow.landscape))</visible>
 						<include content="ViewArtwork">
@@ -209,14 +251,16 @@
 						<param name="bottom" value="24" />
 						<param name="height" value="8" />
 					</include>
-				</itemlayout>
+				</control>
+</itemlayout>
 				<!-- Art Small -->
-				<focusedlayout height="187.5" width="340" condition="Skin.HasSetting(View523SmallIcons) + String.IsEmpty(Skin.String(View523Art))">
+				<focusedlayout height="187.5" width="340" condition="[Skin.HasSetting(View523SmallIcons) + String.IsEmpty(Skin.String(View523Art))] + [![Skin.HasSetting(View523Modern)] | Container.Content(genres)]">
+<control type="group"><!-- TMDb not-in-library dim --><include>TMDbNotInLibraryDimFocused</include>
 					<control type="image">
 						<texture colordiffuse="$VAR[PanelHighlightColorVar]" border="10">buttons/thumb-select-focus.png</texture>
 					</control>
 					<control type="group">
-						<animation type="Focus" reversible="false">
+						<animation type="Focus" reversible="false" condition="$EXP[MotionFull]">
 							<effect type="zoom" start="95" end="100" time="240" center="auto" />
 						</animation>
 						<control type="group">
@@ -243,9 +287,11 @@
 							<param name="height" value="8" />
 						</include>
 					</control>
-				</focusedlayout>
+				</control>
+</focusedlayout>
 				<!-- ClearLogo Large -->
-				<itemlayout height="250" width="425" condition="!Skin.HasSetting(View523SmallIcons) + Skin.String(View523Art,clearlogo)">
+				<itemlayout height="250" width="425" condition="[!Skin.HasSetting(View523SmallIcons) + Skin.String(View523Art,clearlogo)] + [![Skin.HasSetting(View523Modern)] | Container.Content(genres)]">
+<control type="group"><!-- TMDb not-in-library dim --><include>TMDbNotInLibraryDim</include>
 					<control type="group">
 						<visible>!String.IsEmpty(ListItem.Art(tvshow.clearlogo)) | !String.IsEmpty(ListItem.Art(clearlogo))</visible>
 						<include content="ViewArtwork">
@@ -266,14 +312,16 @@
 						<param name="bottom" value="24" />
 						<param name="height" value="8" />
 					</include>
-				</itemlayout>
+				</control>
+</itemlayout>
 				<!-- ClearLogo Large -->
-				<focusedlayout height="250" width="425" condition="!Skin.HasSetting(View523SmallIcons) + Skin.String(View523Art,clearlogo)">
+				<focusedlayout height="250" width="425" condition="[!Skin.HasSetting(View523SmallIcons) + Skin.String(View523Art,clearlogo)] + [![Skin.HasSetting(View523Modern)] | Container.Content(genres)]">
+<control type="group"><!-- TMDb not-in-library dim --><include>TMDbNotInLibraryDimFocused</include>
 					<control type="image">
 						<texture colordiffuse="$VAR[PanelHighlightColorVar]" border="10">buttons/thumb-select-focus.png</texture>
 					</control>
 					<control type="group">
-						<animation type="Focus" reversible="false">
+						<animation type="Focus" reversible="false" condition="$EXP[MotionFull]">
 							<effect type="zoom" start="95" end="100" time="240" center="auto" />
 						</animation>
 						<control type="group">
@@ -297,9 +345,11 @@
 							<param name="height" value="8" />
 						</include>
 					</control>
-				</focusedlayout>
+				</control>
+</focusedlayout>
 				<!-- ClearLogo Small -->
-				<itemlayout height="187.5" width="340" condition="Skin.HasSetting(View523SmallIcons) + Skin.String(View523Art,clearlogo)">
+				<itemlayout height="187.5" width="340" condition="[Skin.HasSetting(View523SmallIcons) + Skin.String(View523Art,clearlogo)] + [![Skin.HasSetting(View523Modern)] | Container.Content(genres)]">
+<control type="group"><!-- TMDb not-in-library dim --><include>TMDbNotInLibraryDim</include>
 					<control type="group">
 						<visible>!String.IsEmpty(ListItem.Art(tvshow.clearlogo)) | !String.IsEmpty(ListItem.Art(clearlogo))</visible>
 						<include content="ViewArtwork">
@@ -320,13 +370,15 @@
 						<param name="bottom" value="24" />
 						<param name="height" value="8" />
 					</include>
-				</itemlayout>
-				<focusedlayout height="187.5" width="340" condition="Skin.HasSetting(View523SmallIcons) + Skin.String(View523Art,clearlogo)">
+				</control>
+</itemlayout>
+				<focusedlayout height="187.5" width="340" condition="[Skin.HasSetting(View523SmallIcons) + Skin.String(View523Art,clearlogo)] + [![Skin.HasSetting(View523Modern)] | Container.Content(genres)]">
+<control type="group"><!-- TMDb not-in-library dim --><include>TMDbNotInLibraryDimFocused</include>
 					<control type="image">
 						<texture colordiffuse="$VAR[PanelHighlightColorVar]" border="10">buttons/thumb-select-focus.png</texture>
 					</control>
 					<control type="group">
-						<animation type="Focus" reversible="false">
+						<animation type="Focus" reversible="false" condition="$EXP[MotionFull]">
 							<effect type="zoom" start="95" end="100" time="240" center="auto" />
 						</animation>
 						<control type="group">
@@ -350,9 +402,11 @@
 							<param name="height" value="8" />
 						</include>
 					</control>
-				</focusedlayout>
+				</control>
+</focusedlayout>
 				<!-- ClearArt Large -->
-				<itemlayout height="250" width="425" condition="!Skin.HasSetting(View523SmallIcons) + Skin.String(View523Art,clearart)">
+				<itemlayout height="250" width="425" condition="[!Skin.HasSetting(View523SmallIcons) + Skin.String(View523Art,clearart)] + [![Skin.HasSetting(View523Modern)] | Container.Content(genres)]">
+<control type="group"><!-- TMDb not-in-library dim --><include>TMDbNotInLibraryDim</include>
 					<control type="group">
 						<visible>!String.IsEmpty(ListItem.Art(clearart)) | !String.IsEmpty(ListItem.Art(tvshow.clearart)) | !String.IsEmpty(ListItem.Art(tvshow.clearlogo)) | !String.IsEmpty(ListItem.Art(clearlogo))</visible>
 						<include content="ViewArtwork">
@@ -373,14 +427,16 @@
 						<param name="bottom" value="24" />
 						<param name="height" value="8" />
 					</include>
-				</itemlayout>
+				</control>
+</itemlayout>
 				<!-- ClearArt Large -->
-				<focusedlayout height="250" width="425" condition="!Skin.HasSetting(View523SmallIcons) + Skin.String(View523Art,clearart)">
+				<focusedlayout height="250" width="425" condition="[!Skin.HasSetting(View523SmallIcons) + Skin.String(View523Art,clearart)] + [![Skin.HasSetting(View523Modern)] | Container.Content(genres)]">
+<control type="group"><!-- TMDb not-in-library dim --><include>TMDbNotInLibraryDimFocused</include>
 					<control type="image">
 						<texture colordiffuse="$VAR[PanelHighlightColorVar]" border="10">buttons/thumb-select-focus.png</texture>
 					</control>
 					<control type="group">
-						<animation type="Focus" reversible="false">
+						<animation type="Focus" reversible="false" condition="$EXP[MotionFull]">
 							<effect type="zoom" start="95" end="100" time="240" center="auto" />
 						</animation>
 						<control type="group">
@@ -404,9 +460,11 @@
 							<param name="height" value="8" />
 						</include>
 					</control>
-				</focusedlayout>
+				</control>
+</focusedlayout>
 				<!-- ClearArt Small -->
-				<itemlayout height="187.5" width="340" condition="Skin.HasSetting(View523SmallIcons) + Skin.String(View523Art,clearart)">
+				<itemlayout height="187.5" width="340" condition="[Skin.HasSetting(View523SmallIcons) + Skin.String(View523Art,clearart)] + [![Skin.HasSetting(View523Modern)] | Container.Content(genres)]">
+<control type="group"><!-- TMDb not-in-library dim --><include>TMDbNotInLibraryDim</include>
 					<control type="group">
 						<visible>!String.IsEmpty(ListItem.Art(clearart)) | !String.IsEmpty(ListItem.Art(tvshow.clearart)) | !String.IsEmpty(ListItem.Art(tvshow.clearlogo)) | !String.IsEmpty(ListItem.Art(clearlogo))</visible>
 						<include content="ViewArtwork">
@@ -427,13 +485,15 @@
 						<param name="bottom" value="24" />
 						<param name="height" value="8" />
 					</include>
-				</itemlayout>
-				<focusedlayout height="187.5" width="340" condition="Skin.HasSetting(View523SmallIcons) + Skin.String(View523Art,clearart)">
+				</control>
+</itemlayout>
+				<focusedlayout height="187.5" width="340" condition="[Skin.HasSetting(View523SmallIcons) + Skin.String(View523Art,clearart)] + [![Skin.HasSetting(View523Modern)] | Container.Content(genres)]">
+<control type="group"><!-- TMDb not-in-library dim --><include>TMDbNotInLibraryDimFocused</include>
 					<control type="image">
 						<texture colordiffuse="$VAR[PanelHighlightColorVar]" border="10">buttons/thumb-select-focus.png</texture>
 					</control>
 					<control type="group">
-						<animation type="Focus" reversible="false">
+						<animation type="Focus" reversible="false" condition="$EXP[MotionFull]">
 							<effect type="zoom" start="95" end="100" time="240" center="auto" />
 						</animation>
 						<control type="group">
@@ -457,7 +517,148 @@
 							<param name="height" value="8" />
 						</include>
 					</control>
-				</focusedlayout>
+				</control>
+</focusedlayout>
+				<!-- Modern (View523Modern): rounded, ring + tight glow on focus -->
+				<itemlayout height="250" width="425" condition="Skin.HasSetting(View523Modern) + !Container.Content(genres) + ![!Container.Content(images) + !Container.Content(episodes) + [Skin.String(View523Art,clearlogo) | Skin.String(View523Art,clearart)]] + !Skin.HasSetting(View523SmallIcons)">
+<control type="group"><!-- TMDb not-in-library dim --><include>TMDbNotInLibraryDim</include>
+					<include content="ModernCoverItem">
+						<param name="edge">01000000</param>
+						<param name="diffuse">diffuse/rounded10-405x230.png</param>
+						<param name="art">$VAR[Modern523ArtVar]</param>
+						<param name="watchedstatusvisible">!Skin.HasSetting(View523DisableWatchedStatus)</param>
+					</include>
+				</control>
+</itemlayout>
+				<focusedlayout height="250" width="425" condition="Skin.HasSetting(View523Modern) + !Container.Content(genres) + ![!Container.Content(images) + !Container.Content(episodes) + [Skin.String(View523Art,clearlogo) | Skin.String(View523Art,clearart)]] + !Skin.HasSetting(View523SmallIcons)">
+<control type="group"><!-- TMDb not-in-library dim --><include>TMDbNotInLibraryDimFocused</include>
+					<control type="group">
+							<include content="ModernHalo">
+								<param name="id">523</param>
+								<param name="left">-59</param>
+								<param name="top">-29</param>
+								<param name="width">543</param>
+								<param name="height">308</param>
+								<param name="opacity">70</param>
+							</include>
+							<include content="ModernCoverItem">
+								<param name="diffuse">diffuse/rounded10-405x230.png</param>
+								<param name="art">$VAR[Modern523ArtVar]</param>
+								<param name="watchedstatusvisible">!Skin.HasSetting(View523DisableWatchedStatus)</param>
+								<param name="edge">$VAR[ModernAccentVar]</param>
+								<param name="color">FFFFFFFF</param>
+							</include>
+					</control>
+				</control>
+</focusedlayout>
+				<!-- Modern (View523Modern): rounded, ring + tight glow on focus -->
+				<itemlayout height="187.5" width="340" condition="Skin.HasSetting(View523Modern) + !Container.Content(genres) + ![!Container.Content(images) + !Container.Content(episodes) + [Skin.String(View523Art,clearlogo) | Skin.String(View523Art,clearart)]] + Skin.HasSetting(View523SmallIcons)">
+<control type="group"><!-- TMDb not-in-library dim --><include>TMDbNotInLibraryDim</include>
+					<include content="ModernCoverItem">
+						<param name="edge">01000000</param>
+						<param name="diffuse">diffuse/rounded10-320x168.png</param>
+						<param name="art">$VAR[Modern523ArtVar]</param>
+						<param name="watchedstatusvisible">!Skin.HasSetting(View523DisableWatchedStatus)</param>
+					</include>
+				</control>
+</itemlayout>
+				<focusedlayout height="187.5" width="340" condition="Skin.HasSetting(View523Modern) + !Container.Content(genres) + ![!Container.Content(images) + !Container.Content(episodes) + [Skin.String(View523Art,clearlogo) | Skin.String(View523Art,clearart)]] + Skin.HasSetting(View523SmallIcons)">
+<control type="group"><!-- TMDb not-in-library dim --><include>TMDbNotInLibraryDimFocused</include>
+					<control type="group">
+							<include content="ModernHalo">
+								<param name="id">523</param>
+								<param name="left">-44</param>
+								<param name="top">-18</param>
+								<param name="width">429</param>
+								<param name="height">224</param>
+								<param name="opacity">70</param>
+							</include>
+							<include content="ModernCoverItem">
+								<param name="diffuse">diffuse/rounded10-320x168.png</param>
+								<param name="art">$VAR[Modern523ArtVar]</param>
+								<param name="watchedstatusvisible">!Skin.HasSetting(View523DisableWatchedStatus)</param>
+								<param name="edge">$VAR[ModernAccentVar]</param>
+								<param name="color">FFFFFFFF</param>
+							</include>
+					</control>
+				</control>
+</focusedlayout>
+				<!-- Modern (View523Modern): rounded, ring + tight glow on focus -->
+				<itemlayout height="250" width="425" condition="Skin.HasSetting(View523Modern) + !Container.Content(genres) + !Container.Content(images) + !Container.Content(episodes) + [Skin.String(View523Art,clearlogo) | Skin.String(View523Art,clearart)] + !Skin.HasSetting(View523SmallIcons)">
+<control type="group"><!-- TMDb not-in-library dim --><include>TMDbNotInLibraryDim</include>
+					<include content="ModernCoverItem">
+						<param name="edge">01000000</param>
+						<param name="diffuse">diffuse/rounded10-405x230.png</param>
+						<param name="art">$VAR[Modern523ArtVar]</param>
+						<param name="aspect">keep</param>
+						<param name="tile">true</param>
+						<param name="titlefallback">[Skin.String(View523Art,clearlogo) + String.IsEmpty(ListItem.Art(clearlogo)) + String.IsEmpty(ListItem.Art(tvshow.clearlogo))] | [Skin.String(View523Art,clearart) + String.IsEmpty(ListItem.Art(clearart)) + String.IsEmpty(ListItem.Art(tvshow.clearart))]</param>
+						<param name="watchedstatusvisible">!Skin.HasSetting(View523DisableWatchedStatus)</param>
+					</include>
+				</control>
+</itemlayout>
+				<focusedlayout height="250" width="425" condition="Skin.HasSetting(View523Modern) + !Container.Content(genres) + !Container.Content(images) + !Container.Content(episodes) + [Skin.String(View523Art,clearlogo) | Skin.String(View523Art,clearart)] + !Skin.HasSetting(View523SmallIcons)">
+<control type="group"><!-- TMDb not-in-library dim --><include>TMDbNotInLibraryDimFocused</include>
+					<control type="group">
+							<include content="ModernHalo">
+								<param name="id">523</param>
+								<param name="left">-59</param>
+								<param name="top">-29</param>
+								<param name="width">543</param>
+								<param name="height">308</param>
+								<param name="opacity">70</param>
+							</include>
+							<include content="ModernCoverItem">
+								<param name="diffuse">diffuse/rounded10-405x230.png</param>
+								<param name="art">$VAR[Modern523ArtVar]</param>
+								<param name="aspect">keep</param>
+								<param name="tile">true</param>
+								<param name="titlefallback">[Skin.String(View523Art,clearlogo) + String.IsEmpty(ListItem.Art(clearlogo)) + String.IsEmpty(ListItem.Art(tvshow.clearlogo))] | [Skin.String(View523Art,clearart) + String.IsEmpty(ListItem.Art(clearart)) + String.IsEmpty(ListItem.Art(tvshow.clearart))]</param>
+								<param name="watchedstatusvisible">!Skin.HasSetting(View523DisableWatchedStatus)</param>
+								<param name="edge">$VAR[ModernAccentVar]</param>
+								<param name="color">FFFFFFFF</param>
+							</include>
+					</control>
+				</control>
+</focusedlayout>
+				<!-- Modern (View523Modern): rounded, ring + tight glow on focus -->
+				<itemlayout height="187.5" width="340" condition="Skin.HasSetting(View523Modern) + !Container.Content(genres) + !Container.Content(images) + !Container.Content(episodes) + [Skin.String(View523Art,clearlogo) | Skin.String(View523Art,clearart)] + Skin.HasSetting(View523SmallIcons)">
+<control type="group"><!-- TMDb not-in-library dim --><include>TMDbNotInLibraryDim</include>
+					<include content="ModernCoverItem">
+						<param name="edge">01000000</param>
+						<param name="diffuse">diffuse/rounded10-320x168.png</param>
+						<param name="art">$VAR[Modern523ArtVar]</param>
+						<param name="aspect">keep</param>
+						<param name="tile">true</param>
+						<param name="titlefallback">[Skin.String(View523Art,clearlogo) + String.IsEmpty(ListItem.Art(clearlogo)) + String.IsEmpty(ListItem.Art(tvshow.clearlogo))] | [Skin.String(View523Art,clearart) + String.IsEmpty(ListItem.Art(clearart)) + String.IsEmpty(ListItem.Art(tvshow.clearart))]</param>
+						<param name="watchedstatusvisible">!Skin.HasSetting(View523DisableWatchedStatus)</param>
+					</include>
+				</control>
+</itemlayout>
+				<focusedlayout height="187.5" width="340" condition="Skin.HasSetting(View523Modern) + !Container.Content(genres) + !Container.Content(images) + !Container.Content(episodes) + [Skin.String(View523Art,clearlogo) | Skin.String(View523Art,clearart)] + Skin.HasSetting(View523SmallIcons)">
+<control type="group"><!-- TMDb not-in-library dim --><include>TMDbNotInLibraryDimFocused</include>
+					<control type="group">
+							<include content="ModernHalo">
+								<param name="id">523</param>
+								<param name="left">-44</param>
+								<param name="top">-18</param>
+								<param name="width">429</param>
+								<param name="height">224</param>
+								<param name="opacity">70</param>
+							</include>
+							<include content="ModernCoverItem">
+								<param name="diffuse">diffuse/rounded10-320x168.png</param>
+								<param name="art">$VAR[Modern523ArtVar]</param>
+								<param name="aspect">keep</param>
+								<param name="tile">true</param>
+								<param name="titlefallback">[Skin.String(View523Art,clearlogo) + String.IsEmpty(ListItem.Art(clearlogo)) + String.IsEmpty(ListItem.Art(tvshow.clearlogo))] | [Skin.String(View523Art,clearart) + String.IsEmpty(ListItem.Art(clearart)) + String.IsEmpty(ListItem.Art(tvshow.clearart))]</param>
+								<param name="watchedstatusvisible">!Skin.HasSetting(View523DisableWatchedStatus)</param>
+								<param name="edge">$VAR[ModernAccentVar]</param>
+								<param name="color">FFFFFFFF</param>
+							</include>
+					</control>
+				</control>
+</focusedlayout>
 			</control>
 			<control type="scrollbar" id="60513">
 				<right>80</right>
@@ -473,16 +674,25 @@
 			<include content="AnimationSlideBottomWindow">
 				<param name="slide">220</param>
 			</include>
-			<include content="ViewCoverFlowBottomInfo">
-				<param name="logovisible">View523Logo</param>
-			</include>
-			<include condition="Window.IsVisible(MyVideoNav.xml)">MediaFlagsPanelVideos</include>
-			<include condition="Window.IsVisible(MyMusicNav.xml)">MediaFlagsPanelAudio</include>
+			<control type="group">
+				<visible>![Skin.HasSetting(View523Modern)] | Container.Content(genres)</visible>
+				<include content="ViewCoverFlowBottomInfo">
+					<param name="logovisible">View523Logo</param>
+				</include>
+			</control>
+			<control type="group">
+				<visible>![Skin.HasSetting(View523Modern)] | Container.Content(genres)</visible>
+				<include condition="Window.IsVisible(MyVideoNav.xml)">MediaFlagsPanelVideos</include>
+			</control>
+			<control type="group">
+				<visible>![Skin.HasSetting(View523Modern)] | Container.Content(genres)</visible>
+				<include condition="Window.IsVisible(MyMusicNav.xml)">MediaFlagsPanelAudio</include>
+			</control>
 		</control>
 
 		<!-- Pop-Up Video Player Group -->
 		<control type="group">
-			<visible>Control.IsVisible(523) + !String.IsEmpty(Window(Home).Property(IsPlayingTrailer))</visible>
+			<visible>Control.IsVisible(523) + !String.IsEmpty(Window(Home).Property(IsPlayingTrailer)) + ![Skin.HasSetting(View523Modern)]</visible>
 			<include>AnimationVideoPreviewPopup400</include>
 			<right>50</right>
 			<top>120</top>
@@ -495,27 +705,27 @@
 				<control type="group">
 					<visible>Skin.HasSetting(View523AnimatedFanart)</visible>
 					<control type="image">
-						<texture fallback="colors/black.png">$VAR[FanartVar]</texture>
+						<texture diffuse="diffuse/rounded5-700x394.png" fallback="colors/black.png">$VAR[FanartVar]</texture>
 						<aspectratio>scale</aspectratio>
 					</control>
 					<control type="videowindow">
 						<visible>Player.HasVideo</visible>
-						<animation effect="fade" time="400" delay="200">Visible</animation>
+						<animation effect="fade" time="400" delay="200" condition="$EXP[MotionNotStill]">Visible</animation>
 						<colordiffuse>FFA0A0A0</colordiffuse>
 					</control>
 				</control>
 				<control type="group">
 					<visible>!Skin.HasSetting(View523AnimatedFanart)</visible>
 					<control type="image">
-						<texture>colors/black.png</texture>
+						<texture diffuse="diffuse/rounded5-700x394.png">colors/black.png</texture>
 					</control>
 					<control type="videowindow">
 						<colordiffuse>FFA0A0A0</colordiffuse>
 					</control>
 				</control>
 				<control type="image">
-					<bordersize>-15</bordersize>
-					<texture border="20" colordiffuse="$VAR[PanelHighlightColorVar]">thumbs/overlay.png</texture>
+					<bordersize>-10</bordersize>
+					<texture border="20">thumbs/overlay2.png</texture>
 				</control>
 			</control>
 			<!-- Info Panel for Video -->
@@ -524,18 +734,18 @@
 				<control type="image">
 					<width>700</width>
 					<height>400</height>
-					<texture colordiffuse="bb2a2a2a">colors/black.png</texture>
+					<texture>colors/black80.png</texture>
 				</control>
 				<control type="label">
 					<left>20</left>
 					<width>660</width>
 					<height>90</height>
 					<font>Font28_Bold</font>
-					<textcolor>ff00aaff</textcolor>
+					<textcolor>$VAR[PanelHighlightColorVar]</textcolor>
 					<shadowcolor>ff000000</shadowcolor>
 					<align>left</align>
 					<aligny>top</aligny>
-					<label>$INFO[ListItem.Title]</label>
+					<label>$VAR[SpoilerTitleVar]</label>
 					<scroll>true</scroll>
 				</control>
 				<control type="image">
@@ -551,11 +761,11 @@
 					<width>660</width>
 					<height>280</height>
 					<font>Font28_Reg</font>
-					<textcolor>ffcccccc</textcolor>
+					<textcolor>$VAR[PanelTextColorVar]</textcolor>
 					<shadowcolor>ff000000</shadowcolor>
 					<align>justify</align>
 					<label>$INFO[ListItem.Plot]</label>
-					<animation effect="scroll" time="20000" delay="5000" end="100%" condition="true" loop="true" reversible="false">Conditional</animation>
+					<include>AutoScrollPlot</include>
 				</control>
 				<control type="image">
 					<top>390</top>
@@ -566,5 +776,18 @@
 				</control>
 			</control>
 		</control>
+		<!-- Modern: flags row (video) -->
+		<include content="ModernFlags">
+			<param name="left">700</param>
+			<param name="top">1012</param>
+			<param name="width">1600</param>
+			<param name="zoom">70</param>
+			<param name="align">right</param>
+			<param name="visible">Control.IsVisible(523) + Skin.HasSetting(View523Modern) + !Container.Content(genres)</param>
+		</include>
+		<!-- Modern: trailer pop-up -->
+		<include content="ModernPopup">
+			<param name="id">523</param>
+		</include>
 	</include>
 </includes>

@@ -4,6 +4,8 @@ import xbmc
 import xbmcgui
 import xbmcvfs
 
+from resources.lib.texts import T, toast
+
 LOG_PREFIX = "deploy_default_widgets"
 
 _SRC  = "special://home/addons/script.skin.madnox/resources/lib/skin.madnox.userdata.json"
@@ -13,11 +15,7 @@ _DST  = "special://profile/addon_data/script.skinshortcuts/skin.madnox.userdata.
 def run(params=None):
     dialog = xbmcgui.Dialog()
 
-    confirmed = dialog.yesno(
-        "Restore Default Widgets",
-        "This will replace your current widget configuration with the Madnox defaults.[CR][CR]"
-        "Your existing file will be backed up first.[CR][CR]Continue?"
-    )
+    confirmed = dialog.yesno("Madnox", T(32467))
     if not confirmed:
         return
 
@@ -26,7 +24,7 @@ def run(params=None):
 
     if not os.path.isfile(src_path):
         xbmc.log("{}: Default widget file not found at '{}'.".format(LOG_PREFIX, src_path), xbmc.LOGERROR)
-        dialog.ok("Restore Default Widgets", "Default widget file not found. Please reinstall the skin.")
+        dialog.ok("Madnox", T(32468))
         return
 
     # Back up existing file if present
@@ -45,7 +43,7 @@ def run(params=None):
             os.makedirs(dst_dir)
         except (IOError, OSError) as e:
             xbmc.log("{}: Could not create destination directory: {}".format(LOG_PREFIX, e), xbmc.LOGERROR)
-            dialog.ok("Restore Default Widgets", "Could not create target directory. Check Kodi logs.")
+            dialog.ok("Madnox", T(32468))
             return
 
     # Copy default file into place
@@ -54,13 +52,13 @@ def run(params=None):
         xbmc.log("{}: Default widgets deployed to '{}'.".format(LOG_PREFIX, dst_path), xbmc.LOGINFO)
     except (IOError, OSError) as e:
         xbmc.log("{}: Could not copy default file: {}".format(LOG_PREFIX, e), xbmc.LOGERROR)
-        dialog.ok("Restore Default Widgets", "Failed to write widget file. Check Kodi logs.")
+        dialog.ok("Madnox", T(32468))
         return
 
     # Trigger skinshortcuts rebuild
     xbmc.executebuiltin(
-        'RunScript(script.skinshortcuts,type=buildxml&mainmenuID=9000&group=mainmenu|shortcuts)'
+        'RunScript(script.skinshortcuts,type=buildxml&force=true)'   # v3 args (v2 mainmenuID/group are ignored)
     )
 
     xbmc.sleep(2000)
-    xbmc.executebuiltin('Notification("Madnox", "Default widgets restored", 7000, "info")')
+    toast("Madnox", T(32466), 7000)

@@ -4,14 +4,15 @@
 	<controls>
 		<control type="image">
 			<texture colordiffuse="A0000000">colors/black.png</texture>
-			<animation effect="fade" time="400">WindowOpen</animation>
+			<animation effect="fade" time="400" condition="$EXP[MotionNotStill]">WindowOpen</animation>
 		</control>
 		<control type="group">
-			<animation type="WindowOpen" reversible="false">
+			<animation type="WindowOpen" reversible="false" condition="$EXP[MotionFull]">
 				<effect type="fade" start="0" end="100" time="400" />
 				<effect type="slide" start="0,200" end="0,0" time="500" tween="cubic" />
 			</animation>
-			<animation type="WindowClose" reversible="false">
+			<animation type="WindowOpen" reversible="false" condition="$EXP[MotionReduced]"><effect type="fade" start="0" end="100" time="400" /></animation>
+			<animation type="WindowClose" reversible="false" condition="$EXP[MotionNotStill]">
 				<effect type="fade" start="100" end="0" time="300" />
 			</animation>
 			<centerleft>50%</centerleft>
@@ -24,7 +25,7 @@
 				<height>800</height>
 				<!-- Use the skin's native dialog shape with an opaque color to block bleed-through perfectly -->
 				<texture colordiffuse="FF080808" border="40">$VAR[DialogStyleVar]</texture>
-				<animation effect="fade" time="400">WindowOpen</animation>
+				<animation effect="fade" time="400" condition="$EXP[MotionNotStill]">WindowOpen</animation>
 			</control>
 			<include content="DialogBackground">
 				<param name="width" value="1400" />
@@ -39,6 +40,7 @@
 				<texture>icons/logo.png</texture>
 			</control>
 			<control type="label">
+				<include condition="Skin.HasSetting(SettingsModern)">SettingsModernPanelTitle</include>
 				<top>40</top>
 				<left>40</left>
 				<right>40</right>
@@ -113,7 +115,7 @@
 				<width>12</width>
 				<onleft>9001</onleft>
 				<orientation>vertical</orientation>
-				<visible>Control.IsVisible(9001) + Container(9001).HasScrollbar</visible>
+				<visible>Control.IsVisible(9001) + [Container(9001).HasNext | Container(9001).HasPrevious]</visible>
 				<include>DialogScrollBar</include>
 			</control>
 			<control type="button" id="9009">

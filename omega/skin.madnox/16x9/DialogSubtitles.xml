@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="utf-8"?>
 <window>
 	<defaultcontrol always="true">120</defaultcontrol>
 	<include>AnimationDialogPopupWindow</include>
@@ -47,7 +47,12 @@
 				<include>ContainerScrollTime</include>
 				<itemlayout height="120">
 					<control type="image">
+						<visible>!Skin.HasSetting(SettingsModern)</visible>
 						<texture border="30" colordiffuse="$VAR[PanelListSeparatorColorVar]">buttons/list-select-nofocus.png</texture>
+					</control>
+					<control type="image">
+						<visible>Skin.HasSetting(SettingsModern)</visible>
+						<texture border="54,30,54,30" colordiffuse="1AFFFFFF">buttons/modern-settings-line.png</texture>
 					</control>
 					<control type="image">
 						<animation effect="slide" end="0,15" time="0" condition="!ListItem.Property(hearing_imp) + !ListItem.Property(sync)">Conditional</animation>
@@ -83,7 +88,7 @@
 						<left>40</left>
 						<width>110</width>
 						<height>45</height>
-						<texture fallback="flags/stars/yellow5/empty.png" colordiffuse="$VAR[PanelSubTextColorVar]">$INFO[ListItem.ActualIcon,flags/ratingstars/rating,.png]</texture>
+						<texture fallback="flags/stars/white5/empty.png" colordiffuse="$VAR[PanelSubTextColorVar]">$INFO[ListItem.ActualIcon,flags/stars/white5/rating,.png]</texture>
 						<aspectratio>keep</aspectratio>
 					</control>
 					<control type="textbox">
@@ -101,8 +106,16 @@
 				</itemlayout>
 				<focusedlayout height="120">
 					<control type="image">
+						<visible>!Skin.HasSetting(SettingsModern)</visible>
 						<texture border="10" colordiffuse="$VAR[PanelHighlightColorVar]">buttons/list-select-focus.png</texture>
-						<animation effect="fade" start="100" end="30" time="40" condition="!Control.HasFocus(120)">Conditional</animation>
+						<animation effect="fade" start="100" end="30" time="40" condition="[!Control.HasFocus(120)] + $EXP[MotionNotStill]">Conditional</animation>
+						<animation type="Conditional" condition="[!Control.HasFocus(120)] + $EXP[MotionStill]"><effect type="fade" start="100" end="30" time="1" /></animation>
+					</control>
+					<control type="image">
+						<visible>Skin.HasSetting(SettingsModern)</visible>
+						<texture border="54,30,54,30" colordiffuse="$VAR[PanelHighlightColorVar]">buttons/modern-settings-row.png</texture>
+						<animation effect="fade" start="100" end="30" time="40" condition="[!Control.HasFocus(120)] + $EXP[MotionNotStill]">Conditional</animation>
+						<animation type="Conditional" condition="[!Control.HasFocus(120)] + $EXP[MotionStill]"><effect type="fade" start="100" end="30" time="1" /></animation>
 					</control>
 					<control type="image">
 						<animation effect="slide" end="0,15" time="0" condition="!ListItem.Property(hearing_imp) + !ListItem.Property(sync)">Conditional</animation>
@@ -138,7 +151,7 @@
 						<left>40</left>
 						<width>110</width>
 						<height>45</height>
-						<texture fallback="flags/stars/yellow5/empty.png" colordiffuse="$VAR[PanelFocusTextColorVar]">$INFO[ListItem.ActualIcon,flags/ratingstars/rating,.png]</texture>
+						<texture fallback="flags/stars/white5/empty.png" colordiffuse="$VAR[PanelFocusTextColorVar]">$INFO[ListItem.ActualIcon,flags/stars/white5/rating,.png]</texture>
 						<aspectratio>keep</aspectratio>
 					</control>
 					<control type="textbox">

@@ -30,17 +30,20 @@
 			<!-- Menu -->
 			<control type="button" id="9050">
 				<include>HiddenObject</include>
-				<onfocus condition="!Skin.HasSetting(KioskDisableMediaMenu) + Integer.IsGreater(Container(9049).NumItems,0)">SetFocus(9049)</onfocus>
-				<onfocus condition="!Skin.HasSetting(KioskDisableMediaMenu) + Integer.IsEqual(Container(9049).NumItems,0) + !Skin.HasSetting(DisableShortcuts) + !Window.IsActive(home)">SetFocus(9048)</onfocus>
-				<onfocus condition="!Skin.HasSetting(KioskDisableMediaMenu) + Integer.IsEqual(Container(9049).NumItems,0) + [Skin.HasSetting(DisableShortcuts) | Window.IsActive(home)]">SetFocus($PARAM[navigationid])</onfocus>
-				<onfocus condition="Skin.HasSetting(KioskDisableMediaMenu) + !Skin.HasSetting(DisableShortcuts) + !Window.IsActive(home)">SetFocus(9048)</onfocus>
-				<onfocus condition="Skin.HasSetting(KioskDisableMediaMenu) + [Skin.HasSetting(DisableShortcuts) | Window.IsActive(home)]">SetFocus($PARAM[navigationid])</onfocus>
+				<onfocus condition="$EXP[KidsLocked]">SetFocus($PARAM[navigationid])</onfocus>
+				<onfocus condition="!$EXP[KidsLocked] + !Skin.HasSetting(KioskDisableMediaMenu) + Integer.IsGreater(Container(9049).NumItems,0)">SetFocus(9049)</onfocus>
+				<onfocus condition="!$EXP[KidsLocked] + !Skin.HasSetting(KioskDisableMediaMenu) + Integer.IsEqual(Container(9049).NumItems,0) + !Skin.HasSetting(DisableShortcuts) + !Window.IsActive(home)">SetFocus(9048)</onfocus>
+				<onfocus condition="!$EXP[KidsLocked] + !Skin.HasSetting(KioskDisableMediaMenu) + Integer.IsEqual(Container(9049).NumItems,0) + [Skin.HasSetting(DisableShortcuts) | Window.IsActive(home)]">SetFocus($PARAM[navigationid])</onfocus>
+				<onfocus condition="!$EXP[KidsLocked] + Skin.HasSetting(KioskDisableMediaMenu) + !Skin.HasSetting(DisableShortcuts) + !Window.IsActive(home)">SetFocus(9048)</onfocus>
+				<onfocus condition="!$EXP[KidsLocked] + Skin.HasSetting(KioskDisableMediaMenu) + [Skin.HasSetting(DisableShortcuts) | Window.IsActive(home)]">SetFocus($PARAM[navigationid])</onfocus>
 			</control>
 			<control type="group">
 				<left>-420</left>
-				<animation type="Conditional" condition="[ControlGroup(9049).HasFocus | Control.HasFocus(6130) | Control.HasFocus(6132)] + [!System.HasActiveModalDialog | Window.IsVisible(busydialog)]" reversible="true">
+				<animation type="Conditional" condition="[[ControlGroup(9049).HasFocus | Control.HasFocus(6130) | Control.HasFocus(6132)] + [!System.HasActiveModalDialog | Window.IsVisible(busydialog)]] + $EXP[MotionFull]" reversible="true">
 					<effect type="slide" start="0" end="420" time="480" tween="cubic" easing="out" />
 				</animation>
+				<animation type="Conditional" reversible="true" condition="[[ControlGroup(9049).HasFocus | Control.HasFocus(6130) | Control.HasFocus(6132)] + [!System.HasActiveModalDialog | Window.IsVisible(busydialog)]] + $EXP[MotionReduced]"><effect type="slide" start="0" end="420" tween="cubic" easing="out" time="1" /></animation>
+				<animation type="Conditional" reversible="true" condition="[[ControlGroup(9049).HasFocus | Control.HasFocus(6130) | Control.HasFocus(6132)] + [!System.HasActiveModalDialog | Window.IsVisible(busydialog)]] + $EXP[MotionStill]"><effect type="slide" start="0" end="420" tween="cubic" easing="out" time="1" /></animation>
 				<include content="AnimationSlideLeftWindow">
 					<param name="slide">420</param>
 				</include>
@@ -67,9 +70,11 @@
 			<control type="group">
 				<visible>!Skin.HasSetting(DisableShortcuts) + !Window.IsActive(home)</visible>
 				<left>-240</left>
-				<animation type="Conditional" condition="Control.HasFocus(9048) | Control.HasFocus(6131)" reversible="true">
+				<animation type="Conditional" condition="[Control.HasFocus(9048) | Control.HasFocus(6131)] + $EXP[MotionFull]" reversible="true">
 					<effect type="slide" start="0" end="240" time="480" tween="cubic" easing="out" />
 				</animation>
+				<animation type="Conditional" reversible="true" condition="[Control.HasFocus(9048) | Control.HasFocus(6131)] + $EXP[MotionReduced]"><effect type="slide" start="0" end="240" tween="cubic" easing="out" time="1" /></animation>
+				<animation type="Conditional" reversible="true" condition="[Control.HasFocus(9048) | Control.HasFocus(6131)] + $EXP[MotionStill]"><effect type="slide" start="0" end="240" tween="cubic" easing="out" time="1" /></animation>
 				<include content="MediaMenuBackground">
 					<param name="width">240</param>
 					<param name="left">220</param>
@@ -80,7 +85,7 @@
 					<onright>9049</onright>
 					<onback>9049</onback>
 					<include>ContainerScrollTime</include>
-					<itemlayout height="120" width="220">
+					<itemlayout height="120" width="220" condition="!Skin.HasSetting(SettingsModern)">
 						<control type="image">
 							<texture border="30" colordiffuse="$VAR[PanelListSeparatorColorVar]">buttons/list-select-nofocus.png</texture>
 						</control>
@@ -100,7 +105,7 @@
 							<label>$INFO[ListItem.Label]</label>
 						</control>
 					</itemlayout>
-					<focusedlayout height="120" width="220">
+					<focusedlayout height="120" width="220" condition="!Skin.HasSetting(SettingsModern)">
 						<control type="image">
 							<texture border="10" colordiffuse="$VAR[PanelHighlightColorVar]">buttons/list-select-focus.png</texture>
 						</control>
@@ -120,6 +125,7 @@
 							<label>$INFO[ListItem.Label]</label>
 						</control>
 					</focusedlayout>
+					<include>SettingsModernShortcutLayouts</include>
 					<content>
 						<include>skinshortcuts-shortcuts</include>
 					</content>
@@ -158,18 +164,21 @@
 			<!-- Menu -->
 			<control type="button" id="9050">
 				<include>HiddenObject</include>
-				<onfocus condition="!Skin.HasSetting(KioskDisableMediaMenu) + Integer.IsGreater(Container(9049).NumItems,0)">SetFocus(9049)</onfocus>
-				<onfocus condition="!Skin.HasSetting(KioskDisableMediaMenu) + Integer.IsEqual(Container(9049).NumItems,0) + !Skin.HasSetting(DisableShortcuts) + !Window.IsActive(home)">SetFocus(9048)</onfocus>
-				<onfocus condition="!Skin.HasSetting(KioskDisableMediaMenu) + Integer.IsEqual(Container(9049).NumItems,0) + [Skin.HasSetting(DisableShortcuts) | Window.IsActive(home)]">SetFocus($PARAM[navigationid])</onfocus>
-				<onfocus condition="Skin.HasSetting(KioskDisableMediaMenu) + !Skin.HasSetting(DisableShortcuts) + !Window.IsActive(home)">SetFocus(9048)</onfocus>
-				<onfocus condition="Skin.HasSetting(KioskDisableMediaMenu) + [Skin.HasSetting(DisableShortcuts) | Window.IsActive(home)]">SetFocus($PARAM[navigationid])</onfocus>
+				<onfocus condition="$EXP[KidsLocked]">SetFocus($PARAM[navigationid])</onfocus>
+				<onfocus condition="!$EXP[KidsLocked] + !Skin.HasSetting(KioskDisableMediaMenu) + Integer.IsGreater(Container(9049).NumItems,0)">SetFocus(9049)</onfocus>
+				<onfocus condition="!$EXP[KidsLocked] + !Skin.HasSetting(KioskDisableMediaMenu) + Integer.IsEqual(Container(9049).NumItems,0) + !Skin.HasSetting(DisableShortcuts) + !Window.IsActive(home)">SetFocus(9048)</onfocus>
+				<onfocus condition="!$EXP[KidsLocked] + !Skin.HasSetting(KioskDisableMediaMenu) + Integer.IsEqual(Container(9049).NumItems,0) + [Skin.HasSetting(DisableShortcuts) | Window.IsActive(home)]">SetFocus($PARAM[navigationid])</onfocus>
+				<onfocus condition="!$EXP[KidsLocked] + Skin.HasSetting(KioskDisableMediaMenu) + !Skin.HasSetting(DisableShortcuts) + !Window.IsActive(home)">SetFocus(9048)</onfocus>
+				<onfocus condition="!$EXP[KidsLocked] + Skin.HasSetting(KioskDisableMediaMenu) + [Skin.HasSetting(DisableShortcuts) | Window.IsActive(home)]">SetFocus($PARAM[navigationid])</onfocus>
 			</control>
 			<!-- Main panel: left=1920, slides -420 to rest at left=1500 (right edge) -->
 			<control type="group">
 				<left>1920</left>
-				<animation type="Conditional" condition="[ControlGroup(9049).HasFocus | Control.HasFocus(6130) | Control.HasFocus(6132)] + [!System.HasActiveModalDialog | Window.IsVisible(busydialog)]" reversible="true">
+				<animation type="Conditional" condition="[[ControlGroup(9049).HasFocus | Control.HasFocus(6130) | Control.HasFocus(6132)] + [!System.HasActiveModalDialog | Window.IsVisible(busydialog)]] + $EXP[MotionFull]" reversible="true">
 					<effect type="slide" start="0" end="-420,0" time="480" tween="cubic" easing="out" />
 				</animation>
+				<animation type="Conditional" reversible="true" condition="[[ControlGroup(9049).HasFocus | Control.HasFocus(6130) | Control.HasFocus(6132)] + [!System.HasActiveModalDialog | Window.IsVisible(busydialog)]] + $EXP[MotionReduced]"><effect type="slide" start="0" end="-420,0" tween="cubic" easing="out" time="1" /></animation>
+				<animation type="Conditional" reversible="true" condition="[[ControlGroup(9049).HasFocus | Control.HasFocus(6130) | Control.HasFocus(6132)] + [!System.HasActiveModalDialog | Window.IsVisible(busydialog)]] + $EXP[MotionStill]"><effect type="slide" start="0" end="-420,0" tween="cubic" easing="out" time="1" /></animation>
 				<include content="AnimationSlideRightWindow">
 					<param name="slide">420</param>
 				</include>
@@ -203,9 +212,11 @@
 			<control type="group">
 				<visible>!Skin.HasSetting(DisableShortcuts) + !Window.IsActive(home)</visible>
 				<left>1920</left>
-				<animation type="Conditional" condition="Control.HasFocus(9048) | Control.HasFocus(6131)" reversible="true">
+				<animation type="Conditional" condition="[Control.HasFocus(9048) | Control.HasFocus(6131)] + $EXP[MotionFull]" reversible="true">
 					<effect type="slide" start="0" end="-240,0" time="480" tween="cubic" easing="out" />
 				</animation>
+				<animation type="Conditional" reversible="true" condition="[Control.HasFocus(9048) | Control.HasFocus(6131)] + $EXP[MotionReduced]"><effect type="slide" start="0" end="-240,0" tween="cubic" easing="out" time="1" /></animation>
+				<animation type="Conditional" reversible="true" condition="[Control.HasFocus(9048) | Control.HasFocus(6131)] + $EXP[MotionStill]"><effect type="slide" start="0" end="-240,0" tween="cubic" easing="out" time="1" /></animation>
 				<include content="MediaMenuBackgroundRight">
 					<param name="width">240</param>
 					<param name="texturewidth">220</param>
@@ -218,7 +229,7 @@
 					<onright>$PARAM[navigationid]</onright>
 					<onback>9049</onback>
 					<include>ContainerScrollTime</include>
-					<itemlayout height="120" width="220">
+					<itemlayout height="120" width="220" condition="!Skin.HasSetting(SettingsModern)">
 						<control type="image">
 							<texture border="30" colordiffuse="$VAR[PanelListSeparatorColorVar]">buttons/list-select-nofocus.png</texture>
 						</control>
@@ -238,7 +249,7 @@
 							<label>$INFO[ListItem.Label]</label>
 						</control>
 					</itemlayout>
-					<focusedlayout height="120" width="220">
+					<focusedlayout height="120" width="220" condition="!Skin.HasSetting(SettingsModern)">
 						<control type="image">
 							<texture border="10" colordiffuse="$VAR[PanelHighlightColorVar]">buttons/list-select-focus.png</texture>
 						</control>
@@ -258,6 +269,7 @@
 							<label>$INFO[ListItem.Label]</label>
 						</control>
 					</focusedlayout>
+					<include>SettingsModernShortcutLayouts</include>
 					<content>
 						<include>skinshortcuts-shortcuts</include>
 					</content>
@@ -270,22 +282,46 @@
 		<param name="width">420</param>
 		<param name="left">400</param>
 		<definition>
-			<control type="image">
-				<left>$PARAM[left]</left>
-				<width>20</width>
-				<height>1080</height>
-				<texture colordiffuse="$VAR[PanelShadowColorVar]" border="20">panels/mediamenu/shadow.png</texture>
+			<!-- Classic panel (also Modern + "keep panel texture"). Modern glass below follows the same switch as the blade rows. -->
+			<control type="group">
+				<visible>$EXP[SettingsClassicPanel]</visible>
+				<control type="image">
+					<left>$PARAM[left]</left>
+					<width>20</width>
+					<height>1080</height>
+					<texture colordiffuse="$VAR[PanelShadowColorVar]" border="20">panels/mediamenu/shadow.png</texture>
+				</control>
+				<control type="image">
+					<width>$PARAM[width]</width>
+					<height>1080</height>
+					<texture colordiffuse="$VAR[PanelStyleColorVar]" border="20">$VAR[MediaMenuStyleVar]</texture>
+				</control>
+				<control type="image">
+					<width>$PARAM[left]</width>
+					<height>1080</height>
+					<aspectratio scalediffuse="false">scale</aspectratio>
+					<texture colordiffuse="$VAR[PanelTextureColorVar]" border="20">$INFO[Skin.String(PanelTexture.texture)]</texture>
+				</control>
 			</control>
-			<control type="image">
-				<width>$PARAM[width]</width>
-				<height>1080</height>
-				<texture colordiffuse="$VAR[PanelStyleColorVar]" border="20">$VAR[MediaMenuStyleVar]</texture>
-			</control>
-			<control type="image">
-				<width>$PARAM[left]</width>
-				<height>1080</height>
-				<aspectratio scalediffuse="false">scale</aspectratio>
-				<texture colordiffuse="$VAR[PanelTextureColorVar]" border="20">$INFO[Skin.String(PanelTexture.texture)]</texture>
+			<control type="group">
+				<visible>$EXP[SettingsModernGlass]</visible>
+				<control type="image">
+					<left>$PARAM[left]</left>
+					<width>20</width>
+					<height>1080</height>
+					<texture colordiffuse="66000000" border="20">panels/mediamenu/shadow.png</texture>
+				</control>
+				<control type="image">
+					<width>$PARAM[left]</width>
+					<height>1080</height>
+					<texture colordiffuse="$VAR[ModernGlassFAVar]">colors/white.png</texture>
+				</control>
+				<control type="image">
+					<left>$PARAM[left]</left>
+					<width>1</width>
+					<height>1080</height>
+					<texture colordiffuse="1AFFFFFF">colors/white.png</texture>
+				</control>
 			</control>
 		</definition>
 	</include>
@@ -294,24 +330,48 @@
 		<param name="width">420</param>
 		<param name="texturewidth">400</param>
 		<definition>
-			<control type="image">
-				<left>0</left>
-				<width>20</width>
-				<height>1080</height>
-				<texture colordiffuse="$VAR[PanelShadowColorVar]" border="20" flipx="true">panels/mediamenu/shadow.png</texture>
+			<control type="group">
+				<visible>$EXP[SettingsClassicPanel]</visible>
+				<control type="image">
+					<left>0</left>
+					<width>20</width>
+					<height>1080</height>
+					<texture colordiffuse="$VAR[PanelShadowColorVar]" border="20" flipx="true">panels/mediamenu/shadow.png</texture>
+				</control>
+				<control type="image">
+					<left>0</left>
+					<width>$PARAM[width]</width>
+					<height>1080</height>
+					<texture colordiffuse="$VAR[PanelStyleColorVar]" border="20" flipx="true">$VAR[MediaMenuStyleVar]</texture>
+				</control>
+				<control type="image">
+					<left>20</left>
+					<width>$PARAM[texturewidth]</width>
+					<height>1080</height>
+					<aspectratio scalediffuse="false">scale</aspectratio>
+					<texture colordiffuse="$VAR[PanelTextureColorVar]" border="20" flipx="true">$INFO[Skin.String(PanelTexture.texture)]</texture>
+				</control>
 			</control>
-			<control type="image">
-				<left>0</left>
-				<width>$PARAM[width]</width>
-				<height>1080</height>
-				<texture colordiffuse="$VAR[PanelStyleColorVar]" border="20" flipx="true">$VAR[MediaMenuStyleVar]</texture>
-			</control>
-			<control type="image">
-				<left>20</left>
-				<width>$PARAM[texturewidth]</width>
-				<height>1080</height>
-				<aspectratio scalediffuse="false">scale</aspectratio>
-				<texture colordiffuse="$VAR[PanelTextureColorVar]" border="20" flipx="true">$INFO[Skin.String(PanelTexture.texture)]</texture>
+			<control type="group">
+				<visible>$EXP[SettingsModernGlass]</visible>
+				<control type="image">
+					<left>0</left>
+					<width>20</width>
+					<height>1080</height>
+					<texture colordiffuse="66000000" border="20" flipx="true">panels/mediamenu/shadow.png</texture>
+				</control>
+				<control type="image">
+					<left>20</left>
+					<width>$PARAM[texturewidth]</width>
+					<height>1080</height>
+					<texture colordiffuse="$VAR[ModernGlassFAVar]">colors/white.png</texture>
+				</control>
+				<control type="image">
+					<left>19</left>
+					<width>1</width>
+					<height>1080</height>
+					<texture colordiffuse="1AFFFFFF">colors/white.png</texture>
+				</control>
 			</control>
 		</definition>
 	</include>
@@ -320,6 +380,7 @@
 		<param name="iconon">icons/mediamenu/ok.png</param>
 		<param name="iconoff">icons/mediamenu/cancel.png</param>
 		<definition>
+			<include condition="Skin.HasSetting(SettingsModern)">SettingsModernBladeIcon</include>
 			<width>400</width>
 			<height>90</height>
 			<radiowidth>50</radiowidth>
@@ -339,6 +400,7 @@
 	</include>
 
 	<include name="MediaMenuIconToggleButton">
+		<include condition="Skin.HasSetting(SettingsModern)">SettingsModernBladeIcon</include>
 		<width>400</width>
 		<height>90</height>
 		<radiowidth>50</radiowidth>
@@ -402,6 +464,7 @@
 	</include>
 
 	<include name="MediaMenuLabel">
+		<include condition="Skin.HasSetting(SettingsModern)">SettingsModernBladeHeading</include>
 		<height>60</height>
 		<textoffsetx>15</textoffsetx>
 		<font>Font26_Bold_Caps</font>
@@ -409,6 +472,7 @@
 	</include>
 
 	<include name="MediaMenuButton">
+		<include condition="Skin.HasSetting(SettingsModern)">SettingsModernBladeRow</include>
 		<height>60</height>
 		<textoffsetx>15</textoffsetx>
 		<font>Font28_Reg</font>
@@ -419,6 +483,8 @@
 	</include>
 
 	<include name="MediaMenuRadioButton">
+		<include condition="Skin.HasSetting(SettingsModern)">SettingsModernBladeRadioText</include>
+		<include condition="Skin.HasSetting(SettingsModern)">SettingsModernBladeRow</include>
 		<height>60</height>
 		<radioposx>394</radioposx>
 		<textwidth>365</textwidth>
@@ -433,6 +499,7 @@
 	</include>
 
 	<include name="MediaMenuButtonViewType">
+		<include condition="Skin.HasSetting(SettingsModern)">SettingsModernBladeViewType</include>
 		<width>280</width>
 		<height>60</height>
 		<textoffsetx>15</textoffsetx>
@@ -544,7 +611,7 @@
 		</control>
 		<control type="group" id="9081">
 			<visible>!Skin.HasSetting(DisablePlayerControlButton) + Player.HasMedia</visible>
-			<animation effect="fade" time="300">VisibleChange</animation>
+			<animation effect="fade" time="300" condition="$EXP[MotionNotStill]">VisibleChange</animation>
 			<height>90</height>
 			<control type="image">
 				<width>400</width>
@@ -661,6 +728,67 @@
 			<onclick>SetProperty(MediaMenuSelect,colors,home)</onclick>
 			<onclick>ActivateWindow(1115)</onclick>
 		</control>
+		<!-- Favourite settings (item 13 #5): re-mirror the Skin strings first, then open the blade page -->
+		<control type="radiobutton" id="9060">
+			<include content="MediaMenuIconButton">
+				<param name="iconon" value="icons/mediamenu/pin.png" />
+				<param name="iconoff" value="icons/mediamenu/pin.png" />
+			</include>
+			<label>$ADDON[script.madnox.strings 32252]</label>
+			<onclick>RunScript(script.skin.madnox,action=favourites,cmd=refresh)</onclick>
+			<onclick>SetProperty(MediaMenuSelect,favourites,home)</onclick>
+			<onclick>ActivateWindow(1115)</onclick>
+		</control>
+	</include>
+
+	<!-- Favourite settings blade page. favourites.py mirrors Fav.N.Label / Fav.N.Value (first FavLimit only). -->
+	<include name="MediaMenuFavouriteRow">
+		<param name="n">1</param>
+		<param name="id">971</param>
+		<definition>
+			<control type="button" id="$PARAM[id]">
+				<visible>!String.IsEmpty(Skin.String(Fav.$PARAM[n].Label))</visible>
+				<label>$INFO[Skin.String(Fav.$PARAM[n].Label)]</label>
+				<label2>$INFO[Skin.String(Fav.$PARAM[n].Value)]</label2>
+				<onclick>RunScript(script.skin.madnox,action=favourites,cmd=use,slot=$PARAM[n])</onclick>
+				<include>MediaMenuButton</include>
+			</control>
+		</definition>
+	</include>
+	<include name="MediaMenuViewsettingsFavouritesHome">
+		<control type="label" id="970">
+			<label>$ADDON[script.madnox.strings 32252]</label>
+			<include>MediaMenuLabel</include>
+		</control>
+		<control type="label" id="969">
+			<visible>String.IsEmpty(Skin.String(Fav.1.Label))</visible>
+			<label>$ADDON[script.madnox.strings 32267]</label>
+			<include>MediaMenuButton</include>
+		</control>
+		<include content="MediaMenuFavouriteRow"><param name="n">1</param><param name="id">971</param></include>
+		<include content="MediaMenuFavouriteRow"><param name="n">2</param><param name="id">972</param></include>
+		<include content="MediaMenuFavouriteRow"><param name="n">3</param><param name="id">973</param></include>
+		<include content="MediaMenuFavouriteRow"><param name="n">4</param><param name="id">974</param></include>
+		<include content="MediaMenuFavouriteRow"><param name="n">5</param><param name="id">975</param></include>
+		<include content="MediaMenuFavouriteRow"><param name="n">6</param><param name="id">976</param></include>
+		<include content="MediaMenuFavouriteRow"><param name="n">7</param><param name="id">977</param></include>
+		<include content="MediaMenuFavouriteRow"><param name="n">8</param><param name="id">978</param></include>
+		<control type="label" id="981">
+			<label>$ADDON[script.madnox.strings 32268]</label>
+			<include>MediaMenuLabel</include>
+		</control>
+		<control type="button" id="979">
+			<visible>!String.IsEmpty(Skin.String(Fav.1.Label))</visible>
+			<label>$ADDON[script.madnox.strings 32253]</label>
+			<onclick>RunScript(script.skin.madnox,action=favourites,cmd=edit)</onclick>
+			<include>MediaMenuButton</include>
+		</control>
+		<control type="button" id="980">
+			<label>$ADDON[script.madnox.strings 32254]</label>
+			<label2>$INFO[Skin.String(FavLimit)]</label2>
+			<onclick>RunScript(script.skin.madnox,action=favourites,cmd=limit)</onclick>
+			<include>MediaMenuButton</include>
+		</control>
 	</include>
 
 	<include name="MediaMenuViewsettingsMenuHome">
@@ -669,17 +797,64 @@
 			<include>MediaMenuLabel</include>
 		</control>
 		<control type="radiobutton" id="219">
-			<label>Vertical Menu: $VAR[EnableDisableLabel-MainMenuVertical]</label>
+			<label>Vertical Menu$VAR[EnableDisableLabel-MainMenuVertical]</label>
 			<onclick>Skin.ToggleSetting(MainMenuVertical)</onclick>
 			<onclick>ClearProperty(VertSubOpen,Home)</onclick>
 			<onclick>ReloadSkin()</onclick>
 			<selected>Skin.HasSetting(MainMenuVertical)</selected>
 			<include>MediaMenuButton</include>
 		</control>
+		<!-- Home style cycler (2026-11-05): Classic > Spotlight > Hub Home > Classic, same as the Style page (home_style.py
+		     sets MainMenuModern/MainMenuHub and reloads). Was a Modern on/off radio that could not reach Hub; id kept. -->
+		<control type="button" id="260">
+			<label>$LOCALIZE[31712]</label>
+			<label2>&lt;  $VAR[HomeStyleLabelVar]  &gt;</label2>
+			<onclick condition="Skin.HasSetting(MainMenuHub)">RunScript(script.skin.madnox,action=home_style,value=1)</onclick>
+			<onclick condition="!Skin.HasSetting(MainMenuHub) + Skin.HasSetting(MainMenuModern)">RunScript(script.skin.madnox,action=home_style,value=3)</onclick>
+			<onclick condition="!Skin.HasSetting(MainMenuHub) + !Skin.HasSetting(MainMenuModern)">RunScript(script.skin.madnox,action=home_style,value=2)</onclick>
+			<include>MediaMenuButton</include>
+		</control>
+		<!-- Hub menus on/off (2026-11-06): same switch as Skin settings > Main Menu id 542 (item 13) -->
+		<control type="radiobutton" id="264">
+			<label>$ADDON[script.madnox.strings 32186]$VAR[EnableDisableLabel-HubMenus]</label>
+			<onclick>Skin.ToggleSetting(HubMenus)</onclick>
+			<selected>Skin.HasSetting(HubMenus)</selected>
+			<include>MediaMenuButton</include>
+		</control>
+		<control type="button" id="261">
+			<visible>Skin.HasSetting(MainMenuModern)</visible>
+			<label>$LOCALIZE[31633]</label>
+			<label2>&lt;  $VAR[MainMenuModernAccentLabelVar]  &gt;</label2>
+			<onclick condition="String.IsEmpty(Skin.String(MainMenuModernAccent))">Skin.SetString(MainMenuModernAccent,theme)</onclick>
+			<onclick condition="Skin.String(MainMenuModernAccent,theme)">Skin.SetString(MainMenuModernAccent,custom)</onclick>
+			<onclick condition="Skin.String(MainMenuModernAccent,custom)">Skin.Reset(MainMenuModernAccent)</onclick>
+			<onclick condition="String.IsEmpty(Skin.String(MainMenuModernAccent))">Skin.Reset(TMDbHelper.EnableColors)</onclick>
+			<onclick condition="Skin.String(MainMenuModernAccent,custom)">Skin.SetBool(TMDbHelper.EnableColors)</onclick>
+			<include>MediaMenuButton</include>
+		</control>
+		<control type="button" id="262">
+			<visible>Skin.HasSetting(MainMenuModern) + Skin.String(MainMenuModernAccent,custom)</visible>
+			<label>$LOCALIZE[31637]</label>
+			<label2>[COLOR $VAR[MainMenuModernAccentVar]]$VAR[MainMenuModernColorLabelVar][/COLOR]</label2>
+			<onclick>SetProperty(Reset.Color,MainMenuModern.color,Home)</onclick>
+			<onclick>SetProperty(ActiveControlPanelName,MainMenuModern.color,Home)</onclick>
+			<onclick>SetProperty(ActiveControlPanelNameValue,$INFO[Skin.String(MainMenuModern.color)],Home)</onclick>
+			<onclick>Skin.SetString(mycolorfile,"special://home/addons/resource.images.skin.madnox/resources/colors/madnox-(24-colors).xml")</onclick>
+			<onclick>SetProperty(DialogTitle,$LOCALIZE[31637],Home)</onclick>
+			<onclick>RunScript(script.skin.madnox, action=show_color_loader)</onclick>
+			<include>MediaMenuButton</include>
+		</control>
+		<control type="radiobutton" id="263">
+			<visible>Skin.HasSetting(MainMenuModern)</visible>
+			<label>$LOCALIZE[31629]$VAR[EnableDisableLabel-MainMenuModernBackLight]</label>
+			<onclick>Skin.ToggleSetting(MainMenuModernNoBackLight)</onclick>
+			<selected>!Skin.HasSetting(MainMenuModernNoBackLight)</selected>
+			<include>MediaMenuButton</include>
+		</control>
 		<control type="button" id="202">
-			<label>$LOCALIZE[31059]</label>
-			<label2>$VAR[MainMenuLayoutLabelVar]</label2>
-			<onclick condition="String.IsEmpty(MainMenuLayout)">Skin.SetString(MainMenuLayout,wide)</onclick>
+			<label>$LOCALIZE[31827]</label>
+			<label2>&lt;  $VAR[MainMenuLayoutLabelVar]  &gt;</label2>
+			<onclick condition="String.IsEmpty(Skin.String(MainMenuLayout))">Skin.SetString(MainMenuLayout,wide)</onclick>
 			<onclick condition="Skin.String(MainMenuLayout,wide)">Skin.SetString(MainMenuLayout,icons)</onclick>
 			<onclick condition="Skin.String(MainMenuLayout,icons)">Skin.SetString(MainMenuLayout,iconswide)</onclick>
 			<onclick condition="Skin.String(MainMenuLayout,iconswide)">Skin.SetString(MainMenuLayout,bigicons)</onclick>
@@ -696,7 +871,7 @@
 			<onclick>Skin.ToggleSetting(SystemWidget.GridMode)</onclick>
 		</control>
 		<control type="radiobutton" id="203">
-			<label>$LOCALIZE[31043]: $VAR[EnableDisableLabel-MainMenuFixedList]</label>
+			<label>$LOCALIZE[31043]$VAR[EnableDisableLabel-MainMenuFixedList]</label>
 			<onclick>Skin.ToggleSetting(MainMenuFixedList)</onclick>
 			<onclick>ReloadSkin()</onclick>
 			<selected>Skin.HasSetting(MainMenuFixedList)</selected>
@@ -707,7 +882,7 @@
 			<include>MediaMenuLabel</include>
 		</control>
 		<control type="radiobutton" id="208">
-			<label>$LOCALIZE[31288]: $VAR[EnableDisableLabel-SubmenuHide]</label>
+			<label>$LOCALIZE[31288]$VAR[EnableDisableLabel-SubmenuHide]</label>
 			<onclick>Skin.ToggleSetting(SubmenuHide)</onclick>
 			<selected>Skin.HasSetting(SubmenuHide)</selected>
 			<include>MediaMenuRadioButton</include>
@@ -717,49 +892,49 @@
 			<include>MediaMenuLabel</include>
 		</control>
 		<control type="radiobutton" id="210">
-			<label>$LOCALIZE[10111]: $VAR[EnableDisableLabel-ShortCutDisablePower]</label>
+			<label>$LOCALIZE[10111]$VAR[EnableDisableLabel-ShortCutDisablePower]</label>
 			<onclick>Skin.ToggleSetting(ShortCutDisablePower)</onclick>
 			<selected>!Skin.HasSetting(ShortCutDisablePower)</selected>
 			<include>MediaMenuRadioButton</include>
 		</control>
 		<control type="radiobutton" id="211">
-			<label>$LOCALIZE[3]: $VAR[EnableDisableLabel-ShortCutEnableVideos]</label>
+			<label>$LOCALIZE[3]$VAR[EnableDisableLabel-ShortCutEnableVideos]</label>
 			<onclick>Skin.ToggleSetting(ShortCutEnableVideos)</onclick>
 			<selected>Skin.HasSetting(ShortCutEnableVideos)</selected>
 			<include>MediaMenuRadioButton</include>
 		</control>
 		<control type="radiobutton" id="212">
-			<label>$LOCALIZE[137]: $VAR[EnableDisableLabel-ShortCutDisableSearch]</label>
+			<label>$LOCALIZE[137]$VAR[EnableDisableLabel-ShortCutDisableSearch]</label>
 			<onclick>Skin.ToggleSetting(ShortCutDisableSearch)</onclick>
 			<selected>!Skin.HasSetting(ShortCutDisableSearch)</selected>
 			<include>MediaMenuRadioButton</include>
 		</control>
 		<control type="radiobutton" id="213">
-			<label>$LOCALIZE[1036]: $VAR[EnableDisableLabel-ShortcutDisableFav]</label>
+			<label>$LOCALIZE[1036]$VAR[EnableDisableLabel-ShortcutDisableFav]</label>
 			<onclick>Skin.ToggleSetting(ShortcutDisableFav)</onclick>
 			<selected>!Skin.HasSetting(ShortcutDisableFav)</selected>
 			<include>MediaMenuRadioButton</include>
 		</control>
 		<control type="radiobutton" id="214">
-			<label>$LOCALIZE[653]: $VAR[EnableDisableLabel-ShortcutDisableUpdate]</label>
+			<label>$LOCALIZE[653]$VAR[EnableDisableLabel-ShortcutDisableUpdate]</label>
 			<onclick>Skin.ToggleSetting(ShortcutDisableUpdate)</onclick>
 			<selected>!Skin.HasSetting(ShortcutDisableUpdate)</selected>
 			<include>MediaMenuRadioButton</include>
 		</control>
 		<control type="radiobutton" id="215">
-			<label>$LOCALIZE[427]: $VAR[EnableDisableLabel-ShortcutEnableDisc]</label>
+			<label>$LOCALIZE[427]$VAR[EnableDisableLabel-ShortcutEnableDisc]</label>
 			<onclick>Skin.ToggleSetting(ShortcutEnableDisc)</onclick>
 			<selected>Skin.HasSetting(ShortcutEnableDisc)</selected>
 			<include>MediaMenuRadioButton</include>
 		</control>
 		<control type="radiobutton" id="216">
-			<label>$LOCALIZE[13391]: $VAR[EnableDisableLabel-ShortcutEnableEject]</label>
+			<label>$LOCALIZE[13391]$VAR[EnableDisableLabel-ShortcutEnableEject]</label>
 			<onclick>Skin.ToggleSetting(ShortcutEnableEject)</onclick>
 			<selected>Skin.HasSetting(ShortcutEnableEject)</selected>
 			<include>MediaMenuRadioButton</include>
 		</control>
 		<control type="radiobutton" id="217">
-			<label>$LOCALIZE[24992]: $VAR[EnableDisableLabel-ShortCutEnableSystem]</label>
+			<label>$LOCALIZE[24992]$VAR[EnableDisableLabel-ShortCutEnableSystem]</label>
 			<onclick>Skin.ToggleSetting(ShortCutEnableSystem)</onclick>
 			<selected>Skin.HasSetting(ShortCutEnableSystem)</selected>
 			<include>MediaMenuRadioButton</include>
@@ -772,19 +947,19 @@
 			<include>MediaMenuLabel</include>
 		</control>
 		<control type="radiobutton" id="202">
-			<label>$LOCALIZE[393]: $VAR[EnableDisableLabel-InfoBarTop]</label>
+			<label>$LOCALIZE[393]$VAR[EnableDisableLabel-InfoBarTop]</label>
 			<onclick>Skin.ToggleSetting(InfoBarTop)</onclick>
 			<selected>Skin.HasSetting(InfoBarTop)</selected>
 			<include>MediaMenuRadioButton</include>
 		</control>
 		<control type="radiobutton" id="203">
-			<label>$LOCALIZE[31050]: $VAR[EnableDisableLabel-HideInfoLine]</label>
+			<label>$LOCALIZE[31050]$VAR[EnableDisableLabel-HideInfoLine]</label>
 			<onclick>Skin.ToggleSetting(HideInfoLine)</onclick>
 			<selected>!Skin.HasSetting(HideInfoLine)</selected>
 			<include>MediaMenuRadioButton</include>
 		</control>
 		<control type="radiobutton" id="204">
-			<label>$LOCALIZE[31002]: $VAR[EnableDisableLabel-NowplayingSystemBar]</label>
+			<label>$LOCALIZE[31002]$VAR[EnableDisableLabel-NowplayingSystemBar]</label>
 			<onclick>Skin.ToggleSetting(NowplayingSystemBar)</onclick>
 			<selected>Skin.HasSetting(NowplayingSystemBar)</selected>
 			<include>MediaMenuRadioButton</include>
@@ -795,7 +970,7 @@
 		</control>
 		<control type="radiobutton" id="206">
 			<visible>System.AddonIsEnabled(plugin.video.themoviedb.helper)</visible>
-			<label>$LOCALIZE[24022]: $VAR[EnableDisableLabel-lookandfeel.enablerssfeeds]</label>
+			<label>$LOCALIZE[24022]$VAR[EnableDisableLabel-lookandfeel.enablerssfeeds]</label>
 			<!-- <onclick>RunScript(special://home/addons/skin.madnox/extras/scripts/TMDb_Helper_SettingsWriter.py, mode=toggle, setting=lookandfeel.enablerssfeeds)</onclick> -->
 			<onclick>RunScript(script.skin.madnox, action=write_setting, mode=toggle, setting=lookandfeel.enablerssfeeds)</onclick>
 			<selected>system.getbool(lookandfeel.enablerssfeeds)</selected>
@@ -812,25 +987,25 @@
 			<include>MediaMenuLabel</include>
 		</control>
 		<control type="radiobutton" id="209">
-			<label>$LOCALIZE[31288]: $VAR[EnableDisableLabel-WidgetHide]</label>
+			<label>$LOCALIZE[31288]$VAR[EnableDisableLabel-WidgetHide]</label>
 			<onclick>Skin.ToggleSetting(WidgetHide)</onclick>
 			<selected>Skin.HasSetting(WidgetHide)</selected>
 			<include>MediaMenuRadioButton</include>
 		</control>
 		<control type="radiobutton" id="210">
-			<label>$LOCALIZE[207]: $VAR[EnableDisableLabel-WidgetPlot]</label>
+			<label>$LOCALIZE[207]$VAR[EnableDisableLabel-WidgetPlot]</label>
 			<onclick>Skin.ToggleSetting(WidgetPlot)</onclick>
 			<selected>Skin.HasSetting(WidgetPlot)</selected>
 			<include>MediaMenuRadioButton</include>
 		</control>
 		<control type="radiobutton" id="211">
-			<label>$LOCALIZE[20445]: $VAR[EnableDisableLabel-DisableWidgetFanart]</label>
+			<label>$LOCALIZE[20445]$VAR[EnableDisableLabel-DisableWidgetFanart]</label>
 			<onclick>Skin.ToggleSetting(DisableWidgetFanart)</onclick>
 			<selected>!Skin.HasSetting(DisableWidgetFanart)</selected>
 			<include>MediaMenuRadioButton</include>
 		</control>
 		<control type="radiobutton" id="212">
-			<label>$LOCALIZE[31376]: $VAR[EnableDisableLabel-WidgetNextButton]</label>
+			<label>$LOCALIZE[31376]$VAR[EnableDisableLabel-WidgetNextButton]</label>
 			<onclick>Skin.ToggleSetting(WidgetNextButton)</onclick>
 			<selected>Skin.HasSetting(WidgetNextButton)</selected>
 			<include>MediaMenuRadioButton</include>
@@ -901,8 +1076,8 @@
 		<control type="button" id="209">
 			<visible>!Skin.HasSetting(NowplayingHomeDisable) + [VideoPlayer.Content(movies) | VideoPlayer.Content(episodes)] + !Player.IsInternetStream</visible>
 			<label>$LOCALIZE[31211]</label>
-			<label2>$VAR[NowPlayingHomeMovieInfoLabelVar]</label2>
-			<onclick condition="String.IsEmpty(NowPlayingHomeMovieInfo)">Skin.SetString(NowPlayingHomeMovieInfo,cast)</onclick>
+			<label2>&lt;  $VAR[NowPlayingHomeMovieInfoLabelVar]  &gt;</label2>
+			<onclick condition="String.IsEmpty(Skin.String(NowPlayingHomeMovieInfo))">Skin.SetString(NowPlayingHomeMovieInfo,cast)</onclick>
 			<onclick condition="Skin.String(NowPlayingHomeMovieInfo,cast)">Skin.SetString(NowPlayingHomeMovieInfo,plot)</onclick>
 			<onclick condition="Skin.String(NowPlayingHomeMovieInfo,plot)">Skin.SetString(NowPlayingHomeMovieInfo,preview)</onclick>
 			<onclick condition="Skin.String(NowPlayingHomeMovieInfo,preview)">Skin.SetString(NowPlayingHomeMovieInfo,none)</onclick>
@@ -912,8 +1087,8 @@
 		<control type="button" id="210">
 			<visible>!Skin.HasSetting(NowplayingHomeDisable) + ![VideoPlayer.Content(movies) | VideoPlayer.Content(episodes)]</visible>
 			<label>$LOCALIZE[12003]</label>
-			<label2>$VAR[NowPlayingHomeVideoInfoLabelVar]</label2>
-			<onclick condition="String.IsEmpty(NowPlayingHomeVideoInfo)">Skin.SetString(NowPlayingHomeVideoInfo,plot)</onclick>
+			<label2>&lt;  $VAR[NowPlayingHomeVideoInfoLabelVar]  &gt;</label2>
+			<onclick condition="String.IsEmpty(Skin.String(NowPlayingHomeVideoInfo))">Skin.SetString(NowPlayingHomeVideoInfo,plot)</onclick>
 			<onclick condition="Skin.String(NowPlayingHomeVideoInfo,plot)">Skin.SetString(NowPlayingHomeVideoInfo,preview)</onclick>
 			<onclick condition="Skin.String(NowPlayingHomeVideoInfo,preview)">Skin.SetString(NowPlayingHomeVideoInfo,none)</onclick>
 			<onclick condition="Skin.String(NowPlayingHomeVideoInfo,none)">Skin.Reset(NowPlayingHomeVideoInfo)</onclick>
@@ -922,8 +1097,8 @@
 		<control type="button" id="211">
 			<visible>!Skin.HasSetting(NowplayingHomeDisable) + Player.HasAudio + ![Pvr.IsPlayingTv | Pvr.IsPlayingRadio | Player.IsInternetStream]</visible>
 			<label>$LOCALIZE[12001]</label>
-			<label2>$VAR[NowPlayingHomeMusicInfoLabelVar]</label2>
-			<onclick condition="String.IsEmpty(NowPlayingHomeMusicInfo)">Skin.SetString(NowPlayingHomeMusicInfo,next)</onclick>
+			<label2>&lt;  $VAR[NowPlayingHomeMusicInfoLabelVar]  &gt;</label2>
+			<onclick condition="String.IsEmpty(Skin.String(NowPlayingHomeMusicInfo))">Skin.SetString(NowPlayingHomeMusicInfo,next)</onclick>
 			<onclick condition="Skin.String(NowPlayingHomeMusicInfo,next)">Skin.SetString(NowPlayingHomeMusicInfo,tracks)</onclick>
 			<onclick condition="Skin.String(NowPlayingHomeMusicInfo,tracks)">Skin.SetString(NowPlayingHomeMusicInfo,plot)</onclick>
 			<onclick condition="Skin.String(NowPlayingHomeMusicInfo,plot)">Skin.SetString(NowPlayingHomeMusicInfo,none)</onclick>
@@ -933,8 +1108,8 @@
 		<control type="button" id="212">
 			<visible>!Skin.HasSetting(NowplayingHomeDisable) + Player.HasAudio + [Pvr.IsPlayingTv | Pvr.IsPlayingRadio | Player.IsInternetStream]</visible>
 			<label>$LOCALIZE[31170]</label>
-			<label2>$VAR[NowPlayingHomeAudioInfoLabelVar]</label2>
-			<onclick condition="String.IsEmpty(NowPlayingHomeAudioInfo)">Skin.SetString(NowPlayingHomeAudioInfo,next)</onclick>
+			<label2>&lt;  $VAR[NowPlayingHomeAudioInfoLabelVar]  &gt;</label2>
+			<onclick condition="String.IsEmpty(Skin.String(NowPlayingHomeAudioInfo))">Skin.SetString(NowPlayingHomeAudioInfo,next)</onclick>
 			<onclick condition="Skin.String(NowPlayingHomeAudioInfo,next)">Skin.SetString(NowPlayingHomeAudioInfo,tracks)</onclick>
 			<onclick condition="Skin.String(NowPlayingHomeAudioInfo,tracks)">Skin.SetString(NowPlayingHomeAudioInfo,plot)</onclick>
 			<onclick condition="Skin.String(NowPlayingHomeAudioInfo,plot)">Skin.SetString(NowPlayingHomeAudioInfo,none)</onclick>
@@ -961,7 +1136,7 @@
 			<include>MediaMenuButton</include>
 		</control>
 		<control type="radiobutton" id="203">
-			<label>$LOCALIZE[31038]: $VAR[EnableDisableLabel-HomeAnimatedFanart]</label>
+			<label>$LOCALIZE[31038]$VAR[EnableDisableLabel-HomeAnimatedFanart]</label>
 			<onclick>Skin.ToggleSetting(HomeAnimatedFanart)</onclick>
 			<selected>Skin.HasSetting(HomeAnimatedFanart)</selected>
 			<include>MediaMenuRadioButton</include>
@@ -1010,8 +1185,8 @@
 		</control>
 		<control type="button" id="202">
 			<label>$LOCALIZE[736]</label>
-			<label2>$VAR[MainMenuStyleLabelVar]</label2>
-			<onclick condition="String.IsEmpty(MainMenuStyle.texture)">Skin.SetString(MainMenuStyle.texture,panels/mainmenu/nox4.png)</onclick>
+			<label2>&lt;  $VAR[MainMenuStyleLabelVar]  &gt;</label2>
+			<onclick condition="String.IsEmpty(Skin.String(MainMenuStyle.texture))">Skin.SetString(MainMenuStyle.texture,panels/mainmenu/nox4.png)</onclick>
 			<onclick condition="Skin.String(MainMenuStyle.texture,panels/mainmenu/nox4.png)">Skin.SetString(MainMenuStyle.texture,panels/mainmenu/auriga.png)</onclick>
 			<onclick condition="Skin.String(MainMenuStyle.texture,panels/mainmenu/auriga.png)">Skin.Reset(MainMenuStyle.texture)</onclick>
 			<include>MediaMenuButton</include>
@@ -1025,16 +1200,16 @@
 		</control>
 		<control type="button" id="204">
 			<label>$LOCALIZE[31141]</label>
-			<label2>$VAR[MainMenuSystemBarLabelVar]</label2>
-			<onclick condition="String.IsEmpty(MainMenuSystemBar.texture)">Skin.SetString(MainMenuSystemBar.texture,wide)</onclick>
+			<label2>&lt;  $VAR[MainMenuSystemBarLabelVar]  &gt;</label2>
+			<onclick condition="String.IsEmpty(Skin.String(MainMenuSystemBar.texture))">Skin.SetString(MainMenuSystemBar.texture,wide)</onclick>
 			<onclick condition="Skin.String(MainMenuSystemBar.texture,wide)">Skin.SetString(MainMenuSystemBar.texture,shadow)</onclick>
 			<onclick condition="Skin.String(MainMenuSystemBar.texture,shadow)">Skin.Reset(MainMenuSystemBar.texture)</onclick>
 			<include>MediaMenuButton</include>
 		</control>
 		<control type="button" id="205">
 			<label>$LOCALIZE[31142]</label>
-			<label2>$VAR[MainMenuSubmenuBarLabelVar]</label2>
-			<onclick condition="String.IsEmpty(MainMenuSubmenuBar.texture)">Skin.SetString(MainMenuSubmenuBar.texture,wide)</onclick>
+			<label2>&lt;  $VAR[MainMenuSubmenuBarLabelVar]  &gt;</label2>
+			<onclick condition="String.IsEmpty(Skin.String(MainMenuSubmenuBar.texture))">Skin.SetString(MainMenuSubmenuBar.texture,wide)</onclick>
 			<onclick condition="Skin.String(MainMenuSubmenuBar.texture,wide)">Skin.SetString(MainMenuSubmenuBar.texture,shadow)</onclick>
 			<onclick condition="Skin.String(MainMenuSubmenuBar.texture,shadow)">Skin.Reset(MainMenuSubmenuBar.texture)</onclick>
 			<include>MediaMenuButton</include>
@@ -1042,8 +1217,8 @@
 		<control type="button" id="206">
 			<visible>system.getbool(lookandfeel.enablerssfeeds)</visible>
 			<label>$LOCALIZE[31143]</label>
-			<label2>$VAR[MainMenuRSSBarLabelVar]</label2>
-			<onclick condition="String.IsEmpty(MainMenuRSSBar.texture)">Skin.SetString(MainMenuRSSBar.texture,wide)</onclick>
+			<label2>&lt;  $VAR[MainMenuRSSBarLabelVar]  &gt;</label2>
+			<onclick condition="String.IsEmpty(Skin.String(MainMenuRSSBar.texture))">Skin.SetString(MainMenuRSSBar.texture,wide)</onclick>
 			<onclick condition="Skin.String(MainMenuRSSBar.texture,wide)">Skin.Reset(MainMenuRSSBar.texture)</onclick>
 			<include>MediaMenuButton</include>
 		</control>
@@ -1206,27 +1381,31 @@
 			<include>MediaMenuButton</include>
 		</control>
 		<control type="button" id="203">
-			<visible>Container.Content(countries) + !System.HasAddon(resource.images.moviecountryicons.flags)</visible>
-			<label>$LOCALIZE[31053]</label>
-			<onclick>InstallAddon(resource.images.moviecountryicons.flags)</onclick>
+			<visible>Container.Content(countries) + !System.AddonIsEnabled(resource.images.moviecountryicons.flags)</visible>
+			<label>$VAR[MediaMenuCountryIconsLabelVar]</label>
+			<onclick condition="!System.HasAddon(resource.images.moviecountryicons.flags)">InstallAddon(resource.images.moviecountryicons.flags)</onclick>
+			<onclick condition="System.HasAddon(resource.images.moviecountryicons.flags) + !System.AddonIsEnabled(resource.images.moviecountryicons.flags)">EnableAddon(resource.images.moviecountryicons.flags)</onclick>
 			<include>MediaMenuButton</include>
 		</control>
 		<control type="button" id="204">
-			<visible>Container.Content(genres) + !String.Contains(ListItem.FolderPath,music) + !System.HasAddon(resource.images.moviegenreicons.filmstrip-hd.colour)</visible>
-			<label>$LOCALIZE[31276]</label>
-			<onclick>InstallAddon(resource.images.moviegenreicons.filmstrip-hd.colour)</onclick>
+			<visible>Container.Content(genres) + !String.Contains(ListItem.FolderPath,music) + !System.AddonIsEnabled(resource.images.moviegenreicons.filmstrip-hd.colour)</visible>
+			<label>$VAR[MediaMenuGenreIconsColourLabelVar]</label>
+			<onclick condition="!System.HasAddon(resource.images.moviegenreicons.filmstrip-hd.colour)">InstallAddon(resource.images.moviegenreicons.filmstrip-hd.colour)</onclick>
+			<onclick condition="System.HasAddon(resource.images.moviegenreicons.filmstrip-hd.colour) + !System.AddonIsEnabled(resource.images.moviegenreicons.filmstrip-hd.colour)">EnableAddon(resource.images.moviegenreicons.filmstrip-hd.colour)</onclick>
 			<include>MediaMenuButton</include>
 		</control>
 		<control type="button" id="205">
-			<visible>Container.Content(genres) + !String.Contains(ListItem.FolderPath,music) + !System.HasAddon(resource.images.moviegenreicons.filmstrip-hd.bw)</visible>
-			<label>$LOCALIZE[31277]</label>
-			<onclick>InstallAddon(resource.images.moviegenreicons.filmstrip-hd.bw)</onclick>
+			<visible>Container.Content(genres) + !String.Contains(ListItem.FolderPath,music) + !System.AddonIsEnabled(resource.images.moviegenreicons.filmstrip-hd.bw)</visible>
+			<label>$VAR[MediaMenuGenreIconsBWLabelVar]</label>
+			<onclick condition="!System.HasAddon(resource.images.moviegenreicons.filmstrip-hd.bw)">InstallAddon(resource.images.moviegenreicons.filmstrip-hd.bw)</onclick>
+			<onclick condition="System.HasAddon(resource.images.moviegenreicons.filmstrip-hd.bw) + !System.AddonIsEnabled(resource.images.moviegenreicons.filmstrip-hd.bw)">EnableAddon(resource.images.moviegenreicons.filmstrip-hd.bw)</onclick>
 			<include>MediaMenuButton</include>
 		</control>
 		<control type="button" id="206">
-			<visible>Container.Content(genres) + String.Contains(ListItem.FolderPath,music) + !System.HasAddon(resource.images.musicgenreicons.text)</visible>
-			<label>$LOCALIZE[31274]</label>
-			<onclick>InstallAddon(resource.images.musicgenreicons.text)</onclick>
+			<visible>Container.Content(genres) + String.Contains(ListItem.FolderPath,music) + !System.AddonIsEnabled(resource.images.musicgenreicons.text)</visible>
+			<label>$VAR[MediaMenuMusicGenreIconsLabelVar]</label>
+			<onclick condition="!System.HasAddon(resource.images.musicgenreicons.text)">InstallAddon(resource.images.musicgenreicons.text)</onclick>
+			<onclick condition="System.HasAddon(resource.images.musicgenreicons.text) + !System.AddonIsEnabled(resource.images.musicgenreicons.text)">EnableAddon(resource.images.musicgenreicons.text)</onclick>
 			<include>MediaMenuButton</include>
 		</control>
 		<control type="radiobutton" id="207">
@@ -1505,9 +1684,10 @@
 			<include>MediaMenuButton</include>
 		</control>
 		<control type="button" id="204">
-			<visible>Container.Content(genres) + String.Contains(ListItem.FolderPath,music) + !System.HasAddon(resource.images.musicgenreicons.text)</visible>
-			<label>$LOCALIZE[31274]</label>
-			<onclick>InstallAddon(resource.images.musicgenreicons.text)</onclick>
+			<visible>Container.Content(genres) + String.Contains(ListItem.FolderPath,music) + !System.AddonIsEnabled(resource.images.musicgenreicons.text)</visible>
+			<label>$VAR[MediaMenuMusicGenreIconsLabelVar]</label>
+			<onclick condition="!System.HasAddon(resource.images.musicgenreicons.text)">InstallAddon(resource.images.musicgenreicons.text)</onclick>
+			<onclick condition="System.HasAddon(resource.images.musicgenreicons.text) + !System.AddonIsEnabled(resource.images.musicgenreicons.text)">EnableAddon(resource.images.musicgenreicons.text)</onclick>
 			<include>MediaMenuButton</include>
 		</control>
 		<control type="radiobutton" id="205">
@@ -1525,8 +1705,9 @@
 			<label>$LOCALIZE[31386]</label>
 			<include>MediaMenuRadioButton</include>
 			<onclick condition="!System.HasAddon(resource.images.studios.coloured)">InstallAddon(resource.images.studios.coloured)</onclick>
-			<onclick condition="System.HasAddon(resource.images.studios.coloured)">Skin.ToggleSetting(MediaFlagsColored)</onclick>
-			<onclick condition="System.HasAddon(resource.images.studios.coloured)">Dialog.Close(all,true)</onclick>
+			<onclick condition="System.HasAddon(resource.images.studios.coloured) + !System.AddonIsEnabled(resource.images.studios.coloured)">EnableAddon(resource.images.studios.coloured)</onclick>
+			<onclick condition="System.AddonIsEnabled(resource.images.studios.coloured)">Skin.ToggleSetting(MediaFlagsColored)</onclick>
+			<onclick condition="System.AddonIsEnabled(resource.images.studios.coloured)">Dialog.Close(all,true)</onclick>
 			<include>ReloadWindowOnClick</include>
 			<selected>Skin.HasSetting(MediaFlagsColored)</selected>
 		</control>
@@ -1958,6 +2139,39 @@
 			<label>$LOCALIZE[14018]</label>
 			<include>MediaMenuLabel</include>
 		</control>
+		<!-- Classic / Modern for the System windows (Includes_SettingsModern.xml). Settings pages build their rows once,
+		     so the switch reloads the skin (Kodi reopens the same window). ReloadSkin() is ignored while this dialog
+		     (1115) is open, so the dialog is closed first. -->
+		<control type="radiobutton" id="113">
+			<visible>$EXP[SettingsModernWindow]</visible>
+			<label>$LOCALIZE[31628]</label>
+			<onclick>Skin.ToggleSetting(SettingsModern)</onclick>
+			<onclick>Dialog.Close(all,true)</onclick>
+			<onclick>ReloadSkin()</onclick>
+			<selected>Skin.HasSetting(SettingsModern)</selected>
+			<include>MediaMenuRadioButton</include>
+		</control>
+		<control type="radiobutton" id="114">
+			<visible>Skin.HasSetting(SettingsModern) + Window.IsActive(settings)</visible>
+			<label>$LOCALIZE[31679]</label>
+			<onclick>Skin.ToggleSetting(SettingsModernNoDesc)</onclick>
+			<selected>!Skin.HasSetting(SettingsModernNoDesc)</selected>
+			<include>MediaMenuRadioButton</include>
+		</control>
+		<control type="radiobutton" id="115">
+			<visible>Skin.HasSetting(SettingsModern) + Window.IsActive(settings)</visible>
+			<label>$LOCALIZE[31680]</label>
+			<onclick>Skin.ToggleSetting(SettingsModernNoStatus)</onclick>
+			<selected>!Skin.HasSetting(SettingsModernNoStatus)</selected>
+			<include>MediaMenuRadioButton</include>
+		</control>
+		<control type="button" id="116">
+			<visible>Skin.HasSetting(SettingsModern) + [$EXP[SettingsModernWindow]]</visible>
+			<label>$LOCALIZE[31357]</label>
+			<label2>$VAR[SettingsModernTextureLabelVar]</label2>
+			<onclick>Skin.ToggleSetting(SettingsModernTexture)</onclick>
+			<include>MediaMenuButton</include>
+		</control>
 		<control type="radiobutton" id="102">
 			<label>$LOCALIZE[31047]</label>
 			<onclick>Skin.ToggleSetting(SettingsHideFloor)</onclick>
@@ -1990,6 +2204,12 @@
 			<label>$LOCALIZE[21483]</label>
 			<include>MediaMenuLabel</include>
 		</control>
+		<control type="radiobutton" id="113">
+			<label>$LOCALIZE[31628]</label>
+			<onclick>Skin.ToggleSetting(PVRModern)</onclick>
+			<selected>Skin.HasSetting(PVRModern)</selected>
+			<include>MediaMenuRadioButton</include>
+		</control>
 		<control type="radiobutton" id="102">
 			<label>$LOCALIZE[536]</label>
 			<onclick>Skin.ToggleSetting(View50EPGDisableIcons)</onclick>
@@ -2008,6 +2228,12 @@
 		<control type="label" id="101">
 			<label>$LOCALIZE[21483]</label>
 			<include>MediaMenuLabel</include>
+		</control>
+		<control type="radiobutton" id="113">
+			<label>$LOCALIZE[31628]</label>
+			<onclick>Skin.ToggleSetting(PVRModern)</onclick>
+			<selected>Skin.HasSetting(PVRModern)</selected>
+			<include>MediaMenuRadioButton</include>
 		</control>
 		<control type="radiobutton" id="102">
 			<label>$LOCALIZE[537]</label>
@@ -2036,6 +2262,12 @@
 			<label>$LOCALIZE[21483]</label>
 			<include>MediaMenuLabel</include>
 		</control>
+		<control type="radiobutton" id="113">
+			<label>$LOCALIZE[31628]</label>
+			<onclick>Skin.ToggleSetting(PVRModern)</onclick>
+			<selected>Skin.HasSetting(PVRModern)</selected>
+			<include>MediaMenuRadioButton</include>
+		</control>
 		<control type="radiobutton" id="102">
 			<label>$LOCALIZE[537]</label>
 			<onclick>Skin.ToggleSetting(View51PVRBigList)</onclick>
@@ -2062,6 +2294,12 @@
 		<control type="label" id="101">
 			<label>$LOCALIZE[21483]</label>
 			<include>MediaMenuLabel</include>
+		</control>
+		<control type="radiobutton" id="113">
+			<label>$LOCALIZE[31628]</label>
+			<onclick>Skin.ToggleSetting(PVRModern)</onclick>
+			<selected>Skin.HasSetting(PVRModern)</selected>
+			<include>MediaMenuRadioButton</include>
 		</control>
 		<control type="radiobutton" id="102">
 			<label>$LOCALIZE[537]</label>
@@ -2095,6 +2333,12 @@
 		<control type="label" id="101">
 			<label>$LOCALIZE[21483]</label>
 			<include>MediaMenuLabel</include>
+		</control>
+		<control type="radiobutton" id="113">
+			<label>$LOCALIZE[31628]</label>
+			<onclick>Skin.ToggleSetting(PVRModern)</onclick>
+			<selected>Skin.HasSetting(PVRModern)</selected>
+			<include>MediaMenuRadioButton</include>
 		</control>
 		<control type="radiobutton" id="102">
 			<visible>Window.IsVisible(MyPVRChannels.xml)</visible>
@@ -2133,6 +2377,20 @@
 			<label>$LOCALIZE[21483]</label>
 			<include>MediaMenuLabel</include>
 		</control>
+		<!-- Classic / Modern toggle (see Includes_ViewsModern.xml) -->
+		<control type="radiobutton" id="113">
+			<label>$LOCALIZE[31628]</label>
+			<onclick>Skin.ToggleSetting(View50Modern)</onclick>
+			<selected>Skin.HasSetting(View50Modern)</selected>
+			<include>MediaMenuRadioButton</include>
+		</control>
+		<control type="radiobutton" id="114">
+			<visible>Skin.HasSetting(View50Modern)</visible>
+			<label>$LOCALIZE[31629]</label>
+			<onclick>Skin.ToggleSetting(View50ModernNoBackLight)</onclick>
+			<selected>!Skin.HasSetting(View50ModernNoBackLight)</selected>
+			<include>MediaMenuRadioButton</include>
+		</control>
 		<control type="radiobutton" id="102">
 			<label>$LOCALIZE[537]</label>
 			<onclick>Skin.ToggleSetting(View50BigList)</onclick>
@@ -2140,6 +2398,7 @@
 			<include>MediaMenuRadioButton</include>
 		</control>
 		<control type="radiobutton" id="103">
+			<visible>!Skin.HasSetting(View50Modern)</visible>
 			<visible>Container.Content(movies) | Container.Content(episodes) | String.IsEqual(ListItem.DBTYPE,movie) | String.IsEqual(ListItem.DBTYPE,episode) | Container.Content(sets) | Container.Content(tvshows) | Container.Content(seasons)</visible>
 			<label>$LOCALIZE[31237]</label>
 			<onclick>Skin.ToggleSetting(View50VideoCase)</onclick>
@@ -2147,6 +2406,7 @@
 			<include>MediaMenuRadioButton</include>
 		</control>
 		<control type="radiobutton" id="104">
+			<visible>!Skin.HasSetting(View50Modern)</visible>
 			<visible>Container.Content(albums) | Container.Content(songs) | Container.Content(musicvideos) | String.IsEqual(ListItem.DBTYPE,song) | String.IsEqual(ListItem.DBTYPE,musicvideo)</visible>
 			<label>$LOCALIZE[31236]</label>
 			<onclick>Skin.ToggleSetting(View50AlbumCase)</onclick>
@@ -2154,6 +2414,7 @@
 			<include>MediaMenuRadioButton</include>
 		</control>
 		<control type="radiobutton" id="105">
+			<visible>!Skin.HasSetting(View50Modern)</visible>
 			<!-- Show for Movies, TV, Sets OR Albums, Songs -->
 			<visible>Container.Content(movies) | Container.Content(episodes) | String.IsEqual(ListItem.DBTYPE,movie) | String.IsEqual(ListItem.DBTYPE,episode) | Container.Content(sets) | Container.Content(tvshows) | Container.Content(seasons) | Container.Content(albums) | Container.Content(songs) | Container.Content(musicvideos) | String.IsEqual(ListItem.DBTYPE,song) | String.IsEqual(ListItem.DBTYPE,musicvideo)</visible>
 			<!-- Only allow click if Video Case OR Album Case is turned on -->
@@ -2172,6 +2433,7 @@
 			<include>MediaMenuRadioButton</include>
 		</control>
 		<control type="radiobutton" id="107">
+			<visible>!Skin.HasSetting(View50Modern)</visible>
 			<enable>!Skin.HasSetting(View50HideLogo)</enable>
 			<label>$LOCALIZE[31545] [LOWERCASE]$LOCALIZE[20020][/LOWERCASE]</label>
 			<onclick>Skin.ToggleSetting(View50UseBanner)</onclick>
@@ -2179,7 +2441,7 @@
 			<include>MediaMenuRadioButton</include>
 		</control>
 		<control type="radiobutton" id="108">
-			<visible>Container.Content(albums) | Container.Content(songs) | Container.Content(musicvideos) | String.IsEqual(ListItem.DBTYPE,song) | String.IsEqual(ListItem.DBTYPE,musicvideo)</visible>
+			<visible>[Container.Content(albums) | Container.Content(songs) | Container.Content(musicvideos) | String.IsEqual(ListItem.DBTYPE,song) | String.IsEqual(ListItem.DBTYPE,musicvideo)] | Skin.HasSetting(View50Modern)</visible>
 			<label>$LOCALIZE[31108]</label>
 			<onclick>Skin.ToggleSetting(View50HideDiscArt)</onclick>
 			<selected>!Skin.HasSetting(View50HideDiscArt)</selected>
@@ -2192,6 +2454,7 @@
 			<include>MediaMenuRadioButton</include>
 		</control>
 		<control type="radiobutton" id="110">
+			<visible>!Skin.HasSetting(View50Modern)</visible>
 			<label>$LOCALIZE[31214]</label>
 			<onclick>Skin.ToggleSetting(View50HideReflect)</onclick>
 			<selected>!Skin.HasSetting(View50HideReflect)</selected>
@@ -2201,6 +2464,7 @@
 			<visible>Container.Content(movies) | Container.Content(tvshows) | Container.Content(seasons) | Container.Content(episodes) | Container.Content(sets) | Container.Content(musicvideos) | String.IsEqual(ListItem.DBTYPE,movie) | String.IsEqual(ListItem.DBTYPE,tvshow) | String.IsEqual(ListItem.DBTYPE,season) | String.IsEqual(ListItem.DBTYPE,episode) | String.IsEqual(ListItem.DBTYPE,set) | String.IsEqual(ListItem.DBTYPE,musicvideo)</visible>
 			<label>$LOCALIZE[31228]</label>
 			<onclick>Skin.ToggleSetting(View50VideoPreviewWindow)</onclick>
+			<enable>!Skin.HasSetting(TrailersDisabled)</enable>
 			<selected>Skin.HasSetting(View50VideoPreviewWindow)</selected>
 			<include>MediaMenuRadioButton</include>
 		</control>
@@ -2219,6 +2483,20 @@
 			<label>$LOCALIZE[21483]</label>
 			<include>MediaMenuLabel</include>
 		</control>
+		<!-- Classic / Modern toggle (see Includes_ViewsModern.xml) -->
+		<control type="radiobutton" id="107">
+			<label>$LOCALIZE[31628]</label>
+			<onclick>Skin.ToggleSetting(View51Modern)</onclick>
+			<selected>Skin.HasSetting(View51Modern)</selected>
+			<include>MediaMenuRadioButton</include>
+		</control>
+		<control type="radiobutton" id="108">
+			<visible>Skin.HasSetting(View51Modern)</visible>
+			<label>$LOCALIZE[31629]</label>
+			<onclick>Skin.ToggleSetting(View51ModernNoBackLight)</onclick>
+			<selected>!Skin.HasSetting(View51ModernNoBackLight)</selected>
+			<include>MediaMenuRadioButton</include>
+		</control>
 		<control type="radiobutton" id="102">
 			<label>$LOCALIZE[537]</label>
 			<onclick>Skin.ToggleSetting(View51BigList)</onclick>
@@ -2232,6 +2510,7 @@
 			<include>MediaMenuRadioButton</include>
 		</control>
 		<control type="radiobutton" id="104">
+			<visible>!Skin.HasSetting(View51Modern)</visible>
 			<label>$LOCALIZE[31214]</label>
 			<onclick>Skin.ToggleSetting(View51HideReflect)</onclick>
 			<selected>!Skin.HasSetting(View51HideReflect)</selected>
@@ -2241,6 +2520,7 @@
 			<visible>Container.Content(movies) | Container.Content(tvshows) | Container.Content(seasons) | Container.Content(episodes) | Container.Content(sets) | Container.Content(musicvideos) | String.IsEqual(ListItem.DBTYPE,movie) | String.IsEqual(ListItem.DBTYPE,tvshow) | String.IsEqual(ListItem.DBTYPE,season) | String.IsEqual(ListItem.DBTYPE,episode) | String.IsEqual(ListItem.DBTYPE,set) | String.IsEqual(ListItem.DBTYPE,musicvideo)</visible>
 			<label>$LOCALIZE[31228]</label>
 			<onclick>Skin.ToggleSetting(View51VideoPreviewWindow)</onclick>
+			<enable>!Skin.HasSetting(TrailersDisabled)</enable>
 			<selected>Skin.HasSetting(View51VideoPreviewWindow)</selected>
 			<include>MediaMenuRadioButton</include>
 		</control>
@@ -2282,6 +2562,7 @@
 			<visible>Container.Content(movies) | Container.Content(tvshows) | Container.Content(seasons) | Container.Content(episodes) | Container.Content(sets) | Container.Content(musicvideos) | String.IsEqual(ListItem.DBTYPE,movie) | String.IsEqual(ListItem.DBTYPE,tvshow) | String.IsEqual(ListItem.DBTYPE,season) | String.IsEqual(ListItem.DBTYPE,episode) | String.IsEqual(ListItem.DBTYPE,set) | String.IsEqual(ListItem.DBTYPE,musicvideo)</visible>
 			<label>$LOCALIZE[31228]</label>
 			<onclick>Skin.ToggleSetting(View52VideoPreviewWindow)</onclick>
+			<enable>!Skin.HasSetting(TrailersDisabled)</enable>
 			<selected>Skin.HasSetting(View52VideoPreviewWindow)</selected>
 			<include>MediaMenuRadioButton</include>
 		</control>
@@ -2300,12 +2581,38 @@
 			<selected>!Skin.HasSetting(View52DisableWatchedStatus)</selected>
 			<include>MediaMenuRadioButton</include>
 		</control>
+		<control type="radiobutton" id="108">
+			<label>$LOCALIZE[31608]</label>
+			<onclick>Skin.ToggleSetting(View52HideTagline)</onclick>
+			<selected>!Skin.HasSetting(View52HideTagline)</selected>
+			<include>MediaMenuRadioButton</include>
+		</control>
+		<control type="radiobutton" id="109">
+			<label>$LOCALIZE[31108]</label>
+			<onclick>Skin.ToggleSetting(View52HideDiscArt)</onclick>
+			<selected>!Skin.HasSetting(View52HideDiscArt)</selected>
+			<include>MediaMenuRadioButton</include>
+		</control>
 	</include>
 
 	<include name="View53SettingsInfoList1">
 		<control type="label" id="101">
 			<label>$LOCALIZE[21483]</label>
 			<include>MediaMenuLabel</include>
+		</control>
+		<!-- Classic / Modern toggle (see Includes_ViewsModern.xml) -->
+		<control type="radiobutton" id="108">
+			<label>$LOCALIZE[31628]</label>
+			<onclick>Skin.ToggleSetting(View53Modern)</onclick>
+			<selected>Skin.HasSetting(View53Modern)</selected>
+			<include>MediaMenuRadioButton</include>
+		</control>
+		<control type="radiobutton" id="109">
+			<visible>Skin.HasSetting(View53Modern)</visible>
+			<label>$LOCALIZE[31629]</label>
+			<onclick>Skin.ToggleSetting(View53ModernNoBackLight)</onclick>
+			<selected>!Skin.HasSetting(View53ModernNoBackLight)</selected>
+			<include>MediaMenuRadioButton</include>
 		</control>
 		<control type="radiobutton" id="102">
 			<label>$LOCALIZE[537]</label>
@@ -2334,6 +2641,7 @@
 			<include>MediaMenuRadioButton</include>
 		</control>
 		<control type="radiobutton" id="106">
+			<visible>!Skin.HasSetting(View53Modern)</visible>
 			<label>$LOCALIZE[31214]</label>
 			<onclick>Skin.ToggleSetting(View53HideReflect)</onclick>
 			<selected>!Skin.HasSetting(View53HideReflect)</selected>
@@ -2343,6 +2651,7 @@
 			<visible>Container.Content(movies) | Container.Content(tvshows) | Container.Content(seasons) | Container.Content(episodes) | Container.Content(sets) | Container.Content(musicvideos) | String.IsEqual(ListItem.DBTYPE,movie) | String.IsEqual(ListItem.DBTYPE,tvshow) | String.IsEqual(ListItem.DBTYPE,season) | String.IsEqual(ListItem.DBTYPE,episode) | String.IsEqual(ListItem.DBTYPE,set) | String.IsEqual(ListItem.DBTYPE,musicvideo)</visible>
 			<label>$LOCALIZE[31228]</label>
 			<onclick>Skin.ToggleSetting(View53VideoPreviewWindow)</onclick>
+			<enable>!Skin.HasSetting(TrailersDisabled)</enable>
 			<selected>Skin.HasSetting(View53VideoPreviewWindow)</selected>
 			<include>MediaMenuRadioButton</include>
 		</control>
@@ -2353,6 +2662,27 @@
 			<label>$LOCALIZE[21483]</label>
 			<include>MediaMenuLabel</include>
 		</control>
+		<!-- Classic / Modern toggle (see Includes_ViewsModern.xml) -->
+		<control type="radiobutton" id="110">
+			<label>$LOCALIZE[31628]</label>
+			<onclick>Skin.ToggleSetting(View54Modern)</onclick>
+			<selected>Skin.HasSetting(View54Modern)</selected>
+			<include>MediaMenuRadioButton</include>
+		</control>
+		<control type="radiobutton" id="111">
+			<visible>Skin.HasSetting(View54Modern)</visible>
+			<label>$LOCALIZE[31629]</label>
+			<onclick>Skin.ToggleSetting(View54ModernNoBackLight)</onclick>
+			<selected>!Skin.HasSetting(View54ModernNoBackLight)</selected>
+			<include>MediaMenuRadioButton</include>
+		</control>
+		<control type="radiobutton" id="112">
+			<visible>Skin.HasSetting(View54Modern)</visible>
+			<label>$LOCALIZE[31108]</label>
+			<onclick>Skin.ToggleSetting(View54HideDiscArt)</onclick>
+			<selected>!Skin.HasSetting(View54HideDiscArt)</selected>
+			<include>MediaMenuRadioButton</include>
+		</control>
 		<control type="radiobutton" id="102">
 			<label>$LOCALIZE[537]</label>
 			<onclick>Skin.ToggleSetting(View54BigList)</onclick>
@@ -2360,6 +2690,7 @@
 			<include>MediaMenuRadioButton</include>
 		</control>
 		<control type="radiobutton" id="103">
+			<visible>!Skin.HasSetting(View54Modern)</visible>
 			<visible>Container.Content(movies) | Container.Content(episodes) | Container.Content(sets) | Container.Content(tvshows) | Container.Content(seasons)</visible>
 			<label>$LOCALIZE[31237]</label>
 			<onclick>Skin.ToggleSetting(View54VideoCase)</onclick>
@@ -2367,6 +2698,7 @@
 			<include>MediaMenuRadioButton</include>
 		</control>
 		<control type="radiobutton" id="104">
+			<visible>!Skin.HasSetting(View54Modern)</visible>
 			<visible>Container.Content(albums) | Container.Content(songs) | Container.Content(musicvideos)</visible>
 			<label>$LOCALIZE[31236]</label>
 			<onclick>Skin.ToggleSetting(View54AlbumCase)</onclick>
@@ -2394,6 +2726,7 @@
 			<include>MediaMenuRadioButton</include>
 		</control>
 		<control type="radiobutton" id="108">
+			<visible>!Skin.HasSetting(View54Modern)</visible>
 			<label>$LOCALIZE[31214]</label>
 			<onclick>Skin.ToggleSetting(View54HideReflect)</onclick>
 			<selected>!Skin.HasSetting(View54HideReflect)</selected>
@@ -2403,6 +2736,7 @@
 			<visible>Container.Content(movies) | Container.Content(tvshows) | Container.Content(seasons) | Container.Content(episodes) | Container.Content(sets) | Container.Content(musicvideos) | String.IsEqual(ListItem.DBTYPE,movie) | String.IsEqual(ListItem.DBTYPE,tvshow) | String.IsEqual(ListItem.DBTYPE,season) | String.IsEqual(ListItem.DBTYPE,episode) | String.IsEqual(ListItem.DBTYPE,set) | String.IsEqual(ListItem.DBTYPE,musicvideo)</visible>
 			<label>$LOCALIZE[31228]</label>
 			<onclick>Skin.ToggleSetting(View54VideoPreviewWindow)</onclick>
+			<enable>!Skin.HasSetting(TrailersDisabled)</enable>
 			<selected>Skin.HasSetting(View54VideoPreviewWindow)</selected>
 			<include>MediaMenuRadioButton</include>
 		</control>
@@ -2413,6 +2747,20 @@
 			<label>$LOCALIZE[21483]</label>
 			<include>MediaMenuLabel</include>
 		</control>
+		<!-- Classic / Modern toggle (see Includes_ViewsModern.xml) -->
+		<control type="radiobutton" id="109">
+			<label>$LOCALIZE[31628]</label>
+			<onclick>Skin.ToggleSetting(View55Modern)</onclick>
+			<selected>Skin.HasSetting(View55Modern)</selected>
+			<include>MediaMenuRadioButton</include>
+		</control>
+		<control type="radiobutton" id="110">
+			<visible>Skin.HasSetting(View55Modern)</visible>
+			<label>$LOCALIZE[31629]</label>
+			<onclick>Skin.ToggleSetting(View55ModernNoBackLight)</onclick>
+			<selected>!Skin.HasSetting(View55ModernNoBackLight)</selected>
+			<include>MediaMenuRadioButton</include>
+		</control>
 		<control type="radiobutton" id="102">
 			<label>$LOCALIZE[537]</label>
 			<onclick>Skin.ToggleSetting(View55BigList)</onclick>
@@ -2420,6 +2768,7 @@
 			<include>MediaMenuRadioButton</include>
 		</control>
 		<control type="radiobutton" id="103">
+			<visible>!Skin.HasSetting(View55Modern)</visible>
 			<visible>Container.Content(movies) | Container.Content(episodes) | Container.Content(sets) | Container.Content(tvshows) | Container.Content(seasons)</visible>
 			<label>$LOCALIZE[31237]</label>
 			<onclick>Skin.ToggleSetting(View55VideoCase)</onclick>
@@ -2427,6 +2776,7 @@
 			<include>MediaMenuRadioButton</include>
 		</control>
 		<control type="radiobutton" id="104">
+			<visible>!Skin.HasSetting(View55Modern)</visible>
 			<visible>Container.Content(albums) | Container.Content(songs) | Container.Content(musicvideos)</visible>
 			<label>$LOCALIZE[31236]</label>
 			<onclick>Skin.ToggleSetting(View55AlbumCase)</onclick>
@@ -2458,6 +2808,7 @@
 			<visible>Container.Content(movies) | Container.Content(tvshows) | Container.Content(seasons) | Container.Content(episodes) | Container.Content(sets) | Container.Content(musicvideos) | String.IsEqual(ListItem.DBTYPE,movie) | String.IsEqual(ListItem.DBTYPE,tvshow) | String.IsEqual(ListItem.DBTYPE,season) | String.IsEqual(ListItem.DBTYPE,episode) | String.IsEqual(ListItem.DBTYPE,set) | String.IsEqual(ListItem.DBTYPE,musicvideo)</visible>
 			<label>$LOCALIZE[31228]</label>
 			<onclick>Skin.ToggleSetting(View55VideoPreviewWindow)</onclick>
+			<enable>!Skin.HasSetting(TrailersDisabled)</enable>
 			<selected>Skin.HasSetting(View55VideoPreviewWindow)</selected>
 			<include>MediaMenuRadioButton</include>
 		</control>
@@ -2468,6 +2819,20 @@
 			<label>$LOCALIZE[21483]</label>
 			<include>MediaMenuLabel</include>
 		</control>
+		<!-- Classic / Modern toggle (see Includes_ViewsModern.xml) -->
+		<control type="radiobutton" id="110">
+			<label>$LOCALIZE[31628]</label>
+			<onclick>Skin.ToggleSetting(View56Modern)</onclick>
+			<selected>Skin.HasSetting(View56Modern)</selected>
+			<include>MediaMenuRadioButton</include>
+		</control>
+		<control type="radiobutton" id="111">
+			<visible>Skin.HasSetting(View56Modern)</visible>
+			<label>$LOCALIZE[31629]</label>
+			<onclick>Skin.ToggleSetting(View56ModernNoBackLight)</onclick>
+			<selected>!Skin.HasSetting(View56ModernNoBackLight)</selected>
+			<include>MediaMenuRadioButton</include>
+		</control>
 		<control type="radiobutton" id="102">
 			<visible>!Skin.HasSetting(View56BannerList) | Container.Content(episodes)</visible>
 			<label>$LOCALIZE[537]</label>
@@ -2476,6 +2841,7 @@
 			<include>MediaMenuRadioButton</include>
 		</control>
 		<control type="radiobutton" id="103">
+			<visible>!Skin.HasSetting(View56Modern)</visible>
 			<label>$LOCALIZE[31237]</label>
 			<onclick>Skin.ToggleSetting(View56VideoCase)</onclick>
 			<selected>Skin.HasSetting(View56VideoCase)</selected>
@@ -2496,6 +2862,7 @@
 			<include>MediaMenuRadioButton</include>
 		</control>
 		<control type="radiobutton" id="106">
+			<visible>!Skin.HasSetting(View56Modern)</visible>
 			<label>$LOCALIZE[31214]</label>
 			<onclick>Skin.ToggleSetting(View56HideReflect)</onclick>
 			<selected>!Skin.HasSetting(View56HideReflect)</selected>
@@ -2505,6 +2872,7 @@
 			<visible>Container.Content(movies) | Container.Content(tvshows) | Container.Content(seasons) | Container.Content(episodes) | Container.Content(sets) | Container.Content(musicvideos) | String.IsEqual(ListItem.DBTYPE,movie) | String.IsEqual(ListItem.DBTYPE,tvshow) | String.IsEqual(ListItem.DBTYPE,season) | String.IsEqual(ListItem.DBTYPE,episode) | String.IsEqual(ListItem.DBTYPE,set) | String.IsEqual(ListItem.DBTYPE,musicvideo)</visible>
 			<label>$LOCALIZE[31228]</label>
 			<onclick>Skin.ToggleSetting(View56VideoPreviewWindow)</onclick>
+			<enable>!Skin.HasSetting(TrailersDisabled)</enable>
 			<selected>Skin.HasSetting(View56VideoPreviewWindow)</selected>
 			<include>MediaMenuRadioButton</include>
 		</control>
@@ -2529,6 +2897,20 @@
 			<label>$LOCALIZE[21483]</label>
 			<include>MediaMenuLabel</include>
 		</control>
+		<!-- Classic / Modern toggle (see Includes_ViewsModern.xml) -->
+		<control type="radiobutton" id="109">
+			<label>$LOCALIZE[31628]</label>
+			<onclick>Skin.ToggleSetting(View57Modern)</onclick>
+			<selected>Skin.HasSetting(View57Modern)</selected>
+			<include>MediaMenuRadioButton</include>
+		</control>
+		<control type="radiobutton" id="110">
+			<visible>Skin.HasSetting(View57Modern)</visible>
+			<label>$LOCALIZE[31629]</label>
+			<onclick>Skin.ToggleSetting(View57ModernNoBackLight)</onclick>
+			<selected>!Skin.HasSetting(View57ModernNoBackLight)</selected>
+			<include>MediaMenuRadioButton</include>
+		</control>
 		<control type="radiobutton" id="102">
 			<label>$LOCALIZE[537]</label>
 			<onclick>Skin.ToggleSetting(View57BigList)</onclick>
@@ -2536,6 +2918,7 @@
 			<include>MediaMenuRadioButton</include>
 		</control>
 		<control type="radiobutton" id="103">
+			<visible>!Skin.HasSetting(View57Modern)</visible>
 			<visible>Container.Content(albums) | Container.Content(songs) | Container.Content(musicvideos)</visible>
 			<label>$LOCALIZE[31236]</label>
 			<onclick>Skin.ToggleSetting(View57AlbumCase)</onclick>
@@ -2550,6 +2933,7 @@
 			<include>MediaMenuRadioButton</include>
 		</control>
 		<control type="radiobutton" id="105">
+			<visible>!Skin.HasSetting(View57Modern)</visible>
 			<enable>!Skin.HasSetting(View57HideLogo)</enable>
 			<label>$LOCALIZE[31545] [LOWERCASE]$LOCALIZE[20020][/LOWERCASE]</label>
 			<onclick>Skin.ToggleSetting(View57UseBanner)</onclick>
@@ -2557,7 +2941,7 @@
 			<include>MediaMenuRadioButton</include>
 		</control>
 		<control type="radiobutton" id="106">
-			<visible>Container.Content(albums) | Container.Content(songs) | Container.Content(musicvideos)</visible>
+			<visible>[Container.Content(albums) | Container.Content(songs) | Container.Content(musicvideos)] | Skin.HasSetting(View57Modern)</visible>
 			<label>$LOCALIZE[31108]</label>
 			<onclick>Skin.ToggleSetting(View57HideDiscArt)</onclick>
 			<selected>!Skin.HasSetting(View57HideDiscArt)</selected>
@@ -2570,6 +2954,7 @@
 			<include>MediaMenuRadioButton</include>
 		</control>
 		<control type="radiobutton" id="108">
+			<visible>!Skin.HasSetting(View57Modern)</visible>
 			<label>$LOCALIZE[31214]</label>
 			<onclick>Skin.ToggleSetting(View57HideReflect)</onclick>
 			<selected>!Skin.HasSetting(View57HideReflect)</selected>
@@ -2582,6 +2967,20 @@
 			<label>$LOCALIZE[21483]</label>
 			<include>MediaMenuLabel</include>
 		</control>
+		<!-- Classic / Modern toggle (see Includes_ViewsModern.xml) -->
+		<control type="radiobutton" id="111">
+			<label>$LOCALIZE[31628]</label>
+			<onclick>Skin.ToggleSetting(View58Modern)</onclick>
+			<selected>Skin.HasSetting(View58Modern)</selected>
+			<include>MediaMenuRadioButton</include>
+		</control>
+		<control type="radiobutton" id="112">
+			<visible>Skin.HasSetting(View58Modern)</visible>
+			<label>$LOCALIZE[31629]</label>
+			<onclick>Skin.ToggleSetting(View58ModernNoBackLight)</onclick>
+			<selected>!Skin.HasSetting(View58ModernNoBackLight)</selected>
+			<include>MediaMenuRadioButton</include>
+		</control>
 		<control type="radiobutton" id="102">
 			<label>$LOCALIZE[31259]</label>
 			<onclick>Skin.ToggleSetting(View58HideCover)</onclick>
@@ -2589,6 +2988,7 @@
 			<include>MediaMenuRadioButton</include>
 		</control>
 		<control type="radiobutton" id="103">
+			<visible>!Skin.HasSetting(View58Modern)</visible>
 			<visible>!Skin.HasSetting(View58HideCover) + [Container.Content(movies) | Container.Content(episodes) | Container.Content(sets) | Container.Content(tvshows) | Container.Content(seasons)]</visible>
 			<label>$LOCALIZE[31237]</label>
 			<onclick>Skin.ToggleSetting(View58VideoCase)</onclick>
@@ -2596,6 +2996,7 @@
 			<include>MediaMenuRadioButton</include>
 		</control>
 		<control type="radiobutton" id="104">
+			<visible>!Skin.HasSetting(View58Modern)</visible>
 			<visible>!Skin.HasSetting(View58HideCover) + [Container.Content(albums) | Container.Content(songs) | Container.Content(musicvideos)]</visible>
 			<label>$LOCALIZE[31236]</label>
 			<onclick>Skin.ToggleSetting(View58AlbumCase)</onclick>
@@ -2632,6 +3033,7 @@
 			<visible>Container.Content(movies) | Container.Content(tvshows) | Container.Content(seasons) | Container.Content(episodes) | Container.Content(sets) | Container.Content(musicvideos) | String.IsEqual(ListItem.DBTYPE,movie) | String.IsEqual(ListItem.DBTYPE,tvshow) | String.IsEqual(ListItem.DBTYPE,season) | String.IsEqual(ListItem.DBTYPE,episode) | String.IsEqual(ListItem.DBTYPE,set) | String.IsEqual(ListItem.DBTYPE,musicvideo)</visible>
 			<label>$LOCALIZE[31228]</label>
 			<onclick>Skin.ToggleSetting(View58VideoPreviewWindow)</onclick>
+			<enable>!Skin.HasSetting(TrailersDisabled)</enable>
 			<selected>Skin.HasSetting(View58VideoPreviewWindow)</selected>
 			<include>MediaMenuRadioButton</include>
 		</control>
@@ -2666,6 +3068,7 @@
 			<visible>Container.Content(movies) | Container.Content(tvshows) | Container.Content(seasons) | Container.Content(episodes) | Container.Content(sets) | Container.Content(musicvideos) | String.IsEqual(ListItem.DBTYPE,movie) | String.IsEqual(ListItem.DBTYPE,tvshow) | String.IsEqual(ListItem.DBTYPE,season) | String.IsEqual(ListItem.DBTYPE,episode) | String.IsEqual(ListItem.DBTYPE,set) | String.IsEqual(ListItem.DBTYPE,musicvideo)</visible>
 			<label>$LOCALIZE[31228]</label>
 			<onclick>Skin.ToggleSetting(View59VideoPreviewWindow)</onclick>
+			<enable>!Skin.HasSetting(TrailersDisabled)</enable>
 			<selected>Skin.HasSetting(View59VideoPreviewWindow)</selected>
 			<include>MediaMenuRadioButton</include>
 		</control>
@@ -2707,6 +3110,7 @@
 			<visible>Container.Content(movies) | Container.Content(tvshows) | Container.Content(seasons) | Container.Content(episodes) | Container.Content(sets) | Container.Content(musicvideos) | String.IsEqual(ListItem.DBTYPE,movie) | String.IsEqual(ListItem.DBTYPE,tvshow) | String.IsEqual(ListItem.DBTYPE,season) | String.IsEqual(ListItem.DBTYPE,episode) | String.IsEqual(ListItem.DBTYPE,set) | String.IsEqual(ListItem.DBTYPE,musicvideo)</visible>
 			<label>$LOCALIZE[31228]</label>
 			<onclick>Skin.ToggleSetting(View60VideoPreviewWindow)</onclick>
+			<enable>!Skin.HasSetting(TrailersDisabled)</enable>
 			<selected>Skin.HasSetting(View60VideoPreviewWindow)</selected>
 			<include>MediaMenuRadioButton</include>
 		</control>
@@ -2748,6 +3152,7 @@
 			<visible>Container.Content(movies) | Container.Content(tvshows) | Container.Content(seasons) | Container.Content(episodes) | Container.Content(sets) | Container.Content(musicvideos) | String.IsEqual(ListItem.DBTYPE,movie) | String.IsEqual(ListItem.DBTYPE,tvshow) | String.IsEqual(ListItem.DBTYPE,season) | String.IsEqual(ListItem.DBTYPE,episode) | String.IsEqual(ListItem.DBTYPE,set) | String.IsEqual(ListItem.DBTYPE,musicvideo)</visible>
 			<label>$LOCALIZE[31228]</label>
 			<onclick>Skin.ToggleSetting(View61VideoPreviewWindow)</onclick>
+			<enable>!Skin.HasSetting(TrailersDisabled)</enable>
 			<selected>Skin.HasSetting(View61VideoPreviewWindow)</selected>
 			<include>MediaMenuRadioButton</include>
 		</control>
@@ -2789,6 +3194,7 @@
 			<visible>Container.Content(movies) | Container.Content(tvshows) | Container.Content(seasons) | Container.Content(episodes) | Container.Content(sets) | Container.Content(musicvideos) | String.IsEqual(ListItem.DBTYPE,movie) | String.IsEqual(ListItem.DBTYPE,tvshow) | String.IsEqual(ListItem.DBTYPE,season) | String.IsEqual(ListItem.DBTYPE,episode) | String.IsEqual(ListItem.DBTYPE,set) | String.IsEqual(ListItem.DBTYPE,musicvideo)</visible>
 			<label>$LOCALIZE[31228]</label>
 			<onclick>Skin.ToggleSetting(View62VideoPreviewWindow)</onclick>
+			<enable>!Skin.HasSetting(TrailersDisabled)</enable>
 			<selected>Skin.HasSetting(View62VideoPreviewWindow)</selected>
 			<include>MediaMenuRadioButton</include>
 		</control>
@@ -2830,6 +3236,7 @@
 			<visible>Container.Content(movies) | Container.Content(tvshows) | Container.Content(seasons) | Container.Content(episodes) | Container.Content(sets) | Container.Content(musicvideos) | String.IsEqual(ListItem.DBTYPE,movie) | String.IsEqual(ListItem.DBTYPE,tvshow) | String.IsEqual(ListItem.DBTYPE,season) | String.IsEqual(ListItem.DBTYPE,episode) | String.IsEqual(ListItem.DBTYPE,set) | String.IsEqual(ListItem.DBTYPE,musicvideo)</visible>
 			<label>$LOCALIZE[31228]</label>
 			<onclick>Skin.ToggleSetting(View63VideoPreviewWindow)</onclick>
+			<enable>!Skin.HasSetting(TrailersDisabled)</enable>
 			<selected>Skin.HasSetting(View63VideoPreviewWindow)</selected>
 			<include>MediaMenuRadioButton</include>
 		</control>
@@ -2850,10 +3257,364 @@
 		</control>
 	</include>
 
+	<include name="View64SettingsBloom">
+		<control type="label" id="101">
+			<label>$LOCALIZE[21483]</label>
+			<include>MediaMenuLabel</include>
+		</control>
+		<control type="radiobutton" id="102">
+			<label>$LOCALIZE[31047]</label>
+			<onclick>Skin.ToggleSetting(View64HideFloor)</onclick>
+			<selected>!Skin.HasSetting(View64HideFloor)</selected>
+			<include>MediaMenuRadioButton</include>
+		</control>
+		<control type="radiobutton" id="103">
+			<visible>Container.Content(movies) | Container.Content(tvshows) | Container.Content(seasons) | Container.Content(episodes) | Container.Content(sets) | Container.Content(musicvideos) | String.IsEqual(ListItem.DBTYPE,movie) | String.IsEqual(ListItem.DBTYPE,tvshow) | String.IsEqual(ListItem.DBTYPE,season) | String.IsEqual(ListItem.DBTYPE,episode) | String.IsEqual(ListItem.DBTYPE,set) | String.IsEqual(ListItem.DBTYPE,musicvideo)</visible>
+			<label>$LOCALIZE[31228]</label>
+			<onclick>Skin.ToggleSetting(View64VideoPreviewWindow)</onclick>
+			<enable>!Skin.HasSetting(TrailersDisabled)</enable>
+			<selected>Skin.HasSetting(View64VideoPreviewWindow)</selected>
+			<include>MediaMenuRadioButton</include>
+		</control>
+		<control type="radiobutton" id="104">
+			<label>$LOCALIZE[31608]</label>
+			<onclick>Skin.ToggleSetting(View64HideTagline)</onclick>
+			<selected>!Skin.HasSetting(View64HideTagline)</selected>
+			<include>MediaMenuRadioButton</include>
+		</control>
+		<control type="radiobutton" id="106">
+			<label>$LOCALIZE[31609]</label>
+			<onclick>Skin.ToggleSetting(View64CardLandscape)</onclick>
+			<selected>Skin.HasSetting(View64CardLandscape)</selected>
+			<include>MediaMenuRadioButton</include>
+		</control>
+		<control type="radiobutton" id="105">
+			<visible>Container.Content(movies) | Container.Content(sets) | Container.Content(tvshows) | Container.Content(seasons) | Container.Content(episodes)</visible>
+			<label>$LOCALIZE[31363]</label>
+			<onclick>Skin.ToggleSetting(View64DisableWatchedStatus)</onclick>
+			<selected>!Skin.HasSetting(View64DisableWatchedStatus)</selected>
+			<include>MediaMenuRadioButton</include>
+		</control>
+		<control type="radiobutton" id="107">
+			<label>$LOCALIZE[31108]</label>
+			<onclick>Skin.ToggleSetting(View64HideDiscArt)</onclick>
+			<selected>!Skin.HasSetting(View64HideDiscArt)</selected>
+			<include>MediaMenuRadioButton</include>
+		</control>
+	</include>
+
+	<include name="View66SettingsHorizon">
+		<control type="label" id="101">
+			<label>$LOCALIZE[21483]</label>
+			<include>MediaMenuLabel</include>
+		</control>
+		<control type="radiobutton" id="102">
+			<label>$LOCALIZE[31047]</label>
+			<onclick>Skin.ToggleSetting(View66HideFloor)</onclick>
+			<selected>!Skin.HasSetting(View66HideFloor)</selected>
+			<include>MediaMenuRadioButton</include>
+		</control>
+		<control type="radiobutton" id="103">
+			<visible>Container.Content(movies) | Container.Content(tvshows) | Container.Content(seasons) | Container.Content(episodes) | Container.Content(sets) | Container.Content(musicvideos) | String.IsEqual(ListItem.DBTYPE,movie) | String.IsEqual(ListItem.DBTYPE,tvshow) | String.IsEqual(ListItem.DBTYPE,season) | String.IsEqual(ListItem.DBTYPE,episode) | String.IsEqual(ListItem.DBTYPE,set) | String.IsEqual(ListItem.DBTYPE,musicvideo)</visible>
+			<label>$LOCALIZE[31228]</label>
+			<onclick>Skin.ToggleSetting(View66VideoPreviewWindow)</onclick>
+			<enable>!Skin.HasSetting(TrailersDisabled)</enable>
+			<selected>Skin.HasSetting(View66VideoPreviewWindow)</selected>
+			<include>MediaMenuRadioButton</include>
+		</control>
+		<control type="radiobutton" id="105">
+			<label>$LOCALIZE[31611]</label>
+			<onclick>Skin.ToggleSetting(View66LockHero)</onclick>
+			<selected>Skin.HasSetting(View66LockHero)</selected>
+			<include>MediaMenuRadioButton</include>
+		</control>
+		<control type="radiobutton" id="104">
+			<visible>Container.Content(movies) | Container.Content(sets) | Container.Content(tvshows) | Container.Content(seasons) | Container.Content(episodes)</visible>
+			<label>$LOCALIZE[31363]</label>
+			<onclick>Skin.ToggleSetting(View66DisableWatchedStatus)</onclick>
+			<selected>!Skin.HasSetting(View66DisableWatchedStatus)</selected>
+			<include>MediaMenuRadioButton</include>
+		</control>
+		<control type="radiobutton" id="106">
+			<label>$LOCALIZE[31108]</label>
+			<onclick>Skin.ToggleSetting(View66HideDiscArt)</onclick>
+			<selected>!Skin.HasSetting(View66HideDiscArt)</selected>
+			<include>MediaMenuRadioButton</include>
+		</control>
+	</include>
+
+	<include name="View67SettingsAmbient">
+		<control type="label" id="101">
+			<label>$LOCALIZE[21483]</label>
+			<include>MediaMenuLabel</include>
+		</control>
+		<control type="radiobutton" id="102">
+			<label>$LOCALIZE[31047]</label>
+			<onclick>Skin.ToggleSetting(View67HideFloor)</onclick>
+			<selected>!Skin.HasSetting(View67HideFloor)</selected>
+			<include>MediaMenuRadioButton</include>
+		</control>
+		<control type="radiobutton" id="103">
+			<visible>Container.Content(movies) | Container.Content(tvshows) | Container.Content(seasons) | Container.Content(episodes) | Container.Content(sets) | Container.Content(musicvideos) | String.IsEqual(ListItem.DBTYPE,movie) | String.IsEqual(ListItem.DBTYPE,tvshow) | String.IsEqual(ListItem.DBTYPE,season) | String.IsEqual(ListItem.DBTYPE,episode) | String.IsEqual(ListItem.DBTYPE,set) | String.IsEqual(ListItem.DBTYPE,musicvideo)</visible>
+			<label>$LOCALIZE[31228]</label>
+			<onclick>Skin.ToggleSetting(View67VideoPreviewWindow)</onclick>
+			<enable>!Skin.HasSetting(TrailersDisabled)</enable>
+			<selected>Skin.HasSetting(View67VideoPreviewWindow)</selected>
+			<include>MediaMenuRadioButton</include>
+		</control>
+		<control type="radiobutton" id="104">
+			<label>$LOCALIZE[31613]</label>
+			<onclick>Skin.ToggleSetting(View67HideFanart)</onclick>
+			<selected>!Skin.HasSetting(View67HideFanart)</selected>
+			<include>MediaMenuRadioButton</include>
+		</control>
+		<control type="radiobutton" id="105">
+			<visible>Container.Content(movies) | Container.Content(sets) | Container.Content(tvshows) | Container.Content(seasons) | Container.Content(episodes)</visible>
+			<label>$LOCALIZE[31363]</label>
+			<onclick>Skin.ToggleSetting(View67DisableWatchedStatus)</onclick>
+			<selected>!Skin.HasSetting(View67DisableWatchedStatus)</selected>
+			<include>MediaMenuRadioButton</include>
+		</control>
+		<control type="radiobutton" id="106">
+			<label>$LOCALIZE[31108]</label>
+			<onclick>Skin.ToggleSetting(View67HideDiscArt)</onclick>
+			<selected>!Skin.HasSetting(View67HideDiscArt)</selected>
+			<include>MediaMenuRadioButton</include>
+		</control>
+	</include>
+
+	<include name="View68SettingsLeanBack">
+		<control type="label" id="101">
+			<label>$LOCALIZE[21483]</label>
+			<include>MediaMenuLabel</include>
+		</control>
+		<control type="radiobutton" id="102">
+			<label>$LOCALIZE[31047]</label>
+			<onclick>Skin.ToggleSetting(View68HideFloor)</onclick>
+			<selected>!Skin.HasSetting(View68HideFloor)</selected>
+			<include>MediaMenuRadioButton</include>
+		</control>
+		<control type="radiobutton" id="103">
+			<visible>Container.Content(movies) | Container.Content(tvshows) | Container.Content(seasons) | Container.Content(episodes) | Container.Content(sets) | Container.Content(musicvideos) | String.IsEqual(ListItem.DBTYPE,movie) | String.IsEqual(ListItem.DBTYPE,tvshow) | String.IsEqual(ListItem.DBTYPE,season) | String.IsEqual(ListItem.DBTYPE,episode) | String.IsEqual(ListItem.DBTYPE,set) | String.IsEqual(ListItem.DBTYPE,musicvideo)</visible>
+			<label>$LOCALIZE[31228]</label>
+			<onclick>Skin.ToggleSetting(View68VideoPreviewWindow)</onclick>
+			<enable>!Skin.HasSetting(TrailersDisabled)</enable>
+			<selected>Skin.HasSetting(View68VideoPreviewWindow)</selected>
+			<include>MediaMenuRadioButton</include>
+		</control>
+		<control type="radiobutton" id="104">
+			<label>$LOCALIZE[31615]</label>
+			<onclick>Skin.ToggleSetting(View68DisableIdle)</onclick>
+			<selected>!Skin.HasSetting(View68DisableIdle)</selected>
+			<include>MediaMenuRadioButton</include>
+		</control>
+		<control type="radiobutton" id="105">
+			<visible>Container.Content(movies) | Container.Content(sets) | Container.Content(tvshows) | Container.Content(seasons) | Container.Content(episodes)</visible>
+			<label>$LOCALIZE[31363]</label>
+			<onclick>Skin.ToggleSetting(View68DisableWatchedStatus)</onclick>
+			<selected>!Skin.HasSetting(View68DisableWatchedStatus)</selected>
+			<include>MediaMenuRadioButton</include>
+		</control>
+		<control type="radiobutton" id="106">
+			<label>$LOCALIZE[31108]</label>
+			<onclick>Skin.ToggleSetting(View68HideDiscArt)</onclick>
+			<selected>!Skin.HasSetting(View68HideDiscArt)</selected>
+			<include>MediaMenuRadioButton</include>
+		</control>
+	</include>
+
+	<include name="View69SettingsIndex">
+		<control type="label" id="101">
+			<label>$LOCALIZE[21483]</label>
+			<include>MediaMenuLabel</include>
+		</control>
+		<control type="radiobutton" id="102">
+			<label>$LOCALIZE[31047]</label>
+			<onclick>Skin.ToggleSetting(View69HideFloor)</onclick>
+			<selected>!Skin.HasSetting(View69HideFloor)</selected>
+			<include>MediaMenuRadioButton</include>
+		</control>
+		<control type="radiobutton" id="103">
+			<visible>Container.Content(movies) | Container.Content(tvshows) | Container.Content(seasons) | Container.Content(episodes) | Container.Content(sets) | Container.Content(musicvideos) | String.IsEqual(ListItem.DBTYPE,movie) | String.IsEqual(ListItem.DBTYPE,tvshow) | String.IsEqual(ListItem.DBTYPE,season) | String.IsEqual(ListItem.DBTYPE,episode) | String.IsEqual(ListItem.DBTYPE,set) | String.IsEqual(ListItem.DBTYPE,musicvideo)</visible>
+			<label>$LOCALIZE[31228]</label>
+			<onclick>Skin.ToggleSetting(View69VideoPreviewWindow)</onclick>
+			<enable>!Skin.HasSetting(TrailersDisabled)</enable>
+			<selected>Skin.HasSetting(View69VideoPreviewWindow)</selected>
+			<include>MediaMenuRadioButton</include>
+		</control>
+		<control type="radiobutton" id="104">
+			<label>$LOCALIZE[31613]</label>
+			<onclick>Skin.ToggleSetting(View69HideFanart)</onclick>
+			<selected>!Skin.HasSetting(View69HideFanart)</selected>
+			<include>MediaMenuRadioButton</include>
+		</control>
+		<control type="radiobutton" id="105">
+			<label>$LOCALIZE[31617]</label>
+			<onclick>Skin.ToggleSetting(View69HideRail)</onclick>
+			<selected>!Skin.HasSetting(View69HideRail)</selected>
+			<include>MediaMenuRadioButton</include>
+		</control>
+		<control type="radiobutton" id="106">
+			<label>$LOCALIZE[31108]</label>
+			<onclick>Skin.ToggleSetting(View69HideDiscArt)</onclick>
+			<selected>!Skin.HasSetting(View69HideDiscArt)</selected>
+			<include>MediaMenuRadioButton</include>
+		</control>
+	</include>
+
+	<include name="View513SettingsEpisodeGuide">
+		<control type="label" id="101">
+			<label>$LOCALIZE[21483]</label>
+			<include>MediaMenuLabel</include>
+		</control>
+		<control type="radiobutton" id="102">
+			<label>$LOCALIZE[31047]</label>
+			<onclick>Skin.ToggleSetting(View513HideFloor)</onclick>
+			<selected>!Skin.HasSetting(View513HideFloor)</selected>
+			<include>MediaMenuRadioButton</include>
+		</control>
+		<control type="radiobutton" id="103">
+			<label>$LOCALIZE[31619]</label>
+			<onclick>Skin.ToggleSetting(View513HideSeasons)</onclick>
+			<selected>!Skin.HasSetting(View513HideSeasons)</selected>
+			<include>MediaMenuRadioButton</include>
+		</control>
+		<control type="radiobutton" id="104">
+			<label>$LOCALIZE[31363]</label>
+			<onclick>Skin.ToggleSetting(View513DisableWatchedStatus)</onclick>
+			<selected>!Skin.HasSetting(View513DisableWatchedStatus)</selected>
+			<include>MediaMenuRadioButton</include>
+		</control>
+	</include>
+
+	<include name="View515SettingsBento">
+		<control type="label" id="101">
+			<label>$LOCALIZE[21483]</label>
+			<include>MediaMenuLabel</include>
+		</control>
+		<control type="radiobutton" id="102">
+			<label>$LOCALIZE[31047]</label>
+			<onclick>Skin.ToggleSetting(View515HideFloor)</onclick>
+			<selected>!Skin.HasSetting(View515HideFloor)</selected>
+			<include>MediaMenuRadioButton</include>
+		</control>
+		<control type="radiobutton" id="103">
+			<visible>Container.Content(movies) | Container.Content(tvshows) | Container.Content(seasons) | Container.Content(episodes) | Container.Content(sets) | Container.Content(musicvideos) | String.IsEqual(ListItem.DBTYPE,movie) | String.IsEqual(ListItem.DBTYPE,tvshow) | String.IsEqual(ListItem.DBTYPE,season) | String.IsEqual(ListItem.DBTYPE,episode) | String.IsEqual(ListItem.DBTYPE,set) | String.IsEqual(ListItem.DBTYPE,musicvideo)</visible>
+			<label>$LOCALIZE[31228]</label>
+			<onclick>Skin.ToggleSetting(View515VideoPreviewWindow)</onclick>
+			<enable>!Skin.HasSetting(TrailersDisabled)</enable>
+			<selected>Skin.HasSetting(View515VideoPreviewWindow)</selected>
+			<include>MediaMenuRadioButton</include>
+		</control>
+		<control type="radiobutton" id="104">
+			<label>$LOCALIZE[31613]</label>
+			<onclick>Skin.ToggleSetting(View515HideFanart)</onclick>
+			<selected>!Skin.HasSetting(View515HideFanart)</selected>
+			<include>MediaMenuRadioButton</include>
+		</control>
+		<control type="radiobutton" id="105">
+			<label>$LOCALIZE[31363]</label>
+			<onclick>Skin.ToggleSetting(View515DisableWatchedStatus)</onclick>
+			<selected>!Skin.HasSetting(View515DisableWatchedStatus)</selected>
+			<include>MediaMenuRadioButton</include>
+		</control>
+		<control type="radiobutton" id="106">
+			<label>$LOCALIZE[31108]</label>
+			<onclick>Skin.ToggleSetting(View515HideDiscArt)</onclick>
+			<selected>!Skin.HasSetting(View515HideDiscArt)</selected>
+			<include>MediaMenuRadioButton</include>
+		</control>
+	</include>
+
+	<include name="View514SettingsTurntable">
+		<control type="label" id="101">
+			<label>$LOCALIZE[21483]</label>
+			<include>MediaMenuLabel</include>
+		</control>
+		<control type="radiobutton" id="102">
+			<label>$LOCALIZE[31047]</label>
+			<onclick>Skin.ToggleSetting(View514HideFloor)</onclick>
+			<selected>!Skin.HasSetting(View514HideFloor)</selected>
+			<include>MediaMenuRadioButton</include>
+		</control>
+		<control type="radiobutton" id="103">
+			<label>$LOCALIZE[31623]</label>
+			<onclick>Skin.ToggleSetting(View514NoSpin)</onclick>
+			<selected>!Skin.HasSetting(View514NoSpin)</selected>
+			<include>MediaMenuRadioButton</include>
+		</control>
+		<control type="radiobutton" id="104">
+			<label>$LOCALIZE[31624]</label>
+			<onclick>Skin.ToggleSetting(View514HideTracklist)</onclick>
+			<selected>!Skin.HasSetting(View514HideTracklist)</selected>
+			<include>MediaMenuRadioButton</include>
+		</control>
+	</include>
+
+	<include name="View65SettingsLedger">
+		<control type="label" id="101">
+			<label>$LOCALIZE[21483]</label>
+			<include>MediaMenuLabel</include>
+		</control>
+		<control type="radiobutton" id="102">
+			<label>$LOCALIZE[31047]</label>
+			<onclick>Skin.ToggleSetting(View65HideFloor)</onclick>
+			<selected>!Skin.HasSetting(View65HideFloor)</selected>
+			<include>MediaMenuRadioButton</include>
+		</control>
+		<control type="radiobutton" id="103">
+			<label>$LOCALIZE[31605]</label>
+			<onclick>Skin.ToggleSetting(View65DisableStripes)</onclick>
+			<selected>!Skin.HasSetting(View65DisableStripes)</selected>
+			<include>MediaMenuRadioButton</include>
+		</control>
+		<control type="radiobutton" id="104">
+			<label>$LOCALIZE[31606]</label>
+			<onclick>Skin.ToggleSetting(View65HideFileDetails)</onclick>
+			<selected>!Skin.HasSetting(View65HideFileDetails)</selected>
+			<include>MediaMenuRadioButton</include>
+		</control>
+		<control type="radiobutton" id="105">
+			<label>$LOCALIZE[31108]</label>
+			<onclick>Skin.ToggleSetting(View65HideDiscArt)</onclick>
+			<selected>!Skin.HasSetting(View65HideDiscArt)</selected>
+			<include>MediaMenuRadioButton</include>
+		</control>
+		<control type="radiobutton" id="106">
+			<visible>Container.Content(movies) | Container.Content(tvshows) | Container.Content(seasons) | Container.Content(episodes) | Container.Content(sets) | Container.Content(musicvideos) | String.IsEqual(ListItem.DBTYPE,movie) | String.IsEqual(ListItem.DBTYPE,tvshow) | String.IsEqual(ListItem.DBTYPE,season) | String.IsEqual(ListItem.DBTYPE,episode) | String.IsEqual(ListItem.DBTYPE,set) | String.IsEqual(ListItem.DBTYPE,musicvideo)</visible>
+			<label>$LOCALIZE[31228]</label>
+			<onclick>Skin.ToggleSetting(View65VideoPreviewWindow)</onclick>
+			<enable>!Skin.HasSetting(TrailersDisabled)</enable>
+			<selected>Skin.HasSetting(View65VideoPreviewWindow)</selected>
+			<include>MediaMenuRadioButton</include>
+		</control>
+	</include>
+
 	<include name="View500SettingsPortrait">
 		<control type="label" id="101">
 			<label>$LOCALIZE[21483]</label>
 			<include>MediaMenuLabel</include>
+		</control>
+		<!-- Classic / Modern toggle (see Includes_ViewsModern.xml) -->
+		<control type="radiobutton" id="114">
+			<label>$LOCALIZE[31628]</label>
+			<onclick>Skin.ToggleSetting(View500Modern)</onclick>
+			<selected>Skin.HasSetting(View500Modern)</selected>
+			<include>MediaMenuRadioButton</include>
+		</control>
+		<control type="radiobutton" id="115">
+			<visible>Skin.HasSetting(View500Modern)</visible>
+			<label>$LOCALIZE[31629]</label>
+			<onclick>Skin.ToggleSetting(View500ModernNoBackLight)</onclick>
+			<selected>!Skin.HasSetting(View500ModernNoBackLight)</selected>
+			<include>MediaMenuRadioButton</include>
+		</control>
+		<control type="radiobutton" id="116">
+			<visible>Skin.HasSetting(View500Modern)</visible>
+			<label>$LOCALIZE[31108]</label>
+			<onclick>Skin.ToggleSetting(View500HideDiscArt)</onclick>
+			<selected>!Skin.HasSetting(View500HideDiscArt)</selected>
+			<include>MediaMenuRadioButton</include>
 		</control>
 		<control type="radiobutton" id="102">
 			<label>$LOCALIZE[31043]</label>
@@ -2865,8 +3626,8 @@
 		<control type="button" id="103">
 			<visible>!Container.Content(genres)</visible>
 			<label>$LOCALIZE[29915]</label>
-			<label2>$VAR[View500InfoLabelVar]</label2>
-			<onclick condition="String.IsEmpty(View500Info)">Skin.SetString(View500Info,2thumbs)</onclick>
+			<label2>&lt;  $VAR[View500InfoLabelVar]  &gt;</label2>
+			<onclick condition="String.IsEmpty(Skin.String(View500Info))">Skin.SetString(View500Info,2thumbs)</onclick>
 			<onclick condition="Skin.String(View500Info,2thumbs)">Skin.SetString(View500Info,4thumbs)</onclick>
 			<onclick condition="Skin.String(View500Info,4thumbs)">Skin.SetString(View500Info,poster)</onclick>
 			<onclick condition="Skin.String(View500Info,poster)">Skin.SetString(View500Info,none)</onclick>
@@ -2876,8 +3637,8 @@
 		<control type="button" id="104">
 			<visible>!Skin.String(View500Info,none) + !Container.Content(genres)</visible>
 			<label>$LOCALIZE[31273]</label>
-			<label2>$VAR[View500InfoDelayLabelVar]</label2>
-			<onclick condition="String.IsEmpty(View500InfoDelay)">Skin.SetString(View500InfoDelay,manual)</onclick>
+			<label2>&lt;  $VAR[View500InfoDelayLabelVar]  &gt;</label2>
+			<onclick condition="String.IsEmpty(Skin.String(View500InfoDelay))">Skin.SetString(View500InfoDelay,manual)</onclick>
 			<onclick condition="Skin.String(View500InfoDelay,manual)">Skin.SetString(View500InfoDelay,1)</onclick>
 			<onclick condition="Skin.String(View500InfoDelay,1)">Skin.SetString(View500InfoDelay,2)</onclick>
 			<onclick condition="Skin.String(View500InfoDelay,2)">Skin.SetString(View500InfoDelay,3)</onclick>
@@ -2887,6 +3648,7 @@
 			<include>MediaMenuButton</include>
 		</control>
 		<control type="radiobutton" id="105">
+			<visible>!Skin.HasSetting(View500Modern)</visible>
 			<visible>!Container.Content(genres)</visible>
 			<visible>!Skin.String(View500Info,none)</visible>
 			<label>$LOCALIZE[31056]</label>
@@ -2895,6 +3657,7 @@
 			<include>MediaMenuRadioButton</include>
 		</control>
 		<control type="radiobutton" id="106">
+			<visible>!Skin.HasSetting(View500Modern)</visible>
 			<visible>!Container.Content(genres)</visible>
 			<label>$LOCALIZE[31237]</label>
 			<onclick>Skin.ToggleSetting(View500VideoCase)</onclick>
@@ -2902,6 +3665,7 @@
 			<include>MediaMenuRadioButton</include>
 		</control>
 		<control type="radiobutton" id="107">
+			<visible>!Skin.HasSetting(View500Modern)</visible>
 			<!-- Only valid for Movies, TV, Sets, etc. -->
 			<visible>Container.Content(movies) | Container.Content(episodes) | Container.Content(sets) | Container.Content(tvshows) | Container.Content(seasons)</visible>
 			<!-- Grayed out unless Video Case is turned on -->
@@ -2933,6 +3697,7 @@
 			<include>MediaMenuRadioButton</include>
 		</control>
 		<control type="radiobutton" id="111">
+			<visible>!Skin.HasSetting(View500Modern)</visible>
 			<label>$LOCALIZE[31214]</label>
 			<onclick>Skin.ToggleSetting(View500HideReflect)</onclick>
 			<selected>!Skin.HasSetting(View500HideReflect)</selected>
@@ -2942,6 +3707,7 @@
 			<visible>Container.Content(movies) | Container.Content(tvshows) | Container.Content(seasons) | Container.Content(episodes) | Container.Content(sets) | Container.Content(musicvideos) | String.IsEqual(ListItem.DBTYPE,movie) | String.IsEqual(ListItem.DBTYPE,tvshow) | String.IsEqual(ListItem.DBTYPE,season) | String.IsEqual(ListItem.DBTYPE,episode) | String.IsEqual(ListItem.DBTYPE,set) | String.IsEqual(ListItem.DBTYPE,musicvideo)</visible>
 			<label>$LOCALIZE[31228]</label>
 			<onclick>Skin.ToggleSetting(View500VideoPreviewWindow)</onclick>
+			<enable>!Skin.HasSetting(TrailersDisabled)</enable>
 			<selected>Skin.HasSetting(View500VideoPreviewWindow)</selected>
 			<include>MediaMenuRadioButton</include>
 		</control>
@@ -2959,6 +3725,27 @@
 			<label>$LOCALIZE[21483]</label>
 			<include>MediaMenuLabel</include>
 		</control>
+		<!-- Classic / Modern toggle (see Includes_ViewsModern.xml) -->
+		<control type="radiobutton" id="111">
+			<label>$LOCALIZE[31628]</label>
+			<onclick>Skin.ToggleSetting(View501Modern)</onclick>
+			<selected>Skin.HasSetting(View501Modern)</selected>
+			<include>MediaMenuRadioButton</include>
+		</control>
+		<control type="radiobutton" id="112">
+			<visible>Skin.HasSetting(View501Modern)</visible>
+			<label>$LOCALIZE[31629]</label>
+			<onclick>Skin.ToggleSetting(View501ModernNoBackLight)</onclick>
+			<selected>!Skin.HasSetting(View501ModernNoBackLight)</selected>
+			<include>MediaMenuRadioButton</include>
+		</control>
+		<control type="radiobutton" id="113">
+			<visible>Skin.HasSetting(View501Modern)</visible>
+			<label>$LOCALIZE[31108]</label>
+			<onclick>Skin.ToggleSetting(View501HideDiscArt)</onclick>
+			<selected>!Skin.HasSetting(View501HideDiscArt)</selected>
+			<include>MediaMenuRadioButton</include>
+		</control>
 		<control type="radiobutton" id="102">
 			<label>$LOCALIZE[31043]</label>
 			<selected>Skin.HasSetting(View501FixedList)</selected>
@@ -2969,8 +3756,8 @@
 		<control type="button" id="103">
 			<visible>!Container.Content(genres)</visible>
 			<label>$LOCALIZE[29915]</label>
-			<label2>$VAR[View501InfoLabelVar]</label2>
-			<onclick condition="String.IsEmpty(View501Info)">Skin.SetString(View501Info,2thumbs)</onclick>
+			<label2>&lt;  $VAR[View501InfoLabelVar]  &gt;</label2>
+			<onclick condition="String.IsEmpty(Skin.String(View501Info))">Skin.SetString(View501Info,2thumbs)</onclick>
 			<onclick condition="Skin.String(View501Info,2thumbs)">Skin.SetString(View501Info,4thumbs)</onclick>
 			<onclick condition="Skin.String(View501Info,4thumbs)">Skin.SetString(View501Info,poster)</onclick>
 			<onclick condition="Skin.String(View501Info,poster)">Skin.SetString(View501Info,none)</onclick>
@@ -2980,8 +3767,8 @@
 		<control type="button" id="104">
 			<visible>!Skin.String(View501Info,none) + !Container.Content(genres)</visible>
 			<label>$LOCALIZE[31273]</label>
-			<label2>$VAR[View501InfoDelayLabelVar]</label2>
-			<onclick condition="String.IsEmpty(View501InfoDelay)">Skin.SetString(View501InfoDelay,manual)</onclick>
+			<label2>&lt;  $VAR[View501InfoDelayLabelVar]  &gt;</label2>
+			<onclick condition="String.IsEmpty(Skin.String(View501InfoDelay))">Skin.SetString(View501InfoDelay,manual)</onclick>
 			<onclick condition="Skin.String(View501InfoDelay,manual)">Skin.SetString(View501InfoDelay,1)</onclick>
 			<onclick condition="Skin.String(View501InfoDelay,1)">Skin.SetString(View501InfoDelay,2)</onclick>
 			<onclick condition="Skin.String(View501InfoDelay,2)">Skin.SetString(View501InfoDelay,3)</onclick>
@@ -2991,6 +3778,7 @@
 			<include>MediaMenuButton</include>
 		</control>
 		<control type="radiobutton" id="105">
+			<visible>!Skin.HasSetting(View501Modern)</visible>
 			<visible>!Skin.String(View501Info,none) + !Container.Content(genres)</visible>
 			<label>$LOCALIZE[31056]</label>
 			<onclick>Skin.ToggleSetting(View501HidePanel)</onclick>
@@ -2998,6 +3786,7 @@
 			<include>MediaMenuRadioButton</include>
 		</control>
 		<control type="radiobutton" id="106">
+			<visible>!Skin.HasSetting(View501Modern)</visible>
 			<visible>Container.Content(albums)</visible>
 			<label>$LOCALIZE[31236]</label>
 			<onclick>Skin.ToggleSetting(View501AlbumCase)</onclick>
@@ -3025,16 +3814,10 @@
 			<include>MediaMenuRadioButton</include>
 		</control>
 		<control type="radiobutton" id="110">
+			<visible>!Skin.HasSetting(View501Modern)</visible>
 			<label>$LOCALIZE[31214]</label>
 			<onclick>Skin.ToggleSetting(View501HideReflect)</onclick>
 			<selected>!Skin.HasSetting(View501HideReflect)</selected>
-			<include>MediaMenuRadioButton</include>
-		</control>
-		<control type="radiobutton" id="111">
-			<visible>Container.Content(movies) | Container.Content(tvshows) | Container.Content(seasons) | Container.Content(episodes) | Container.Content(sets) | Container.Content(musicvideos) | String.IsEqual(ListItem.DBTYPE,movie) | String.IsEqual(ListItem.DBTYPE,tvshow) | String.IsEqual(ListItem.DBTYPE,season) | String.IsEqual(ListItem.DBTYPE,episode) | String.IsEqual(ListItem.DBTYPE,set) | String.IsEqual(ListItem.DBTYPE,musicvideo)</visible>
-			<label>$LOCALIZE[31228]</label>
-			<onclick>Skin.ToggleSetting(View501VideoPreviewWindow)</onclick>
-			<selected>Skin.HasSetting(View501VideoPreviewWindow)</selected>
 			<include>MediaMenuRadioButton</include>
 		</control>
 	</include>
@@ -3044,10 +3827,31 @@
 			<label>$LOCALIZE[21483]</label>
 			<include>MediaMenuLabel</include>
 		</control>
+		<!-- Classic / Modern toggle (see Includes_ViewsModern.xml) -->
+		<control type="radiobutton" id="111">
+			<label>$LOCALIZE[31628]</label>
+			<onclick>Skin.ToggleSetting(View502Modern)</onclick>
+			<selected>Skin.HasSetting(View502Modern)</selected>
+			<include>MediaMenuRadioButton</include>
+		</control>
+		<control type="radiobutton" id="112">
+			<visible>Skin.HasSetting(View502Modern)</visible>
+			<label>$LOCALIZE[31629]</label>
+			<onclick>Skin.ToggleSetting(View502ModernNoBackLight)</onclick>
+			<selected>!Skin.HasSetting(View502ModernNoBackLight)</selected>
+			<include>MediaMenuRadioButton</include>
+		</control>
+		<control type="radiobutton" id="113">
+			<visible>Skin.HasSetting(View502Modern)</visible>
+			<label>$LOCALIZE[31108]</label>
+			<onclick>Skin.ToggleSetting(View502HideDiscArt)</onclick>
+			<selected>!Skin.HasSetting(View502HideDiscArt)</selected>
+			<include>MediaMenuRadioButton</include>
+		</control>
 		<control type="button" id="102">
 			<label>$LOCALIZE[29915]</label>
-			<label2>$VAR[View502InfoLabelVar]</label2>
-			<onclick condition="String.IsEmpty(View502Info)">Skin.SetString(View502Info,2thumbs)</onclick>
+			<label2>&lt;  $VAR[View502InfoLabelVar]  &gt;</label2>
+			<onclick condition="String.IsEmpty(Skin.String(View502Info))">Skin.SetString(View502Info,2thumbs)</onclick>
 			<onclick condition="Skin.String(View502Info,2thumbs)">Skin.SetString(View502Info,4thumbs)</onclick>
 			<onclick condition="Skin.String(View502Info,4thumbs)">Skin.SetString(View502Info,poster)</onclick>
 			<onclick condition="Skin.String(View502Info,poster)">Skin.SetString(View502Info,none)</onclick>
@@ -3057,8 +3861,8 @@
 		<control type="button" id="103">
 			<visible>!Skin.String(View502Info,none)</visible>
 			<label>$LOCALIZE[31273]</label>
-			<label2>$VAR[View502InfoDelayLabelVar]</label2>
-			<onclick condition="String.IsEmpty(View502InfoDelay)">Skin.SetString(View502InfoDelay,1)</onclick>
+			<label2>&lt;  $VAR[View502InfoDelayLabelVar]  &gt;</label2>
+			<onclick condition="String.IsEmpty(Skin.String(View502InfoDelay))">Skin.SetString(View502InfoDelay,1)</onclick>
 			<onclick condition="Skin.String(View502InfoDelay,1)">Skin.SetString(View502InfoDelay,2)</onclick>
 			<onclick condition="Skin.String(View502InfoDelay,2)">Skin.SetString(View502InfoDelay,3)</onclick>
 			<onclick condition="Skin.String(View502InfoDelay,3)">Skin.SetString(View502InfoDelay,4)</onclick>
@@ -3067,6 +3871,7 @@
 			<include>MediaMenuButton</include>
 		</control>
 		<control type="radiobutton" id="104">
+			<visible>!Skin.HasSetting(View502Modern)</visible>
 			<visible>!Skin.String(View502Info,none)</visible>
 			<label>$LOCALIZE[31056]</label>
 			<onclick>Skin.ToggleSetting(View502HidePanel)</onclick>
@@ -3093,6 +3898,7 @@
 			<include>MediaMenuRadioButton</include>
 		</control>
 		<control type="radiobutton" id="108">
+			<visible>!Skin.HasSetting(View502Modern)</visible>
 			<label>$LOCALIZE[31214]</label>
 			<onclick>Skin.ToggleSetting(View502HideReflect)</onclick>
 			<selected>!Skin.HasSetting(View502HideReflect)</selected>
@@ -3102,6 +3908,7 @@
 			<visible>Container.Content(movies) | Container.Content(tvshows) | Container.Content(seasons) | Container.Content(episodes) | Container.Content(sets) | Container.Content(musicvideos) | String.IsEqual(ListItem.DBTYPE,movie) | String.IsEqual(ListItem.DBTYPE,tvshow) | String.IsEqual(ListItem.DBTYPE,season) | String.IsEqual(ListItem.DBTYPE,episode) | String.IsEqual(ListItem.DBTYPE,set) | String.IsEqual(ListItem.DBTYPE,musicvideo)</visible>
 			<label>$LOCALIZE[31228]</label>
 			<onclick>Skin.ToggleSetting(View502VideoPreviewWindow)</onclick>
+			<enable>!Skin.HasSetting(TrailersDisabled)</enable>
 			<selected>Skin.HasSetting(View502VideoPreviewWindow)</selected>
 			<include>MediaMenuRadioButton</include>
 		</control>
@@ -3119,11 +3926,32 @@
 			<label>$LOCALIZE[21483]</label>
 			<include>MediaMenuLabel</include>
 		</control>
+		<!-- Classic / Modern toggle (see Includes_ViewsModern.xml) -->
+		<control type="radiobutton" id="113">
+			<label>$LOCALIZE[31628]</label>
+			<onclick>Skin.ToggleSetting(View503Modern)</onclick>
+			<selected>Skin.HasSetting(View503Modern)</selected>
+			<include>MediaMenuRadioButton</include>
+		</control>
+		<control type="radiobutton" id="114">
+			<visible>Skin.HasSetting(View503Modern)</visible>
+			<label>$LOCALIZE[31629]</label>
+			<onclick>Skin.ToggleSetting(View503ModernNoBackLight)</onclick>
+			<selected>!Skin.HasSetting(View503ModernNoBackLight)</selected>
+			<include>MediaMenuRadioButton</include>
+		</control>
+		<control type="radiobutton" id="115">
+			<visible>Skin.HasSetting(View503Modern)</visible>
+			<label>$LOCALIZE[31108]</label>
+			<onclick>Skin.ToggleSetting(View503HideDiscArt)</onclick>
+			<selected>!Skin.HasSetting(View503HideDiscArt)</selected>
+			<include>MediaMenuRadioButton</include>
+		</control>
 		<control type="button" id="102">
 			<visible>!Container.Content(episodes)</visible>
 			<label>$LOCALIZE[39123]</label>
-			<label2>$VAR[View503ArtworkLabelVar]</label2>
-			<onclick condition="String.IsEmpty(View503Art)">Skin.SetString(View503Art,clearlogo)</onclick>
+			<label2>&lt;  $VAR[View503ArtworkLabelVar]  &gt;</label2>
+			<onclick condition="String.IsEmpty(Skin.String(View503Art))">Skin.SetString(View503Art,clearlogo)</onclick>
 			<onclick condition="Skin.String(View503Art,clearlogo)">Skin.SetString(View503Art,clearart)</onclick>
 			<onclick condition="Skin.String(View503Art,clearart)">Skin.SetString(View503Art,fanart)</onclick>
 			<onclick condition="Skin.String(View503Art,fanart)">Skin.Reset(View503Art)</onclick>
@@ -3138,8 +3966,8 @@
 		</control>
 		<control type="button" id="104">
 			<label>$LOCALIZE[29915]</label>
-			<label2>$VAR[View503InfoLabelVar]</label2>
-			<onclick condition="String.IsEmpty(View503Info)">Skin.SetString(View503Info,2thumbs)</onclick>
+			<label2>&lt;  $VAR[View503InfoLabelVar]  &gt;</label2>
+			<onclick condition="String.IsEmpty(Skin.String(View503Info))">Skin.SetString(View503Info,2thumbs)</onclick>
 			<onclick condition="Skin.String(View503Info,2thumbs)">Skin.SetString(View503Info,4thumbs)</onclick>
 			<onclick condition="Skin.String(View503Info,4thumbs)">Skin.SetString(View503Info,poster)</onclick>
 			<onclick condition="Skin.String(View503Info,poster)">Skin.SetString(View503Info,none)</onclick>
@@ -3149,8 +3977,8 @@
 		<control type="button" id="105">
 			<visible>!Skin.String(View503Info,none)</visible>
 			<label>$LOCALIZE[31273]</label>
-			<label2>$VAR[View503InfoDelayLabelVar]</label2>
-			<onclick condition="String.IsEmpty(View503InfoDelay)">Skin.SetString(View503InfoDelay,manual)</onclick>
+			<label2>&lt;  $VAR[View503InfoDelayLabelVar]  &gt;</label2>
+			<onclick condition="String.IsEmpty(Skin.String(View503InfoDelay))">Skin.SetString(View503InfoDelay,manual)</onclick>
 			<onclick condition="Skin.String(View503InfoDelay,manual)">Skin.SetString(View503InfoDelay,1)</onclick>
 			<onclick condition="Skin.String(View503InfoDelay,1)">Skin.SetString(View503InfoDelay,2)</onclick>
 			<onclick condition="Skin.String(View503InfoDelay,2)">Skin.SetString(View503InfoDelay,3)</onclick>
@@ -3160,6 +3988,7 @@
 			<include>MediaMenuButton</include>
 		</control>
 		<control type="radiobutton" id="106">
+			<visible>!Skin.HasSetting(View503Modern)</visible>
 			<visible>!Skin.String(View503Info,none)</visible>
 			<label>$LOCALIZE[31056]</label>
 			<onclick>Skin.ToggleSetting(View503HidePanel)</onclick>
@@ -3187,6 +4016,7 @@
 			<include>MediaMenuRadioButton</include>
 		</control>
 		<control type="radiobutton" id="110">
+			<visible>!Skin.HasSetting(View503Modern)</visible>
 			<label>$LOCALIZE[31214]</label>
 			<onclick>Skin.ToggleSetting(View503HideReflect)</onclick>
 			<selected>!Skin.HasSetting(View503HideReflect)</selected>
@@ -3196,6 +4026,7 @@
 			<visible>Container.Content(movies) | Container.Content(tvshows) | Container.Content(seasons) | Container.Content(episodes) | Container.Content(sets) | Container.Content(musicvideos) | String.IsEqual(ListItem.DBTYPE,movie) | String.IsEqual(ListItem.DBTYPE,tvshow) | String.IsEqual(ListItem.DBTYPE,season) | String.IsEqual(ListItem.DBTYPE,episode) | String.IsEqual(ListItem.DBTYPE,set) | String.IsEqual(ListItem.DBTYPE,musicvideo)</visible>
 			<label>$LOCALIZE[31228]</label>
 			<onclick>Skin.ToggleSetting(View503VideoPreviewWindow)</onclick>
+			<enable>!Skin.HasSetting(TrailersDisabled)</enable>
 			<selected>Skin.HasSetting(View503VideoPreviewWindow)</selected>
 			<include>MediaMenuRadioButton</include>
 		</control>
@@ -3213,6 +4044,20 @@
 			<label>$LOCALIZE[21483]</label>
 			<include>MediaMenuLabel</include>
 		</control>
+		<!-- Classic / Modern toggle (see Includes_ViewsModern.xml) -->
+		<control type="radiobutton" id="111">
+			<label>$LOCALIZE[31628]</label>
+			<onclick>Skin.ToggleSetting(View504Modern)</onclick>
+			<selected>Skin.HasSetting(View504Modern)</selected>
+			<include>MediaMenuRadioButton</include>
+		</control>
+		<control type="radiobutton" id="112">
+			<visible>Skin.HasSetting(View504Modern)</visible>
+			<label>$LOCALIZE[31629]</label>
+			<onclick>Skin.ToggleSetting(View504ModernNoBackLight)</onclick>
+			<selected>!Skin.HasSetting(View504ModernNoBackLight)</selected>
+			<include>MediaMenuRadioButton</include>
+		</control>
 		<control type="radiobutton" id="102">
 			<label>$LOCALIZE[31043]</label>
 			<selected>Skin.HasSetting(View504FixedList)</selected>
@@ -3221,6 +4066,7 @@
 			<include>ReloadWindowOnClick</include>
 		</control>
 		<control type="radiobutton" id="103">
+			<visible>!Skin.HasSetting(View504Modern)</visible>
 			<visible>!Container.Content(genres)</visible>
 			<label>$LOCALIZE[31237]</label>
 			<onclick>Skin.ToggleSetting(View504VideoCase)</onclick>
@@ -3255,6 +4101,7 @@
 			<include>MediaMenuRadioButton</include>
 		</control>
 		<control type="radiobutton" id="108">
+			<visible>!Skin.HasSetting(View504Modern)</visible>
 			<label>$LOCALIZE[31214]</label>
 			<onclick>Skin.ToggleSetting(View504HideReflect)</onclick>
 			<selected>!Skin.HasSetting(View504HideReflect)</selected>
@@ -3264,6 +4111,7 @@
 			<visible>Container.Content(movies) | Container.Content(tvshows) | Container.Content(seasons) | Container.Content(episodes) | Container.Content(sets) | Container.Content(musicvideos) | String.IsEqual(ListItem.DBTYPE,movie) | String.IsEqual(ListItem.DBTYPE,tvshow) | String.IsEqual(ListItem.DBTYPE,season) | String.IsEqual(ListItem.DBTYPE,episode) | String.IsEqual(ListItem.DBTYPE,set) | String.IsEqual(ListItem.DBTYPE,musicvideo)</visible>
 			<label>$LOCALIZE[31228]</label>
 			<onclick>Skin.ToggleSetting(View504VideoPreviewWindow)</onclick>
+			<enable>!Skin.HasSetting(TrailersDisabled)</enable>
 			<selected>Skin.HasSetting(View504VideoPreviewWindow)</selected>
 			<include>MediaMenuRadioButton</include>
 		</control>
@@ -3281,6 +4129,20 @@
 			<label>$LOCALIZE[21483]</label>
 			<include>MediaMenuLabel</include>
 		</control>
+		<!-- Classic / Modern toggle (see Includes_ViewsModern.xml) -->
+		<control type="radiobutton" id="110">
+			<label>$LOCALIZE[31628]</label>
+			<onclick>Skin.ToggleSetting(View505Modern)</onclick>
+			<selected>Skin.HasSetting(View505Modern)</selected>
+			<include>MediaMenuRadioButton</include>
+		</control>
+		<control type="radiobutton" id="111">
+			<visible>Skin.HasSetting(View505Modern)</visible>
+			<label>$LOCALIZE[31629]</label>
+			<onclick>Skin.ToggleSetting(View505ModernNoBackLight)</onclick>
+			<selected>!Skin.HasSetting(View505ModernNoBackLight)</selected>
+			<include>MediaMenuRadioButton</include>
+		</control>
 		<control type="radiobutton" id="108">
 			<label>$LOCALIZE[31043]</label>
 			<selected>Skin.HasSetting(View505FixedList)</selected>
@@ -3289,6 +4151,7 @@
 			<include>ReloadWindowOnClick</include>
 		</control>
 		<control type="radiobutton" id="102">
+			<visible>!Skin.HasSetting(View505Modern)</visible>
 			<visible>Container.Content(albums)</visible>
 			<label>$LOCALIZE[31236]</label>
 			<onclick>Skin.ToggleSetting(View505AlbumCase)</onclick>
@@ -3323,6 +4186,7 @@
 			<include>MediaMenuRadioButton</include>
 		</control>
 		<control type="radiobutton" id="107">
+			<visible>!Skin.HasSetting(View505Modern)</visible>
 			<label>$LOCALIZE[31214]</label>
 			<onclick>Skin.ToggleSetting(View505HideReflect)</onclick>
 			<selected>!Skin.HasSetting(View505HideReflect)</selected>
@@ -3332,6 +4196,7 @@
 			<visible>Container.Content(movies) | Container.Content(tvshows) | Container.Content(seasons) | Container.Content(episodes) | Container.Content(sets) | Container.Content(musicvideos) | String.IsEqual(ListItem.DBTYPE,movie) | String.IsEqual(ListItem.DBTYPE,tvshow) | String.IsEqual(ListItem.DBTYPE,season) | String.IsEqual(ListItem.DBTYPE,episode) | String.IsEqual(ListItem.DBTYPE,set) | String.IsEqual(ListItem.DBTYPE,musicvideo)</visible>
 			<label>$LOCALIZE[31228]</label>
 			<onclick>Skin.ToggleSetting(View505VideoPreviewWindow)</onclick>
+			<enable>!Skin.HasSetting(TrailersDisabled)</enable>
 			<selected>Skin.HasSetting(View505VideoPreviewWindow)</selected>
 			<include>MediaMenuRadioButton</include>
 		</control>
@@ -3342,6 +4207,20 @@
 			<label>$LOCALIZE[21483]</label>
 			<include>MediaMenuLabel</include>
 		</control>
+		<!-- Classic / Modern toggle (see Includes_ViewsModern.xml) -->
+		<control type="radiobutton" id="108">
+			<label>$LOCALIZE[31628]</label>
+			<onclick>Skin.ToggleSetting(View506Modern)</onclick>
+			<selected>Skin.HasSetting(View506Modern)</selected>
+			<include>MediaMenuRadioButton</include>
+		</control>
+		<control type="radiobutton" id="109">
+			<visible>Skin.HasSetting(View506Modern)</visible>
+			<label>$LOCALIZE[31629]</label>
+			<onclick>Skin.ToggleSetting(View506ModernNoBackLight)</onclick>
+			<selected>!Skin.HasSetting(View506ModernNoBackLight)</selected>
+			<include>MediaMenuRadioButton</include>
+		</control>
 		<control type="radiobutton" id="102">
 			<label>$LOCALIZE[31043]</label>
 			<selected>Skin.HasSetting(View506FixedList)</selected>
@@ -3350,6 +4229,7 @@
 			<include>ReloadWindowOnClick</include>
 		</control>
 		<control type="radiobutton" id="103">
+			<visible>!Skin.HasSetting(View506Modern)</visible>
 			<visible>!Container.Content(genres)</visible>
 			<label>$LOCALIZE[31237]</label>
 			<onclick>Skin.ToggleSetting(View506VideoCase)</onclick>
@@ -3363,6 +4243,7 @@
 			<include>MediaMenuRadioButton</include>
 		</control>
 		<control type="radiobutton" id="105">
+			<visible>!Skin.HasSetting(View506Modern)</visible>
 			<label>$LOCALIZE[31214]</label>
 			<onclick>Skin.ToggleSetting(View506HideReflect)</onclick>
 			<selected>!Skin.HasSetting(View506HideReflect)</selected>
@@ -3372,6 +4253,7 @@
 			<visible>Container.Content(movies) | Container.Content(tvshows) | Container.Content(seasons) | Container.Content(episodes) | Container.Content(sets) | Container.Content(musicvideos) | String.IsEqual(ListItem.DBTYPE,movie) | String.IsEqual(ListItem.DBTYPE,tvshow) | String.IsEqual(ListItem.DBTYPE,season) | String.IsEqual(ListItem.DBTYPE,episode) | String.IsEqual(ListItem.DBTYPE,set) | String.IsEqual(ListItem.DBTYPE,musicvideo)</visible>
 			<label>$LOCALIZE[31228]</label>
 			<onclick>Skin.ToggleSetting(View506VideoPreviewWindow)</onclick>
+			<enable>!Skin.HasSetting(TrailersDisabled)</enable>
 			<selected>Skin.HasSetting(View506VideoPreviewWindow)</selected>
 			<include>MediaMenuRadioButton</include>
 		</control>
@@ -3389,7 +4271,22 @@
 			<label>$LOCALIZE[21483]</label>
 			<include>MediaMenuLabel</include>
 		</control>
+		<!-- Classic / Modern toggle (see Includes_ViewsModern.xml) -->
+		<control type="radiobutton" id="107">
+			<label>$LOCALIZE[31628]</label>
+			<onclick>Skin.ToggleSetting(View507Modern)</onclick>
+			<selected>Skin.HasSetting(View507Modern)</selected>
+			<include>MediaMenuRadioButton</include>
+		</control>
+		<control type="radiobutton" id="108">
+			<visible>Skin.HasSetting(View507Modern)</visible>
+			<label>$LOCALIZE[31629]</label>
+			<onclick>Skin.ToggleSetting(View507ModernNoBackLight)</onclick>
+			<selected>!Skin.HasSetting(View507ModernNoBackLight)</selected>
+			<include>MediaMenuRadioButton</include>
+		</control>
 		<control type="radiobutton" id="102">
+			<visible>!Skin.HasSetting(View507Modern)</visible>
 			<visible>Container.Content(albums)</visible>
 			<label>$LOCALIZE[31236]</label>
 			<onclick>Skin.ToggleSetting(View507AlbumCase)</onclick>
@@ -3403,6 +4300,7 @@
 			<include>MediaMenuRadioButton</include>
 		</control>
 		<control type="radiobutton" id="104">
+			<visible>!Skin.HasSetting(View507Modern)</visible>
 			<label>$LOCALIZE[31214]</label>
 			<onclick>Skin.ToggleSetting(View507HideReflect)</onclick>
 			<selected>!Skin.HasSetting(View507HideReflect)</selected>
@@ -3419,6 +4317,7 @@
 			<visible>Container.Content(movies) | Container.Content(tvshows) | Container.Content(seasons) | Container.Content(episodes) | Container.Content(sets) | Container.Content(musicvideos) | String.IsEqual(ListItem.DBTYPE,movie) | String.IsEqual(ListItem.DBTYPE,tvshow) | String.IsEqual(ListItem.DBTYPE,season) | String.IsEqual(ListItem.DBTYPE,episode) | String.IsEqual(ListItem.DBTYPE,set) | String.IsEqual(ListItem.DBTYPE,musicvideo)</visible>
 			<label>$LOCALIZE[31228]</label>
 			<onclick>Skin.ToggleSetting(View507VideoPreviewWindow)</onclick>
+			<enable>!Skin.HasSetting(TrailersDisabled)</enable>
 			<selected>Skin.HasSetting(View507VideoPreviewWindow)</selected>
 			<include>MediaMenuRadioButton</include>
 		</control>
@@ -3428,6 +4327,27 @@
 		<control type="label" id="101">
 			<label>$LOCALIZE[21483]</label>
 			<include>MediaMenuLabel</include>
+		</control>
+		<!-- Classic / Modern toggle (see Includes_ViewsModern.xml) -->
+		<control type="radiobutton" id="114">
+			<label>$LOCALIZE[31628]</label>
+			<onclick>Skin.ToggleSetting(View508Modern)</onclick>
+			<selected>Skin.HasSetting(View508Modern)</selected>
+			<include>MediaMenuRadioButton</include>
+		</control>
+		<control type="radiobutton" id="115">
+			<visible>Skin.HasSetting(View508Modern)</visible>
+			<label>$LOCALIZE[31629]</label>
+			<onclick>Skin.ToggleSetting(View508ModernNoBackLight)</onclick>
+			<selected>!Skin.HasSetting(View508ModernNoBackLight)</selected>
+			<include>MediaMenuRadioButton</include>
+		</control>
+		<control type="radiobutton" id="116">
+			<visible>Skin.HasSetting(View508Modern)</visible>
+			<label>$LOCALIZE[31108]</label>
+			<onclick>Skin.ToggleSetting(View508HideDiscArt)</onclick>
+			<selected>!Skin.HasSetting(View508HideDiscArt)</selected>
+			<include>MediaMenuRadioButton</include>
 		</control>
 		<control type="radiobutton" id="102">
 			<label>$LOCALIZE[31043]</label>
@@ -3439,8 +4359,8 @@
 		<control type="button" id="103">
 			<visible>!Container.Content(genres)</visible>
 			<label>$LOCALIZE[29915]</label>
-			<label2>$VAR[View508InfoLabelVar]</label2>
-			<onclick condition="String.IsEmpty(View508Info)">Skin.SetString(View508Info,2thumbs)</onclick>
+			<label2>&lt;  $VAR[View508InfoLabelVar]  &gt;</label2>
+			<onclick condition="String.IsEmpty(Skin.String(View508Info))">Skin.SetString(View508Info,2thumbs)</onclick>
 			<onclick condition="Skin.String(View508Info,2thumbs)">Skin.SetString(View508Info,4thumbs)</onclick>
 			<onclick condition="Skin.String(View508Info,4thumbs)">Skin.SetString(View508Info,poster)</onclick>
 			<onclick condition="Skin.String(View508Info,poster)">Skin.SetString(View508Info,none)</onclick>
@@ -3450,8 +4370,8 @@
 		<control type="button" id="104">
 			<visible>!Skin.String(View508Info,none) + !Container.Content(genres)</visible>
 			<label>$LOCALIZE[31273]</label>
-			<label2>$VAR[View508InfoDelayLabelVar]</label2>
-			<onclick condition="String.IsEmpty(View508InfoDelay)">Skin.SetString(View508InfoDelay,manual)</onclick>
+			<label2>&lt;  $VAR[View508InfoDelayLabelVar]  &gt;</label2>
+			<onclick condition="String.IsEmpty(Skin.String(View508InfoDelay))">Skin.SetString(View508InfoDelay,manual)</onclick>
 			<onclick condition="Skin.String(View508InfoDelay,manual)">Skin.SetString(View508InfoDelay,1)</onclick>
 			<onclick condition="Skin.String(View508InfoDelay,1)">Skin.SetString(View508InfoDelay,2)</onclick>
 			<onclick condition="Skin.String(View508InfoDelay,2)">Skin.SetString(View508InfoDelay,3)</onclick>
@@ -3461,6 +4381,7 @@
 			<include>MediaMenuButton</include>
 		</control>
 		<control type="radiobutton" id="105">
+			<visible>!Skin.HasSetting(View508Modern)</visible>
 			<visible>!Skin.String(View508Info,none) + !Container.Content(genres)</visible>
 			<label>$LOCALIZE[31056]</label>
 			<onclick>Skin.ToggleSetting(View508HidePanel)</onclick>
@@ -3468,6 +4389,7 @@
 			<include>MediaMenuRadioButton</include>
 		</control>
 		<control type="radiobutton" id="106">
+			<visible>!Skin.HasSetting(View508Modern)</visible>
 			<visible>!Container.Content(genres)</visible>
 			<label>$LOCALIZE[31237]</label>
 			<onclick>Skin.ToggleSetting(View508VideoCase)</onclick>
@@ -3475,6 +4397,7 @@
 			<include>MediaMenuRadioButton</include>
 		</control>
 		<control type="radiobutton" id="107">
+			<visible>!Skin.HasSetting(View508Modern)</visible>
 			<visible>Skin.HasSetting(View508VideoCase) + Container.Content(movies)</visible>
 			<enable>Skin.HasSetting(View508VideoCase) + Container.Content(movies)</enable>
 			<label>$LOCALIZE[31244]</label>
@@ -3503,6 +4426,7 @@
 			<include>MediaMenuRadioButton</include>
 		</control>
 		<control type="radiobutton" id="111">
+			<visible>!Skin.HasSetting(View508Modern)</visible>
 			<label>$LOCALIZE[31214]</label>
 			<onclick>Skin.ToggleSetting(View508HideReflect)</onclick>
 			<selected>!Skin.HasSetting(View508HideReflect)</selected>
@@ -3519,6 +4443,7 @@
 			<visible>Container.Content(movies) | Container.Content(tvshows) | Container.Content(seasons) | Container.Content(episodes) | Container.Content(sets) | Container.Content(musicvideos) | String.IsEqual(ListItem.DBTYPE,movie) | String.IsEqual(ListItem.DBTYPE,tvshow) | String.IsEqual(ListItem.DBTYPE,season) | String.IsEqual(ListItem.DBTYPE,episode) | String.IsEqual(ListItem.DBTYPE,set) | String.IsEqual(ListItem.DBTYPE,musicvideo)</visible>
 			<label>$LOCALIZE[31228]</label>
 			<onclick>Skin.ToggleSetting(View508VideoPreviewWindow)</onclick>
+			<enable>!Skin.HasSetting(TrailersDisabled)</enable>
 			<selected>Skin.HasSetting(View508VideoPreviewWindow)</selected>
 			<include>MediaMenuRadioButton</include>
 		</control>
@@ -3528,6 +4453,27 @@
 		<control type="label" id="101">
 			<label>$LOCALIZE[21483]</label>
 			<include>MediaMenuLabel</include>
+		</control>
+		<!-- Classic / Modern toggle (see Includes_ViewsModern.xml) -->
+		<control type="radiobutton" id="112">
+			<label>$LOCALIZE[31628]</label>
+			<onclick>Skin.ToggleSetting(View509Modern)</onclick>
+			<selected>Skin.HasSetting(View509Modern)</selected>
+			<include>MediaMenuRadioButton</include>
+		</control>
+		<control type="radiobutton" id="113">
+			<visible>Skin.HasSetting(View509Modern)</visible>
+			<label>$LOCALIZE[31629]</label>
+			<onclick>Skin.ToggleSetting(View509ModernNoBackLight)</onclick>
+			<selected>!Skin.HasSetting(View509ModernNoBackLight)</selected>
+			<include>MediaMenuRadioButton</include>
+		</control>
+		<control type="radiobutton" id="114">
+			<visible>Skin.HasSetting(View509Modern)</visible>
+			<label>$LOCALIZE[31108]</label>
+			<onclick>Skin.ToggleSetting(View509HideDiscArt)</onclick>
+			<selected>!Skin.HasSetting(View509HideDiscArt)</selected>
+			<include>MediaMenuRadioButton</include>
 		</control>
 		<control type="radiobutton" id="111">
 			<label>$LOCALIZE[31043]</label>
@@ -3539,8 +4485,8 @@
 		<control type="button" id="102">
 			<visible>!Container.Content(genres)</visible>
 			<label>$LOCALIZE[29915]</label>
-			<label2>$VAR[View509InfoLabelVar]</label2>
-			<onclick condition="String.IsEmpty(View509Info)">Skin.SetString(View509Info,2thumbs)</onclick>
+			<label2>&lt;  $VAR[View509InfoLabelVar]  &gt;</label2>
+			<onclick condition="String.IsEmpty(Skin.String(View509Info))">Skin.SetString(View509Info,2thumbs)</onclick>
 			<onclick condition="Skin.String(View509Info,2thumbs)">Skin.SetString(View509Info,4thumbs)</onclick>
 			<onclick condition="Skin.String(View509Info,4thumbs)">Skin.SetString(View509Info,poster)</onclick>
 			<onclick condition="Skin.String(View509Info,poster)">Skin.SetString(View509Info,none)</onclick>
@@ -3550,8 +4496,8 @@
 		<control type="button" id="103">
 			<visible>!Skin.String(View509Info,none) + !Container.Content(genres)</visible>
 			<label>$LOCALIZE[31273]</label>
-			<label2>$VAR[View509InfoDelayLabelVar]</label2>
-			<onclick condition="String.IsEmpty(View509InfoDelay)">Skin.SetString(View509InfoDelay,manual)</onclick>
+			<label2>&lt;  $VAR[View509InfoDelayLabelVar]  &gt;</label2>
+			<onclick condition="String.IsEmpty(Skin.String(View509InfoDelay))">Skin.SetString(View509InfoDelay,manual)</onclick>
 			<onclick condition="Skin.String(View509InfoDelay,manual)">Skin.SetString(View509InfoDelay,1)</onclick>
 			<onclick condition="Skin.String(View509InfoDelay,1)">Skin.SetString(View509InfoDelay,2)</onclick>
 			<onclick condition="Skin.String(View509InfoDelay,2)">Skin.SetString(View509InfoDelay,3)</onclick>
@@ -3561,6 +4507,7 @@
 			<include>MediaMenuButton</include>
 		</control>
 		<control type="radiobutton" id="104">
+			<visible>!Skin.HasSetting(View509Modern)</visible>
 			<visible>!Skin.String(View509Info,none) + !Container.Content(genres)</visible>
 			<label>$LOCALIZE[31056]</label>
 			<onclick>Skin.ToggleSetting(View509HidePanel)</onclick>
@@ -3568,6 +4515,7 @@
 			<include>MediaMenuRadioButton</include>
 		</control>
 		<control type="radiobutton" id="105">
+			<visible>!Skin.HasSetting(View509Modern)</visible>
 			<visible>Container.Content(albums)</visible>
 			<label>$LOCALIZE[31236]</label>
 			<onclick>Skin.ToggleSetting(View509AlbumCase)</onclick>
@@ -3575,6 +4523,7 @@
 			<include>MediaMenuRadioButton</include>
 		</control>
 		<control type="radiobutton" id="106">
+			<visible>!Skin.HasSetting(View509Modern)</visible>
 			<visible>Skin.HasSetting(View509AlbumCase) + Container.Content(albums)</visible>
 			<enable>Skin.HasSetting(View509AlbumCase) + Container.Content(albums)</enable>
 			<label>$LOCALIZE[31244]</label>
@@ -3603,16 +4552,10 @@
 			<include>MediaMenuRadioButton</include>
 		</control>
 		<control type="radiobutton" id="110">
+			<visible>!Skin.HasSetting(View509Modern)</visible>
 			<label>$LOCALIZE[31214]</label>
 			<onclick>Skin.ToggleSetting(View509HideReflect)</onclick>
 			<selected>!Skin.HasSetting(View509HideReflect)</selected>
-			<include>MediaMenuRadioButton</include>
-		</control>
-		<control type="radiobutton" id="112">
-			<visible>Container.Content(movies) | Container.Content(tvshows) | Container.Content(seasons) | Container.Content(episodes) | Container.Content(sets) | Container.Content(musicvideos) | String.IsEqual(ListItem.DBTYPE,movie) | String.IsEqual(ListItem.DBTYPE,tvshow) | String.IsEqual(ListItem.DBTYPE,season) | String.IsEqual(ListItem.DBTYPE,episode) | String.IsEqual(ListItem.DBTYPE,set) | String.IsEqual(ListItem.DBTYPE,musicvideo)</visible>
-			<label>$LOCALIZE[31228]</label>
-			<onclick>Skin.ToggleSetting(View509VideoPreviewWindow)</onclick>
-			<selected>Skin.HasSetting(View509VideoPreviewWindow)</selected>
 			<include>MediaMenuRadioButton</include>
 		</control>
 	</include>
@@ -3622,6 +4565,20 @@
 			<label>$LOCALIZE[21483]</label>
 			<include>MediaMenuLabel</include>
 		</control>
+		<!-- Classic / Modern toggle (see Includes_ViewsModern.xml) -->
+		<control type="radiobutton" id="110">
+			<label>$LOCALIZE[31628]</label>
+			<onclick>Skin.ToggleSetting(View510Modern)</onclick>
+			<selected>Skin.HasSetting(View510Modern)</selected>
+			<include>MediaMenuRadioButton</include>
+		</control>
+		<control type="radiobutton" id="111">
+			<visible>Skin.HasSetting(View510Modern)</visible>
+			<label>$LOCALIZE[31629]</label>
+			<onclick>Skin.ToggleSetting(View510ModernNoBackLight)</onclick>
+			<selected>!Skin.HasSetting(View510ModernNoBackLight)</selected>
+			<include>MediaMenuRadioButton</include>
+		</control>
 		<control type="radiobutton" id="102">
 			<label>$LOCALIZE[31043]</label>
 			<selected>Skin.HasSetting(View510FixedList)</selected>
@@ -3629,7 +4586,19 @@
 			<include>MediaMenuRadioButton</include>
 			<include>ReloadWindowOnClick</include>
 		</control>
+		<!-- Case size cycle: Normal (empty) > Large > Smallest > Small > Normal (2026-11-09) -->
+		<control type="button" id="112">
+			<label>$LOCALIZE[31463]</label>
+			<label2>&lt;  $VAR[View510CaseSizeLabelVar]  &gt;</label2>
+			<onclick condition="String.IsEmpty(Skin.String(View510CaseSize))">Skin.SetString(View510CaseSize,large)</onclick>
+			<onclick condition="Skin.String(View510CaseSize,large)">Skin.SetString(View510CaseSize,smallest)</onclick>
+			<onclick condition="Skin.String(View510CaseSize,smallest)">Skin.SetString(View510CaseSize,small)</onclick>
+			<onclick condition="Skin.String(View510CaseSize,small)">Skin.Reset(View510CaseSize)</onclick>
+			<include>MediaMenuButton</include>
+			<include>ReloadWindowOnClick</include>
+		</control>
 		<control type="radiobutton" id="103">
+			<visible>!Skin.HasSetting(View510Modern)</visible>
 			<label>$LOCALIZE[31237]</label>
 			<onclick>Skin.ToggleSetting(View510VideoCase)</onclick>
 			<selected>Skin.HasSetting(View510VideoCase)</selected>
@@ -3655,6 +4624,7 @@
 			<include>MediaMenuRadioButton</include>
 		</control>
 		<control type="radiobutton" id="107">
+			<visible>!Skin.HasSetting(View510Modern)</visible>
 			<label>$LOCALIZE[31214]</label>
 			<onclick>Skin.ToggleSetting(View510HideReflect)</onclick>
 			<selected>!Skin.HasSetting(View510HideReflect)</selected>
@@ -3664,6 +4634,7 @@
 			<visible>Container.Content(movies) | Container.Content(tvshows) | Container.Content(seasons) | Container.Content(episodes) | Container.Content(sets) | Container.Content(musicvideos) | String.IsEqual(ListItem.DBTYPE,movie) | String.IsEqual(ListItem.DBTYPE,tvshow) | String.IsEqual(ListItem.DBTYPE,season) | String.IsEqual(ListItem.DBTYPE,episode) | String.IsEqual(ListItem.DBTYPE,set) | String.IsEqual(ListItem.DBTYPE,musicvideo)</visible>
 			<label>$LOCALIZE[31228]</label>
 			<onclick>Skin.ToggleSetting(View510VideoPreviewWindow)</onclick>
+			<enable>!Skin.HasSetting(TrailersDisabled)</enable>
 			<selected>Skin.HasSetting(View510VideoPreviewWindow)</selected>
 			<include>MediaMenuRadioButton</include>
 		</control>
@@ -3680,7 +4651,22 @@
 			<label>$LOCALIZE[21483]</label>
 			<include>MediaMenuLabel</include>
 		</control>
+		<!-- Classic / Modern toggle (see Includes_ViewsModern.xml) -->
+		<control type="radiobutton" id="109">
+			<label>$LOCALIZE[31628]</label>
+			<onclick>Skin.ToggleSetting(View511Modern)</onclick>
+			<selected>Skin.HasSetting(View511Modern)</selected>
+			<include>MediaMenuRadioButton</include>
+		</control>
+		<control type="radiobutton" id="110">
+			<visible>Skin.HasSetting(View511Modern)</visible>
+			<label>$LOCALIZE[31629]</label>
+			<onclick>Skin.ToggleSetting(View511ModernNoBackLight)</onclick>
+			<selected>!Skin.HasSetting(View511ModernNoBackLight)</selected>
+			<include>MediaMenuRadioButton</include>
+		</control>
 		<control type="radiobutton" id="102">
+			<visible>!Skin.HasSetting(View511Modern)</visible>
 			<visible>Container.Content(albums)</visible>
 			<label>$LOCALIZE[31236]</label>
 			<onclick>Skin.ToggleSetting(View511AlbumCase)</onclick>
@@ -3708,6 +4694,7 @@
 			<include>MediaMenuRadioButton</include>
 		</control>
 		<control type="radiobutton" id="106">
+			<visible>!Skin.HasSetting(View511Modern)</visible>
 			<label>$LOCALIZE[31214]</label>
 			<onclick>Skin.ToggleSetting(View511HideReflect)</onclick>
 			<selected>!Skin.HasSetting(View511HideReflect)</selected>
@@ -3724,6 +4711,7 @@
 			<visible>Container.Content(movies) | Container.Content(tvshows) | Container.Content(seasons) | Container.Content(episodes) | Container.Content(sets) | Container.Content(musicvideos) | String.IsEqual(ListItem.DBTYPE,movie) | String.IsEqual(ListItem.DBTYPE,tvshow) | String.IsEqual(ListItem.DBTYPE,season) | String.IsEqual(ListItem.DBTYPE,episode) | String.IsEqual(ListItem.DBTYPE,set) | String.IsEqual(ListItem.DBTYPE,musicvideo)</visible>
 			<label>$LOCALIZE[31228]</label>
 			<onclick>Skin.ToggleSetting(View511VideoPreviewWindow)</onclick>
+			<enable>!Skin.HasSetting(TrailersDisabled)</enable>
 			<selected>Skin.HasSetting(View511VideoPreviewWindow)</selected>
 			<include>MediaMenuRadioButton</include>
 		</control>
@@ -3733,6 +4721,20 @@
 		<control type="label" id="101">
 			<label>$LOCALIZE[21483]</label>
 			<include>MediaMenuLabel</include>
+		</control>
+		<!-- Classic / Modern toggle (see Includes_ViewsModern.xml) -->
+		<control type="radiobutton" id="109">
+			<label>$LOCALIZE[31628]</label>
+			<onclick>Skin.ToggleSetting(View512Modern)</onclick>
+			<selected>Skin.HasSetting(View512Modern)</selected>
+			<include>MediaMenuRadioButton</include>
+		</control>
+		<control type="radiobutton" id="110">
+			<visible>Skin.HasSetting(View512Modern)</visible>
+			<label>$LOCALIZE[31629]</label>
+			<onclick>Skin.ToggleSetting(View512ModernNoBackLight)</onclick>
+			<selected>!Skin.HasSetting(View512ModernNoBackLight)</selected>
+			<include>MediaMenuRadioButton</include>
 		</control>
 		<control type="radiobutton" id="102">
 			<label>$LOCALIZE[31043]</label>
@@ -3761,6 +4763,7 @@
 			<include>MediaMenuRadioButton</include>
 		</control>
 		<control type="radiobutton" id="106">
+			<visible>!Skin.HasSetting(View512Modern)</visible>
 			<label>$LOCALIZE[31214]</label>
 			<onclick>Skin.ToggleSetting(View512HideReflect)</onclick>
 			<selected>!Skin.HasSetting(View512HideReflect)</selected>
@@ -3770,6 +4773,7 @@
 			<visible>Container.Content(movies) | Container.Content(tvshows) | Container.Content(seasons) | Container.Content(episodes) | Container.Content(sets) | Container.Content(musicvideos) | String.IsEqual(ListItem.DBTYPE,movie) | String.IsEqual(ListItem.DBTYPE,tvshow) | String.IsEqual(ListItem.DBTYPE,season) | String.IsEqual(ListItem.DBTYPE,episode) | String.IsEqual(ListItem.DBTYPE,set) | String.IsEqual(ListItem.DBTYPE,musicvideo)</visible>
 			<label>$LOCALIZE[31228]</label>
 			<onclick>Skin.ToggleSetting(View512VideoPreviewWindow)</onclick>
+			<enable>!Skin.HasSetting(TrailersDisabled)</enable>
 			<selected>Skin.HasSetting(View512VideoPreviewWindow)</selected>
 			<include>MediaMenuRadioButton</include>
 		</control>
@@ -3787,6 +4791,20 @@
 			<label>$LOCALIZE[21483]</label>
 			<include>MediaMenuLabel</include>
 		</control>
+		<!-- Classic / Modern toggle (see Includes_ViewsModern.xml) -->
+		<control type="radiobutton" id="111">
+			<label>$LOCALIZE[31628]</label>
+			<onclick>Skin.ToggleSetting(View520Modern)</onclick>
+			<selected>Skin.HasSetting(View520Modern)</selected>
+			<include>MediaMenuRadioButton</include>
+		</control>
+		<control type="radiobutton" id="112">
+			<visible>Skin.HasSetting(View520Modern)</visible>
+			<label>$LOCALIZE[31629]</label>
+			<onclick>Skin.ToggleSetting(View520ModernNoBackLight)</onclick>
+			<selected>!Skin.HasSetting(View520ModernNoBackLight)</selected>
+			<include>MediaMenuRadioButton</include>
+		</control>
 		<control type="radiobutton" id="102">
 			<label>$LOCALIZE[31235]</label>
 			<onclick>Skin.ToggleSetting(View520SmallIcons)</onclick>
@@ -3794,6 +4812,7 @@
 			<include>MediaMenuButton</include>
 		</control>
 		<control type="radiobutton" id="103">
+			<visible>!Skin.HasSetting(View520Modern)</visible>
 			<visible>!Container.Content(genres)</visible>
 			<label>$LOCALIZE[31237]</label>
 			<onclick>Skin.ToggleSetting(View520VideoCase)</onclick>
@@ -3801,6 +4820,7 @@
 			<include>MediaMenuRadioButton</include>
 		</control>
 		<control type="radiobutton" id="104">
+			<visible>!Skin.HasSetting(View520Modern)</visible>
 			<!-- Only valid for Movies, TV, Sets, etc. -->
 			<visible>Container.Content(movies) | Container.Content(episodes) | Container.Content(sets) | Container.Content(tvshows) | Container.Content(seasons)</visible>
 			<!-- Grayed out unless Video Case is turned on -->
@@ -3832,6 +4852,7 @@
 			<include>MediaMenuRadioButton</include>
 		</control>
 		<control type="radiobutton" id="108">
+			<visible>!Skin.HasSetting(View520Modern)</visible>
 			<label>$LOCALIZE[31214]</label>
 			<onclick>Skin.ToggleSetting(View520HideReflect)</onclick>
 			<selected>!Skin.HasSetting(View520HideReflect)</selected>
@@ -3841,6 +4862,7 @@
 			<visible>Container.Content(movies) | Container.Content(tvshows) | Container.Content(seasons) | Container.Content(episodes) | Container.Content(sets) | Container.Content(musicvideos) | String.IsEqual(ListItem.DBTYPE,movie) | String.IsEqual(ListItem.DBTYPE,tvshow) | String.IsEqual(ListItem.DBTYPE,season) | String.IsEqual(ListItem.DBTYPE,episode) | String.IsEqual(ListItem.DBTYPE,set) | String.IsEqual(ListItem.DBTYPE,musicvideo)</visible>
 			<label>$LOCALIZE[31228]</label>
 			<onclick>Skin.ToggleSetting(View520VideoPreviewWindow)</onclick>
+			<enable>!Skin.HasSetting(TrailersDisabled)</enable>
 			<selected>Skin.HasSetting(View520VideoPreviewWindow)</selected>
 			<include>MediaMenuRadioButton</include>
 		</control>
@@ -3856,6 +4878,22 @@
 		<control type="label" id="101">
 			<label>$LOCALIZE[21483]</label>
 			<include>MediaMenuLabel</include>
+		</control>
+		<!-- Classic / Modern toggle (see Includes_ViewsModern.xml); also drives 524 (Square icon albums), which uses 521's settings -->
+		<control type="radiobutton" id="109">
+			<label>$LOCALIZE[31628]</label>
+			<onclick>Skin.ToggleSetting(View521Modern)</onclick>
+			<onclick>Skin.ToggleSetting(View524Modern)</onclick>
+			<selected>Skin.HasSetting(View521Modern)</selected>
+			<include>MediaMenuRadioButton</include>
+		</control>
+		<control type="radiobutton" id="110">
+			<visible>Skin.HasSetting(View521Modern)</visible>
+			<label>$LOCALIZE[31629]</label>
+			<onclick>Skin.ToggleSetting(View521ModernNoBackLight)</onclick>
+			<onclick>Skin.ToggleSetting(View524ModernNoBackLight)</onclick>
+			<selected>!Skin.HasSetting(View521ModernNoBackLight)</selected>
+			<include>MediaMenuRadioButton</include>
 		</control>
 		<control type="radiobutton" id="102">
 			<label>$LOCALIZE[31235]</label>
@@ -3884,6 +4922,7 @@
 			<include>MediaMenuRadioButton</include>
 		</control>
 		<control type="radiobutton" id="104">
+			<visible>!Skin.HasSetting(View521Modern)</visible>
 			<visible>Container.Content(albums)</visible>
 			<label>$LOCALIZE[31236]</label>
 			<onclick>Skin.ToggleSetting(View521AlbumCase)</onclick>
@@ -3912,6 +4951,7 @@
 			<include>MediaMenuRadioButton</include>
 		</control>
 		<control type="radiobutton" id="108">
+			<visible>!Skin.HasSetting(View521Modern)</visible>
 			<label>$LOCALIZE[31214]</label>
 			<onclick>Skin.ToggleSetting(View521HideReflect)</onclick>
 			<selected>!Skin.HasSetting(View521HideReflect)</selected>
@@ -3923,6 +4963,20 @@
 		<control type="label" id="101">
 			<label>$LOCALIZE[21483]</label>
 			<include>MediaMenuLabel</include>
+		</control>
+		<!-- Classic / Modern toggle (see Includes_ViewsModern.xml) -->
+		<control type="radiobutton" id="109">
+			<label>$LOCALIZE[31628]</label>
+			<onclick>Skin.ToggleSetting(View522Modern)</onclick>
+			<selected>Skin.HasSetting(View522Modern)</selected>
+			<include>MediaMenuRadioButton</include>
+		</control>
+		<control type="radiobutton" id="110">
+			<visible>Skin.HasSetting(View522Modern)</visible>
+			<label>$LOCALIZE[31629]</label>
+			<onclick>Skin.ToggleSetting(View522ModernNoBackLight)</onclick>
+			<selected>!Skin.HasSetting(View522ModernNoBackLight)</selected>
+			<include>MediaMenuRadioButton</include>
 		</control>
 		<control type="radiobutton" id="102">
 			<label>$LOCALIZE[31123]</label>
@@ -3944,6 +4998,7 @@
 			<include>MediaMenuRadioButton</include>
 		</control>
 		<control type="radiobutton" id="105">
+			<visible>!Skin.HasSetting(View522Modern)</visible>
 			<label>$LOCALIZE[31214]</label>
 			<onclick>Skin.ToggleSetting(View522HideReflect)</onclick>
 			<selected>!Skin.HasSetting(View522HideReflect)</selected>
@@ -3953,6 +5008,7 @@
 			<visible>Container.Content(movies) | Container.Content(tvshows) | Container.Content(seasons) | Container.Content(episodes) | Container.Content(sets) | Container.Content(musicvideos) | String.IsEqual(ListItem.DBTYPE,movie) | String.IsEqual(ListItem.DBTYPE,tvshow) | String.IsEqual(ListItem.DBTYPE,season) | String.IsEqual(ListItem.DBTYPE,episode) | String.IsEqual(ListItem.DBTYPE,set) | String.IsEqual(ListItem.DBTYPE,musicvideo)</visible>
 			<label>$LOCALIZE[31228]</label>
 			<onclick>Skin.ToggleSetting(View522VideoPreviewWindow)</onclick>
+			<enable>!Skin.HasSetting(TrailersDisabled)</enable>
 			<selected>Skin.HasSetting(View522VideoPreviewWindow)</selected>
 			<include>MediaMenuRadioButton</include>
 		</control>
@@ -3978,11 +5034,25 @@
 			<label>$LOCALIZE[21483]</label>
 			<include>MediaMenuLabel</include>
 		</control>
+		<!-- Classic / Modern toggle (see Includes_ViewsModern.xml) -->
+		<control type="radiobutton" id="112">
+			<label>$LOCALIZE[31628]</label>
+			<onclick>Skin.ToggleSetting(View523Modern)</onclick>
+			<selected>Skin.HasSetting(View523Modern)</selected>
+			<include>MediaMenuRadioButton</include>
+		</control>
+		<control type="radiobutton" id="113">
+			<visible>Skin.HasSetting(View523Modern)</visible>
+			<label>$LOCALIZE[31629]</label>
+			<onclick>Skin.ToggleSetting(View523ModernNoBackLight)</onclick>
+			<selected>!Skin.HasSetting(View523ModernNoBackLight)</selected>
+			<include>MediaMenuRadioButton</include>
+		</control>
 		<control type="button" id="102">
 			<visible>!Container.Content(images) + !Container.Content(episodes)</visible>
 			<label>$LOCALIZE[39123]</label>
-			<label2>$VAR[View523ArtworkLabelVar]</label2>
-			<onclick condition="String.IsEmpty(View523Art)">Skin.SetString(View523Art,clearlogo)</onclick>
+			<label2>&lt;  $VAR[View523ArtworkLabelVar]  &gt;</label2>
+			<onclick condition="String.IsEmpty(Skin.String(View523Art))">Skin.SetString(View523Art,clearlogo)</onclick>
 			<onclick condition="Skin.String(View523Art,clearlogo)">Skin.SetString(View523Art,clearart)</onclick>
 			<onclick condition="Skin.String(View523Art,clearart)">Skin.Reset(View523Art)</onclick>
 			<include>MediaMenuButton</include>
@@ -4021,6 +5091,7 @@
 			<include>MediaMenuRadioButton</include>
 		</control>
 		<control type="radiobutton" id="108">
+			<visible>!Skin.HasSetting(View523Modern)</visible>
 			<label>$LOCALIZE[31214]</label>
 			<onclick>Skin.ToggleSetting(View523HideReflect)</onclick>
 			<selected>!Skin.HasSetting(View523HideReflect)</selected>
@@ -4030,6 +5101,7 @@
 			<visible>Container.Content(movies) | Container.Content(tvshows) | Container.Content(seasons) | Container.Content(episodes) | Container.Content(sets) | Container.Content(musicvideos) | String.IsEqual(ListItem.DBTYPE,movie) | String.IsEqual(ListItem.DBTYPE,tvshow) | String.IsEqual(ListItem.DBTYPE,season) | String.IsEqual(ListItem.DBTYPE,episode) | String.IsEqual(ListItem.DBTYPE,set) | String.IsEqual(ListItem.DBTYPE,musicvideo)</visible>
 			<label>$LOCALIZE[31228]</label>
 			<onclick>Skin.ToggleSetting(View523VideoPreviewWindow)</onclick>
+			<enable>!Skin.HasSetting(TrailersDisabled)</enable>
 			<selected>Skin.HasSetting(View523VideoPreviewWindow)</selected>
 			<include>MediaMenuRadioButton</include>
 		</control>
@@ -4055,6 +5127,20 @@
 			<label>$LOCALIZE[21483]</label>
 			<include>MediaMenuLabel</include>
 		</control>
+		<!-- Classic / Modern toggle (see Includes_ViewsModern.xml) -->
+		<control type="radiobutton" id="111">
+			<label>$LOCALIZE[31628]</label>
+			<onclick>Skin.ToggleSetting(View530Modern)</onclick>
+			<selected>Skin.HasSetting(View530Modern)</selected>
+			<include>MediaMenuRadioButton</include>
+		</control>
+		<control type="radiobutton" id="112">
+			<visible>Skin.HasSetting(View530Modern)</visible>
+			<label>$LOCALIZE[31629]</label>
+			<onclick>Skin.ToggleSetting(View530ModernNoBackLight)</onclick>
+			<selected>!Skin.HasSetting(View530ModernNoBackLight)</selected>
+			<include>MediaMenuRadioButton</include>
+		</control>
 		<control type="radiobutton" id="102">
 			<label>$LOCALIZE[31235]</label>
 			<onclick>Skin.ToggleSetting(View530SmallIcons)</onclick>
@@ -4062,12 +5148,14 @@
 			<include>MediaMenuButton</include>
 		</control>
 		<control type="radiobutton" id="103">
+			<visible>!Skin.HasSetting(View530Modern)</visible>
 			<label>$LOCALIZE[31237]</label>
 			<onclick>Skin.ToggleSetting(View530VideoCase)</onclick>
 			<selected>Skin.HasSetting(View530VideoCase)</selected>
 			<include>MediaMenuRadioButton</include>
 		</control>
 		<control type="radiobutton" id="104">
+			<visible>!Skin.HasSetting(View530Modern)</visible>
 			<!-- Only valid for Movies, TV, Sets, etc. -->
 			<visible>Container.Content(movies) | Container.Content(episodes) | Container.Content(sets) | Container.Content(tvshows) | Container.Content(seasons)</visible>
 			<!-- Grayed out unless Video Case is turned on -->
@@ -4098,6 +5186,7 @@
 			<include>MediaMenuRadioButton</include>
 		</control>
 		<control type="radiobutton" id="108">
+			<visible>!Skin.HasSetting(View530Modern)</visible>
 			<label>$LOCALIZE[31214]</label>
 			<onclick>Skin.ToggleSetting(View530HideReflect)</onclick>
 			<selected>!Skin.HasSetting(View530HideReflect)</selected>
@@ -4107,6 +5196,7 @@
 			<visible>Container.Content(movies) | Container.Content(tvshows) | Container.Content(seasons) | Container.Content(episodes) | Container.Content(sets) | Container.Content(musicvideos) | String.IsEqual(ListItem.DBTYPE,movie) | String.IsEqual(ListItem.DBTYPE,tvshow) | String.IsEqual(ListItem.DBTYPE,season) | String.IsEqual(ListItem.DBTYPE,episode) | String.IsEqual(ListItem.DBTYPE,set) | String.IsEqual(ListItem.DBTYPE,musicvideo)</visible>
 			<label>$LOCALIZE[31228]</label>
 			<onclick>Skin.ToggleSetting(View530VideoPreviewWindow)</onclick>
+			<enable>!Skin.HasSetting(TrailersDisabled)</enable>
 			<selected>Skin.HasSetting(View530VideoPreviewWindow)</selected>
 			<include>MediaMenuRadioButton</include>
 		</control>
@@ -4123,6 +5213,20 @@
 			<label>$LOCALIZE[21483]</label>
 			<include>MediaMenuLabel</include>
 		</control>
+		<!-- Classic / Modern toggle (see Includes_ViewsModern.xml) -->
+		<control type="radiobutton" id="108">
+			<label>$LOCALIZE[31628]</label>
+			<onclick>Skin.ToggleSetting(View531Modern)</onclick>
+			<selected>Skin.HasSetting(View531Modern)</selected>
+			<include>MediaMenuRadioButton</include>
+		</control>
+		<control type="radiobutton" id="109">
+			<visible>Skin.HasSetting(View531Modern)</visible>
+			<label>$LOCALIZE[31629]</label>
+			<onclick>Skin.ToggleSetting(View531ModernNoBackLight)</onclick>
+			<selected>!Skin.HasSetting(View531ModernNoBackLight)</selected>
+			<include>MediaMenuRadioButton</include>
+		</control>
 		<control type="radiobutton" id="102">
 			<visible>Container.Content(artists)</visible>
 			<label>$LOCALIZE[21899]</label>
@@ -4131,6 +5235,7 @@
 			<include>MediaMenuRadioButton</include>
 		</control>
 		<control type="radiobutton" id="103">
+			<visible>!Skin.HasSetting(View531Modern)</visible>
 			<visible>Container.Content(albums)</visible>
 			<label>$LOCALIZE[31236]</label>
 			<onclick>Skin.ToggleSetting(View531AlbumCase)</onclick>
@@ -4158,16 +5263,10 @@
 			<include>MediaMenuRadioButton</include>
 		</control>
 		<control type="radiobutton" id="107">
+			<visible>!Skin.HasSetting(View531Modern)</visible>
 			<label>$LOCALIZE[31214]</label>
 			<onclick>Skin.ToggleSetting(View531HideReflect)</onclick>
 			<selected>!Skin.HasSetting(View531HideReflect)</selected>
-			<include>MediaMenuRadioButton</include>
-		</control>
-		<control type="radiobutton" id="108">
-			<visible>Container.Content(movies) | Container.Content(tvshows) | Container.Content(seasons) | Container.Content(episodes) | Container.Content(sets) | Container.Content(musicvideos) | String.IsEqual(ListItem.DBTYPE,movie) | String.IsEqual(ListItem.DBTYPE,tvshow) | String.IsEqual(ListItem.DBTYPE,season) | String.IsEqual(ListItem.DBTYPE,episode) | String.IsEqual(ListItem.DBTYPE,set) | String.IsEqual(ListItem.DBTYPE,musicvideo)</visible>
-			<label>$LOCALIZE[31228]</label>
-			<onclick>Skin.ToggleSetting(View531VideoPreviewWindow)</onclick>
-			<selected>Skin.HasSetting(View531VideoPreviewWindow)</selected>
 			<include>MediaMenuRadioButton</include>
 		</control>
 	</include>
@@ -4176,6 +5275,20 @@
 		<control type="label" id="101">
 			<label>$LOCALIZE[21483]</label>
 			<include>MediaMenuLabel</include>
+		</control>
+		<!-- Classic / Modern toggle (see Includes_ViewsModern.xml) -->
+		<control type="radiobutton" id="108">
+			<label>$LOCALIZE[31628]</label>
+			<onclick>Skin.ToggleSetting(View532Modern)</onclick>
+			<selected>Skin.HasSetting(View532Modern)</selected>
+			<include>MediaMenuRadioButton</include>
+		</control>
+		<control type="radiobutton" id="109">
+			<visible>Skin.HasSetting(View532Modern)</visible>
+			<label>$LOCALIZE[31629]</label>
+			<onclick>Skin.ToggleSetting(View532ModernNoBackLight)</onclick>
+			<selected>!Skin.HasSetting(View532ModernNoBackLight)</selected>
+			<include>MediaMenuRadioButton</include>
 		</control>
 		<control type="radiobutton" id="102">
 			<label>$LOCALIZE[31123]</label>
@@ -4197,6 +5310,7 @@
 			<include>MediaMenuRadioButton</include>
 		</control>
 		<control type="radiobutton" id="105">
+			<visible>!Skin.HasSetting(View532Modern)</visible>
 			<label>$LOCALIZE[31214]</label>
 			<onclick>Skin.ToggleSetting(View532HideReflect)</onclick>
 			<selected>!Skin.HasSetting(View532HideReflect)</selected>
@@ -4206,6 +5320,7 @@
 			<visible>Container.Content(movies) | Container.Content(tvshows) | Container.Content(seasons) | Container.Content(episodes) | Container.Content(sets) | Container.Content(musicvideos) | String.IsEqual(ListItem.DBTYPE,movie) | String.IsEqual(ListItem.DBTYPE,tvshow) | String.IsEqual(ListItem.DBTYPE,season) | String.IsEqual(ListItem.DBTYPE,episode) | String.IsEqual(ListItem.DBTYPE,set) | String.IsEqual(ListItem.DBTYPE,musicvideo)</visible>
 			<label>$LOCALIZE[31228]</label>
 			<onclick>Skin.ToggleSetting(View532VideoPreviewWindow)</onclick>
+			<enable>!Skin.HasSetting(TrailersDisabled)</enable>
 			<selected>Skin.HasSetting(View532VideoPreviewWindow)</selected>
 			<include>MediaMenuRadioButton</include>
 		</control>
@@ -4223,11 +5338,25 @@
 			<label>$LOCALIZE[21483]</label>
 			<include>MediaMenuLabel</include>
 		</control>
+		<!-- Classic / Modern toggle (see Includes_ViewsModern.xml) -->
+		<control type="radiobutton" id="111">
+			<label>$LOCALIZE[31628]</label>
+			<onclick>Skin.ToggleSetting(View533Modern)</onclick>
+			<selected>Skin.HasSetting(View533Modern)</selected>
+			<include>MediaMenuRadioButton</include>
+		</control>
+		<control type="radiobutton" id="112">
+			<visible>Skin.HasSetting(View533Modern)</visible>
+			<label>$LOCALIZE[31629]</label>
+			<onclick>Skin.ToggleSetting(View533ModernNoBackLight)</onclick>
+			<selected>!Skin.HasSetting(View533ModernNoBackLight)</selected>
+			<include>MediaMenuRadioButton</include>
+		</control>
 		<control type="button" id="102">
 			<visible>!Container.Content(episodes)</visible>
 			<label>$LOCALIZE[39123]</label>
-			<label2>$VAR[View533ArtworkLabelVar]</label2>
-			<onclick condition="String.IsEmpty(View533Art)">Skin.SetString(View533Art,clearlogo)</onclick>
+			<label2>&lt;  $VAR[View533ArtworkLabelVar]  &gt;</label2>
+			<onclick condition="String.IsEmpty(Skin.String(View533Art))">Skin.SetString(View533Art,clearlogo)</onclick>
 			<onclick condition="Skin.String(View533Art,clearlogo)">Skin.SetString(View533Art,clearart)</onclick>
 			<onclick condition="Skin.String(View533Art,clearart)">Skin.Reset(View533Art)</onclick>
 			<include>MediaMenuButton</include>
@@ -4265,6 +5394,7 @@
 			<include>MediaMenuRadioButton</include>
 		</control>
 		<control type="radiobutton" id="108">
+			<visible>!Skin.HasSetting(View533Modern)</visible>
 			<label>$LOCALIZE[31214]</label>
 			<onclick>Skin.ToggleSetting(View533HideReflect)</onclick>
 			<selected>!Skin.HasSetting(View533HideReflect)</selected>
@@ -4274,6 +5404,7 @@
 			<visible>Container.Content(movies) | Container.Content(tvshows) | Container.Content(seasons) | Container.Content(episodes) | Container.Content(sets) | Container.Content(musicvideos) | String.IsEqual(ListItem.DBTYPE,movie) | String.IsEqual(ListItem.DBTYPE,tvshow) | String.IsEqual(ListItem.DBTYPE,season) | String.IsEqual(ListItem.DBTYPE,episode) | String.IsEqual(ListItem.DBTYPE,set) | String.IsEqual(ListItem.DBTYPE,musicvideo)</visible>
 			<label>$LOCALIZE[31228]</label>
 			<onclick>Skin.ToggleSetting(View533VideoPreviewWindow)</onclick>
+			<enable>!Skin.HasSetting(TrailersDisabled)</enable>
 			<selected>Skin.HasSetting(View533VideoPreviewWindow)</selected>
 			<include>MediaMenuRadioButton</include>
 		</control>
@@ -4291,15 +5422,30 @@
 			<label>$LOCALIZE[21483]</label>
 			<include>MediaMenuLabel</include>
 		</control>
+		<!-- Classic / Modern toggle (see Includes_ViewsModern.xml) -->
+		<control type="radiobutton" id="109">
+			<label>$LOCALIZE[31628]</label>
+			<onclick>Skin.ToggleSetting(View540Modern)</onclick>
+			<selected>Skin.HasSetting(View540Modern)</selected>
+			<include>MediaMenuRadioButton</include>
+		</control>
+		<control type="radiobutton" id="110">
+			<visible>Skin.HasSetting(View540Modern)</visible>
+			<label>$LOCALIZE[31629]</label>
+			<onclick>Skin.ToggleSetting(View540ModernNoBackLight)</onclick>
+			<selected>!Skin.HasSetting(View540ModernNoBackLight)</selected>
+			<include>MediaMenuRadioButton</include>
+		</control>
 		<control type="button" id="102">
 			<label>$LOCALIZE[31229]</label>
-			<label2>$VAR[View540IconSizeLabelVar]</label2>
-			<onclick condition="String.IsEmpty(View540IconSize)">Skin.SetString(View540IconSize,1)</onclick>
+			<label2>&lt;  $VAR[View540IconSizeLabelVar]  &gt;</label2>
+			<onclick condition="String.IsEmpty(Skin.String(View540IconSize))">Skin.SetString(View540IconSize,1)</onclick>
 			<onclick condition="Skin.String(View540IconSize,1)">Skin.SetString(View540IconSize,2)</onclick>
 			<onclick condition="Skin.String(View540IconSize,2)">Skin.Reset(View540IconSize)</onclick>
 			<include>MediaMenuButton</include>
 		</control>
 		<control type="radiobutton" id="103">
+			<visible>!Skin.HasSetting(View540Modern)</visible>
 			<visible>!Container.Content(genres)</visible>
 			<label>$LOCALIZE[31237]</label>
 			<onclick>Skin.ToggleSetting(View540VideoCase)</onclick>
@@ -4307,6 +5453,7 @@
 			<include>MediaMenuRadioButton</include>
 		</control>
 		<control type="radiobutton" id="104">
+			<visible>!Skin.HasSetting(View540Modern)</visible>
 			<!-- Only valid for Movies, TV, Sets, etc. -->
 			<visible>Container.Content(movies) | Container.Content(episodes) | Container.Content(sets) | Container.Content(tvshows) | Container.Content(seasons)</visible>
 			<!-- Grayed out unless Video Case is turned on -->
@@ -4335,6 +5482,7 @@
 			<visible>Container.Content(movies) | Container.Content(tvshows) | Container.Content(seasons) | Container.Content(episodes) | Container.Content(sets) | Container.Content(musicvideos) | String.IsEqual(ListItem.DBTYPE,movie) | String.IsEqual(ListItem.DBTYPE,tvshow) | String.IsEqual(ListItem.DBTYPE,season) | String.IsEqual(ListItem.DBTYPE,episode) | String.IsEqual(ListItem.DBTYPE,set) | String.IsEqual(ListItem.DBTYPE,musicvideo)</visible>
 			<label>$LOCALIZE[31228]</label>
 			<onclick>Skin.ToggleSetting(View540VideoPreviewWindow)</onclick>
+			<enable>!Skin.HasSetting(TrailersDisabled)</enable>
 			<selected>Skin.HasSetting(View540VideoPreviewWindow)</selected>
 			<include>MediaMenuRadioButton</include>
 		</control>
@@ -4350,6 +5498,20 @@
 		<control type="label" id="101">
 			<label>$LOCALIZE[21483]</label>
 			<include>MediaMenuLabel</include>
+		</control>
+		<!-- Classic / Modern toggle (see Includes_ViewsModern.xml) -->
+		<control type="radiobutton" id="107">
+			<label>$LOCALIZE[31628]</label>
+			<onclick>Skin.ToggleSetting(View541Modern)</onclick>
+			<selected>Skin.HasSetting(View541Modern)</selected>
+			<include>MediaMenuRadioButton</include>
+		</control>
+		<control type="radiobutton" id="108">
+			<visible>Skin.HasSetting(View541Modern)</visible>
+			<label>$LOCALIZE[31629]</label>
+			<onclick>Skin.ToggleSetting(View541ModernNoBackLight)</onclick>
+			<selected>!Skin.HasSetting(View541ModernNoBackLight)</selected>
+			<include>MediaMenuRadioButton</include>
 		</control>
 		<control type="radiobutton" id="102">
 			<label>$LOCALIZE[31235]</label>
@@ -4378,6 +5540,7 @@
 			<include>MediaMenuRadioButton</include>
 		</control>
 		<control type="radiobutton" id="104">
+			<visible>!Skin.HasSetting(View541Modern)</visible>
 			<visible>Container.Content(albums)</visible>
 			<label>$LOCALIZE[31236]</label>
 			<onclick>Skin.ToggleSetting(View541AlbumCase)</onclick>
@@ -4405,6 +5568,20 @@
 			<label>$LOCALIZE[21483]</label>
 			<include>MediaMenuLabel</include>
 		</control>
+		<!-- Classic / Modern toggle (see Includes_ViewsModern.xml) -->
+		<control type="radiobutton" id="107">
+			<label>$LOCALIZE[31628]</label>
+			<onclick>Skin.ToggleSetting(View542Modern)</onclick>
+			<selected>Skin.HasSetting(View542Modern)</selected>
+			<include>MediaMenuRadioButton</include>
+		</control>
+		<control type="radiobutton" id="108">
+			<visible>Skin.HasSetting(View542Modern)</visible>
+			<label>$LOCALIZE[31629]</label>
+			<onclick>Skin.ToggleSetting(View542ModernNoBackLight)</onclick>
+			<selected>!Skin.HasSetting(View542ModernNoBackLight)</selected>
+			<include>MediaMenuRadioButton</include>
+		</control>
 		<control type="radiobutton" id="102">
 			<label>$LOCALIZE[31235]</label>
 			<onclick>Skin.ToggleSetting(View542SmallIcons)</onclick>
@@ -4428,6 +5605,7 @@
 			<visible>Container.Content(movies) | Container.Content(tvshows) | Container.Content(seasons) | Container.Content(episodes) | Container.Content(sets) | Container.Content(musicvideos) | String.IsEqual(ListItem.DBTYPE,movie) | String.IsEqual(ListItem.DBTYPE,tvshow) | String.IsEqual(ListItem.DBTYPE,season) | String.IsEqual(ListItem.DBTYPE,episode) | String.IsEqual(ListItem.DBTYPE,set) | String.IsEqual(ListItem.DBTYPE,musicvideo)</visible>
 			<label>$LOCALIZE[31228]</label>
 			<onclick>Skin.ToggleSetting(View542VideoPreviewWindow)</onclick>
+			<enable>!Skin.HasSetting(TrailersDisabled)</enable>
 			<selected>Skin.HasSetting(View542VideoPreviewWindow)</selected>
 			<include>MediaMenuRadioButton</include>
 		</control>
@@ -4445,11 +5623,25 @@
 			<label>$LOCALIZE[21483]</label>
 			<include>MediaMenuLabel</include>
 		</control>
+		<!-- Classic / Modern toggle (see Includes_ViewsModern.xml) -->
+		<control type="radiobutton" id="109">
+			<label>$LOCALIZE[31628]</label>
+			<onclick>Skin.ToggleSetting(View543Modern)</onclick>
+			<selected>Skin.HasSetting(View543Modern)</selected>
+			<include>MediaMenuRadioButton</include>
+		</control>
+		<control type="radiobutton" id="110">
+			<visible>Skin.HasSetting(View543Modern)</visible>
+			<label>$LOCALIZE[31629]</label>
+			<onclick>Skin.ToggleSetting(View543ModernNoBackLight)</onclick>
+			<selected>!Skin.HasSetting(View543ModernNoBackLight)</selected>
+			<include>MediaMenuRadioButton</include>
+		</control>
 		<control type="button" id="102">
 			<visible>!Container.Content(episodes)</visible>
 			<label>$LOCALIZE[39123]</label>
-			<label2>$VAR[View543ArtworkLabelVar]</label2>
-			<onclick condition="String.IsEmpty(View543Art)">Skin.SetString(View543Art,clearlogo)</onclick>
+			<label2>&lt;  $VAR[View543ArtworkLabelVar]  &gt;</label2>
+			<onclick condition="String.IsEmpty(Skin.String(View543Art))">Skin.SetString(View543Art,clearlogo)</onclick>
 			<onclick condition="Skin.String(View543Art,clearlogo)">Skin.SetString(View543Art,clearart)</onclick>
 			<onclick condition="Skin.String(View543Art,clearart)">Skin.Reset(View543Art)</onclick>
 			<include>MediaMenuButton</include>
@@ -4485,6 +5677,7 @@
 			<visible>Container.Content(movies) | Container.Content(tvshows) | Container.Content(seasons) | Container.Content(episodes) | Container.Content(sets) | Container.Content(musicvideos) | String.IsEqual(ListItem.DBTYPE,movie) | String.IsEqual(ListItem.DBTYPE,tvshow) | String.IsEqual(ListItem.DBTYPE,season) | String.IsEqual(ListItem.DBTYPE,episode) | String.IsEqual(ListItem.DBTYPE,set) | String.IsEqual(ListItem.DBTYPE,musicvideo)</visible>
 			<label>$LOCALIZE[31228]</label>
 			<onclick>Skin.ToggleSetting(View543VideoPreviewWindow)</onclick>
+			<enable>!Skin.HasSetting(TrailersDisabled)</enable>
 			<selected>Skin.HasSetting(View543VideoPreviewWindow)</selected>
 			<include>MediaMenuRadioButton</include>
 		</control>
@@ -4501,6 +5694,20 @@
 		<control type="label" id="101">
 			<label>$LOCALIZE[21483]</label>
 			<include>MediaMenuLabel</include>
+		</control>
+		<!-- Classic / Modern toggle (item 4c) -->
+		<control type="radiobutton" id="209">
+			<label>$LOCALIZE[31628]</label>
+			<onclick>Skin.ToggleSetting(View1112Modern)</onclick>
+			<selected>Skin.HasSetting(View1112Modern)</selected>
+			<include>MediaMenuRadioButton</include>
+		</control>
+		<control type="radiobutton" id="210">
+			<visible>Skin.HasSetting(View1112Modern)</visible>
+			<label>$LOCALIZE[31629]</label>
+			<onclick>Skin.ToggleSetting(View1112ModernNoBackLight)</onclick>
+			<selected>!Skin.HasSetting(View1112ModernNoBackLight)</selected>
+			<include>MediaMenuRadioButton</include>
 		</control>
 		<control type="radiobutton" id="208">
 			<label>$LOCALIZE[31042]</label>
@@ -4602,4 +5809,21 @@
 			<include>MediaMenuRadioButton</include>
 		</control>
 	</include>
+	<!-- View options "install icons" buttons: Enable while the pack is installed but disabled, else Install (button hides once enabled) -->
+	<variable name="MediaMenuCountryIconsLabelVar">
+		<value condition="System.HasAddon(resource.images.moviecountryicons.flags)">$LOCALIZE[31737]</value>
+		<value>$LOCALIZE[31736]</value>
+	</variable>
+	<variable name="MediaMenuGenreIconsColourLabelVar">
+		<value condition="System.HasAddon(resource.images.moviegenreicons.filmstrip-hd.colour)">$LOCALIZE[31738]</value>
+		<value>$LOCALIZE[31276]</value>
+	</variable>
+	<variable name="MediaMenuGenreIconsBWLabelVar">
+		<value condition="System.HasAddon(resource.images.moviegenreicons.filmstrip-hd.bw)">$LOCALIZE[31739]</value>
+		<value>$LOCALIZE[31277]</value>
+	</variable>
+	<variable name="MediaMenuMusicGenreIconsLabelVar">
+		<value condition="System.HasAddon(resource.images.musicgenreicons.text)">$LOCALIZE[31740]</value>
+		<value>$LOCALIZE[31274]</value>
+	</variable>
 </includes>

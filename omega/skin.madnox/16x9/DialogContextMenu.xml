@@ -72,7 +72,7 @@
 				<top>0</top>
 				<width>500</width>
 				<height>720</height>
-				<texture colordiffuse="$VAR[PanelStyleColorVar]" border="30">$VAR[DialogStyleVar]</texture>
+				<texture colordiffuse="$VAR[SettingsModernCtxColorVar]" border="30">$VAR[SettingsModernCtxTexVar]</texture>
 			</control>
 			<include content="DialogContextMenuTexture">
 				<param name="height">140</param>

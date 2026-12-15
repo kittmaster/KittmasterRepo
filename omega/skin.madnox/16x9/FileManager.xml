@@ -22,6 +22,11 @@
 				<param name="righttexture">985</param>
 				<param name="diffusetexture">diffuse/rounded20-835x880.png</param>
 				<param name="reflect">!Skin.HasSetting(SettingsHideReflect)</param>
+				<param name="visible">$EXP[SettingsClassicPanel]</param>
+			</include>
+			<include content="SettingsModernPane">
+				<param name="left">80</param>
+				<param name="width">875</param>
 			</include>
 		</control>
 		<control type="group">
@@ -31,6 +36,11 @@
 				<param name="lefttexture">985</param>
 				<param name="diffusetexture">diffuse/rounded20-835x880.png</param>
 				<param name="reflect">!Skin.HasSetting(SettingsHideReflect)</param>
+				<param name="visible">$EXP[SettingsClassicPanel]</param>
+			</include>
+			<include content="SettingsModernPane">
+				<param name="left">965</param>
+				<param name="width">875</param>
 			</include>
 		</control>
 		<!-- Content -->
@@ -53,6 +63,7 @@
 					<onright>21</onright>
 				</control>
 				<control type="label" id="101">
+					<include condition="Skin.HasSetting(SettingsModern)">SettingsModernFMPathL</include>
 					<bottom>10</bottom>
 					<left>125</left>
 					<width>785</width>
@@ -61,6 +72,10 @@
 					<textcolor>55ffffff</textcolor>
 					<haspath>true</haspath>
 				</control>
+				<include content="SettingsModernFMCount">
+					<param name="id">20</param>
+					<param name="left">695</param>
+				</include>
 			</control>
 			<!-- Right Panel -->
 			<control type="group">
@@ -79,6 +94,7 @@
 					<onleft>21</onleft>
 				</control>
 				<control type="label" id="102">
+					<include condition="Skin.HasSetting(SettingsModern)">SettingsModernFMPathR</include>
 					<bottom>10</bottom>
 					<left>1010</left>
 					<width>785</width>
@@ -87,6 +103,10 @@
 					<textcolor>55ffffff</textcolor>
 					<haspath>true</haspath>
 				</control>
+				<include content="SettingsModernFMCount">
+					<param name="id">21</param>
+					<param name="left">1580</param>
+				</include>
 			</control>
 		</control>
 		<!-- Topbar -->

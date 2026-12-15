@@ -7,8 +7,11 @@
 	<onload>RunScript(script.skin.madnox, action=process_ratings, mode=monitor, window_id=videos)</onload>
 	<!-- Global Collection View Sync: enforce saved view on every container load -->
 	<onload>RunScript(script.skin.madnox, action=collection_view_sync, mode=apply)</onload>
+	<!-- View 67 Ambient switches TMDbHelper colour extraction on from its list onfocus; switch it off when leaving Videos -->
+	<onunload>Skin.Reset(TMDbHelper.EnableColors)</onunload>
+	<onload>RunScript(script.skin.madnox, action=skip_parent_item, window_id=videos)</onload>
 	<defaultcontrol always="true">50</defaultcontrol>
-	<views>50,51,52,53,54,55,56,57,58,59,60,61,62,63,500,501,502,503,504,505,506,507,508,509,510,511,512,520,521,522,523,530,531,532,533,540,541,542,543</views>
+	<views>50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,500,501,502,503,504,505,506,507,508,509,510,511,512,513,515,520,521,522,523,530,531,532,533,540,541,542,543</views>
 	<menucontrol>9050</menucontrol>
 	<controls>
 		<!-- Background -->
@@ -127,25 +130,43 @@
 			<include condition="!Skin.HasSetting(DisableViewBannerWall)">View542BannerWall</include>
 			<include condition="!Skin.HasSetting(DisableViewLandscapeWall)">View543LandscapeWall</include>
 			<!-- Showcase-->
-			<include condition="!Skin.HasSetting(DisableViewShowcaseHero)">View52ShowcaseHero</include>
+			<include condition="!Skin.HasSetting(DisableView52ShowcaseHero)">View52ShowcaseHero</include>
 			<!-- Spotlight -->
-			<include condition="!Skin.HasSetting(DisableViewSpotlight)">View59Spotlight</include>
+			<include condition="!Skin.HasSetting(DisableView59Spotlight)">View59Spotlight</include>
 			<!-- Cinematic -->
-			<include condition="!Skin.HasSetting(DisableViewCinematicShelf)">View60CinematicShelf</include>
+			<include condition="!Skin.HasSetting(DisableView60CinematicShelf)">View60CinematicShelf</include>
 			<!-- Editorial -->
-			<include condition="!Skin.HasSetting(DisableViewEditorial)">View61Editorial</include>
+			<include condition="!Skin.HasSetting(DisableView61Editorial)">View61Editorial</include>
 			<!-- Immersive -->
-			<include condition="!Skin.HasSetting(DisableViewImmersive)">View62Immersive</include>
+			<include condition="!Skin.HasSetting(DisableView62Immersive)">View62Immersive</include>
 			<!-- Stage -->
-			<include condition="!Skin.HasSetting(DisableViewStage)">View63Stage</include>
+			<include condition="!Skin.HasSetting(DisableView63Stage)">View63Stage</include>
+			<!-- Bloom -->
+			<include condition="!Skin.HasSetting(DisableView64Bloom)">View64Bloom</include>
+			<!-- Ledger -->
+			<include condition="!Skin.HasSetting(DisableView65Ledger)">View65Ledger</include>
+			<!-- Horizon -->
+			<include condition="!Skin.HasSetting(DisableView66Horizon)">View66Horizon</include>
+			<!-- Ambient -->
+			<include condition="!Skin.HasSetting(DisableView67Ambient)">View67Ambient</include>
+			<!-- Lean-back -->
+			<include condition="!Skin.HasSetting(DisableView68LeanBack)">View68LeanBack</include>
+			<!-- Index -->
+			<include condition="!Skin.HasSetting(DisableView69Index)">View69Index</include>
+			<!-- Episode Guide (episodes only) -->
+			<include condition="!Skin.HasSetting(DisableView513EpisodeGuide)">View513EpisodeGuide</include>
+			<!-- Bento -->
+			<include condition="!Skin.HasSetting(DisableView515Bento)">View515Bento</include>
 			<!-- Studio Logo Check If Image Exists -->
 			<control type="image" id="811112">
 				<include>HiddenObject</include>
 				<texture fallback="DefaultStudios.png">$VAR[StudioIconsVar]</texture>
 			</control>
 			<!-- Topbar -->
+			<include>NowPlayingMiniBar</include>
 			<include content="TopBar">
-				<param name="visible">!Skin.HasSetting(VideosHideTopBar)</param>
+				<!-- View 68 Lean-back hides the top bar too while idle -->
+				<param name="visible">!Skin.HasSetting(VideosHideTopBar) + !$EXP[View68Idle]</param>
 				<param name="icon">$VAR[BreadcrumbsVideoIconVar]</param>
 				<param name="label">$VAR[BreadcrumbsVideoVar]</param>
 			</include>
@@ -159,5 +180,29 @@
 			<param name="content">MediaMenuVideos</param>
 			<param name="navigationid">50</param>
 		</include>
+		<!-- TMDb Helper: focused item is browse-only (not in the Kodi library), 2026-10-08 -->
+		<control type="grouplist">
+			<visible>$EXP[TMDbNotInLibraryAny] + !Window.IsVisible(DialogVideoInfo.xml)</visible>
+			<include>AnimationVisibleFade</include>
+			<right>40</right>
+			<top>144</top>
+			<width>600</width>
+			<height>40</height>
+			<orientation>horizontal</orientation>
+			<align>right</align>
+			<control type="button">
+				<hitrect x="-4000" y="-4000" w="1" h="1" />
+				<width min="80" max="600">auto</width>
+				<height>40</height>
+				<font>Font25_Cond</font>
+				<textoffsetx>18</textoffsetx>
+				<aligny>center</aligny>
+				<textcolor>FFFFB74D</textcolor>
+				<focusedcolor>FFFFB74D</focusedcolor>
+				<label>$LOCALIZE[31756]</label>
+				<texturefocus border="20" colordiffuse="$VAR[ModernGlassD9Var]">buttons/modern-chip.png</texturefocus>
+				<texturenofocus border="20" colordiffuse="$VAR[ModernGlassD9Var]">buttons/modern-chip.png</texturenofocus>
+			</control>
+		</control>
 	</controls>
 </window>

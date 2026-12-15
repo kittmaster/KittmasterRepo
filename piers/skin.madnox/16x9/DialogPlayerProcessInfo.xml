@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8" ?>
+<?xml version="1.0" encoding="utf-8" ?>
 <window>
 	<controls>
 		<control type="group">
@@ -18,6 +18,7 @@
 					<param name="height">510</param>
 					<param name="heighttexture">480</param>
 					<param name="flipy">true</param>
+					<param name="modern">$EXP[OSDModern]</param>
 				</include>
 			</control>
 			<control type="group">
@@ -30,6 +31,7 @@
 					<param name="height">568</param>
 					<param name="heighttexture">538</param>
 					<param name="flipy">true</param>
+					<param name="modern">$EXP[OSDModern]</param>
 				</include>
 			</control>
 			<!-- Video Section (Left) -->

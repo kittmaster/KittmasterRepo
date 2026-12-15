@@ -1,6 +1,14 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <includes>
 	<include name="View50CoverList">
+		<!-- Mouse catcher: stops the trailer when the mouse leaves the view (see Includes_Views.xml) -->
+		<include content="ViewTrailerMouseCatcher">
+			<param name="id">50</param>
+		</include>
+		<!-- Modern style background (View50Modern) -->
+		<include content="ModernBackdrop">
+			<param name="id">50</param>
+		</include>
 		<!-- Floor -->
 		<include content="Floor">
 			<param name="visible">Skin.HasSetting(View50HideFloor) + Control.IsVisible(50)</param>
@@ -11,9 +19,11 @@
 		<control type="group">
 			<visible>Control.IsVisible(50)</visible>
 			<!-- Trailer Slide Left: Starts slow, accelerates left (500ms) -->
-			<animation type="Conditional" condition="!String.IsEmpty(Window(Home).Property(IsPlayingTrailer)) + Skin.HasSetting(View50OpenCase)" reversible="true">
+			<animation type="Conditional" condition="[!String.IsEmpty(Window(Home).Property(IsPlayingTrailer)) + Skin.HasSetting(View50OpenCase) + !Skin.HasSetting(View50Modern)] + $EXP[MotionFull]" reversible="true">
 				<effect type="slide" end="-700,0" time="500" tween="cubic" easing="in" />
 			</animation>
+			<animation type="Conditional" reversible="true" condition="[!String.IsEmpty(Window(Home).Property(IsPlayingTrailer)) + Skin.HasSetting(View50OpenCase) + !Skin.HasSetting(View50Modern)] + $EXP[MotionReduced]"><effect type="slide" end="-700,0" tween="cubic" easing="in" time="1" /></animation>
+			<animation type="Conditional" reversible="true" condition="[!String.IsEmpty(Window(Home).Property(IsPlayingTrailer)) + Skin.HasSetting(View50OpenCase) + !Skin.HasSetting(View50Modern)] + $EXP[MotionStill]"><effect type="slide" end="-700,0" tween="cubic" easing="in" time="1" /></animation>
 			<include content="AnimationSlideLeftWindow">
 				<param name="slide">1338</param>
 			</include>
@@ -25,6 +35,7 @@
 				<param name="righttexture">682</param>
 				<param name="diffusetexture">diffuse/rounded20-1138x880.png</param>
 				<param name="reflect">!Skin.HasSetting(View50HideReflect)</param>
+				<param name="visible">!Skin.HasSetting(View50Modern)</param>
 			</include>
 			<control type="list" id="50">
 				<top>141</top>
@@ -34,8 +45,10 @@
 				<!-- Script Trigger and Navigation Cleanup -->
 				<onfocus>RunScript(script.skin.madnox, action=trailer_rolling)</onfocus>
 				<onfocus>RunScript(script.skin.madnox, action=collection_view_sync, mode=focus)</onfocus>
+				<include content="ModernColourOnFocus">
+					<param name="id">50</param>
+				</include>
 				<onleft>9050</onleft>
-				<onunfocus>RunScript(script.skin.madnox, action=trailer_cleanup)</onunfocus>
 				<onright>6050</onright>
 				<pagecontrol>6050</pagecontrol>
 				<include>ContainerScrollTime</include>
@@ -48,8 +61,13 @@
 					<param name="id">50</param>
 					<param name="biglistvisible">Skin.HasSetting(View50BigList)</param>
 				</include>
+				<include content="ModernListRows">
+					<param name="id">50</param>
+					<param name="biglistvisible">Skin.HasSetting(View50BigList)</param>
+				</include>
 			</control>
 			<control type="scrollbar" id="6050">
+				<include>ModernScrollTrack</include>
 				<top>140</top>
 				<left>1218</left>
 				<bottom>140</bottom>
@@ -58,13 +76,16 @@
 			</control>
 		</control>
 
-		<!-- Art Panel (RESTRUCTURED) -->
+		<!-- Art Panel (RESTRUCTURED) - Classic only -->
 		<control type="group">
 			<visible>Control.IsVisible(50)</visible>
+			<visible>!Skin.HasSetting(View50Modern)</visible>
 			<!-- Trailer Slide Left: Starts slow, accelerates left (500ms) -->
-			<animation type="Conditional" condition="!String.IsEmpty(Window(Home).Property(IsPlayingTrailer)) + Skin.HasSetting(View50OpenCase)" reversible="true">
+			<animation type="Conditional" condition="[!String.IsEmpty(Window(Home).Property(IsPlayingTrailer)) + Skin.HasSetting(View50OpenCase) + !Skin.HasSetting(View50Modern)] + $EXP[MotionFull]" reversible="true">
 				<effect type="slide" end="-700,0" time="500" tween="cubic" easing="in" />
 			</animation>
+			<animation type="Conditional" reversible="true" condition="[!String.IsEmpty(Window(Home).Property(IsPlayingTrailer)) + Skin.HasSetting(View50OpenCase) + !Skin.HasSetting(View50Modern)] + $EXP[MotionReduced]"><effect type="slide" end="-700,0" tween="cubic" easing="in" time="1" /></animation>
+			<animation type="Conditional" reversible="true" condition="[!String.IsEmpty(Window(Home).Property(IsPlayingTrailer)) + Skin.HasSetting(View50OpenCase) + !Skin.HasSetting(View50Modern)] + $EXP[MotionStill]"><effect type="slide" end="-700,0" tween="cubic" easing="in" time="1" /></animation>
 			<include content="AnimationSlideRightWindow">
 				<param name="slide">652</param>
 			</include>
@@ -98,7 +119,8 @@
 						<control type="group">
 							<visible>Skin.HasSetting(View50VideoCase) + Skin.HasSetting(View50OpenCase) + [!String.IsEmpty(ListItem.Art(discart)) | !String.IsEqual(Skin.String(LibraryVideoDiscArtFallback),none)]</visible>
 							<!-- Added OnNext and OnPrevious to force shut when stepping 1 item -->
-							<animation effect="fade" start="0" end="100" time="250" delay="800" condition="Control.HasFocus(50) + !Container(50).Scrolling + !Container(50).OnNext + !Container(50).OnPrevious + String.IsEmpty(Window(Home).Property(IsPlayingTrailer))" reversible="true">Conditional</animation>
+							<animation effect="fade" start="0" end="100" time="250" delay="800" condition="[Control.HasFocus(50) + !Container(50).Scrolling + !Container(50).OnNext + !Container(50).OnPrevious + String.IsEmpty(Window(Home).Property(IsPlayingTrailer))] + $EXP[MotionNotStill]" reversible="true">Conditional</animation>
+							<animation type="Conditional" reversible="true" condition="[Control.HasFocus(50) + !Container(50).Scrolling + !Container(50).OnNext + !Container(50).OnPrevious + String.IsEmpty(Window(Home).Property(IsPlayingTrailer))] + $EXP[MotionStill]"><effect type="fade" start="0" end="100" time="1" /></animation>
 							<control type="image">
 								<left>0</left>
 								<top>0</top>
@@ -119,7 +141,9 @@
 						<!-- LAYER 2: MOVIE FRONT COVER HINGE -->
 						<control type="group">
 							<!-- Added OnNext and OnPrevious to force shut when stepping 1 item -->
-							<animation effect="rotatey" center="0,0" start="0" end="110" time="300" delay="800" tween="quadratic" easing="out" condition="Skin.HasSetting(View50VideoCase) + Skin.HasSetting(View50OpenCase) + [!String.IsEmpty(ListItem.Art(discart)) | !String.IsEqual(Skin.String(LibraryVideoDiscArtFallback),none)] + Control.HasFocus(50) + !Container(50).Scrolling + !Container(50).OnNext + !Container(50).OnPrevious + String.IsEmpty(Window(Home).Property(IsPlayingTrailer))" reversible="true">Conditional</animation>
+							<animation effect="rotatey" center="0,0" start="0" end="110" time="300" delay="800" tween="quadratic" easing="out" condition="[Skin.HasSetting(View50VideoCase) + Skin.HasSetting(View50OpenCase) + [!String.IsEmpty(ListItem.Art(discart)) | !String.IsEqual(Skin.String(LibraryVideoDiscArtFallback),none)] + Control.HasFocus(50) + !Container(50).Scrolling + !Container(50).OnNext + !Container(50).OnPrevious + String.IsEmpty(Window(Home).Property(IsPlayingTrailer))] + $EXP[MotionFull]" reversible="true">Conditional</animation>
+							<animation type="Conditional" reversible="true" condition="[Skin.HasSetting(View50VideoCase) + Skin.HasSetting(View50OpenCase) + [!String.IsEmpty(ListItem.Art(discart)) | !String.IsEqual(Skin.String(LibraryVideoDiscArtFallback),none)] + Control.HasFocus(50) + !Container(50).Scrolling + !Container(50).OnNext + !Container(50).OnPrevious + String.IsEmpty(Window(Home).Property(IsPlayingTrailer))] + $EXP[MotionReduced]"><effect type="rotatey" center="0,0" start="0" end="110" tween="quadratic" easing="out" time="1" /></animation>
+							<animation type="Conditional" reversible="true" condition="[Skin.HasSetting(View50VideoCase) + Skin.HasSetting(View50OpenCase) + [!String.IsEmpty(ListItem.Art(discart)) | !String.IsEqual(Skin.String(LibraryVideoDiscArtFallback),none)] + Control.HasFocus(50) + !Container(50).Scrolling + !Container(50).OnNext + !Container(50).OnPrevious + String.IsEmpty(Window(Home).Property(IsPlayingTrailer))] + $EXP[MotionStill]"><effect type="rotatey" center="0,0" start="0" end="110" tween="quadratic" easing="out" time="1" /></animation>
 
 							<control type="group">
 								<visible>!Skin.HasSetting(View50VideoCase)</visible>
@@ -315,7 +339,8 @@
 							<control type="group">
 								<visible>Skin.HasSetting(View50AlbumCase) + Skin.HasSetting(View50OpenCase) + [!String.IsEmpty(ListItem.Art(discart)) | !String.IsEqual(Skin.String(LibraryMusicDiscArtFallback),none)]</visible>
 								<!-- Added OnNext and OnPrevious to force shut when stepping 1 item -->
-								<animation effect="fade" start="0" end="100" time="250" delay="800" condition="Control.HasFocus(50) + !Container(50).Scrolling + !Container(50).OnNext + !Container(50).OnPrevious + String.IsEmpty(Window(Home).Property(IsPlayingTrailer))" reversible="true">Conditional</animation>
+								<animation effect="fade" start="0" end="100" time="250" delay="800" condition="[Control.HasFocus(50) + !Container(50).Scrolling + !Container(50).OnNext + !Container(50).OnPrevious + String.IsEmpty(Window(Home).Property(IsPlayingTrailer))] + $EXP[MotionNotStill]" reversible="true">Conditional</animation>
+								<animation type="Conditional" reversible="true" condition="[Control.HasFocus(50) + !Container(50).Scrolling + !Container(50).OnNext + !Container(50).OnPrevious + String.IsEmpty(Window(Home).Property(IsPlayingTrailer))] + $EXP[MotionStill]"><effect type="fade" start="0" end="100" time="1" /></animation>
 								<control type="image">
 									<left>0</left>
 									<top>0</top>
@@ -336,7 +361,9 @@
 							<!-- LAYER 2: ALBUM FRONT COVER HINGE -->
 							<control type="group">
 								<!-- Added OnNext and OnPrevious to force shut when stepping 1 item -->
-								<animation effect="rotatey" center="0,0" start="0" end="110" time="300" delay="800" tween="quadratic" easing="out" condition="Skin.HasSetting(View50AlbumCase) + Skin.HasSetting(View50OpenCase) + [!String.IsEmpty(ListItem.Art(discart)) | !String.IsEqual(Skin.String(LibraryMusicDiscArtFallback),none)] + Control.HasFocus(50) + !Container(50).Scrolling + !Container(50).OnNext + !Container(50).OnPrevious + String.IsEmpty(Window(Home).Property(IsPlayingTrailer))" reversible="true">Conditional</animation>
+								<animation effect="rotatey" center="0,0" start="0" end="110" time="300" delay="800" tween="quadratic" easing="out" condition="[Skin.HasSetting(View50AlbumCase) + Skin.HasSetting(View50OpenCase) + [!String.IsEmpty(ListItem.Art(discart)) | !String.IsEqual(Skin.String(LibraryMusicDiscArtFallback),none)] + Control.HasFocus(50) + !Container(50).Scrolling + !Container(50).OnNext + !Container(50).OnPrevious + String.IsEmpty(Window(Home).Property(IsPlayingTrailer))] + $EXP[MotionFull]" reversible="true">Conditional</animation>
+								<animation type="Conditional" reversible="true" condition="[Skin.HasSetting(View50AlbumCase) + Skin.HasSetting(View50OpenCase) + [!String.IsEmpty(ListItem.Art(discart)) | !String.IsEqual(Skin.String(LibraryMusicDiscArtFallback),none)] + Control.HasFocus(50) + !Container(50).Scrolling + !Container(50).OnNext + !Container(50).OnPrevious + String.IsEmpty(Window(Home).Property(IsPlayingTrailer))] + $EXP[MotionReduced]"><effect type="rotatey" center="0,0" start="0" end="110" tween="quadratic" easing="out" time="1" /></animation>
+								<animation type="Conditional" reversible="true" condition="[Skin.HasSetting(View50AlbumCase) + Skin.HasSetting(View50OpenCase) + [!String.IsEmpty(ListItem.Art(discart)) | !String.IsEqual(Skin.String(LibraryMusicDiscArtFallback),none)] + Control.HasFocus(50) + !Container(50).Scrolling + !Container(50).OnNext + !Container(50).OnPrevious + String.IsEmpty(Window(Home).Property(IsPlayingTrailer))] + $EXP[MotionStill]"><effect type="rotatey" center="0,0" start="0" end="110" tween="quadratic" easing="out" time="1" /></animation>
 
 								<control type="group">
 									<visible>!Skin.HasSetting(View50HideReflect)</visible>
@@ -396,7 +423,7 @@
 						</control>
 						<control type="videowindow">
 							<visible>Player.HasVideo</visible>
-							<animation effect="fade" time="400" delay="200">Visible</animation>
+							<animation effect="fade" time="400" delay="200" condition="$EXP[MotionNotStill]">Visible</animation>
 							<aspectratio>keep</aspectratio>
 							<colordiffuse>FFA0A0A0</colordiffuse>
 						</control>
@@ -443,7 +470,7 @@
 							</control>
 							<control type="videowindow">
 								<visible>Player.HasVideo</visible>
-								<animation effect="fade" time="400" delay="200">Visible</animation>
+								<animation effect="fade" time="400" delay="200" condition="$EXP[MotionNotStill]">Visible</animation>
 								<aspectratio>keep</aspectratio>
 								<colordiffuse>FFA0A0A0</colordiffuse>
 							</control>
@@ -466,9 +493,133 @@
 			</control>
 		</control>
 
+
+		<!-- ============================================================ -->
+		<!--  Modern style (View50Modern): art with back light, disc      -->
+		<!--  rising from behind it, meta + genre + flags underneath.     -->
+		<!--  Trailers play in the art rect. See Includes_ViewsModern.xml -->
+		<!-- ============================================================ -->
+		<control type="group">
+			<visible>Control.IsVisible(50) + Skin.HasSetting(View50Modern) + !ListItem.IsParentFolder</visible>
+			<include content="AnimationSlideRightWindow">
+				<param name="slide">652</param>
+			</include>
+			<include content="AnimationSlideRightVisible">
+				<param name="slide">652</param>
+			</include>
+			<!-- Portrait: poster 460x690 (exact 2:3, no side crop; 2026-11-09) -->
+			<control type="group">
+				<visible>$EXP[ModernPortraitContent]</visible>
+				<include content="ModernHalo">
+					<param name="id">50</param>
+					<param name="left">1157</param>
+					<param name="top">-95</param>
+					<param name="width">782</param>
+					<param name="height">1190</param>
+				</include>
+				<include content="PackDisc">
+					<param name="id">50</param>
+					<param name="left">1408</param>
+					<param name="top">60</param>
+					<param name="size">280</param>
+					<param name="slide">0,150</param>
+					<param name="delay">400</param>
+				</include>
+				<include content="ModernArt">
+					<param name="left">1308</param>
+					<param name="top">140</param>
+					<param name="width">480</param>
+					<param name="height">710</param>
+					<param name="diffuse">diffuse/rounded10-460x690.png</param>
+					<!-- keep + mask scaled to the image: 16:10 screens stretch the skin taller, so scale would crop the sides -->
+					<param name="aspect">keep</param>
+					<param name="scalediffuse">true</param>
+					<param name="visible">String.IsEmpty(Window(Home).Property(IsPlayingTrailer))</param>
+				</include>
+				<include content="ModernTrailer">
+					<param name="left">1318</param>
+					<param name="top">150</param>
+					<param name="width">460</param>
+					<param name="height">700</param>
+					<param name="diffuse">diffuse/rounded10-460x700.png</param>
+					<param name="fanart">true</param>
+					<param name="visible">!String.IsEmpty(Window(Home).Property(IsPlayingTrailer))</param>
+				</include>
+			</control>
+			<!-- 16:9: episode / music video still 460x259 -->
+			<control type="group">
+				<visible>$EXP[ModernLandscapeContent]</visible>
+				<include content="ModernHalo">
+					<param name="id">50</param>
+					<param name="left">1157</param>
+					<param name="top">280</param>
+					<param name="width">782</param>
+					<param name="height">440</param>
+				</include>
+				<include content="ModernArt">
+					<param name="left">1308</param>
+					<param name="top">360</param>
+					<param name="width">480</param>
+					<param name="height">279</param>
+					<param name="art">$VAR[ThumbVar]</param>
+					<param name="diffuse">diffuse/rounded10-460x259.png</param>
+					<param name="visible">String.IsEmpty(Window(Home).Property(IsPlayingTrailer))</param>
+				</include>
+				<include content="ModernTrailer">
+					<param name="left">1318</param>
+					<param name="top">370</param>
+					<param name="width">460</param>
+					<param name="height">259</param>
+					<param name="diffuse">diffuse/rounded10-460x259.png</param>
+					<param name="visible">!String.IsEmpty(Window(Home).Property(IsPlayingTrailer))</param>
+				</include>
+			</control>
+			<!-- Square: music and everything else -->
+			<control type="group">
+				<visible>$EXP[ModernSquareContent]</visible>
+				<include content="ModernHalo">
+					<param name="id">50</param>
+					<param name="left">1157</param>
+					<param name="top">109</param>
+					<param name="width">782</param>
+					<param name="height">782</param>
+				</include>
+				<include content="PackDisc">
+					<param name="id">50</param>
+					<param name="left">1408</param>
+					<param name="top">170</param>
+					<param name="size">280</param>
+					<param name="slide">0,150</param>
+					<param name="delay">400</param>
+				</include>
+				<include content="ModernArt">
+					<param name="left">1308</param>
+					<param name="top">260</param>
+					<param name="width">480</param>
+					<param name="height">480</param>
+					<param name="art">$VAR[PackCoverVar]</param>
+					<param name="aspect">keep</param>
+					<param name="scalediffuse">true</param>
+					<param name="fallback">DefaultFolder.png</param>
+					<param name="diffuse">diffuse/rounded10-460x460.png</param>
+				</include>
+			</control>
+			<include content="ModernMetaLines">
+				<param name="left">1308</param>
+				<param name="top">876</param>
+				<param name="width">560</param>
+			</include>
+			<include content="ModernFlags">
+				<param name="left">1308</param>
+				<param name="top">972</param>
+				<param name="width">860</param>
+				<param name="zoom">65</param>
+			</include>
+		</control>
+
 		<!-- Pop-Up Video Player Group (Visible WHEN trailer IS playing AND Open Case is ON) -->
 		<control type="group">
-			<visible>Control.IsVisible(50) + !String.IsEmpty(Window(Home).Property(IsPlayingTrailer)) + Skin.HasSetting(View50OpenCase)</visible>
+			<visible>Control.IsVisible(50) + !String.IsEmpty(Window(Home).Property(IsPlayingTrailer)) + Skin.HasSetting(View50OpenCase) + !Skin.HasSetting(View50Modern)</visible>
 			<include>AnimationVideoPreviewPopup400</include>
 			<right>50</right>
 			<top>120</top>
@@ -479,15 +630,15 @@
 				<width>700</width>
 				<height>394</height>
 				<control type="image">
-					<texture>colors/black.png</texture>
+					<texture diffuse="diffuse/rounded5-700x394.png">colors/black.png</texture>
 				</control>
 				<control type="videowindow">
 					<colordiffuse>FFA0A0A0</colordiffuse>
 				</control>
 				<!-- Theme-Aware Border To Prevent Covering The Video -->
 				<control type="image">
-					<bordersize>-15</bordersize>
-					<texture border="20" colordiffuse="$VAR[PanelHighlightColorVar]">thumbs/overlay.png</texture>
+					<bordersize>-10</bordersize>
+					<texture border="20">thumbs/overlay2.png</texture>
 				</control>
 			</control>
 			<!-- Info Panel for Video -->
@@ -496,18 +647,18 @@
 				<control type="image">
 					<width>700</width>
 					<height>400</height>
-					<texture colordiffuse="bb2a2a2a">colors/black.png</texture>
+					<texture>colors/black80.png</texture>
 				</control>
 				<control type="label">
 					<left>20</left>
 					<width>660</width>
 					<height>90</height>
 					<font>Font28_Bold</font>
-					<textcolor>ff00aaff</textcolor>
+					<textcolor>$VAR[PanelHighlightColorVar]</textcolor>
 					<shadowcolor>ff000000</shadowcolor>
 					<align>left</align>
 					<aligny>top</aligny>
-					<label>$INFO[ListItem.Title]</label>
+					<label>$VAR[SpoilerTitleVar]</label>
 					<scroll>true</scroll>
 				</control>
 				<control type="image">
@@ -523,11 +674,11 @@
 					<width>660</width>
 					<height>280</height>
 					<font>Font28_Reg</font>
-					<textcolor>ffcccccc</textcolor>
+					<textcolor>$VAR[PanelTextColorVar]</textcolor>
 					<shadowcolor>ff000000</shadowcolor>
 					<align>justify</align>
 					<label>$INFO[ListItem.Plot]</label>
-					<animation effect="scroll" time="20000" delay="5000" end="100%" condition="true" loop="true" reversible="false">Conditional</animation>
+					<include>AutoScrollPlot</include>
 				</control>
 				<control type="image">
 					<top>390</top>
@@ -539,9 +690,10 @@
 			</control>
 		</control>
 
-		<!-- Media flags -->
+		<!-- Media flags (Classic only; Modern has its own flags row) -->
 		<control type="group">
 			<visible>Control.IsVisible(50)</visible>
+			<visible>!Skin.HasSetting(View50Modern)</visible>
 			<include content="AnimationSlideBottomWindow">
 				<param name="slide">220</param>
 			</include>
@@ -553,7 +705,7 @@
 				</include>
 			</control>
 			<control type="group">
-				<visible>Control.IsVisible(50) + !String.Contains(ListItem.DBType, "season") &amp; String.Contains(ListItem.DBType, "episode")</visible>
+				<visible>Control.IsVisible(50) + !String.Contains(ListItem.DBType, "season") + String.Contains(ListItem.DBType, "episode")</visible>
 				<include condition="Window.IsVisible(MyVideoNav.xml) | Window.IsVisible(videoplaylist)" content="MediaFlagsVideos4">
 					<param name="right">100</param>
 					<param name="bottom">30</param>

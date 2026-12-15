@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="utf-8"?>
 <window>
 	<defaultcontrol always="true">9000</defaultcontrol>
 	<menucontrol>9050</menucontrol>
@@ -9,31 +9,65 @@
 	<!-- on the first Home load per session, not on every return.       -->
 	<!-- =============================================================== -->
 
-	<!-- First Run -->
-	<onload condition="System.HasAddon(script.skin.madnox) + !Skin.HasSetting(Madnox.Settings.Initialized) + !String.IsEqual(Window(Home).Property(Madnox.HomeInitDone),true)">AlarmClock(MadnoxInitDelay,RunScript(script.skin.madnox,action=apply_template),00:00:03,true,true)</onload>
+	<!-- First run: setup wizard (Custom_1134_SetupWizard.xml, script.skin.madnox setup_wizard.py, 2026-10-15). It applies the
+	     template, style, startup and extras in one go and sets every done-flag below, so those one-shots stay quiet.
+	     Upgrades (style already chosen, or any Modern switch on) are marked done silently and never see it. -->
+	<!-- Hub Home: flip the tile layouts after the playlist fanart lists load (Includes_HomeHub.xml), 2026-10-22 -->
+	<!-- Settings history capture (open item 13a): catches changes made by scripts + reloads (Looks, home style) -->
+	<onload>AlarmClock(SettingsHistoryCapture,RunScript(script.skin.madnox,action=settings_history,cmd=capture,source=home),00:00:06,silent)</onload>
+	<onload condition="Skin.HasSetting(KidsMode)">AlarmClock(KidsRefresh,RunScript(script.skin.madnox,action=kids_refresh),00:00:08,silent)</onload>
+	<!-- Kids mode on/off: land on Movies (kids) / back on the item you were on before (kids_mode.toggle) -->
+	<onload condition="!String.IsEmpty(Window(Home).Property(KidsMenuFocus))">SetFocus(9000,$INFO[Window(Home).Property(KidsMenuFocus)],absolute)</onload>
+	<onload condition="!String.IsEmpty(Window(Home).Property(KidsMenuFocus))">ClearProperty(KidsMenuFocus,home)</onload>
+	<onload condition="Skin.HasSetting(KidsMode) + !String.IsEmpty(Skin.String(KidsLimit))">AlarmClock(KidsWatch,RunScript(script.skin.madnox,action=kids_watch),00:00:05,silent)</onload>
+	<onload condition="Skin.HasSetting(MainMenuHub)">AlarmClock(HubTilesFlip1,SetProperty(HubTilesFlip,1,Home),00:00:04,silent)</onload>
+	<onload condition="Skin.HasSetting(MainMenuHub)">AlarmClock(HubTilesFlip2,ClearProperty(HubTilesFlip,Home),00:00:12,silent)</onload>
+	<onload condition="System.HasAddon(script.skin.madnox) + !Skin.HasSetting(Madnox.SetupDone) + [Skin.HasSetting(Madnox.StyleChosen) | $EXP[ModernAnyOn]]">Skin.SetBool(Madnox.SetupDone)</onload>
+	<onload condition="System.HasAddon(script.skin.madnox) + !Skin.HasSetting(Madnox.SetupDone) + !Skin.HasSetting(Madnox.StyleChosen) + !$EXP[ModernAnyOn]">AlarmClock(MadnoxSetupWizard,RunScript(script.skin.madnox,action=setup_wizard,cmd=open),00:00:03,true,true)</onload>
+	<!-- item 18: What's new after an update (script compares versions; once per session) -->
+	<onload condition="System.HasAddon(script.skin.madnox) + !Skin.HasSetting(WhatsNewDisabled) + String.IsEmpty(Window(Home).Property(MadnoxWhatsNewChecked))">AlarmClock(MadnoxWhatsNew,RunScript(script.skin.madnox,action=whatsnew),00:00:05,true,true)</onload>
 
 	<!-- Background Migration -->
-	<onload condition="System.HasAddon(script.skin.madnox) + Skin.HasSetting(Madnox.Settings.Initialized) + !Skin.HasSetting(Madnox_Backgrounds_Migrated)">RunScript(script.skin.madnox,action=migrate_bgs)</onload>
+	<onload condition="System.HasAddon(script.skin.madnox) + Skin.HasSetting(Madnox.Settings.Initialized) + !Skin.HasSetting(Madnox_Backgrounds_Migrated)">RunScript(script.skin.madnox,action=migrate_bgs,mode=auto)</onload>
 
 	<!-- Skin Shortcuts -->
 	<onload condition="System.HasAddon(script.skinshortcuts)">RunScript(script.skinshortcuts,type=buildxml&amp;mainmenuID=9000&amp;group=mainmenu|shortcuts)</onload>
 
 	<!-- Signal Home is ready -->
 	<onload>SetProperty(Madnox.SkinReady,True,Home)</onload>
+	<onload condition="!String.IsEmpty(Skin.String(SpoilerGuard))">AlarmClock(MadnoxSpoiler,RunScript(script.skin.madnox,action=spoiler_watch),00:00:05,silent)</onload>
+	<onload condition="Skin.HasSetting(AutoDim)">AlarmClock(MadnoxAutoDim,RunScript(script.skin.madnox,action=auto_dim,cmd=check),00:00:02,silent)</onload>
 
 	<!-- CLEANUP INTRO STATE: Clears the boolean once we safely reach Home -->
 	<onload>Skin.Reset(Madnox.IntroActive)</onload>
 	<!-- Reset vertical submenu state on every Home load -->
 	<onload>ClearProperty(VertSubOpen,Home)</onload>
+	<!-- Back from a hub after its < > arrows (hub_step.py): focus the menu item that hub belongs to, once -->
+	<onload condition="!String.IsEmpty(Window(Home).Property(HubReturnIndex))">SetFocus(9000,$INFO[Window(Home).Property(HubReturnIndex)],absolute)</onload>
+	<onload condition="!String.IsEmpty(Window(Home).Property(HubReturnIndex))">ClearProperty(HubReturnIndex,home)</onload>
 
 	<!-- TMDb validation: only on first Home load per session -->
 	<onload condition="System.HasAddon(script.skin.madnox) + !System.AddonIsEnabled(plugin.video.themoviedb.helper) + !String.IsEqual(Window(Home).Property(Madnox.HomeInitDone),true)">AlarmClock(MadnoxTMDbCheck,RunScript(script.skin.madnox,action=validate_tmdb_helper),00:00:04,true,true)</onload>
 
 	<!-- Optional extras: only on first Home load per session -->
-	<onload condition="System.HasAddon(script.skin.madnox) + Skin.HasSetting(Madnox.Settings.Initialized) + !Skin.HasSetting(madnox.extrasinstalled) + !String.IsEqual(Window(Home).Property(Madnox.HomeInitDone),true)">AlarmClock(MadnoxExtrasDelay,RunScript(script.skin.madnox,action=install_extras),00:00:05,true,true)</onload>
+	<onload condition="System.HasAddon(script.skin.madnox) + Skin.HasSetting(Madnox.Settings.Initialized) + Skin.HasSetting(Madnox.SetupDone) + [Skin.HasSetting(Madnox.StyleChosen) | $EXP[ModernAnyOn]] + !Skin.HasSetting(madnox.extrasinstalled) + !String.IsEqual(Window(Home).Property(Madnox.HomeInitDone),true)">AlarmClock(MadnoxExtrasDelay,RunScript(script.skin.madnox,action=install_extras),00:00:05,true,true)</onload>
+	<!-- After the restart that shows the new file manager sources: help with installing the two repositories (once) -->
+	<onload condition="System.HasAddon(script.skin.madnox) + Skin.HasSetting(Madnox.SetupDone) + Skin.HasSetting(Madnox.RepoSetup) + !String.IsEqual(Window(Home).Property(Madnox.HomeInitDone),true)">AlarmClock(MadnoxRepoSetup,RunScript(script.skin.madnox,action=install_extras,cmd=repos),00:00:10,true,false)</onload>
+
+	<!-- (2026-10-15) The 1133 Classic/Modern question moved into the setup wizard (see the First run block above). -->
 
 	<!-- Stamp this session so the above one-shot blocks don't re-fire on return -->
+	<!-- Maintenance check (item 19): once per session, 30 s after the first Home. The script waits for idle + nothing playing,
+	     auto-cleans when due and sets the Skin settings badge; toasts only, never a modal (EZ Maintenance+ hung boots) -->
+	<onload condition="System.HasAddon(script.skin.madnox) + !String.IsEqual(Window(Home).Property(Madnox.HomeInitDone),true)">AlarmClock(MadnoxMaintCheck,RunScript(script.skin.madnox,action=maintenance,cmd=check),00:00:30,true,false)</onload>
 	<onload>SetProperty(Madnox.HomeInitDone,true,Home)</onload>
+
+	<!-- Modern home menu, Artwork accent: TMDbHelper colour of the focused item (reset on unload, like MyVideoNav) -->
+	<onload condition="[Skin.HasSetting(MainMenuModern) | Skin.HasSetting(MainMenuHub)] + String.IsEmpty(Skin.String(MainMenuModernAccent))">Skin.SetBool(TMDbHelper.EnableColors)</onload>
+	<onload condition="[Skin.HasSetting(MainMenuModern) | Skin.HasSetting(MainMenuHub)] + String.IsEmpty(Skin.String(MainMenuModernAccent))">Skin.SetString(TMDbHelper.Colors.Luminance,0.55)</onload>
+	<onload condition="[Skin.HasSetting(MainMenuModern) | Skin.HasSetting(MainMenuHub)] + String.IsEmpty(Skin.String(MainMenuModernAccent))">Skin.SetString(TMDbHelper.Colors.Saturation,0.60)</onload>
+	<onload condition="[Skin.HasSetting(MainMenuModern) | Skin.HasSetting(MainMenuHub)] + String.IsEmpty(Skin.String(MainMenuModernAccent))">SetProperty(TMDbHelper.Colors.SourceImage,Art(poster)|Art(tvshow.poster)|Art(thumb)|Art(fanart),Home)</onload>
+	<onunload condition="[Skin.HasSetting(MainMenuModern) | Skin.HasSetting(MainMenuHub)] + String.IsEmpty(Skin.String(MainMenuModernAccent))">Skin.Reset(TMDbHelper.EnableColors)</onunload>
 
 	<onunload condition="!String.IsEmpty(Window(Home).Property(skinshortcuts-build))">RunScript(script.skinshortcuts,type=buildxml&amp;mainmenuID=9000&amp;group=mainmenu|shortcuts)</onunload>
 	<onunload condition="!String.IsEmpty(Window(Home).Property(skinshortcuts-build))">ClearProperty(skinshortcuts-build,Home)</onunload>
@@ -897,6 +931,17 @@
 			<visible>!Window.IsActive(movieinformation) + !Window.IsActive(musicinformation) + !Window.IsActive(songinformation)</visible>
 			<include>AnimationVisibleFade</include>
 
+			<!-- Spotlight vertical menu edge shadow (2026-10-22): drawn here, before Now Playing and the widgets, so it sits
+			     behind everything it overlaps (in ModernVerticalMenu it dimmed the title, the row labels and the first poster) -->
+			<control type="image">
+				<left>340</left>
+				<width>260</width>
+				<height>1080</height>
+				<include>AnimationSlideBottomWindow</include>
+				<texture colordiffuse="B3000000">panels/kodiflix-gradient.png</texture>
+				<visible>Skin.HasSetting(MainMenuModern) + Skin.HasSetting(MainMenuVertical) + !Skin.HasSetting(MainMenuHub)</visible>
+			</control>
+
 			<!-- Now Playing -->
 			<control type="group">
 				<visible>Player.HasMedia + ![Skin.HasSetting(NowplayingHomeDisable) | Window.Next(musicplaylist) | Window.Next(visualisation)] + String.IsEmpty(Window(Videos).Property(PlayingBackgroundMedia))</visible>
@@ -912,16 +957,21 @@
 
 			<!-- Standard Widgets (Carousel Mode) -->
 			<control type="group" id="90010">
-				<visible>!Skin.HasSetting(SystemWidget.GridMode) + !Skin.HasSetting(widgethide)</visible>
+				<visible>!Skin.HasSetting(SystemWidget.GridMode) + !Skin.HasSetting(widgethide) + !Skin.HasSetting(MainMenuHub)</visible>
 				<include content="AnimationSlideBottomWindow">
 					<param name="slide">540</param>
 				</include>
 
+				<!-- 0. Now playing: tall rows step down so the title stays below the top bar (generated, Includes_HomeRowFit.xml + template.xml). -->
+				<!--    Must stay BEFORE the zoom below: Kodi applies later animations first, so this slide is in screen units. -->
+				<include>HomeNowPlayingRowFit</include>
 				<!-- 1. Horizontal Mode: Scales down to 65% and centers perfectly in the gap when media plays -->
-				<animation type="Conditional" condition="Player.HasMedia + !Skin.HasSetting(NowplayingHomeDisable) + !Skin.HasSetting(MainMenuVertical)">
+				<animation type="Conditional" condition="[Player.HasMedia + !Skin.HasSetting(NowplayingHomeDisable) + !Skin.HasSetting(MainMenuVertical)] + $EXP[MotionFull]">
 					<effect type="zoom" end="90" center="auto" time="300" easing="out" tween="sine" />
 					<effect type="slide" start="0,0" end="0,-430" time="300" easing="out" tween="sine" />
 				</animation>
+				<animation type="Conditional" condition="[Player.HasMedia + !Skin.HasSetting(NowplayingHomeDisable) + !Skin.HasSetting(MainMenuVertical)] + $EXP[MotionReduced]"><effect type="zoom" end="90" center="auto" easing="out" tween="sine" time="1" /><effect type="slide" start="0,0" end="0,-430" easing="out" tween="sine" time="1" /></animation>
+				<animation type="Conditional" condition="[Player.HasMedia + !Skin.HasSetting(NowplayingHomeDisable) + !Skin.HasSetting(MainMenuVertical)] + $EXP[MotionStill]"><effect type="zoom" end="90" center="auto" easing="out" tween="sine" time="1" /><effect type="slide" start="0,0" end="0,-430" easing="out" tween="sine" time="1" /></animation>
 
 				<!-- 2. Vertical Mode BASE (InfoBar at Bottom): Right 320, Down 190 -->
 				<animation effect="slide" end="320,95" time="0" condition="Skin.HasSetting(MainMenuVertical) + !Skin.HasSetting(InfoBarTop)">Conditional</animation>
@@ -930,8 +980,11 @@
 				<animation effect="slide" end="320,110" time="0" condition="Skin.HasSetting(MainMenuVertical) + Skin.HasSetting(InfoBarTop)">Conditional</animation>
 
 				<!-- 3. Vertical Mode MEDIA: Stays at the bottom (0,0 relative to base) when media plays -->
-				<animation effect="slide" start="0,0" end="0,0" time="300" easing="out" tween="sine" condition="Player.HasMedia + !Skin.HasSetting(NowplayingHomeDisable) + Skin.HasSetting(MainMenuVertical)">Conditional</animation>
+				<animation effect="slide" start="0,0" end="0,0" time="300" easing="out" tween="sine" condition="[Player.HasMedia + !Skin.HasSetting(NowplayingHomeDisable) + Skin.HasSetting(MainMenuVertical)] + $EXP[MotionFull]">Conditional</animation>
+				<animation type="Conditional" condition="[Player.HasMedia + !Skin.HasSetting(NowplayingHomeDisable) + Skin.HasSetting(MainMenuVertical)] + $EXP[MotionReduced]"><effect type="slide" start="0,0" end="0,0" easing="out" tween="sine" time="1" /></animation>
+				<animation type="Conditional" condition="[Player.HasMedia + !Skin.HasSetting(NowplayingHomeDisable) + Skin.HasSetting(MainMenuVertical)] + $EXP[MotionStill]"><effect type="slide" start="0,0" end="0,0" easing="out" tween="sine" time="1" /></animation>
 				<include>skinshortcuts-template-widget1</include>
+				<include condition="Skin.HasSetting(KidsMode)">KidsWidgetRows</include>
 				<include>skinshortcuts-template-widget2</include>
 				<include>skinshortcuts-template-widget3</include>
 				<include>skinshortcuts-template-widget4</include>
@@ -957,6 +1010,7 @@
 			     top-right corner of the screen. Outside 90010 so its slide offset doesn't apply. -->
 			<control type="button" id="1607">
 				<include>WidgetNextButton</include>
+				<visible>!Skin.HasSetting(MainMenuHub)</visible>
 			</control>
 
 			<!-- New Grid Widgets -->
@@ -1066,13 +1120,15 @@
 			</control>
 
 			<control type="grouplist" id="9900">
-				<visible>Skin.HasSetting(SystemWidget.GridMode) + !Skin.HasSetting(widgethide)</visible>
+				<visible>Skin.HasSetting(SystemWidget.GridMode) + !Skin.HasSetting(widgethide) + !Skin.HasSetting(MainMenuHub)</visible>
 				<!-- cmb -->
 				<!-- 1. Horizontal Mode: Scales down to 80% and centers perfectly in the gap when media plays -->
-				<animation type="Conditional" condition="Player.HasMedia + !Skin.HasSetting(NowplayingHomeDisable) + !Skin.HasSetting(MainMenuVertical)">
+				<animation type="Conditional" condition="[Player.HasMedia + !Skin.HasSetting(NowplayingHomeDisable) + !Skin.HasSetting(MainMenuVertical)] + $EXP[MotionFull]">
 					<effect type="zoom" end="80" center="auto" time="300" easing="out" tween="sine" />
 					<effect type="slide" start="0,0" end="0,-520" time="300" easing="out" tween="sine" />
 				</animation>
+				<animation type="Conditional" condition="[Player.HasMedia + !Skin.HasSetting(NowplayingHomeDisable) + !Skin.HasSetting(MainMenuVertical)] + $EXP[MotionReduced]"><effect type="zoom" end="80" center="auto" easing="out" tween="sine" time="1" /><effect type="slide" start="0,0" end="0,-520" easing="out" tween="sine" time="1" /></animation>
+				<animation type="Conditional" condition="[Player.HasMedia + !Skin.HasSetting(NowplayingHomeDisable) + !Skin.HasSetting(MainMenuVertical)] + $EXP[MotionStill]"><effect type="zoom" end="80" center="auto" easing="out" tween="sine" time="1" /><effect type="slide" start="0,0" end="0,-520" easing="out" tween="sine" time="1" /></animation>
 
 				<!-- 2. Vertical Mode BASE (InfoBar at Bottom): Right 320, Down 190 -->
 				<animation effect="slide" end="320,240" time="0" condition="Skin.HasSetting(MainMenuVertical) + !Skin.HasSetting(InfoBarTop)">Conditional</animation>
@@ -1081,10 +1137,12 @@
 				<animation effect="slide" end="320,285" time="0" condition="Skin.HasSetting(MainMenuVertical) + Skin.HasSetting(InfoBarTop)">Conditional</animation>
 
 				<!-- 3. Vertical Mode MEDIA: Stays at the bottom (0,0 relative to base) when media plays -->
-				<animation effect="slide" start="0,0" end="0,0" time="300" easing="out" tween="sine" condition="Player.HasMedia + !Skin.HasSetting(NowplayingHomeDisable) + Skin.HasSetting(MainMenuVertical)">Conditional</animation>
+				<animation effect="slide" start="0,0" end="0,0" time="300" easing="out" tween="sine" condition="[Player.HasMedia + !Skin.HasSetting(NowplayingHomeDisable) + Skin.HasSetting(MainMenuVertical)] + $EXP[MotionFull]">Conditional</animation>
+				<animation type="Conditional" condition="[Player.HasMedia + !Skin.HasSetting(NowplayingHomeDisable) + Skin.HasSetting(MainMenuVertical)] + $EXP[MotionReduced]"><effect type="slide" start="0,0" end="0,0" easing="out" tween="sine" time="1" /></animation>
+				<animation type="Conditional" condition="[Player.HasMedia + !Skin.HasSetting(NowplayingHomeDisable) + Skin.HasSetting(MainMenuVertical)] + $EXP[MotionStill]"><effect type="slide" start="0,0" end="0,0" easing="out" tween="sine" time="1" /></animation>
 
 				<!-- Horizontal Mode (InfoBar at Top): Shift Grid Down -->
-				<animation effect="slide" end="0,40" time="0" condition="Skin.HasSetting(InfoBarTop) + !Skin.HasSetting(MainMenuVertical)">Conditional</animation>
+				<animation effect="slide" end="0,40" time="0" condition="[$EXP[HomeInfoBarTop]] + !Skin.HasSetting(MainMenuVertical)">Conditional</animation>
 
 				<include content="AnimationSlideBottomWindow">
 					<param name="slide">540</param>
@@ -1097,8 +1155,8 @@
 				<left>30</left>
 				<bottom>285</bottom>
 				<!-- Added 30px to both to fix 1-6 medium selection issue -->
-				<width condition="Skin.HasSetting(MainMenuVertical)">1880</width>
-				<width condition="!Skin.HasSetting(MainMenuVertical)">1930</width>
+				<include content="MenuModeWidth" condition="Skin.HasSetting(MainMenuVertical)"><param name="width" value="1880" /></include>
+				<include content="MenuModeWidth" condition="!Skin.HasSetting(MainMenuVertical)"><param name="width" value="1930" /></include>
 				<height>470</height>
 				<itemgap>0</itemgap>
 				<orientation>horizontal</orientation>
@@ -2582,18 +2640,30 @@
 			</control>
 
 			<!-- Menu -->
+			<!-- Kids mode counts as "fixed list": its 4 items would repeat in a wrapping menu (2026-11-10) -->
 			<!-- Horizontal menu (default) — hidden when vertical mode is active -->
-			<include condition="!Skin.HasSetting(MainMenuFixedList) + !Skin.HasSetting(MainMenuVertical)">MainMenu</include>
-			<include condition="Skin.HasSetting(MainMenuFixedList) + !Skin.HasSetting(MainMenuVertical)" content="MainMenu">
+			<include condition="![Skin.HasSetting(MainMenuFixedList) | Skin.HasSetting(KidsMode)] + !Skin.HasSetting(MainMenuVertical) + !Skin.HasSetting(MainMenuModern) + !Skin.HasSetting(MainMenuHub)">MainMenu</include>
+			<include condition="[Skin.HasSetting(MainMenuFixedList) | Skin.HasSetting(KidsMode)] + !Skin.HasSetting(MainMenuVertical) + !Skin.HasSetting(MainMenuModern) + !Skin.HasSetting(MainMenuHub)" content="MainMenu">
 				<param name="listtype">fixedlist</param>
 			</include>
 			<!-- Vertical sidebar menu — activated by Skin.HasSetting(MainMenuVertical)    -->
 			<!-- Always uses fixedlist: a vertical menu that wraps makes no sense         -->
-			<include condition="!Skin.HasSetting(MainMenuFixedList) + Skin.HasSetting(MainMenuVertical)" content="VerticalMenu">
+			<include condition="![Skin.HasSetting(MainMenuFixedList) | Skin.HasSetting(KidsMode)] + Skin.HasSetting(MainMenuVertical) + !Skin.HasSetting(MainMenuModern) + !Skin.HasSetting(MainMenuHub)" content="VerticalMenu">
 				<param name="listtype">wraplist</param>
 			</include>
-			<include condition="Skin.HasSetting(MainMenuFixedList) + Skin.HasSetting(MainMenuVertical)" content="VerticalMenu">
+			<include condition="[Skin.HasSetting(MainMenuFixedList) | Skin.HasSetting(KidsMode)] + Skin.HasSetting(MainMenuVertical) + !Skin.HasSetting(MainMenuModern) + !Skin.HasSetting(MainMenuHub)" content="VerticalMenu">
 				<param name="listtype">fixedlist</param>
+			</include>
+			<!-- Modern (Spotlight) menus: Includes_HomeModern.xml -->
+			<!-- Hub Home (third style, Includes_HomeHub.xml): replaces every menu above while on -->
+			<include condition="Skin.HasSetting(MainMenuHub)">HubHomeMenu</include>
+
+			<include condition="![Skin.HasSetting(MainMenuFixedList) | Skin.HasSetting(KidsMode)] + !Skin.HasSetting(MainMenuVertical) + Skin.HasSetting(MainMenuModern) + !Skin.HasSetting(MainMenuHub)">ModernMainMenu</include>
+			<include condition="[Skin.HasSetting(MainMenuFixedList) | Skin.HasSetting(KidsMode)] + !Skin.HasSetting(MainMenuVertical) + Skin.HasSetting(MainMenuModern) + !Skin.HasSetting(MainMenuHub)" content="ModernMainMenu">
+				<param name="listtype">fixedlist</param>
+			</include>
+			<include condition="![Skin.HasSetting(MainMenuFixedList) | Skin.HasSetting(KidsMode)] + Skin.HasSetting(MainMenuVertical) + Skin.HasSetting(MainMenuModern) + !Skin.HasSetting(MainMenuHub)" content="ModernVerticalMenu">
+				<param name="listtype">wraplist</param>
 			</include>
 
 			<!-- System/Time Bar And Shortcuts -->
@@ -2625,5 +2695,16 @@
 			<param name="navigationid">9011</param>
 			<param name="leftnav">9018</param>
 		</include>
+		<!-- Weather fetch trigger: Kodi only fetches weather when a visible control reads a Weather.* label; every other
+		     weather control waits on Window(Weather).Property(...), which stays empty until the first fetch. Off-screen, 1px. -->
+		<control type="label">
+			<left>-100</left>
+			<top>-100</top>
+			<width>1</width>
+			<height>1</height>
+			<font>Font22_Reg</font>
+			<textcolor>00FFFFFF</textcolor>
+			<label>$INFO[Weather.Temperature]</label>
+		</control>
 	</controls>
 </window>

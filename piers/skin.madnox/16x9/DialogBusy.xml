@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <window>
-	<animation effect="fade" delay="400" time="480">WindowOpen</animation>
-	<animation effect="fade" time="480">WindowClose</animation>
+	<animation effect="fade" delay="400" time="480" condition="$EXP[MotionNotStill]">WindowOpen</animation>
+	<animation effect="fade" time="480" condition="$EXP[MotionNotStill]">WindowClose</animation>
 	<controls>
 		<control type="group">
 			<visible>!String.IsEmpty(Window(Home).Property(Madnox.SkinReady))</visible>
@@ -15,7 +15,7 @@
 				<width>100</width>
 				<height>100</height>
 				<control type="image">
-					<animation effect="rotate" end="-360" center="auto" time="2000" loop="true" condition="true">Conditional</animation>
+					<animation effect="rotate" end="-360" center="auto" time="2000" loop="true" condition="[true] + $EXP[MotionFull]">Conditional</animation>
 					<texture colordiffuse="$VAR[PanelHighlightColorVar]">panels/spinner.png</texture>
 					<aspectratio>keep</aspectratio>
 				</control>

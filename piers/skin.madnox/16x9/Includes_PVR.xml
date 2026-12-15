@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8" ?>
+<?xml version="1.0" encoding="utf-8" ?>
 <includes>
 	<!-- View Content -->
 	<include name="ViewPVRListLayout">
@@ -14,7 +14,12 @@
 			<include>ContainerScrollTime</include>
 			<itemlayout height="72.7" condition="!$PARAM[biglistvisible] + $PARAM[visible]">
 				<control type="image">
+					<visible>!Skin.HasSetting(PVRModern)</visible>
 					<texture border="30" colordiffuse="$VAR[PanelListSeparatorColorVar]">buttons/list-select-nofocus.png</texture>
+				</control>
+				<control type="image">
+					<visible>Skin.HasSetting(PVRModern)</visible>
+					<texture border="54,30,54,30" colordiffuse="1AFFFFFF">buttons/modern-settings-line.png</texture>
 				</control>
 				<control type="label">
 					<visible>ListItem.IsParentFolder</visible>
@@ -86,7 +91,7 @@
 						<midtexture colordiffuse="$VAR[PanelHighlightColorVar]" border="8">panels/progress-control/progress-mid.png</midtexture>
 					</control>
 					<control type="label">
-						<visible>!Window.IsVisible(MyPVRRecordings) + [ListItem.IsRecording | ListItem.HasTimerSchedule | ListItem.HasTimer | ListItem.HasArchive | ListItem.HasReminder]</visible>
+						<visible>!Window.IsVisible(MyPVRRecordings.xml) + [ListItem.IsRecording | ListItem.HasTimerSchedule | ListItem.HasTimer | ListItem.HasArchive | ListItem.HasReminder]</visible>
 						<right>25</right>
 						<align>right</align>
 						<font>Font30_Icon</font>
@@ -104,8 +109,21 @@
 			</itemlayout>
 			<focusedlayout height="72.7" condition="!$PARAM[biglistvisible] + $PARAM[visible]">
 				<control type="image">
+					<visible>!Skin.HasSetting(PVRModern)</visible>
 					<texture border="10" colordiffuse="$VAR[PanelHighlightColorVar]">buttons/list-select-focus.png</texture>
-					<animation effect="fade" start="100" end="30" time="100" condition="!Control.HasFocus($PARAM[id])">Conditional</animation>
+					<animation effect="fade" start="100" end="30" time="100" condition="[!Control.HasFocus($PARAM[id])] + $EXP[MotionNotStill]">Conditional</animation>
+					<animation type="Conditional" condition="[!Control.HasFocus($PARAM[id])] + $EXP[MotionStill]"><effect type="fade" start="100" end="30" time="1" /></animation>
+				</control>
+				<control type="image">
+					<visible>Skin.HasSetting(PVRModern)</visible>
+					<!-- rounded rect, not a full pill: the channel badge sits at the row's left edge -->
+					<left>8</left>
+					<right>8</right>
+					<top>6</top>
+					<bottom>6</bottom>
+					<texture border="20" colordiffuse="$VAR[PanelHighlightColorVar]">buttons/modern-chip.png</texture>
+					<animation effect="fade" start="100" end="30" time="100" condition="[!Control.HasFocus($PARAM[id])] + $EXP[MotionNotStill]">Conditional</animation>
+					<animation type="Conditional" condition="[!Control.HasFocus($PARAM[id])] + $EXP[MotionStill]"><effect type="fade" start="100" end="30" time="1" /></animation>
 				</control>
 				<control type="label">
 					<visible>ListItem.IsParentFolder</visible>
@@ -115,6 +133,7 @@
 					<!-- <label>&lt; Up one level &gt;</label> -->
 					<label>&lt; $LOCALIZE[13332] [LOWERCASE]$LOCALIZE[592] $LOCALIZE[19076][/LOWERCASE] &gt;</label>
 					<textcolor>$VAR[PanelFocusTextColorVar]</textcolor>
+					<selectedcolor>$VAR[SettingsModernSelFocusVar]</selectedcolor>
 				</control>
 				<control type="image">
 					<visible>String.IsEmpty(Window.Property(IsRadio))</visible>
@@ -141,12 +160,14 @@
 						<right>$PARAM[labelright]</right>
 						<label fallback="13205">$PARAM[label]</label>
 						<textcolor>$VAR[PanelFocusTextColorVar]</textcolor>
+						<selectedcolor>$VAR[SettingsModernSelFocusVar]</selectedcolor>
 					</control>
 					<control type="label">
 						<visible>!$PARAM[progressvisible] + ![ListItem.IsRecording | ListItem.HasTimerSchedule | ListItem.HasTimer | ListItem.HasArchive | ListItem.HasReminder]</visible>
 						<right>$PARAM[labelright]</right>
 						<align>right</align>
 						<textcolor>$VAR[PanelFocusTextColorVar]</textcolor>
+						<selectedcolor>$VAR[SettingsModernSelFocusVar]</selectedcolor>
 						<label>$PARAM[rightlabel]</label>
 					</control>
 					<control type="label">
@@ -154,6 +175,7 @@
 						<right>65</right>
 						<align>right</align>
 						<textcolor>$VAR[PanelFocusTextColorVar]</textcolor>
+						<selectedcolor>$VAR[SettingsModernSelFocusVar]</selectedcolor>
 						<label>$PARAM[rightlabel]</label>
 					</control>
 					<control type="progress">
@@ -173,7 +195,7 @@
 						<midtexture colordiffuse="$VAR[PanelHighlightColorVar]" border="8">panels/progress-control/progress-mid.png</midtexture>
 					</control>
 					<control type="label">
-						<visible>!Window.IsVisible(MyPVRRecordings) + [ListItem.IsRecording | ListItem.HasTimerSchedule | ListItem.HasTimer | ListItem.HasArchive | ListItem.HasReminder]</visible>
+						<visible>!Window.IsVisible(MyPVRRecordings.xml) + [ListItem.IsRecording | ListItem.HasTimerSchedule | ListItem.HasTimer | ListItem.HasArchive | ListItem.HasReminder]</visible>
 						<right>25</right>
 						<align>right</align>
 						<font>Font30_Icon</font>
@@ -207,7 +229,12 @@
 			<include>ContainerScrollTime</include>
 			<itemlayout height="100" condition="$PARAM[biglistvisible] + $PARAM[visible]">
 				<control type="image">
+					<visible>!Skin.HasSetting(PVRModern)</visible>
 					<texture border="30" colordiffuse="$VAR[PanelListSeparatorColorVar]">buttons/list-select-nofocus.png</texture>
+				</control>
+				<control type="image">
+					<visible>Skin.HasSetting(PVRModern)</visible>
+					<texture border="54,30,54,30" colordiffuse="1AFFFFFF">buttons/modern-settings-line.png</texture>
 				</control>
 				<control type="group">
 					<animation effect="fade" end="70" condition="true">conditional</animation>
@@ -318,8 +345,21 @@
 			</itemlayout>
 			<focusedlayout height="100" condition="$PARAM[biglistvisible] + $PARAM[visible]">
 				<control type="image">
+					<visible>!Skin.HasSetting(PVRModern)</visible>
 					<texture border="10" colordiffuse="$VAR[PanelHighlightColorVar]">buttons/list-select-focus.png</texture>
-					<animation effect="fade" start="100" end="30" time="100" condition="!Control.HasFocus($PARAM[id])">Conditional</animation>
+					<animation effect="fade" start="100" end="30" time="100" condition="[!Control.HasFocus($PARAM[id])] + $EXP[MotionNotStill]">Conditional</animation>
+					<animation type="Conditional" condition="[!Control.HasFocus($PARAM[id])] + $EXP[MotionStill]"><effect type="fade" start="100" end="30" time="1" /></animation>
+				</control>
+				<control type="image">
+					<visible>Skin.HasSetting(PVRModern)</visible>
+					<!-- rounded rect, not a full pill: the channel badge sits at the row's left edge -->
+					<left>8</left>
+					<right>8</right>
+					<top>6</top>
+					<bottom>6</bottom>
+					<texture border="20" colordiffuse="$VAR[PanelHighlightColorVar]">buttons/modern-chip.png</texture>
+					<animation effect="fade" start="100" end="30" time="100" condition="[!Control.HasFocus($PARAM[id])] + $EXP[MotionNotStill]">Conditional</animation>
+					<animation type="Conditional" condition="[!Control.HasFocus($PARAM[id])] + $EXP[MotionStill]"><effect type="fade" start="100" end="30" time="1" /></animation>
 				</control>
 				<control type="label">
 					<visible>ListItem.IsParentFolder</visible>
@@ -329,6 +369,7 @@
 					<!-- <label>&lt; Up one level &gt;</label> -->
 					<label>&lt; $LOCALIZE[13332] [LOWERCASE]$LOCALIZE[592] $LOCALIZE[19076][/LOWERCASE] &gt;</label>
 					<textcolor>$VAR[PanelFocusTextColorVar]</textcolor>
+					<selectedcolor>$VAR[SettingsModernSelFocusVar]</selectedcolor>
 				</control>
 				<control type="image">
 					<visible>String.IsEmpty(Window.Property(IsRadio))</visible>
@@ -359,6 +400,7 @@
 						<label fallback="13205">$PARAM[label]</label>
 						<font>Font32_Reg</font>
 						<textcolor>$VAR[PanelFocusTextColorVar]</textcolor>
+						<selectedcolor>$VAR[SettingsModernSelFocusVar]</selectedcolor>
 					</control>
 					<control type="label">
 						<visible>!$PARAM[sublabelvisible]</visible>
@@ -367,6 +409,7 @@
 						<label fallback="13205">$PARAM[label]</label>
 						<font>Font32_Reg</font>
 						<textcolor>$VAR[PanelFocusTextColorVar]</textcolor>
+						<selectedcolor>$VAR[SettingsModernSelFocusVar]</selectedcolor>
 					</control>
 					<control type="label">
 						<visible>$PARAM[sublabelvisible]</visible>
@@ -378,12 +421,14 @@
 						<font>Font28_Reg</font>
 						<label>$PARAM[sublabel]</label>
 						<textcolor>$VAR[PanelFocusTextColorVar]</textcolor>
+						<selectedcolor>$VAR[SettingsModernSelFocusVar]</selectedcolor>
 					</control>
 					<control type="label">
 						<visible>!$PARAM[progressvisible] + ![ListItem.IsRecording | ListItem.HasTimerSchedule | ListItem.HasTimer | ListItem.HasRecording | ListItem.HasReminder]</visible>
 						<right>$PARAM[labelright]</right>
 						<align>right</align>
 						<textcolor>$VAR[PanelFocusTextColorVar]</textcolor>
+						<selectedcolor>$VAR[SettingsModernSelFocusVar]</selectedcolor>
 						<label>$PARAM[rightlabel]</label>
 					</control>
 					<control type="label">
@@ -391,6 +436,7 @@
 						<right>65</right>
 						<align>right</align>
 						<textcolor>$VAR[PanelFocusTextColorVar]</textcolor>
+						<selectedcolor>$VAR[SettingsModernSelFocusVar]</selectedcolor>
 						<label>$PARAM[rightlabel]</label>
 					</control>
 					<control type="progress">
@@ -515,7 +561,16 @@
 				<param name="righttexture">682</param>
 				<param name="diffusetexture">diffuse/rounded20-1138x880.png</param>
 				<param name="reflect">!Skin.HasSetting(PVRHideReflect)</param>
+				<param name="visible">!Skin.HasSetting(PVRModern)</param>
 			</include>
+			<control type="image">
+				<visible>Skin.HasSetting(PVRModern)</visible>
+				<left>80</left>
+				<right>662</right>
+				<top>80</top>
+				<height>920</height>
+				<texture border="20" colordiffuse="$VAR[ModernGlassD9Var]">buttons/modern-panel.png</texture>
+			</control>
 			<control type="list" id="50">
 				<top>141</top>
 				<left>100</left>
@@ -590,7 +645,16 @@
 			<include>AnimationZoomVisible</include>
 			<include content="PanelDefault">
 				<param name="reflect">!Skin.HasSetting(PVRHideReflect)</param>
+				<param name="visible">!Skin.HasSetting(PVRModern)</param>
 			</include>
+			<control type="image">
+				<visible>Skin.HasSetting(PVRModern)</visible>
+				<left>80</left>
+				<right>80</right>
+				<top>80</top>
+				<height>920</height>
+				<texture border="20" colordiffuse="$VAR[ModernGlassD9Var]">buttons/modern-panel.png</texture>
+			</control>
 			<control type="list" id="51">
 				<top>141</top>
 				<left>100</left>
@@ -633,14 +697,25 @@
 		<control type="group">
 			<visible>Control.IsVisible(52)</visible>
 			<include>AnimationSlidePanel</include>
-			<include content="PanelSideBlade">
-				<param name="left">1092</param>
-				<param name="width">748</param>
-				<param name="lefttexture">1092</param>
-				<param name="widthtexture">728</param>
-				<param name="diffusetexture">diffuse/siderounded20-728x820.png</param>
-				<param name="reflect">!Skin.HasSetting(PVRHideReflect)</param>
-			</include>
+			<control type="group">
+				<visible>!Skin.HasSetting(PVRModern)</visible>
+				<include content="PanelSideBlade">
+					<param name="left">1092</param>
+					<param name="width">748</param>
+					<param name="lefttexture">1092</param>
+					<param name="widthtexture">728</param>
+					<param name="diffusetexture">diffuse/siderounded20-728x820.png</param>
+					<param name="reflect">!Skin.HasSetting(PVRHideReflect)</param>
+				</include>
+			</control>
+			<control type="image">
+				<visible>Skin.HasSetting(PVRModern)</visible>
+				<left>1092</left>
+				<width>748</width>
+				<top>110</top>
+				<height>860</height>
+				<texture border="20" colordiffuse="$VAR[ModernGlassD9Var]">buttons/modern-panel.png</texture>
+			</control>
 			<control type="group">
 				<top>194</top>
 				<right>125</right>
@@ -664,7 +739,7 @@
 				<control type="group">
 					<visible>Player.HasVideo + Skin.HasSetting(View52PVRVideoPreviewWindow)</visible>
 					<control type="image">
-						<texture>colors/black.png</texture>
+						<texture diffuse="diffuse/rounded5-678x381.png">colors/black.png</texture>
 					</control>
 					<control type="videowindow" />
 					<control type="image">
@@ -761,7 +836,16 @@
 				<param name="righttexture">828</param>
 				<param name="diffusetexture">diffuse/rounded20-992x880.png</param>
 				<param name="reflect">!Skin.HasSetting(PVRHideReflect)</param>
+				<param name="visible">!Skin.HasSetting(PVRModern)</param>
 			</include>
+			<control type="image">
+				<visible>Skin.HasSetting(PVRModern)</visible>
+				<left>80</left>
+				<right>808</right>
+				<top>80</top>
+				<height>920</height>
+				<texture border="20" colordiffuse="$VAR[ModernGlassD9Var]">buttons/modern-panel.png</texture>
+			</control>
 			<control type="list" id="52">
 				<top>141</top>
 				<left>100</left>
@@ -807,7 +891,16 @@
 			<include>AnimationZoomVisible</include>
 			<include content="PanelDefault">
 				<param name="reflect">!Skin.HasSetting(PVRHideReflect)</param>
+				<param name="visible">!Skin.HasSetting(PVRModern)</param>
 			</include>
+			<control type="image">
+				<visible>Skin.HasSetting(PVRModern)</visible>
+				<left>80</left>
+				<right>80</right>
+				<top>80</top>
+				<height>920</height>
+				<texture border="20" colordiffuse="$VAR[ModernGlassD9Var]">buttons/modern-panel.png</texture>
+			</control>
 			<control type="panel" id="53">
 				<top>150</top>
 				<left>110</left>
@@ -895,10 +988,19 @@
 				</itemlayout>
 				<focusedlayout height="202" width="425">
 					<control type="image">
+						<visible>!Skin.HasSetting(PVRModern)</visible>
 						<texture colordiffuse="$VAR[PanelHighlightColorVar]" border="10">buttons/thumb-select-focus.png</texture>
 					</control>
+					<control type="image">
+						<visible>Skin.HasSetting(PVRModern)</visible>
+						<left>2</left>
+						<top>2</top>
+						<right>2</right>
+						<bottom>2</bottom>
+						<texture border="20" colordiffuse="$VAR[PanelHighlightColorVar]">buttons/modern-settings-tilering.png</texture>
+					</control>
 					<control type="group">
-						<animation type="Focus" reversible="false">
+						<animation type="Focus" reversible="false" condition="$EXP[MotionFull]">
 							<effect type="zoom" start="95" end="100" time="300" center="auto" />
 						</animation>
 						<include content="ViewArtwork">
@@ -1071,7 +1173,12 @@
 				<include>ContainerScrollTime</include>
 				<itemlayout height="75">
 					<control type="image">
+						<visible>!Skin.HasSetting(SettingsModern)</visible>
 						<texture border="30" colordiffuse="$VAR[PanelListSeparatorColorVar]">buttons/list-select-nofocus.png</texture>
+					</control>
+					<control type="image">
+						<visible>Skin.HasSetting(SettingsModern)</visible>
+						<texture border="54,30,54,30" colordiffuse="1AFFFFFF">buttons/modern-settings-line.png</texture>
 					</control>
 					<control type="group">
 						<animation effect="fade" end="70" condition="true">conditional</animation>
@@ -1103,8 +1210,16 @@
 				</itemlayout>
 				<focusedlayout height="75">
 					<control type="image">
+						<visible>!Skin.HasSetting(SettingsModern)</visible>
 						<texture border="10" colordiffuse="$VAR[PanelHighlightColorVar]">buttons/list-select-focus.png</texture>
-						<animation effect="fade" start="100" end="30" time="100" condition="!Control.HasFocus($PARAM[listid])">Conditional</animation>
+						<animation effect="fade" start="100" end="30" time="100" condition="[!Control.HasFocus($PARAM[listid])] + $EXP[MotionNotStill]">Conditional</animation>
+						<animation type="Conditional" condition="[!Control.HasFocus($PARAM[listid])] + $EXP[MotionStill]"><effect type="fade" start="100" end="30" time="1" /></animation>
+					</control>
+					<control type="image">
+						<visible>Skin.HasSetting(SettingsModern)</visible>
+						<texture border="54,30,54,30" colordiffuse="$VAR[PanelHighlightColorVar]">buttons/modern-settings-row.png</texture>
+						<animation effect="fade" start="100" end="30" time="100" condition="[!Control.HasFocus($PARAM[listid])] + $EXP[MotionNotStill]">Conditional</animation>
+						<animation type="Conditional" condition="[!Control.HasFocus($PARAM[listid])] + $EXP[MotionStill]"><effect type="fade" start="100" end="30" time="1" /></animation>
 					</control>
 					<control type="image">
 						<visible>String.IsEmpty(Window.Property(IsRadio))</visible>
@@ -1257,7 +1372,7 @@
 		<value condition="Window.IsActive(MyPVRChannels.xml)">$INFO[ListItem.StartTime, ,]$INFO[ListItem.EndTime, - ,  ]</value>
 		<value condition="Window.IsActive(MyPVRRecordings.xml) + String.EndsWith(ListItem.Path,active/)">$INFO[ListItem.Date, , ]$INFO[ListItem.StartTime, ,]$INFO[ListItem.EndTime, - ,  ]</value>
 		<value condition="Window.IsActive(MyPVRRecordings.xml) | Window.IsActive(MyPVRSearch.xml)">$INFO[ListItem.Date, ,]$INFO[ListItem.EndTime, - ,  ]</value>
-		<value condition="!String.IsEmpty(ListItem.Date) + Window.IsActive(MyPVRTimers.xml)">$INFO[ListItem.Date., ,  ]</value>
+		<value condition="!String.IsEmpty(ListItem.Date) + Window.IsActive(MyPVRTimers.xml)">$INFO[ListItem.Date, ,  ]</value>
 		<value condition="!String.IsEmpty(ListItem.Date)">$INFO[ListItem.Date, ,  ]</value>
 	</variable>
 

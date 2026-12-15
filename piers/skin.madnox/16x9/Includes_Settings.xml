@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="UTF-8" ?>
+<?xml version="1.0" encoding="utf-8" ?>
 <includes>
 	<!-- Settings Includes -->
 	<include name="SettingsLabel">
@@ -36,6 +36,117 @@
 		<textwidth>930</textwidth>
 		<radioposx>1289</radioposx>
 		<textcolor>$VAR[PanelSubTextColorVar]</textcolor>
+	</include>
+
+	<!-- Skin settings > Add-ons: badge on a row whose add-on has its own settings page (or opens an editor).
+	     Non-focusable overlay placed right AFTER the row's button inside grouplist 7007: top -67 + height 67 = no extra row height.
+	     Unique id 97<row id> so grouplist navigation steps over it. Shown only once the add-on is installed + enabled. -->
+	<include name="SettingsAddonBadge">
+		<param name="label">$LOCALIZE[31734]</param>
+		<param name="left">840</param>
+		<definition>
+			<include content="SettingsAddonPill">
+				<param name="groupid">97$PARAM[id]</param>
+				<param name="id">$PARAM[id]</param>
+				<param name="left">$PARAM[left]</param>
+				<param name="label">$PARAM[label]</param>
+				<param name="visible">System.HasAddon($PARAM[addon]) + System.AddonIsEnabled($PARAM[addon])</param>
+			</include>
+			<include content="SettingsAddonState">
+				<param name="id">$PARAM[id]</param>
+				<param name="addon">$PARAM[addon]</param>
+				<param name="left">$PARAM[left]</param>
+			</include>
+		</definition>
+	</include>
+
+	<!-- Install / Enable pills for a row whose add-on is missing or disabled (ids 96/95<row id>).
+	     Used alone on rows that have no Configurable/Editor action once ready. -->
+	<include name="SettingsAddonState">
+		<param name="left">840</param>
+		<definition>
+			<include content="SettingsAddonPill">
+				<param name="groupid">96$PARAM[id]</param>
+				<param name="id">$PARAM[id]</param>
+				<param name="left">$PARAM[left]</param>
+				<param name="label">$LOCALIZE[31741]</param>
+				<param name="visible">!System.HasAddon($PARAM[addon])</param>
+			</include>
+			<include content="SettingsAddonPill">
+				<param name="groupid">95$PARAM[id]</param>
+				<param name="id">$PARAM[id]</param>
+				<param name="left">$PARAM[left]</param>
+				<param name="label">$LOCALIZE[31742]</param>
+				<param name="visible">System.HasAddon($PARAM[addon]) + !System.AddonIsEnabled($PARAM[addon])</param>
+			</include>
+		</definition>
+	</include>
+
+	<include name="SettingsAddonPill">
+		<definition>
+			<control type="group" id="$PARAM[groupid]">
+				<visible>$PARAM[visible]</visible>
+				<top>-67</top>
+				<width>1395</width>
+				<height>67</height>
+				<control type="image">
+					<visible>!Skin.HasSetting(SettingsModern) + !Control.HasFocus($PARAM[id])</visible>
+					<left>$PARAM[left]</left>
+					<top>14</top>
+					<width>190</width>
+					<height>40</height>
+					<texture border="10" colordiffuse="26FFFFFF">buttons/list-select-focus.png</texture>
+				</control>
+				<control type="image">
+					<visible>!Skin.HasSetting(SettingsModern) + Control.HasFocus($PARAM[id])</visible>
+					<left>$PARAM[left]</left>
+					<top>14</top>
+					<width>190</width>
+					<height>40</height>
+					<texture border="10" colordiffuse="4D000000">buttons/list-select-focus.png</texture>
+				</control>
+				<control type="image">
+					<visible>Skin.HasSetting(SettingsModern) + !Control.HasFocus($PARAM[id])</visible>
+					<left>$PARAM[left]</left>
+					<top>14</top>
+					<width>190</width>
+					<height>40</height>
+					<texture border="20" colordiffuse="1FFFFFFF">buttons/modern-chip.png</texture>
+				</control>
+				<control type="image">
+					<visible>Skin.HasSetting(SettingsModern) + Control.HasFocus($PARAM[id])</visible>
+					<left>$PARAM[left]</left>
+					<top>14</top>
+					<width>190</width>
+					<height>40</height>
+					<texture border="20" colordiffuse="40000000">buttons/modern-chip.png</texture>
+				</control>
+				<control type="label">
+					<visible>!Control.HasFocus($PARAM[id])</visible>
+					<left>$PARAM[left]</left>
+					<top>14</top>
+					<width>190</width>
+					<height>40</height>
+					<font>Font26_Cond_07</font>
+					<align>center</align>
+					<aligny>center</aligny>
+					<label>$PARAM[label]</label>
+					<textcolor>$VAR[PanelHighlightColorVar]</textcolor>
+				</control>
+				<control type="label">
+					<visible>Control.HasFocus($PARAM[id])</visible>
+					<left>$PARAM[left]</left>
+					<top>14</top>
+					<width>190</width>
+					<height>40</height>
+					<font>Font26_Cond_07</font>
+					<align>center</align>
+					<aligny>center</aligny>
+					<label>$PARAM[label]</label>
+					<textcolor>$VAR[PanelFocusTextColorVar]</textcolor>
+				</control>
+			</control>
+		</definition>
 	</include>
 
 	<include name="SettingsLeftLabel">
@@ -102,7 +213,7 @@
 				<onright>$PARAM[onright]</onright>
 				<pagecontrol>$PARAM[scrollbarid]</pagecontrol>
 				<include>ContainerScrollTime</include>
-				<itemlayout height="72.5">
+				<itemlayout height="72.5" condition="![Skin.HasSetting(SettingsModern) + Window.IsActive(filemanager)]">
 					<control type="image">
 						<texture border="30" colordiffuse="$VAR[PanelListSeparatorColorVar]">buttons/list-select-nofocus.png</texture>
 					</control>
@@ -118,7 +229,7 @@
 						<textcolor>$VAR[PanelSubTextColorVar]</textcolor>
 					</control>
 				</itemlayout>
-				<focusedlayout height="72.5">
+				<focusedlayout height="72.5" condition="![Skin.HasSetting(SettingsModern) + Window.IsActive(filemanager)]">
 					<control type="group">
 						<visible>Control.HasFocus($PARAM[id])</visible>
 						<control type="image">
@@ -156,6 +267,9 @@
 						</control>
 					</control>
 				</focusedlayout>
+				<include content="SettingsModernFMLayouts">
+					<param name="id">$PARAM[id]</param>
+				</include>
 			</control>
 		</definition>
 	</include>
@@ -185,6 +299,7 @@
 				<!-- label2 shows widgetLabel.N = the picker's auto-populated friendly name (matches home screen). -->
 				<!-- onclick sets widgetTitlePrompt so that onfocus auto-fires the title keyboard after widget selection. -->
 				<control type="button" id="812$PARAM[id]">
+					<include condition="Skin.HasSetting(SettingsModern)">SettingsModernButton</include>
 					<label>$LOCALIZE[31289] $PARAM[id]</label>
 					<label2>$INFO[Container(211).ListItem.Property(widgetLabel.$PARAM[id])]</label2>
 					<onclick>SetProperty(widgetTitlePrompt,$PARAM[id],Home)</onclick>
@@ -202,6 +317,7 @@
 				</control>
 				<!-- 813 = Style -->
 				<control type="button" id="813$PARAM[id]">
+					<include condition="Skin.HasSetting(SettingsModern)">SettingsModernButton</include>
 					<visible>!String.IsEmpty(Container(211).ListItem.Property(widgetPath.$PARAM[id]))</visible>
 					<label>$LOCALIZE[736] / $LOCALIZE[289]</label>
 					<label2>$INFO[Container(211).ListItem.Property(widgetStyle.$PARAM[id])]</label2>
@@ -209,13 +325,23 @@
 				</control>
 				<!-- 814 = Artwork -->
 				<control type="button" id="814$PARAM[id]">
+					<include condition="Skin.HasSetting(SettingsModern)">SettingsModernButton</include>
 					<visible>!String.IsEmpty(Container(211).ListItem.Property(widgetPath.$PARAM[id]))</visible>
 					<label>$LOCALIZE[39123]</label>
 					<label2>$INFO[Container(211).ListItem.Property(widgetArtwork.$PARAM[id])]</label2>
 					<include>SettingsButton</include>
 				</control>
+				<!-- 823 = Layout (item 12): Default (none) or Card -->
+				<control type="button" id="823$PARAM[id]">
+					<include condition="Skin.HasSetting(SettingsModern)">SettingsModernButton</include>
+					<visible>!String.IsEmpty(Container(211).ListItem.Property(widgetPath.$PARAM[id]))</visible>
+					<label>$LOCALIZE[31827]</label>
+					<label2>$VAR[WidgetLayoutLabel$PARAM[id]Var]</label2>
+					<include>SettingsButton</include>
+				</control>
 				<!-- 815 = Limit -->
 				<control type="button" id="815$PARAM[id]">
+					<include condition="Skin.HasSetting(SettingsModern)">SettingsModernButton</include>
 					<visible>!String.IsEmpty(Container(211).ListItem.Property(widgetPath.$PARAM[id])) + !String.IsEqual(Container(211).ListItem.Property(widget.$PARAM[id]),info)</visible>
 					<label>$LOCALIZE[31385]</label>
 					<label2>$INFO[Container(211).ListItem.Property(widgetLimit.$PARAM[id])]</label2>
@@ -227,6 +353,7 @@
 				     This toggle defaults ON: empty = label shown, "hidden" = label hidden. The radio is therefore
 				     selected when the property is EMPTY (shown), and clears when it stores "hidden". -->
 				<control type="radiobutton" id="816$PARAM[id]">
+					<include condition="Skin.HasSetting(SettingsModern)">SettingsModernRadio</include>
 					<visible>!String.IsEmpty(Container(211).ListItem.Property(widgetPath.$PARAM[id]))</visible>
 					<label>$LOCALIZE[31975]</label>
 					<selected>!String.IsEqual(Container(211).ListItem.Property(widgetShowLabel.$PARAM[id]),hidden)</selected>
@@ -234,6 +361,7 @@
 				</control>
 				<!-- 817 = Video case toggle — V3: onClick(817N) → properties.xml type="toggle" widgetCaseVideo -->
 				<control type="radiobutton" id="817$PARAM[id]">
+					<include condition="Skin.HasSetting(SettingsModern)">SettingsModernRadio</include>
 					<visible>!String.IsEmpty(Container(211).ListItem.Property(widgetPath.$PARAM[id])) + String.IsEqual(Container(211).ListItem.Property(widgetArtwork.$PARAM[id]),portraiticon) + [String.IsEqual(Container(211).ListItem.Property(widgetType.$PARAM[id]),movies) | String.IsEqual(Container(211).ListItem.Property(widgetType.$PARAM[id]),episodes) | String.IsEqual(Container(211).ListItem.Property(widgetType.$PARAM[id]),tvshows)]</visible>
 					<label>$LOCALIZE[31237]</label>
 					<selected>String.IsEqual(Container(211).ListItem.Property(widgetCaseVideo.$PARAM[id]),true)</selected>
@@ -241,6 +369,7 @@
 				</control>
 				<!-- 818 = Music case toggle — V3: onClick(818N) → properties.xml type="toggle" widgetCaseMusic -->
 				<control type="radiobutton" id="818$PARAM[id]">
+					<include condition="Skin.HasSetting(SettingsModern)">SettingsModernRadio</include>
 					<visible>!String.IsEmpty(Container(211).ListItem.Property(widgetPath.$PARAM[id])) + !String.IsEmpty(Container(211).ListItem.Property(widgetStyle.$PARAM[id])) + String.IsEqual(Container(211).ListItem.Property(widgetArtwork.$PARAM[id]),squareicon) + [String.IsEqual(Container(211).ListItem.Property(widgetType.$PARAM[id]),albums) | String.IsEqual(Container(211).ListItem.Property(widgetType.$PARAM[id]),songs) | String.IsEqual(Container(211).ListItem.Property(widgetType.$PARAM[id]),musicvideos)]</visible>
 					<label>$LOCALIZE[31291]</label>
 					<selected>String.IsEqual(Container(211).ListItem.Property(widgetCaseMusic.$PARAM[id]),true)</selected>
@@ -248,6 +377,7 @@
 				</control>
 				<!-- 819 = Watched status toggle — V3: onClick(819N) → properties.xml type="toggle" widgetWatchedStatus -->
 				<control type="radiobutton" id="819$PARAM[id]">
+					<include condition="Skin.HasSetting(SettingsModern)">SettingsModernRadio</include>
 					<visible>!String.IsEmpty(Container(211).ListItem.Property(widgetPath.$PARAM[id])) + [String.IsEqual(Container(211).ListItem.Property(widgetType.$PARAM[id]),movies) | String.IsEqual(Container(211).ListItem.Property(widgetType.$PARAM[id]),episodes) | String.IsEqual(Container(211).ListItem.Property(widgetType.$PARAM[id]),tvshows) | String.IsEqual(Container(211).ListItem.Property(widgetType.$PARAM[id]),musicvideos)]</visible>
 					<label>$LOCALIZE[31363]</label>
 					<selected>String.IsEqual(Container(211).ListItem.Property(widgetWatchedStatus.$PARAM[id]),true)</selected>
@@ -266,7 +396,8 @@
 		<value condition="Container(7000).HasFocus(5)">$LOCALIZE[31922]</value>
 		<value condition="Container(7000).HasFocus(6)">$LOCALIZE[31923]</value>
 		<value condition="Container(7000).HasFocus(7)">$LOCALIZE[31924]</value>
-		<value condition="Container(7000).HasFocus(8)">$LOCALIZE[31973]</value>
+		<value condition="Container(7000).HasFocus(8)">$ADDON[script.madnox.strings 32222]</value>
+		<value condition="Container(7000).HasFocus(9)">$LOCALIZE[31718]</value>
 	</variable>
 
 	<!-- General Description -->
@@ -288,6 +419,11 @@
 
 	<!-- Colors Description -->
 	<variable name="ColorsDescriptionVar">
+		<value condition="Control.HasFocus(374) | Control.HasFocus(375) | Control.HasFocus(376) | Control.HasFocus(377) | Control.HasFocus(378)">$LOCALIZE[31667]</value>
+		<value condition="Control.HasFocus(381)">$LOCALIZE[31752]</value>
+		<value condition="Control.HasFocus(382)">$LOCALIZE[31753]</value>
+		<value condition="Control.HasFocus(383)">$LOCALIZE[31754]</value>
+		<value condition="Control.HasFocus(384)">$LOCALIZE[31755]</value>
 		<value condition="Container(7000).HasFocus(3)">$LOCALIZE[31920]</value>
 	</variable>
 
@@ -306,6 +442,8 @@
 
 	<!-- Furniture Description -->
 	<variable name="FurnitureDescriptionVar">
+		<value condition="Control.HasFocus(556)">$ADDON[script.madnox.strings 32322]</value>
+		<value condition="Control.HasFocus(557)">$ADDON[script.madnox.strings 32323]</value>
 		<value condition="Control.HasFocus(502)">$LOCALIZE[31925]</value>
 		<value condition="Control.HasFocus(503)">$LOCALIZE[31926]</value>
 		<value condition="Control.HasFocus(504)">$LOCALIZE[31927]</value>
@@ -322,14 +460,25 @@
 		<value condition="Control.HasFocus(516)">$LOCALIZE[31422]</value>
 		<value condition="Control.HasFocus(517)">$LOCALIZE[31476]</value>
 		<value condition="Control.HasFocus(518)">$LOCALIZE[31477]</value>
+		<value condition="Control.HasFocus(519)">$LOCALIZE[31979]</value>
 		<value condition="Control.HasFocus(521)">$LOCALIZE[31932]</value>
 		<value condition="Control.HasFocus(522)">$LOCALIZE[31933]</value>
+		<value condition="Control.HasFocus(554)">$LOCALIZE[31870]</value>
 		<value condition="Control.HasFocus(523)">$LOCALIZE[31934]</value>
 		<value condition="Control.HasFocus(524)">$LOCALIZE[31935]</value>
 		<value condition="Control.HasFocus(525)">$LOCALIZE[31936]</value>
 		<value condition="Control.HasFocus(526)">$LOCALIZE[31937]</value>
 		<value condition="Control.HasFocus(527)">$LOCALIZE[31938]</value>
 		<value condition="Control.HasFocus(528)">$LOCALIZE[38112]</value>
+		<value condition="Control.HasFocus(529)">$LOCALIZE[31759]</value>
+		<value condition="Control.HasFocus(565)">$ADDON[script.madnox.strings 32381]</value>
+		<value condition="Control.HasFocus(566)">$ADDON[script.madnox.strings 32394]</value>
+		<value condition="Control.HasFocus(567) | Control.HasFocus(568) | Control.HasFocus(569)">$ADDON[script.madnox.strings 32395]</value>
+		<value condition="Control.HasFocus(572) | Control.HasFocus(576) | Control.HasFocus(577)">$ADDON[script.madnox.strings 32412]</value>
+		<value condition="Control.HasFocus(579)">$ADDON[script.madnox.strings 32426]</value>
+		<value condition="Control.HasFocus(573) | Control.HasFocus(574) | Control.HasFocus(575)">$ADDON[script.madnox.strings 32418]</value>
+		<value condition="Control.HasFocus(563)">$ADDON[script.madnox.strings 32362]</value>
+		<value condition="Control.HasFocus(564)">$ADDON[script.madnox.strings 32366]</value>
 		<value condition="Control.HasFocus(531)">$LOCALIZE[31963]</value>
 		<value condition="Control.HasFocus(532)">$LOCALIZE[31964]</value>
 		<value condition="Control.HasFocus(533)">$LOCALIZE[31965]</value>
@@ -387,6 +536,8 @@
 		<value condition="Control.HasFocus(703)">$LOCALIZE[31904]</value>
 		<value condition="Control.HasFocus(704)">$LOCALIZE[31528]</value>
 		<value condition="Control.HasFocus(705)">$LOCALIZE[31511]</value>
+		<value condition="Control.HasFocus(709)">$LOCALIZE[31316]</value>
+		<value condition="Control.HasFocus(710)">$LOCALIZE[31226]</value>
 		<value condition="Control.HasFocus(706)">$LOCALIZE[31901]</value>
 		<value condition="Control.HasFocus(707)">$LOCALIZE[31187]</value>
 		<value condition="Control.HasFocus(708)">$LOCALIZE[31512]</value>
@@ -408,18 +559,61 @@
 		<value condition="Container(7000).HasFocus(7)">$LOCALIZE[31924]</value>
 	</variable>
 
+	<!-- Advanced > Madnox add-on versions (802): one row, details in the About box. 5 Madnox add-ons; red when any is missing or disabled -->
+	<variable name="MadnoxAddonsHealthVar">
+		<value condition="System.AddonIsEnabled(script.skin.madnox) + System.AddonIsEnabled(resource.images.skin.madnox) + System.AddonIsEnabled(script.madnox.strings) + System.AddonIsEnabled(screensaver.madnox)">[COLOR FF66BB66]5/5 ✓[/COLOR]</value>
+		<value condition="!System.AddonIsEnabled(script.skin.madnox) + System.AddonIsEnabled(resource.images.skin.madnox) + System.AddonIsEnabled(script.madnox.strings) + System.AddonIsEnabled(screensaver.madnox)">[COLOR FFE53935]4/5 ✕[/COLOR]</value>
+		<value condition="System.AddonIsEnabled(script.skin.madnox) + !System.AddonIsEnabled(resource.images.skin.madnox) + System.AddonIsEnabled(script.madnox.strings) + System.AddonIsEnabled(screensaver.madnox)">[COLOR FFE53935]4/5 ✕[/COLOR]</value>
+		<value condition="!System.AddonIsEnabled(script.skin.madnox) + !System.AddonIsEnabled(resource.images.skin.madnox) + System.AddonIsEnabled(script.madnox.strings) + System.AddonIsEnabled(screensaver.madnox)">[COLOR FFE53935]3/5 ✕[/COLOR]</value>
+		<value condition="System.AddonIsEnabled(script.skin.madnox) + System.AddonIsEnabled(resource.images.skin.madnox) + !System.AddonIsEnabled(script.madnox.strings) + System.AddonIsEnabled(screensaver.madnox)">[COLOR FFE53935]4/5 ✕[/COLOR]</value>
+		<value condition="!System.AddonIsEnabled(script.skin.madnox) + System.AddonIsEnabled(resource.images.skin.madnox) + !System.AddonIsEnabled(script.madnox.strings) + System.AddonIsEnabled(screensaver.madnox)">[COLOR FFE53935]3/5 ✕[/COLOR]</value>
+		<value condition="System.AddonIsEnabled(script.skin.madnox) + !System.AddonIsEnabled(resource.images.skin.madnox) + !System.AddonIsEnabled(script.madnox.strings) + System.AddonIsEnabled(screensaver.madnox)">[COLOR FFE53935]3/5 ✕[/COLOR]</value>
+		<value condition="!System.AddonIsEnabled(script.skin.madnox) + !System.AddonIsEnabled(resource.images.skin.madnox) + !System.AddonIsEnabled(script.madnox.strings) + System.AddonIsEnabled(screensaver.madnox)">[COLOR FFE53935]2/5 ✕[/COLOR]</value>
+		<value condition="System.AddonIsEnabled(script.skin.madnox) + System.AddonIsEnabled(resource.images.skin.madnox) + System.AddonIsEnabled(script.madnox.strings) + !System.AddonIsEnabled(screensaver.madnox)">[COLOR FFE53935]4/5 ✕[/COLOR]</value>
+		<value condition="!System.AddonIsEnabled(script.skin.madnox) + System.AddonIsEnabled(resource.images.skin.madnox) + System.AddonIsEnabled(script.madnox.strings) + !System.AddonIsEnabled(screensaver.madnox)">[COLOR FFE53935]3/5 ✕[/COLOR]</value>
+		<value condition="System.AddonIsEnabled(script.skin.madnox) + !System.AddonIsEnabled(resource.images.skin.madnox) + System.AddonIsEnabled(script.madnox.strings) + !System.AddonIsEnabled(screensaver.madnox)">[COLOR FFE53935]3/5 ✕[/COLOR]</value>
+		<value condition="!System.AddonIsEnabled(script.skin.madnox) + !System.AddonIsEnabled(resource.images.skin.madnox) + System.AddonIsEnabled(script.madnox.strings) + !System.AddonIsEnabled(screensaver.madnox)">[COLOR FFE53935]2/5 ✕[/COLOR]</value>
+		<value condition="System.AddonIsEnabled(script.skin.madnox) + System.AddonIsEnabled(resource.images.skin.madnox) + !System.AddonIsEnabled(script.madnox.strings) + !System.AddonIsEnabled(screensaver.madnox)">[COLOR FFE53935]3/5 ✕[/COLOR]</value>
+		<value condition="!System.AddonIsEnabled(script.skin.madnox) + System.AddonIsEnabled(resource.images.skin.madnox) + !System.AddonIsEnabled(script.madnox.strings) + !System.AddonIsEnabled(screensaver.madnox)">[COLOR FFE53935]2/5 ✕[/COLOR]</value>
+		<value condition="System.AddonIsEnabled(script.skin.madnox) + !System.AddonIsEnabled(resource.images.skin.madnox) + !System.AddonIsEnabled(script.madnox.strings) + !System.AddonIsEnabled(screensaver.madnox)">[COLOR FFE53935]2/5 ✕[/COLOR]</value>
+		<value condition="!System.AddonIsEnabled(script.skin.madnox) + !System.AddonIsEnabled(resource.images.skin.madnox) + !System.AddonIsEnabled(script.madnox.strings) + !System.AddonIsEnabled(screensaver.madnox)">[COLOR FFE53935]1/5 ✕[/COLOR]</value>
+	</variable>
+	<variable name="MadnoxAddonVerScript">
+		<value condition="System.AddonIsEnabled(script.skin.madnox)">v$INFO[System.AddonVersion(script.skin.madnox)]</value>
+		<value>[COLOR FFE53935]✕[/COLOR]</value>
+	</variable>
+	<variable name="MadnoxAddonVerImages">
+		<value condition="System.AddonIsEnabled(resource.images.skin.madnox)">v$INFO[System.AddonVersion(resource.images.skin.madnox)]</value>
+		<value>[COLOR FFE53935]✕[/COLOR]</value>
+	</variable>
+	<variable name="MadnoxAddonVerStrings">
+		<value condition="System.AddonIsEnabled(script.madnox.strings)">v$INFO[System.AddonVersion(script.madnox.strings)]</value>
+		<value>[COLOR FFE53935]✕[/COLOR]</value>
+	</variable>
+	<variable name="MadnoxAddonVerScreensaver">
+		<value condition="System.AddonIsEnabled(screensaver.madnox)">v$INFO[System.AddonVersion(screensaver.madnox)]</value>
+		<value>[COLOR FFE53935]✕[/COLOR]</value>
+	</variable>
+
 	<!-- Advanced Description -->
 	<variable name="AdvancedDescriptionVar">
-		<value condition="Control.HasFocus(802)">$LOCALIZE[31506]</value>
+		<value condition="Control.HasFocus(802)">$LOCALIZE[166] v$INFO[System.AddonVersion(skin.madnox)]  |  $LOCALIZE[24009] $VAR[MadnoxAddonVerScript]  |  $LOCALIZE[31522] $VAR[MadnoxAddonVerImages]  |  Strings $VAR[MadnoxAddonVerStrings]  |  $LOCALIZE[360] $VAR[MadnoxAddonVerScreensaver][CR]$LOCALIZE[31506]</value>
 		<value condition="Control.HasFocus(803)">$LOCALIZE[31540]</value>
-		<value condition="Control.HasFocus(804)">$LOCALIZE[31541]</value>
-		<value condition="Control.HasFocus(805)">$LOCALIZE[31542]</value>
-		<value condition="Control.HasFocus(806)">$LOCALIZE[31543]</value>
+		<value condition="Control.HasFocus(817)">$LOCALIZE[31857]</value>
 		<value condition="Control.HasFocus(807)">$LOCALIZE[31527]</value>
-		<value condition="Control.HasFocus(808)">$LOCALIZE[31526]</value>
-		<value condition="Control.HasFocus(810)">$LOCALIZE[31977]</value>
-		<value condition="Control.HasFocus(809)">$LOCALIZE[31470]</value>
-		<value condition="Container(7000).HasFocus(8)">$LOCALIZE[31973]</value>
+		<value condition="Control.HasFocus(808)">$LOCALIZE[31655]</value>
+		<value condition="Control.HasFocus(809)">$ADDON[script.madnox.strings 32223]</value>
+		<value condition="Control.HasFocus(816)">$LOCALIZE[31097]</value>
+		<value condition="Control.HasFocus(818)">$ADDON[script.madnox.strings 32030]</value>
+		<value condition="Control.HasFocus(819)">$ADDON[script.madnox.strings 32165]</value>
+		<value condition="Control.HasFocus(820)">$ADDON[script.madnox.strings 32183]</value>
+		<value condition="Control.HasFocus(821)">$ADDON[script.madnox.strings 32208]</value>
+		<value condition="Control.HasFocus(825)">$ADDON[script.madnox.strings 32429]</value>
+		<value condition="Control.HasFocus(811)">Dev: save skin settings, menus, widgets and the add-on list.</value>
+		<value condition="Control.HasFocus(812)">Dev: put a snapshot back (skin settings, menus and widgets), then reload. Any wizard run in dev mode also offers this when it finishes.</value>
+		<value condition="Control.HasFocus(813)">Dev: take a snapshot, then run the setup wizard as a first run. Its changes are real; afterwards you choose Keep or Restore. Extras are a dry run.</value>
+		<value condition="Control.HasFocus(814)">Dev: remove old snapshots.</value>
+		<value condition="Container(7000).HasFocus(8)">$ADDON[script.madnox.strings 32222]</value>
 	</variable>
 
 	<!-- Required Addons -->
@@ -429,6 +623,16 @@
 		<value>$INFO[System.AddonVersion(script.skin.madnox),v, ][COLOR green]✓[/COLOR]</value>
 	</variable>
 
+	<variable name="AddonMadnoxScreensaverVar">
+		<value condition="!System.HasAddon(screensaver.madnox)">[COLOR red]✕[/COLOR]</value>
+		<value condition="!System.AddonIsEnabled(screensaver.madnox)">$LOCALIZE[1223]  [COLOR orange]✕[/COLOR]</value>
+		<value>$INFO[System.AddonVersion(screensaver.madnox),v, ][COLOR green]✓[/COLOR]</value>
+	</variable>
+	<variable name="AddonMadnoxStringsVar">
+		<value condition="!System.HasAddon(script.madnox.strings)">[COLOR red]✕[/COLOR]</value>
+		<value condition="!System.AddonIsEnabled(script.madnox.strings)">$LOCALIZE[1223]  [COLOR orange]✕[/COLOR]</value>
+		<value>$INFO[System.AddonVersion(script.madnox.strings),v, ][COLOR green]✓[/COLOR]</value>
+	</variable>
 	<variable name="AddonMadnoxSkinImagesServiceVar">
 		<value condition="!System.HasAddon(resource.images.skin.madnox)">[COLOR red]✕[/COLOR]</value>
 		<value condition="!System.AddonIsEnabled(resource.images.skin.madnox)">$LOCALIZE[1223]  [COLOR orange]✕[/COLOR]</value>
@@ -607,109 +811,6 @@
 		<value>$INFO[System.AddonVersion(resource.images.moviecountryicons.flags),v, ][COLOR green]✓[/COLOR]</value>
 	</variable>
 
-	<!-- Widgets -->
-	<variable name="Widget1StyleLabelVar">
-		<value condition="String.IsEqual(Container(211).ListItem.Property(widgetStyle.1),big)">$LOCALIZE[31210]</value>
-		<value condition="String.IsEqual(Container(211).ListItem.Property(widgetStyle.1),medium)">$LOCALIZE[601]</value>
-		<value condition="String.IsEqual(Container(211).ListItem.Property(widgetStyle.1),small)">$LOCALIZE[1438]</value>
-	</variable>
-
-	<variable name="Widget1ArtworkLabelVar">
-		<value condition="String.IsEqual(Container(211).ListItem.Property(widgetArtwork.1),portraiticon)">$LOCALIZE[31248]</value>
-		<value condition="String.IsEqual(Container(211).ListItem.Property(widgetArtwork.1),squareicon)">$LOCALIZE[31260]</value>
-		<value condition="String.IsEqual(Container(211).ListItem.Property(widgetArtwork.1),landscapeicon)">$LOCALIZE[31250]</value>
-		<value condition="String.IsEqual(Container(211).ListItem.Property(widgetArtwork.1),fanart)">$LOCALIZE[20445]</value>
-		<value condition="String.IsEqual(Container(211).ListItem.Property(widgetArtwork.1),thumb)">$LOCALIZE[39114]</value>
-		<value condition="String.IsEqual(Container(211).ListItem.Property(widgetArtwork.1),landscape)">$LOCALIZE[31201]</value>
-		<value condition="String.IsEqual(Container(211).ListItem.Property(widgetArtwork.1),clearart)">$LOCALIZE[31165]</value>
-		<value condition="String.IsEqual(Container(211).ListItem.Property(widgetArtwork.1),clearlogo)">$LOCALIZE[31202]</value>
-	</variable>
-
-	<variable name="Widget2StyleLabelVar">
-		<value condition="String.IsEqual(Container(211).ListItem.Property(widgetStyle.2),big)">$LOCALIZE[31210]</value>
-		<value condition="String.IsEqual(Container(211).ListItem.Property(widgetStyle.2),medium)">$LOCALIZE[601]</value>
-		<value condition="String.IsEqual(Container(211).ListItem.Property(widgetStyle.2),small)">$LOCALIZE[1438]</value>
-	</variable>
-
-	<variable name="Widget2ArtworkLabelVar">
-		<value condition="String.IsEqual(Container(211).ListItem.Property(widgetArtwork.2),portraiticon)">$LOCALIZE[31248]</value>
-		<value condition="String.IsEqual(Container(211).ListItem.Property(widgetArtwork.2),squareicon)">$LOCALIZE[31260]</value>
-		<value condition="String.IsEqual(Container(211).ListItem.Property(widgetArtwork.2),landscapeicon)">$LOCALIZE[31250]</value>
-		<value condition="String.IsEqual(Container(211).ListItem.Property(widgetArtwork.2),fanart)">$LOCALIZE[20445]</value>
-		<value condition="String.IsEqual(Container(211).ListItem.Property(widgetArtwork.2),thumb)">$LOCALIZE[39114]</value>
-		<value condition="String.IsEqual(Container(211).ListItem.Property(widgetArtwork.2),landscape)">$LOCALIZE[31201]</value>
-		<value condition="String.IsEqual(Container(211).ListItem.Property(widgetArtwork.2),clearart)">$LOCALIZE[31165]</value>
-		<value condition="String.IsEqual(Container(211).ListItem.Property(widgetArtwork.2),clearlogo)">$LOCALIZE[31202]</value>
-	</variable>
-
-	<variable name="Widget3StyleLabelVar">
-		<value condition="String.IsEqual(Container(211).ListItem.Property(widgetStyle.3),big)">$LOCALIZE[31210]</value>
-		<value condition="String.IsEqual(Container(211).ListItem.Property(widgetStyle.3),medium)">$LOCALIZE[601]</value>
-		<value condition="String.IsEqual(Container(211).ListItem.Property(widgetStyle.3),small)">$LOCALIZE[1438]</value>
-	</variable>
-
-	<variable name="Widget3ArtworkLabelVar">
-		<value condition="String.IsEqual(Container(211).ListItem.Property(widgetArtwork.3),portraiticon)">$LOCALIZE[31248]</value>
-		<value condition="String.IsEqual(Container(211).ListItem.Property(widgetArtwork.3),squareicon)">$LOCALIZE[31260]</value>
-		<value condition="String.IsEqual(Container(211).ListItem.Property(widgetArtwork.3),landscapeicon)">$LOCALIZE[31250]</value>
-		<value condition="String.IsEqual(Container(211).ListItem.Property(widgetArtwork.3),fanart)">$LOCALIZE[20445]</value>
-		<value condition="String.IsEqual(Container(211).ListItem.Property(widgetArtwork.3),thumb)">$LOCALIZE[39114]</value>
-		<value condition="String.IsEqual(Container(211).ListItem.Property(widgetArtwork.3),landscape)">$LOCALIZE[31201]</value>
-		<value condition="String.IsEqual(Container(211).ListItem.Property(widgetArtwork.3),clearart)">$LOCALIZE[31165]</value>
-		<value condition="String.IsEqual(Container(211).ListItem.Property(widgetArtwork.3),clearlogo)">$LOCALIZE[31202]</value>
-	</variable>
-
-	<variable name="Widget4StyleLabelVar">
-		<value condition="String.IsEqual(Container(211).ListItem.Property(widgetStyle.4),big)">$LOCALIZE[31210]</value>
-		<value condition="String.IsEqual(Container(211).ListItem.Property(widgetStyle.4),medium)">$LOCALIZE[601]</value>
-		<value condition="String.IsEqual(Container(211).ListItem.Property(widgetStyle.4),small)">$LOCALIZE[1438]</value>
-	</variable>
-
-	<variable name="Widget4ArtworkLabelVar">
-		<value condition="String.IsEqual(Container(211).ListItem.Property(widgetArtwork.4),portraiticon)">$LOCALIZE[31248]</value>
-		<value condition="String.IsEqual(Container(211).ListItem.Property(widgetArtwork.4),squareicon)">$LOCALIZE[31260]</value>
-		<value condition="String.IsEqual(Container(211).ListItem.Property(widgetArtwork.4),landscapeicon)">$LOCALIZE[31250]</value>
-		<value condition="String.IsEqual(Container(211).ListItem.Property(widgetArtwork.4),fanart)">$LOCALIZE[20445]</value>
-		<value condition="String.IsEqual(Container(211).ListItem.Property(widgetArtwork.4),thumb)">$LOCALIZE[39114]</value>
-		<value condition="String.IsEqual(Container(211).ListItem.Property(widgetArtwork.4),landscape)">$LOCALIZE[31201]</value>
-		<value condition="String.IsEqual(Container(211).ListItem.Property(widgetArtwork.4),clearart)">$LOCALIZE[31165]</value>
-		<value condition="String.IsEqual(Container(211).ListItem.Property(widgetArtwork.4),clearlogo)">$LOCALIZE[31202]</value>
-	</variable>
-
-	<variable name="Widget5StyleLabelVar">
-		<value condition="String.IsEqual(Container(211).ListItem.Property(widgetStyle.5),big)">$LOCALIZE[31210]</value>
-		<value condition="String.IsEqual(Container(211).ListItem.Property(widgetStyle.5),medium)">$LOCALIZE[601]</value>
-		<value condition="String.IsEqual(Container(211).ListItem.Property(widgetStyle.5),small)">$LOCALIZE[1438]</value>
-	</variable>
-
-	<variable name="Widget5ArtworkLabelVar">
-		<value condition="String.IsEqual(Container(211).ListItem.Property(widgetArtwork.5),portraiticon)">$LOCALIZE[31248]</value>
-		<value condition="String.IsEqual(Container(211).ListItem.Property(widgetArtwork.5),squareicon)">$LOCALIZE[31260]</value>
-		<value condition="String.IsEqual(Container(211).ListItem.Property(widgetArtwork.5),landscapeicon)">$LOCALIZE[31250]</value>
-		<value condition="String.IsEqual(Container(211).ListItem.Property(widgetArtwork.5),fanart)">$LOCALIZE[20445]</value>
-		<value condition="String.IsEqual(Container(211).ListItem.Property(widgetArtwork.5),thumb)">$LOCALIZE[39114]</value>
-		<value condition="String.IsEqual(Container(211).ListItem.Property(widgetArtwork.5),landscape)">$LOCALIZE[31201]</value>
-		<value condition="String.IsEqual(Container(211).ListItem.Property(widgetArtwork.5),clearart)">$LOCALIZE[31165]</value>
-		<value condition="String.IsEqual(Container(211).ListItem.Property(widgetArtwork.5),clearlogo)">$LOCALIZE[31202]</value>
-	</variable>
-
-	<variable name="Widget6StyleLabelVar">
-		<value condition="String.IsEqual(Container(211).ListItem.Property(widgetStyle.6),big)">$LOCALIZE[31210]</value>
-		<value condition="String.IsEqual(Container(211).ListItem.Property(widgetStyle.6),medium)">$LOCALIZE[601]</value>
-		<value condition="String.IsEqual(Container(211).ListItem.Property(widgetStyle.6),small)">$LOCALIZE[1438]</value>
-	</variable>
-
-	<variable name="Widget6ArtworkLabelVar">
-		<value condition="String.IsEqual(Container(211).ListItem.Property(widgetArtwork.6),portraiticon)">$LOCALIZE[31248]</value>
-		<value condition="String.IsEqual(Container(211).ListItem.Property(widgetArtwork.6),squareicon)">$LOCALIZE[31260]</value>
-		<value condition="String.IsEqual(Container(211).ListItem.Property(widgetArtwork.6),landscapeicon)">$LOCALIZE[31250]</value>
-		<value condition="String.IsEqual(Container(211).ListItem.Property(widgetArtwork.6),fanart)">$LOCALIZE[20445]</value>
-		<value condition="String.IsEqual(Container(211).ListItem.Property(widgetArtwork.6),thumb)">$LOCALIZE[39114]</value>
-		<value condition="String.IsEqual(Container(211).ListItem.Property(widgetArtwork.6),landscape)">$LOCALIZE[31201]</value>
-		<value condition="String.IsEqual(Container(211).ListItem.Property(widgetArtwork.6),clearart)">$LOCALIZE[31165]</value>
-		<value condition="String.IsEqual(Container(211).ListItem.Property(widgetArtwork.6),clearlogo)">$LOCALIZE[31202]</value>
-	</variable>
-
 	<variable name="BackgroundCoverLabelVar">
 		<value condition="String.IsEqual(Container(211).ListItem.Property(coverBackground),fanart)">$LOCALIZE[20445]</value>
 		<value condition="!String.IsEmpty(Container(211).ListItem.Property(coverBackground),square)">$INFO[Container(211).ListItem.Property(coverBackground)]</value>
@@ -742,8 +843,9 @@
 		<value condition="!String.IsEmpty(Window(Home).Property(skinshortcuts-Background))">$LOCALIZE[33068]</value>
 		<value condition="!String.IsEmpty(Window(Home).Property(skinshortcuts-LiveBackground))">$LOCALIZE[31103]</value>
 		<value condition="!String.IsEmpty(Window(Home).Property(skinshortcuts-Widget))">$LOCALIZE[31039]</value>
-		<value condition="String.IsEqual(Window.Property(groupname),mainmenu)">$LOCALIZE[33061]</value>
-		<value condition="String.IsEqual(Window.Property(groupname),shortcuts)">$LOCALIZE[13398]</value>
+		<!-- v3 sets Window.Property(menuname) (dialog/base.py); v2's groupname is never set, so main menu showed "Submenu" -->
+		<value condition="String.IsEqual(Window.Property(menuname),mainmenu)">$LOCALIZE[33061]</value>
+		<value condition="String.IsEqual(Window.Property(menuname),shortcuts)">$LOCALIZE[13398]</value>
 		<value>$LOCALIZE[1034]</value>
 	</variable>
 
@@ -758,5 +860,222 @@
 	<variable name="FanartTimePerImageLabelVar">
 		<value condition="!String.IsEmpty(Skin.String(FanartTimePerImage))">$INFO[Skin.String(FanartTimePerImage)] $LOCALIZE[31311]</value>
 		<value>7 $LOCALIZE[31311]</value>
+	</variable>
+	<!-- BEGIN generated glyph colours (tools_skinshortcuts/gen_glyph_colors.py) -->
+	<!-- Per-category tint for flat white Default* glyphs in the skinshortcuts manager (script-skinshortcuts.xml). -->
+	<variable name="MenuGlyphColorVar">
+		<value condition="String.EndsWith(Window.Property(menuname),/movies) | String.IsEqual(Window.Property(menuname),movies)">FF60A5FA</value>
+		<value condition="String.EndsWith(Window.Property(menuname),/tvshows) | String.IsEqual(Window.Property(menuname),tvshows)">FF2DD4BF</value>
+		<value condition="String.EndsWith(Window.Property(menuname),/music) | String.IsEqual(Window.Property(menuname),music)">FF4ADE80</value>
+		<value condition="String.EndsWith(Window.Property(menuname),/musicvideos) | String.IsEqual(Window.Property(menuname),musicvideos)">FFF472B6</value>
+		<value condition="String.EndsWith(Window.Property(menuname),/tv) | String.IsEqual(Window.Property(menuname),tv) | String.EndsWith(Window.Property(menuname),/radio) | String.IsEqual(Window.Property(menuname),radio)">FFF87171</value>
+		<value condition="String.EndsWith(Window.Property(menuname),/pictures) | String.IsEqual(Window.Property(menuname),pictures)">FFFBBF24</value>
+		<value condition="String.EndsWith(Window.Property(menuname),/games) | String.IsEqual(Window.Property(menuname),games)">FFA78BFA</value>
+		<value condition="String.EndsWith(Window.Property(menuname),/weather) | String.IsEqual(Window.Property(menuname),weather)">FF38BDF8</value>
+		<value condition="String.EndsWith(Window.Property(menuname),/system) | String.IsEqual(Window.Property(menuname),system)">FF94A3B8</value>
+		<value condition="String.Contains(ListItem.Icon,DefaultPVR) | String.Contains(ListItem.Icon,PVRClient) | String.Contains(ListItem.Icon,DefaultRadio)">FFF87171</value>
+		<value condition="String.Contains(ListItem.Icon,MusicVideo)">FFF472B6</value>
+		<value condition="String.Contains(ListItem.Icon,TVShow) | String.Contains(ListItem.Icon,Episode) | String.Contains(ListItem.Icon,InProgressShows) | String.Contains(ListItem.Icon,DefaultYear)">FF2DD4BF</value>
+		<value condition="String.Contains(ListItem.Icon,Movie) | String.Contains(ListItem.Icon,DefaultSets) | String.Contains(ListItem.Icon,DefaultGenre) | String.Contains(ListItem.Icon,DefaultVideo) | String.Contains(ListItem.Icon,AddonVideo)">FF60A5FA</value>
+		<value condition="String.Contains(ListItem.Icon,Music) | String.Contains(ListItem.Icon,Audio) | String.Contains(ListItem.Icon,PartyMode)">FF4ADE80</value>
+		<value condition="String.Contains(ListItem.Icon,Picture) | String.Contains(ListItem.Icon,Photo)">FFFBBF24</value>
+		<value condition="String.Contains(ListItem.Icon,Game)">FFA78BFA</value>
+		<value condition="String.Contains(ListItem.Icon,Favourite)">FFFB7185</value>
+		<value condition="String.Contains(ListItem.Icon,SystemInfo) | String.Contains(ListItem.Icon,EventLog) | String.Contains(ListItem.Icon,AddonSkin) | String.Contains(ListItem.Icon,DefaultUser) | String.Contains(ListItem.Icon,HardDisk) | String.Contains(ListItem.Icon,DefaultPower) | String.Contains(ListItem.Icon,Program)">FF94A3B8</value>
+		<value>$VAR[PanelHighlightColorVar]</value>
+	</variable>
+	<variable name="MenuGlyphColorPreviewVar">
+		<value condition="String.EndsWith(Window.Property(menuname),/movies) | String.IsEqual(Window.Property(menuname),movies)">FF60A5FA</value>
+		<value condition="String.EndsWith(Window.Property(menuname),/tvshows) | String.IsEqual(Window.Property(menuname),tvshows)">FF2DD4BF</value>
+		<value condition="String.EndsWith(Window.Property(menuname),/music) | String.IsEqual(Window.Property(menuname),music)">FF4ADE80</value>
+		<value condition="String.EndsWith(Window.Property(menuname),/musicvideos) | String.IsEqual(Window.Property(menuname),musicvideos)">FFF472B6</value>
+		<value condition="String.EndsWith(Window.Property(menuname),/tv) | String.IsEqual(Window.Property(menuname),tv) | String.EndsWith(Window.Property(menuname),/radio) | String.IsEqual(Window.Property(menuname),radio)">FFF87171</value>
+		<value condition="String.EndsWith(Window.Property(menuname),/pictures) | String.IsEqual(Window.Property(menuname),pictures)">FFFBBF24</value>
+		<value condition="String.EndsWith(Window.Property(menuname),/games) | String.IsEqual(Window.Property(menuname),games)">FFA78BFA</value>
+		<value condition="String.EndsWith(Window.Property(menuname),/weather) | String.IsEqual(Window.Property(menuname),weather)">FF38BDF8</value>
+		<value condition="String.EndsWith(Window.Property(menuname),/system) | String.IsEqual(Window.Property(menuname),system)">FF94A3B8</value>
+		<value condition="String.Contains(Container(211).ListItem.Icon,DefaultPVR) | String.Contains(Container(211).ListItem.Icon,PVRClient) | String.Contains(Container(211).ListItem.Icon,DefaultRadio)">FFF87171</value>
+		<value condition="String.Contains(Container(211).ListItem.Icon,MusicVideo)">FFF472B6</value>
+		<value condition="String.Contains(Container(211).ListItem.Icon,TVShow) | String.Contains(Container(211).ListItem.Icon,Episode) | String.Contains(Container(211).ListItem.Icon,InProgressShows) | String.Contains(Container(211).ListItem.Icon,DefaultYear)">FF2DD4BF</value>
+		<value condition="String.Contains(Container(211).ListItem.Icon,Movie) | String.Contains(Container(211).ListItem.Icon,DefaultSets) | String.Contains(Container(211).ListItem.Icon,DefaultGenre) | String.Contains(Container(211).ListItem.Icon,DefaultVideo) | String.Contains(Container(211).ListItem.Icon,AddonVideo)">FF60A5FA</value>
+		<value condition="String.Contains(Container(211).ListItem.Icon,Music) | String.Contains(Container(211).ListItem.Icon,Audio) | String.Contains(Container(211).ListItem.Icon,PartyMode)">FF4ADE80</value>
+		<value condition="String.Contains(Container(211).ListItem.Icon,Picture) | String.Contains(Container(211).ListItem.Icon,Photo)">FFFBBF24</value>
+		<value condition="String.Contains(Container(211).ListItem.Icon,Game)">FFA78BFA</value>
+		<value condition="String.Contains(Container(211).ListItem.Icon,Favourite)">FFFB7185</value>
+		<value condition="String.Contains(Container(211).ListItem.Icon,SystemInfo) | String.Contains(Container(211).ListItem.Icon,EventLog) | String.Contains(Container(211).ListItem.Icon,AddonSkin) | String.Contains(Container(211).ListItem.Icon,DefaultUser) | String.Contains(Container(211).ListItem.Icon,HardDisk) | String.Contains(Container(211).ListItem.Icon,DefaultPower) | String.Contains(Container(211).ListItem.Icon,Program)">FF94A3B8</value>
+		<value>$VAR[PanelHighlightColorVar]</value>
+	</variable>
+	<!-- Skin Shortcuts pickers (shared DialogSelect list 6): white = untouched unless a v3 picker is open AND the icon is a glyph -->
+	<variable name="PickerGlyphColorVar">
+		<value condition="String.IsEmpty(Window(Home).Property(skinshortcuts-picker)) | !String.Contains(ListItem.Icon,Default)">FFFFFFFF</value>
+		<value condition="String.Contains(ListItem.Icon,DefaultPVR) | String.Contains(ListItem.Icon,PVRClient) | String.Contains(ListItem.Icon,DefaultRadio)">FFF87171</value>
+		<value condition="String.Contains(ListItem.Icon,MusicVideo)">FFF472B6</value>
+		<value condition="String.Contains(ListItem.Icon,TVShow) | String.Contains(ListItem.Icon,Episode) | String.Contains(ListItem.Icon,InProgressShows) | String.Contains(ListItem.Icon,DefaultYear)">FF2DD4BF</value>
+		<value condition="String.Contains(ListItem.Icon,Movie) | String.Contains(ListItem.Icon,DefaultSets) | String.Contains(ListItem.Icon,DefaultGenre) | String.Contains(ListItem.Icon,DefaultVideo) | String.Contains(ListItem.Icon,AddonVideo)">FF60A5FA</value>
+		<value condition="String.Contains(ListItem.Icon,Music) | String.Contains(ListItem.Icon,Audio) | String.Contains(ListItem.Icon,PartyMode)">FF4ADE80</value>
+		<value condition="String.Contains(ListItem.Icon,Picture) | String.Contains(ListItem.Icon,Photo)">FFFBBF24</value>
+		<value condition="String.Contains(ListItem.Icon,Game)">FFA78BFA</value>
+		<value condition="String.Contains(ListItem.Icon,Favourite)">FFFB7185</value>
+		<value condition="String.Contains(ListItem.Icon,SystemInfo) | String.Contains(ListItem.Icon,EventLog) | String.Contains(ListItem.Icon,AddonSkin) | String.Contains(ListItem.Icon,DefaultUser) | String.Contains(ListItem.Icon,HardDisk) | String.Contains(ListItem.Icon,DefaultPower) | String.Contains(ListItem.Icon,Program)">FF94A3B8</value>
+		<value>$VAR[PanelHighlightColorVar]</value>
+	</variable>
+	<!-- END generated glyph colours -->
+	<!-- Setup wizard (Custom_1134_SetupWizard.xml), generated by gen_wizard.py -->
+	<variable name="WizTitleVar">
+		<value condition="String.IsEqual(Window(Home).Property(Madnox.Wiz.Step),1)">$LOCALIZE[31992]</value>
+		<value condition="String.IsEqual(Window(Home).Property(Madnox.Wiz.Step),2)">$LOCALIZE[31006]</value>
+		<value condition="String.IsEqual(Window(Home).Property(Madnox.Wiz.Step),3)">$LOCALIZE[31013]</value>
+		<value condition="String.IsEqual(Window(Home).Property(Madnox.Wiz.Step),4)">$LOCALIZE[31027]</value>
+		<value condition="String.IsEqual(Window(Home).Property(Madnox.Wiz.Step),5)">$LOCALIZE[31045]</value>
+		<value condition="String.IsEqual(Window(Home).Property(Madnox.Wiz.Step),6)">$LOCALIZE[31067]</value>
+		<value condition="String.IsEqual(Window(Home).Property(Madnox.Wiz.Step),7)">$LOCALIZE[31851]</value>
+		<value condition="String.IsEqual(Window(Home).Property(Madnox.Wiz.Step),8)">$LOCALIZE[31087]</value>
+		<value condition="String.IsEqual(Window(Home).Property(Madnox.Wiz.Step),9)">$LOCALIZE[31155]</value>
+		<value condition="String.IsEqual(Window(Home).Property(Madnox.Wiz.Step),10)">$ADDON[script.madnox.strings 32564]</value>
+		<value condition="String.IsEqual(Window(Home).Property(Madnox.Wiz.Step),11)">$ADDON[script.madnox.strings 32572]</value>
+		<value condition="String.IsEqual(Window(Home).Property(Madnox.Wiz.Step),12)">$ADDON[script.madnox.strings 32580]</value>
+		<value condition="String.IsEqual(Window(Home).Property(Madnox.Wiz.Step),13)">$ADDON[script.madnox.strings 32588]</value>
+		<value></value>
+	</variable>
+	<variable name="WizSubVar">
+		<value condition="String.IsEqual(Window(Home).Property(Madnox.Wiz.Step),1) + String.IsEqual(Window(Home).Property(Madnox.Wiz.Rerun),1)">$LOCALIZE[31994]</value>
+		<value condition="String.IsEqual(Window(Home).Property(Madnox.Wiz.Step),1)">$LOCALIZE[31993]</value>
+		<value condition="String.IsEqual(Window(Home).Property(Madnox.Wiz.Step),2)">$LOCALIZE[31012]</value>
+		<value condition="String.IsEqual(Window(Home).Property(Madnox.Wiz.Step),3)">$LOCALIZE[31014]</value>
+		<value condition="String.IsEqual(Window(Home).Property(Madnox.Wiz.Step),4)">$LOCALIZE[31029]</value>
+		<value condition="String.IsEqual(Window(Home).Property(Madnox.Wiz.Step),5)">$LOCALIZE[31054]</value>
+		<value condition="String.IsEqual(Window(Home).Property(Madnox.Wiz.Step),6)">$ADDON[script.madnox.strings 32563]</value>
+		<value condition="String.IsEqual(Window(Home).Property(Madnox.Wiz.Step),7)">$LOCALIZE[31105]</value>
+		<value condition="String.IsEqual(Window(Home).Property(Madnox.Wiz.Step),8)">$LOCALIZE[31093]</value>
+		<value condition="String.IsEqual(Window(Home).Property(Madnox.Wiz.Step),9)">$LOCALIZE[31156]</value>
+		<value condition="String.IsEqual(Window(Home).Property(Madnox.Wiz.Step),10)">$ADDON[script.madnox.strings 32565]</value>
+		<value condition="String.IsEqual(Window(Home).Property(Madnox.Wiz.Step),11)">$ADDON[script.madnox.strings 32573]</value>
+		<value condition="String.IsEqual(Window(Home).Property(Madnox.Wiz.Step),12)">$ADDON[script.madnox.strings 32581]</value>
+		<value condition="String.IsEqual(Window(Home).Property(Madnox.Wiz.Step),13)">$ADDON[script.madnox.strings 32589]</value>
+		<value></value>
+	</variable>
+	<variable name="WizSkipVar">
+		<value condition="String.IsEqual(Window(Home).Property(Madnox.Wiz.Step),11)">$LOCALIZE[209]</value>
+		<value condition="String.IsEqual(Window(Home).Property(Madnox.Wiz.Step),13)">$LOCALIZE[209]</value>
+		<value>$LOCALIZE[31984]</value>
+	</variable>
+	<variable name="WizCard1TitleVar">
+		<value condition="String.IsEqual(Window(Home).Property(Madnox.Wiz.Step),1) + String.IsEqual(Window(Home).Property(Madnox.Wiz.Rerun),1)">$LOCALIZE[31997]</value>
+		<value condition="String.IsEqual(Window(Home).Property(Madnox.Wiz.Step),1)">$LOCALIZE[31995]</value>
+		<value condition="String.IsEqual(Window(Home).Property(Madnox.Wiz.Step),8)">$LOCALIZE[31095]</value>
+		<value condition="String.IsEqual(Window(Home).Property(Madnox.Wiz.Step),4)">$LOCALIZE[31031]</value>
+		<value condition="String.IsEqual(Window(Home).Property(Madnox.Wiz.Step),5)">$LOCALIZE[31058]</value>
+		<value condition="String.IsEqual(Window(Home).Property(Madnox.Wiz.Step),6)">$LOCALIZE[31070]</value>
+		<value condition="String.IsEqual(Window(Home).Property(Madnox.Wiz.Step),7)">$LOCALIZE[31109]</value>
+		<value></value>
+	</variable>
+	<variable name="WizCard1TextVar">
+		<value condition="String.IsEqual(Window(Home).Property(Madnox.Wiz.Step),1) + String.IsEqual(Window(Home).Property(Madnox.Wiz.Rerun),1)">$LOCALIZE[31998]</value>
+		<value condition="String.IsEqual(Window(Home).Property(Madnox.Wiz.Step),1)">$LOCALIZE[31996]</value>
+		<value condition="String.IsEqual(Window(Home).Property(Madnox.Wiz.Step),8)">$INFO[Window(Home).Property(Madnox.Wiz.Summary)]</value>
+		<value condition="String.IsEqual(Window(Home).Property(Madnox.Wiz.Step),4)">$LOCALIZE[31032]</value>
+		<value condition="String.IsEqual(Window(Home).Property(Madnox.Wiz.Step),5)">$ADDON[script.madnox.strings 32449]</value>
+		<value condition="String.IsEqual(Window(Home).Property(Madnox.Wiz.Step),6)">$LOCALIZE[31079]</value>
+		<value condition="String.IsEqual(Window(Home).Property(Madnox.Wiz.Step),7)">$LOCALIZE[31129] $INFO[Window(Home).Property(Madnox.Wiz.ImportName)]</value>
+		<value></value>
+	</variable>
+	<variable name="WizCard2TitleVar">
+		<value condition="String.IsEqual(Window(Home).Property(Madnox.Wiz.Step),1)">$LOCALIZE[31999]</value>
+		<value condition="String.IsEqual(Window(Home).Property(Madnox.Wiz.Step),4)">$LOCALIZE[31033]</value>
+		<value condition="String.IsEqual(Window(Home).Property(Madnox.Wiz.Step),5)">$LOCALIZE[31065]</value>
+		<value condition="String.IsEqual(Window(Home).Property(Madnox.Wiz.Step),6)">$LOCALIZE[31080]</value>
+		<value condition="String.IsEqual(Window(Home).Property(Madnox.Wiz.Step),7)">$LOCALIZE[31080]</value>
+		<value></value>
+	</variable>
+	<variable name="WizCard2TextVar">
+		<value condition="String.IsEqual(Window(Home).Property(Madnox.Wiz.Step),1)">$LOCALIZE[31005]</value>
+		<value condition="String.IsEqual(Window(Home).Property(Madnox.Wiz.Step),4)">$LOCALIZE[31037]</value>
+		<value condition="String.IsEqual(Window(Home).Property(Madnox.Wiz.Step),5)">$LOCALIZE[31066]</value>
+		<value condition="String.IsEqual(Window(Home).Property(Madnox.Wiz.Step),6)">$LOCALIZE[31085]</value>
+		<value condition="String.IsEqual(Window(Home).Property(Madnox.Wiz.Step),7)">$LOCALIZE[31144]</value>
+		<value></value>
+	</variable>
+	<!-- Hidden dev mode tap counter (Skin settings > Advanced, row 802): next value for Madnox.DevTaps -->
+	<variable name="DevTapNextVar">
+		<value condition="String.IsEqual(Window(Home).Property(Madnox.DevTaps),1)">2</value>
+		<value condition="String.IsEqual(Window(Home).Property(Madnox.DevTaps),2)">3</value>
+		<value condition="String.IsEqual(Window(Home).Property(Madnox.DevTaps),3)">4</value>
+		<value condition="String.IsEqual(Window(Home).Property(Madnox.DevTaps),4)">5</value>
+		<value condition="String.IsEqual(Window(Home).Property(Madnox.DevTaps),5)">6</value>
+		<value condition="String.IsEqual(Window(Home).Property(Madnox.DevTaps),6)">7</value>
+		<value>1</value>
+	</variable>
+	<!-- item 12: widget layout labels for the WidgetSelect Layout button (823N) -->
+	<variable name="WidgetLayoutLabel1Var">
+		<value condition="String.IsEqual(Container(211).ListItem.Property(widgetLayout.1),card)">$LOCALIZE[31828]</value>
+		<value condition="String.IsEqual(Container(211).ListItem.Property(widgetLayout.1),placard)">$LOCALIZE[31829]</value>
+		<value condition="String.IsEqual(Container(211).ListItem.Property(widgetLayout.1),circle)">$LOCALIZE[31830]</value>
+		<value condition="String.IsEqual(Container(211).ListItem.Property(widgetLayout.1),banner)">$LOCALIZE[31831]</value>
+		<value condition="String.IsEqual(Container(211).ListItem.Property(widgetLayout.1),flyer)">$LOCALIZE[31832]</value>
+		<value>$LOCALIZE[571]</value>
+	</variable>
+	<variable name="WidgetLayoutLabel2Var">
+		<value condition="String.IsEqual(Container(211).ListItem.Property(widgetLayout.2),card)">$LOCALIZE[31828]</value>
+		<value condition="String.IsEqual(Container(211).ListItem.Property(widgetLayout.2),placard)">$LOCALIZE[31829]</value>
+		<value condition="String.IsEqual(Container(211).ListItem.Property(widgetLayout.2),circle)">$LOCALIZE[31830]</value>
+		<value condition="String.IsEqual(Container(211).ListItem.Property(widgetLayout.2),banner)">$LOCALIZE[31831]</value>
+		<value condition="String.IsEqual(Container(211).ListItem.Property(widgetLayout.2),flyer)">$LOCALIZE[31832]</value>
+		<value>$LOCALIZE[571]</value>
+	</variable>
+	<variable name="WidgetLayoutLabel3Var">
+		<value condition="String.IsEqual(Container(211).ListItem.Property(widgetLayout.3),card)">$LOCALIZE[31828]</value>
+		<value condition="String.IsEqual(Container(211).ListItem.Property(widgetLayout.3),placard)">$LOCALIZE[31829]</value>
+		<value condition="String.IsEqual(Container(211).ListItem.Property(widgetLayout.3),circle)">$LOCALIZE[31830]</value>
+		<value condition="String.IsEqual(Container(211).ListItem.Property(widgetLayout.3),banner)">$LOCALIZE[31831]</value>
+		<value condition="String.IsEqual(Container(211).ListItem.Property(widgetLayout.3),flyer)">$LOCALIZE[31832]</value>
+		<value>$LOCALIZE[571]</value>
+	</variable>
+	<variable name="WidgetLayoutLabel4Var">
+		<value condition="String.IsEqual(Container(211).ListItem.Property(widgetLayout.4),card)">$LOCALIZE[31828]</value>
+		<value condition="String.IsEqual(Container(211).ListItem.Property(widgetLayout.4),placard)">$LOCALIZE[31829]</value>
+		<value condition="String.IsEqual(Container(211).ListItem.Property(widgetLayout.4),circle)">$LOCALIZE[31830]</value>
+		<value condition="String.IsEqual(Container(211).ListItem.Property(widgetLayout.4),banner)">$LOCALIZE[31831]</value>
+		<value condition="String.IsEqual(Container(211).ListItem.Property(widgetLayout.4),flyer)">$LOCALIZE[31832]</value>
+		<value>$LOCALIZE[571]</value>
+	</variable>
+	<variable name="WidgetLayoutLabel5Var">
+		<value condition="String.IsEqual(Container(211).ListItem.Property(widgetLayout.5),card)">$LOCALIZE[31828]</value>
+		<value condition="String.IsEqual(Container(211).ListItem.Property(widgetLayout.5),placard)">$LOCALIZE[31829]</value>
+		<value condition="String.IsEqual(Container(211).ListItem.Property(widgetLayout.5),circle)">$LOCALIZE[31830]</value>
+		<value condition="String.IsEqual(Container(211).ListItem.Property(widgetLayout.5),banner)">$LOCALIZE[31831]</value>
+		<value condition="String.IsEqual(Container(211).ListItem.Property(widgetLayout.5),flyer)">$LOCALIZE[31832]</value>
+		<value>$LOCALIZE[571]</value>
+	</variable>
+	<variable name="WidgetLayoutLabel6Var">
+		<value condition="String.IsEqual(Container(211).ListItem.Property(widgetLayout.6),card)">$LOCALIZE[31828]</value>
+		<value condition="String.IsEqual(Container(211).ListItem.Property(widgetLayout.6),placard)">$LOCALIZE[31829]</value>
+		<value condition="String.IsEqual(Container(211).ListItem.Property(widgetLayout.6),circle)">$LOCALIZE[31830]</value>
+		<value condition="String.IsEqual(Container(211).ListItem.Property(widgetLayout.6),banner)">$LOCALIZE[31831]</value>
+		<value condition="String.IsEqual(Container(211).ListItem.Property(widgetLayout.6),flyer)">$LOCALIZE[31832]</value>
+		<value>$LOCALIZE[571]</value>
+	</variable>
+	<variable name="WidgetLayoutLabel7Var">
+		<value condition="String.IsEqual(Container(211).ListItem.Property(widgetLayout.7),card)">$LOCALIZE[31828]</value>
+		<value condition="String.IsEqual(Container(211).ListItem.Property(widgetLayout.7),placard)">$LOCALIZE[31829]</value>
+		<value condition="String.IsEqual(Container(211).ListItem.Property(widgetLayout.7),circle)">$LOCALIZE[31830]</value>
+		<value condition="String.IsEqual(Container(211).ListItem.Property(widgetLayout.7),banner)">$LOCALIZE[31831]</value>
+		<value condition="String.IsEqual(Container(211).ListItem.Property(widgetLayout.7),flyer)">$LOCALIZE[31832]</value>
+		<value>$LOCALIZE[571]</value>
+	</variable>
+	<variable name="WidgetLayoutLabel8Var">
+		<value condition="String.IsEqual(Container(211).ListItem.Property(widgetLayout.8),card)">$LOCALIZE[31828]</value>
+		<value condition="String.IsEqual(Container(211).ListItem.Property(widgetLayout.8),placard)">$LOCALIZE[31829]</value>
+		<value condition="String.IsEqual(Container(211).ListItem.Property(widgetLayout.8),circle)">$LOCALIZE[31830]</value>
+		<value condition="String.IsEqual(Container(211).ListItem.Property(widgetLayout.8),banner)">$LOCALIZE[31831]</value>
+		<value condition="String.IsEqual(Container(211).ListItem.Property(widgetLayout.8),flyer)">$LOCALIZE[31832]</value>
+		<value>$LOCALIZE[571]</value>
+	</variable>
+	<variable name="WidgetLayoutLabel9Var">
+		<value condition="String.IsEqual(Container(211).ListItem.Property(widgetLayout.9),card)">$LOCALIZE[31828]</value>
+		<value condition="String.IsEqual(Container(211).ListItem.Property(widgetLayout.9),placard)">$LOCALIZE[31829]</value>
+		<value condition="String.IsEqual(Container(211).ListItem.Property(widgetLayout.9),circle)">$LOCALIZE[31830]</value>
+		<value condition="String.IsEqual(Container(211).ListItem.Property(widgetLayout.9),banner)">$LOCALIZE[31831]</value>
+		<value condition="String.IsEqual(Container(211).ListItem.Property(widgetLayout.9),flyer)">$LOCALIZE[31832]</value>
+		<value>$LOCALIZE[571]</value>
 	</variable>
 </includes>

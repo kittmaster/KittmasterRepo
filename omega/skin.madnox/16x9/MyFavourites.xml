@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="utf-8"?>
 <window>
 	<defaultcontrol always="true">50</defaultcontrol>
 	<views>50,51,521,5211,541,5411</views>
@@ -135,6 +135,7 @@
 		<!-- SLEEK BOTTOM METADATA HUD — View 50 (CoverList): stops at art panel -->
 		<control type="group">
 			<visible>!Control.HasFocus(9050) + Control.IsVisible(50)</visible>
+			<visible>!$EXP[FavouritesModern]</visible>
 			<include>AnimationVisibleFade</include>
 			<bottom>0</bottom>
 			<left>0</left>
@@ -284,6 +285,7 @@
 		<!-- SLEEK BOTTOM METADATA HUD — All other views: full width -->
 		<control type="group">
 			<visible>!Control.HasFocus(9050) + !Control.IsVisible(50)</visible>
+			<visible>!$EXP[FavouritesModern]</visible>
 			<include>AnimationVisibleFade</include>
 			<bottom>0</bottom>
 			<left>0</left>
@@ -430,6 +432,22 @@
 			</control>
 		</control>
 
+		<!-- Modern info card (follows the view's own Classic / Modern toggle) + empty state: Includes_SettingsModern.xml -->
+		<include content="FavouritesModernHUD">
+			<param name="visible">!Control.HasFocus(9050) + Control.IsVisible(50)</param>
+			<param name="right">705</param>
+			<param name="kickerwidth">440</param>
+			<param name="kickervar">FavouritesKickerShortVar</param>
+			<param name="row2label">$VAR[FavouritesRow2Var]</param>
+		</include>
+		<include content="FavouritesModernHUD">
+			<param name="visible">!Control.HasFocus(9050) + !Control.IsVisible(50)</param>
+			<param name="right">24</param>
+			<param name="kickerwidth">900</param>
+			<param name="kickervar">FavouritesKickerVar</param>
+			<param name="row2label">$LOCALIZE[31706]</param>
+		</include>
+		<include>FavouritesEmptyState</include>
 		<!-- Media Menu (Side Blade) -->
 		<include content="MediaMenu">
 			<param name="contentvisible">true</param>

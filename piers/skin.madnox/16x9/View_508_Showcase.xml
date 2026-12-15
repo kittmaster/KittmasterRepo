@@ -1,6 +1,20 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <includes>
 	<include name="View508Showcase">
+		<!-- Mouse catcher: stops the trailer when the mouse leaves the view (see Includes_Views.xml) -->
+		<include content="ViewTrailerMouseCatcher">
+			<param name="id">508</param>
+		</include>
+		<!-- Modern style background (View508Modern) -->
+		<include content="ModernBackdrop">
+			<param name="id">508</param>
+			<param name="fanart">55FFFFFF</param>
+		</include>
+		<!-- Modern: info block + card (Info modes, Info delay) -->
+		<include content="ModernCoverInfo">
+			<param name="id">508</param>
+			<param name="logo">Skin.HasSetting(View508Logo)</param>
+		</include>
 		<!-- Info Panel -->
 		<control type="group">
 			<visible>Control.IsVisible(508)</visible>
@@ -12,6 +26,15 @@
 		<include content="Floor">
 			<param name="visible">Skin.HasSetting(View508HideFloor) + Control.IsVisible(508)</param>
 			<param name="highlight">FloorHighlightMiddle</param>
+		</include>
+		<!-- Modern: back light behind the focus slot -->
+		<include content="ModernHalo">
+			<param name="id">508</param>
+			<param name="left">730</param>
+			<param name="top">427</param>
+			<param name="width">459</param>
+			<param name="height">673</param>
+			<param name="visible">Control.IsVisible(508) + Skin.HasSetting(View508Modern) + !Container.Content(genres) + !ListItem.IsParentFolder</param>
 		</include>
 		<!-- Panel -->
 		<control type="group">
@@ -30,10 +53,11 @@
 			<!-- Portrait - On Next -->
 			<control type="group" id="5801">
 				<visible>Container(508).OnNext</visible>
-				<animation effect="slide" end="-140,0" time="300" reversible="false">Hidden</animation>
+				<animation effect="slide" end="-140,0" time="300" reversible="false" condition="$EXP[MotionFull]">Hidden</animation>
+				<animation type="Hidden" reversible="false" condition="$EXP[MotionReduced]"><effect type="fade" start="100" end="0" time="150" /></animation>
 				<control type="group">
 					<visible>Container.OnNext</visible>
-					<animation effect="fade" start="100" end="0" time="70" reversible="false">Hidden</animation>
+					<animation effect="fade" start="100" end="0" time="70" reversible="false" condition="$EXP[MotionNotStill]">Hidden</animation>
 					<animation effect="rotatey" center="-140" end="-55" condition="true">Conditional</animation>
 					<include content="ShowCaseItemPortrait">
 						<param name="item">-7</param>
@@ -77,7 +101,7 @@
 				</control>
 				<control type="group">
 					<visible>!Container.OnNext</visible>
-					<animation effect="fade" end="100" delay="100" time="300" reversible="false">Visible</animation>
+					<animation effect="fade" end="100" delay="100" time="300" reversible="false" condition="$EXP[MotionNotStill]">Visible</animation>
 					<animation effect="rotatey" center="2130" end="55" condition="true">Conditional</animation>
 					<include content="ShowCaseItemPortrait">
 						<param name="item">6</param>
@@ -122,10 +146,12 @@
 			</control>
 			<control type="group">
 				<visible>Container.OnNext</visible>
-				<animation effect="slide" end="-70,0" time="300" reversible="false">Hidden</animation>
+				<animation effect="slide" end="-70,0" time="300" reversible="false" condition="$EXP[MotionFull]">Hidden</animation>
+				<animation type="Hidden" reversible="false" condition="$EXP[MotionReduced]"><effect type="fade" start="100" end="0" time="150" /></animation>
 				<control type="group">
 					<visible>Container.OnNext</visible>
-					<animation effect="rotatey" center="1290" end="-55" time="300" reversible="false" tween="quadratic" easing="in">Hidden</animation>
+					<animation effect="rotatey" center="1290" end="-55" time="300" reversible="false" tween="quadratic" easing="in" condition="$EXP[MotionFull]">Hidden</animation>
+					<animation type="Hidden" reversible="false" condition="$EXP[MotionReduced]"><effect type="fade" start="100" end="0" time="150" /></animation>
 					<animation effect="rotatey" center="1290" end="55" condition="true">Conditional</animation>
 					<include content="ShowCaseItemPortrait">
 						<param name="item">0</param>
@@ -134,7 +160,8 @@
 				</control>
 				<control type="group">
 					<visible>Container.OnNext</visible>
-					<animation effect="rotatey" center="630" end="-55" time="300" reversible="false" tween="quadratic">Hidden</animation>
+					<animation effect="rotatey" center="630" end="-55" time="300" reversible="false" tween="quadratic" condition="$EXP[MotionFull]">Hidden</animation>
+					<animation type="Hidden" reversible="false" condition="$EXP[MotionReduced]"><effect type="fade" start="100" end="0" time="150" /></animation>
 					<include content="ShowCaseItemPortrait">
 						<param name="item">-1</param>
 						<param name="left">793</param>
@@ -144,10 +171,11 @@
 			<!-- Portrait - On Previous -->
 			<control type="group" id="5802">
 				<visible>Container(508).OnPrevious</visible>
-				<animation effect="slide" end="140,0" time="300" reversible="false">Hidden</animation>
+				<animation effect="slide" end="140,0" time="300" reversible="false" condition="$EXP[MotionFull]">Hidden</animation>
+				<animation type="Hidden" reversible="false" condition="$EXP[MotionReduced]"><effect type="fade" start="100" end="0" time="150" /></animation>
 				<control type="group">
 					<visible>Container.OnPrevious</visible>
-					<animation effect="fade" start="100" end="0" time="70" reversible="false">Hidden</animation>
+					<animation effect="fade" start="100" end="0" time="70" reversible="false" condition="$EXP[MotionNotStill]">Hidden</animation>
 					<animation effect="rotatey" center="1990" end="55" condition="true">Conditional</animation>
 					<include content="ShowCaseItemPortrait">
 						<param name="item">7</param>
@@ -191,7 +219,7 @@
 				</control>
 				<control type="group">
 					<visible>!Container.OnPrevious</visible>
-					<animation effect="fade" end="100" delay="100" time="300" reversible="false">Visible</animation>
+					<animation effect="fade" end="100" delay="100" time="300" reversible="false" condition="$EXP[MotionNotStill]">Visible</animation>
 					<animation effect="rotatey" center="-280" end="-55" condition="true">Conditional</animation>
 					<include content="ShowCaseItemPortrait">
 						<param name="item">-6</param>
@@ -236,10 +264,12 @@
 			</control>
 			<control type="group">
 				<visible>Container.OnPrevious</visible>
-				<animation effect="slide" end="70,0" time="300" reversible="false">Hidden</animation>
+				<animation effect="slide" end="70,0" time="300" reversible="false" condition="$EXP[MotionFull]">Hidden</animation>
+				<animation type="Hidden" reversible="false" condition="$EXP[MotionReduced]"><effect type="fade" start="100" end="0" time="150" /></animation>
 				<control type="group">
 					<visible>Container.OnPrevious</visible>
-					<animation effect="rotatey" center="560" end="55" time="300" reversible="false" tween="quadratic" easing="in">Hidden</animation>
+					<animation effect="rotatey" center="560" end="55" time="300" reversible="false" tween="quadratic" easing="in" condition="$EXP[MotionFull]">Hidden</animation>
+					<animation type="Hidden" reversible="false" condition="$EXP[MotionReduced]"><effect type="fade" start="100" end="0" time="150" /></animation>
 					<animation effect="rotatey" center="560" end="-55" condition="true">Conditional</animation>
 					<include content="ShowCaseItemPortrait">
 						<param name="item">0</param>
@@ -248,7 +278,8 @@
 				</control>
 				<control type="group">
 					<visible>Container.OnPrevious</visible>
-					<animation effect="rotatey" center="1220" end="55" time="300" reversible="false" tween="quadratic">Hidden</animation>
+					<animation effect="rotatey" center="1220" end="55" time="300" reversible="false" tween="quadratic" condition="$EXP[MotionFull]">Hidden</animation>
+					<animation type="Hidden" reversible="false" condition="$EXP[MotionReduced]"><effect type="fade" start="100" end="0" time="150" /></animation>
 					<include content="ShowCaseItemPortrait">
 						<param name="item">1</param>
 						<param name="left">793</param>
@@ -352,19 +383,22 @@
 					</control>
 					<control type="image">
 						<visible>!Skin.HasSetting(View508HideReflect) + Control.IsVisible(1970)</visible>
-						<animation type="Conditional" condition="Control.IsVisible(1970)" reversible="false">
+						<animation type="Conditional" condition="[Control.IsVisible(1970)] + $EXP[MotionNotStill]" reversible="false">
 							<effect type="fade" end="100" delay="0" time="1000" />
 							<effect type="fade" start="100" end="0" delay="4000" time="1000" />
 						</animation>
+						<animation type="Conditional" reversible="false" condition="[Control.IsVisible(1970)] + $EXP[MotionStill]"><effect type="fade" end="100" time="1" /><effect type="fade" start="100" end="0" time="1" /></animation>
 						<top>381</top>
 						<height>396</height>
 						<texture flipy="true" diffuse="thumbs/reflect.png" border="20">$VAR[ShowCaseBackVar]</texture>
 					</control>
 					<control type="image">
-						<animation type="Conditional" condition="Control.IsVisible(1970)" reversible="false">
+						<animation type="Conditional" condition="[Control.IsVisible(1970)] + $EXP[MotionFull]" reversible="false">
 							<effect type="slide" start="1200" end="0" delay="0" time="1500" tween="quadratic" easing="out" />
 							<effect type="rotate" start="-600" center="auto" end="0" delay="0" time="1500" tween="quadratic" easing="out" />
 						</animation>
+						<animation type="Conditional" reversible="false" condition="[Control.IsVisible(1970)] + $EXP[MotionReduced]"><effect type="slide" start="1200" end="0" tween="quadratic" easing="out" time="1" /><effect type="rotate" start="-600" center="auto" end="0" tween="quadratic" easing="out" time="1" /></animation>
+						<animation type="Conditional" reversible="false" condition="[Control.IsVisible(1970)] + $EXP[MotionStill]"><effect type="slide" start="1200" end="0" tween="quadratic" easing="out" time="1" /><effect type="rotate" start="-600" center="auto" end="0" tween="quadratic" easing="out" time="1" /></animation>
 						<top>82</top>
 						<left>18</left>
 						<width>230</width>
@@ -373,10 +407,12 @@
 					</control>
 				</control>
 				<control type="group">
-					<animation type="Conditional" reversible="false" condition="Control.IsVisible(1970)">
+					<animation type="Conditional" reversible="false" condition="[Control.IsVisible(1970)] + $EXP[MotionFull]">
 						<effect type="rotatey" center="793" start="0" end="70" time="1500" tween="quadratic" easing="out" />
 						<effect type="rotatey" delay="3500" center="793" start="0" end="-70" time="1500" tween="quadratic" easing="out" />
 					</animation>
+					<animation type="Conditional" reversible="false" condition="[Control.IsVisible(1970)] + $EXP[MotionReduced]"><effect type="rotatey" center="793" start="0" end="70" tween="quadratic" easing="out" time="1" /><effect type="rotatey" center="793" start="0" end="-70" tween="quadratic" easing="out" time="1" /></animation>
+					<animation type="Conditional" reversible="false" condition="[Control.IsVisible(1970)] + $EXP[MotionStill]"><effect type="rotatey" center="793" start="0" end="70" tween="quadratic" easing="out" time="1" /><effect type="rotatey" center="793" start="0" end="-70" tween="quadratic" easing="out" time="1" /></animation>
 					<animation effect="rotatey" center="793" end="0.1" condition="true">Conditional</animation>
 					<include content="ShowCaseItemPortrait">
 						<param name="item">0</param>
@@ -389,15 +425,15 @@
 				<visible>Skin.HasSetting(View508VideoCase) + Skin.HasSetting(View508OpenCase) + String.IsEqual(ListItem.DBTYPE,movie) + [!String.IsEmpty(ListItem.Art(discart)) | !String.IsEqual(Skin.String(LibraryVideoDiscArtFallback),none)]</visible>
 				<include>HiddenObject</include>
 				<visible>!Container.OnNext + !Container.OnPrevious</visible>
-				<animation effect="fade" end="100" time="120" delay="1000">Visible</animation>
-				<animation effect="fade" end="100" time="120" delay="1000">WindowOpen</animation>
+				<animation effect="fade" end="100" time="120" delay="1000" condition="$EXP[MotionNotStill]">Visible</animation>
+				<animation effect="fade" end="100" time="120" delay="1000" condition="$EXP[MotionNotStill]">WindowOpen</animation>
 			</control> -->
 			<!-- Hidden Object For Open Case -->
 			<control type="label" id="1970">
 				<include>HiddenObject</include>
 				<visible>Skin.HasSetting(View508VideoCase) + Skin.HasSetting(View508OpenCase) + String.IsEqual(ListItem.DBTYPE,movie) + [!String.IsEmpty(ListItem.Art(discart)) | !String.IsEqual(Skin.String(LibraryVideoDiscArtFallback),none)] + !Container.OnNext + !Container.OnPrevious</visible>
-				<animation effect="fade" end="100" time="120" delay="1000">Visible</animation>
-				<animation effect="fade" end="100" time="120" delay="1000">WindowOpen</animation>
+				<animation effect="fade" end="100" time="120" delay="1000" condition="$EXP[MotionNotStill]">Visible</animation>
+				<animation effect="fade" end="100" time="120" delay="1000" condition="$EXP[MotionNotStill]">WindowOpen</animation>
 			</control>
 			<!-- Container -->
 			<control type="fixedlist" id="508">
@@ -410,11 +446,13 @@
 				<onfocus>RunScript(script.skin.madnox, action=collection_view_sync, mode=focus)</onfocus>
 				<onup condition="!Skin.String(View508InfoDelay,manual) | ListItem.IsParentFolder | String.Startswith(ListItem.Label,*)">9050</onup>
 				<onup condition="Skin.String(View508InfoDelay,manual) + !ListItem.IsParentFolder + !String.Startswith(ListItem.Label,*)">9999</onup>
-				<onunfocus>RunScript(script.skin.madnox, action=trailer_cleanup)</onunfocus>
 				<ondown>60508</ondown>
 				<pagecontrol>60508</pagecontrol>
 				<orientation>horizontal</orientation>
 				<viewtype label="$LOCALIZE[31230]">icon</viewtype>
+				<include content="ModernColourOnFocus">
+					<param name="id">508</param>
+				</include>
 				<focusposition>6</focusposition>
 				<preloaditems>2</preloaditems>
 				<itemlayout width="140" height="396" />
@@ -427,13 +465,28 @@
 			<include content="AnimationSlideBottomWindow">
 				<param name="slide">220</param>
 			</include>
-			<include content="ViewCoverFlowBottomInfo">
-				<param name="logovisible">View508Logo</param>
-			</include>
-			<include condition="Window.IsVisible(MyVideoNav.xml)">MediaFlagsPanelVideos</include>
+			<control type="group">
+				<visible>!Skin.HasSetting(View508Modern) | Container.Content(genres)</visible>
+				<include content="ViewCoverFlowBottomInfo">
+					<param name="logovisible">View508Logo</param>
+				</include>
+			</control>
+			<control type="group">
+				<visible>!Skin.HasSetting(View508Modern) | Container.Content(genres)</visible>
+				<include condition="Window.IsVisible(MyVideoNav.xml)">MediaFlagsPanelVideos</include>
+			</control>
 			<include content="ViewCoverFlowScrollBar">
 				<param name="id">508</param>
 			</include>
 		</control>
+		<!-- Modern: flags row (video) -->
+		<include content="ModernFlags">
+			<param name="left">360</param>
+			<param name="top">1000</param>
+			<param name="width">1600</param>
+			<param name="zoom">75</param>
+			<param name="align">center</param>
+			<param name="visible">Control.IsVisible(508) + Skin.HasSetting(View508Modern) + !Container.Content(genres)</param>
+		</include>
 	</include>
 </includes>

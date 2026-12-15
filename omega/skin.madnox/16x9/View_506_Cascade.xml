@@ -1,9 +1,56 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <includes>
 	<include name="View506Cascade">
+		<!-- Mouse catcher: stops the trailer when the mouse leaves the view (see Includes_Views.xml) -->
+		<include content="ViewTrailerMouseCatcher">
+			<param name="id">506</param>
+		</include>
+		<!-- Modern style background (View506Modern) -->
+		<include content="ModernBackdrop">
+			<param name="id">506</param>
+			<param name="fanart">99FFFFFF</param>
+		</include>
+		<control type="image">
+			<visible>Control.IsVisible(506) + Skin.HasSetting(View506Modern)</visible>
+			<width>1400</width>
+			<texture colordiffuse="CC000000">panels/kodiflix-gradient.png</texture>
+		</control>
+		<!-- Modern: rounded preview with the back light -->
+		<control type="group">
+			<visible>Control.IsVisible(506) + Skin.HasSetting(View506Modern) + Player.HasVideo + Skin.HasSetting(View506VideoPreviewWindow)</visible>
+			<include content="ModernHalo">
+				<param name="id">506</param>
+				<param name="left">1166</param>
+				<param name="top">10</param>
+				<param name="width">854</param>
+				<param name="height">480</param>
+			</include>
+			<include content="ModernTrailer">
+				<param name="left">1326</param>
+				<param name="top">100</param>
+				<param name="width">534</param>
+				<param name="height">300</param>
+				<param name="diffuse">diffuse/rounded10-534x300.png</param>
+			</include>
+		</control>
+		<!-- Modern: info block -->
+		<control type="group">
+			<visible>Control.IsVisible(506) + Skin.HasSetting(View506Modern) + !Container.Content(genres)</visible>
+			<include>AnimationWindowFade</include>
+			<include content="ModernInfoBlock">
+				<param name="id">506</param>
+				<param name="left">60</param>
+				<param name="top">96</param>
+				<param name="width">1200</param>
+				<param name="height">270</param>
+				<param name="logoheight">130</param>
+				<param name="bannertop">7</param>
+				<param name="plot">false</param>
+			</include>
+		</control>
 		<!-- Video Preview -->
 		<control type="group">
-			<visible>Control.IsVisible(506) + Player.HasVideo + Skin.HasSetting(View506VideoPreviewWindow)</visible>
+			<visible>Control.IsVisible(506) + Player.HasVideo + Skin.HasSetting(View506VideoPreviewWindow) + !Skin.HasSetting(View506Modern)</visible>
 			<include content="AnimationSlideRightWindow">
 				<param name="slide">610</param>
 			</include>
@@ -15,7 +62,7 @@
 			<width>534</width>
 			<height>300</height>
 			<control type="image">
-				<texture>colors/black.png</texture>
+				<texture diffuse="diffuse/rounded5-534x300.png">colors/black.png</texture>
 			</control>
 			<control type="videowindow" />
 			<control type="image">
@@ -30,6 +77,15 @@
 			<param name="slide">290</param>
 			<param name="highlight">FloorHighlightRight</param>
 		</include>
+		<!-- Modern: back light behind the focus slot -->
+		<include content="ModernHalo">
+			<param name="id">506</param>
+			<param name="left">-95</param>
+			<param name="top">175</param>
+			<param name="width">720</param>
+			<param name="height">1064</param>
+			<param name="visible">Control.IsVisible(506) + Skin.HasSetting(View506Modern) + !Container.Content(genres) + !ListItem.IsParentFolder</param>
+		</include>
 		<!-- Panel -->
 		<control type="group">
 			<visible>Control.IsVisible(506)</visible>
@@ -43,11 +99,13 @@
 			<!-- Portrait - On Previous -->
 			<control type="group" id="5802">
 				<visible>Container(506).OnPrevious</visible>
-				<animation effect="slide" end="0,0" time="300" reversible="false">Hidden</animation>
+				<animation effect="slide" end="0,0" time="300" reversible="false" condition="$EXP[MotionFull]">Hidden</animation>
+				<animation type="Hidden" reversible="false" condition="$EXP[MotionReduced]"><effect type="fade" start="100" end="0" time="150" /></animation>
 				<!-- Move 9 to 10 -->
 				<control type="group">
 					<visible>Container(506).OnPrevious</visible>
-					<animation effect="zoom" end="1865,225,150,215" time="300" reversible="false">Hidden</animation>
+					<animation effect="zoom" end="1865,225,150,215" time="300" reversible="false" condition="$EXP[MotionFull]">Hidden</animation>
+					<animation type="Hidden" reversible="false" condition="$EXP[MotionReduced]"><effect type="fade" start="100" end="0" time="150" /></animation>
 					<left>1752</left>
 					<top>200</top>
 					<width>183</width>
@@ -59,6 +117,7 @@
 						<param name="casereflectborder">15,16,15,28</param>
 						<param name="reflecttop">250</param>
 						<param name="diffuse">diffuse/rounded5-163x245.png</param>
+						<param name="mdiffuse">diffuse/rounded10-163x245.png</param>
 						<param name="watchedstatussize">18</param>
 						<param name="watchedstatusoffset">14</param>
 						<param name="watchedstatustop">31</param>
@@ -68,7 +127,8 @@
 				<!-- Move 8 to 9 -->
 				<control type="group">
 					<visible>Container(506).OnPrevious</visible>
-					<animation effect="zoom" end="1752,200,183,265" time="300" reversible="false">Hidden</animation>
+					<animation effect="zoom" end="1752,200,183,265" time="300" reversible="false" condition="$EXP[MotionFull]">Hidden</animation>
+					<animation type="Hidden" reversible="false" condition="$EXP[MotionReduced]"><effect type="fade" start="100" end="0" time="150" /></animation>
 					<left>1660</left>
 					<top>175</top>
 					<width>217</width>
@@ -80,6 +140,7 @@
 						<param name="casereflectborder">15,17,15,31</param>
 						<param name="reflecttop">300</param>
 						<param name="diffuse">diffuse/rounded5-197x295.png</param>
+						<param name="mdiffuse">diffuse/rounded10-197x295.png</param>
 						<param name="watchedstatussize">21</param>
 						<param name="watchedstatusoffset">14</param>
 						<param name="watchedstatustop">34</param>
@@ -89,7 +150,8 @@
 				<!-- Move 7 to 8 -->
 				<control type="group">
 					<visible>Container(506).OnPrevious</visible>
-					<animation effect="zoom" end="1660,175,217,315" time="300" reversible="false">Hidden</animation>
+					<animation effect="zoom" end="1660,175,217,315" time="300" reversible="false" condition="$EXP[MotionFull]">Hidden</animation>
+					<animation type="Hidden" reversible="false" condition="$EXP[MotionReduced]"><effect type="fade" start="100" end="0" time="150" /></animation>
 					<left>1543</left>
 					<top>150</top>
 					<width>250</width>
@@ -101,6 +163,7 @@
 						<param name="casereflectborder">16,17,16,34</param>
 						<param name="reflecttop">350</param>
 						<param name="diffuse">diffuse/rounded5-230x345.png</param>
+						<param name="mdiffuse">diffuse/rounded10-230x345.png</param>
 						<param name="watchedstatussize">25</param>
 						<param name="watchedstatusoffset">15</param>
 						<param name="watchedstatustop">36</param>
@@ -110,7 +173,8 @@
 				<!-- Move 6 to 7 -->
 				<control type="group">
 					<visible>Container(506).OnPrevious</visible>
-					<animation effect="zoom" end="1543,150,250,365" time="300" reversible="false">Hidden</animation>
+					<animation effect="zoom" end="1543,150,250,365" time="300" reversible="false" condition="$EXP[MotionFull]">Hidden</animation>
+					<animation type="Hidden" reversible="false" condition="$EXP[MotionReduced]"><effect type="fade" start="100" end="0" time="150" /></animation>
 					<left>1395</left>
 					<top>125</top>
 					<width>283</width>
@@ -122,6 +186,7 @@
 						<param name="casereflectborder">16,18,16,37</param>
 						<param name="reflecttop">400</param>
 						<param name="diffuse">diffuse/rounded5-263x395.png</param>
+						<param name="mdiffuse">diffuse/rounded10-263x395.png</param>
 						<param name="watchedstatussize">28</param>
 						<param name="watchedstatusoffset">15</param>
 						<param name="watchedstatustop">40</param>
@@ -131,7 +196,8 @@
 				<!-- Move 5 to 6 -->
 				<control type="group">
 					<visible>Container(506).OnPrevious</visible>
-					<animation effect="zoom" end="1395,125,283,415" time="300" reversible="false">Hidden</animation>
+					<animation effect="zoom" end="1395,125,283,415" time="300" reversible="false" condition="$EXP[MotionFull]">Hidden</animation>
+					<animation type="Hidden" reversible="false" condition="$EXP[MotionReduced]"><effect type="fade" start="100" end="0" time="150" /></animation>
 					<left>1213</left>
 					<top>100</top>
 					<width>317</width>
@@ -143,6 +209,7 @@
 						<param name="casereflectborder">16,19,16,40</param>
 						<param name="reflecttop">450</param>
 						<param name="diffuse">diffuse/rounded5-297x445.png</param>
+						<param name="mdiffuse">diffuse/rounded10-297x445.png</param>
 						<param name="watchedstatussize">31</param>
 						<param name="watchedstatusoffset">16</param>
 						<param name="watchedstatustop">44</param>
@@ -152,7 +219,8 @@
 				<!-- Move 4 to 5 -->
 				<control type="group">
 					<visible>Container(506).OnPrevious</visible>
-					<animation effect="zoom" end="1213,100,317,465" time="300" reversible="false">Hidden</animation>
+					<animation effect="zoom" end="1213,100,317,465" time="300" reversible="false" condition="$EXP[MotionFull]">Hidden</animation>
+					<animation type="Hidden" reversible="false" condition="$EXP[MotionReduced]"><effect type="fade" start="100" end="0" time="150" /></animation>
 					<left>993</left>
 					<top>75</top>
 					<width>350</width>
@@ -164,6 +232,7 @@
 						<param name="casereflectborder">16,19,16,43</param>
 						<param name="reflecttop">500</param>
 						<param name="diffuse">diffuse/rounded5-330x495.png</param>
+						<param name="mdiffuse">diffuse/rounded10-330x495.png</param>
 						<param name="watchedstatussize">35</param>
 						<param name="watchedstatusoffset">16</param>
 						<param name="watchedstatustop">47</param>
@@ -173,7 +242,8 @@
 				<!-- Move 3 to 4 -->
 				<control type="group">
 					<visible>Container(506).OnPrevious</visible>
-					<animation effect="zoom" end="993,75,350,515" time="300" reversible="false">Hidden</animation>
+					<animation effect="zoom" end="993,75,350,515" time="300" reversible="false" condition="$EXP[MotionFull]">Hidden</animation>
+					<animation type="Hidden" reversible="false" condition="$EXP[MotionReduced]"><effect type="fade" start="100" end="0" time="150" /></animation>
 					<left>728</left>
 					<top>50</top>
 					<width>383</width>
@@ -185,6 +255,7 @@
 						<param name="casereflectborder">17,19,17,46</param>
 						<param name="reflecttop">550</param>
 						<param name="diffuse">diffuse/rounded5-363x545.png</param>
+						<param name="mdiffuse">diffuse/rounded10-363x545.png</param>
 						<param name="watchedstatussize">38</param>
 						<param name="watchedstatusoffset">17</param>
 						<param name="watchedstatustop">50</param>
@@ -194,7 +265,8 @@
 				<!-- Move 2 to 3 -->
 				<control type="group">
 					<visible>Container(506).OnPrevious</visible>
-					<animation effect="zoom" end="728,50,383,565" time="300" reversible="false">Hidden</animation>
+					<animation effect="zoom" end="728,50,383,565" time="300" reversible="false" condition="$EXP[MotionFull]">Hidden</animation>
+					<animation type="Hidden" reversible="false" condition="$EXP[MotionReduced]"><effect type="fade" start="100" end="0" time="150" /></animation>
 					<left>412</left>
 					<top>25</top>
 					<width>417</width>
@@ -206,6 +278,7 @@
 						<param name="casereflectborder">17,20,17,50</param>
 						<param name="reflecttop">600</param>
 						<param name="diffuse">diffuse/rounded5-397x595.png</param>
+						<param name="mdiffuse">diffuse/rounded10-397x595.png</param>
 						<param name="watchedstatussize">42</param>
 						<param name="watchedstatustop">53</param>
 						<param name="watchedstatusfont">Font18_Cond_Bold</param>
@@ -214,7 +287,8 @@
 				<!-- Move 1 to 2 -->
 				<control type="group">
 					<visible>Container(506).OnPrevious</visible>
-					<animation effect="zoom" end="412,25,417,615" time="300" reversible="false">Hidden</animation>
+					<animation effect="zoom" end="412,25,417,615" time="300" reversible="false" condition="$EXP[MotionFull]">Hidden</animation>
+					<animation type="Hidden" reversible="false" condition="$EXP[MotionReduced]"><effect type="fade" start="100" end="0" time="150" /></animation>
 					<left>40</left>
 					<top>0</top>
 					<width>450</width>
@@ -226,16 +300,18 @@
 						<param name="casereflectborder">17,20,17,53</param>
 						<param name="reflecttop">650</param>
 						<param name="diffuse">diffuse/rounded5-430x645.png</param>
+						<param name="mdiffuse">diffuse/rounded10-430x645.png</param>
 						<param name="watchedstatustop">56</param>
 					</include>
 				</control>
 				<!-- Fade In Focus Thumb -->
 				<control type="group">
 					<visible>Container(506).OnPrevious</visible>
-					<animation type="Hidden" reversible="false">
+					<animation type="Hidden" reversible="false" condition="$EXP[MotionFull]">
 						<effect type="fade" end="100" time="300" />
 						<effect type="slide" start="-440" time="300" />
 					</animation>
+					<animation type="Hidden" reversible="false" condition="$EXP[MotionReduced]"><effect type="fade" end="100" time="300" /></animation>
 					<animation effect="fade" end="0" time="0" reversible="false">Visible</animation>
 					<left>40</left>
 					<top>0</top>
@@ -248,6 +324,7 @@
 						<param name="casereflectborder">17,20,17,53</param>
 						<param name="reflecttop">650</param>
 						<param name="diffuse">diffuse/rounded5-430x645.png</param>
+						<param name="mdiffuse">diffuse/rounded10-430x645.png</param>
 						<param name="watchedstatustop">56</param>
 					</include>
 				</control>
@@ -255,11 +332,13 @@
 			<!-- Portrait - On Next -->
 			<control type="group" id="5801">
 				<visible>Container(506).OnNext</visible>
-				<animation effect="slide" end="0,0" time="300" reversible="false">Hidden</animation>
+				<animation effect="slide" end="0,0" time="300" reversible="false" condition="$EXP[MotionFull]">Hidden</animation>
+				<animation type="Hidden" reversible="false" condition="$EXP[MotionReduced]"><effect type="fade" start="100" end="0" time="150" /></animation>
 				<!-- Move 10 to 9 -->
 				<control type="group">
 					<visible>Container(506).OnNext</visible>
-					<animation effect="zoom" end="1752,200,183,265" time="300" reversible="false">Hidden</animation>
+					<animation effect="zoom" end="1752,200,183,265" time="300" reversible="false" condition="$EXP[MotionFull]">Hidden</animation>
+					<animation type="Hidden" reversible="false" condition="$EXP[MotionReduced]"><effect type="fade" start="100" end="0" time="150" /></animation>
 					<left>1850</left>
 					<top>225</top>
 					<width>150</width>
@@ -271,6 +350,7 @@
 						<param name="casereflectborder">14,15,14,25</param>
 						<param name="reflecttop">200</param>
 						<param name="diffuse">diffuse/rounded5-130x195.png</param>
+						<param name="mdiffuse">diffuse/rounded10-130x195.png</param>
 						<param name="watchedstatussize">15</param>
 						<param name="watchedstatusoffset">13</param>
 						<param name="watchedstatustop">28</param>
@@ -280,7 +360,8 @@
 				<!-- Move 9 to 8 -->
 				<control type="group">
 					<visible>Container(506).OnNext</visible>
-					<animation effect="zoom" end="1660,175,217,315" time="300" reversible="false">Hidden</animation>
+					<animation effect="zoom" end="1660,175,217,315" time="300" reversible="false" condition="$EXP[MotionFull]">Hidden</animation>
+					<animation type="Hidden" reversible="false" condition="$EXP[MotionReduced]"><effect type="fade" start="100" end="0" time="150" /></animation>
 					<left>1752</left>
 					<top>200</top>
 					<width>183</width>
@@ -292,6 +373,7 @@
 						<param name="casereflectborder">15,16,15,28</param>
 						<param name="reflecttop">250</param>
 						<param name="diffuse">diffuse/rounded5-163x245.png</param>
+						<param name="mdiffuse">diffuse/rounded10-163x245.png</param>
 						<param name="watchedstatussize">18</param>
 						<param name="watchedstatusoffset">14</param>
 						<param name="watchedstatustop">31</param>
@@ -301,7 +383,8 @@
 				<!-- Move 8 to 7 -->
 				<control type="group">
 					<visible>Container(506).OnNext</visible>
-					<animation effect="zoom" end="1543,150,250,365" time="300" reversible="false">Hidden</animation>
+					<animation effect="zoom" end="1543,150,250,365" time="300" reversible="false" condition="$EXP[MotionFull]">Hidden</animation>
+					<animation type="Hidden" reversible="false" condition="$EXP[MotionReduced]"><effect type="fade" start="100" end="0" time="150" /></animation>
 					<left>1660</left>
 					<top>175</top>
 					<width>217</width>
@@ -313,6 +396,7 @@
 						<param name="casereflectborder">15,17,15,31</param>
 						<param name="reflecttop">300</param>
 						<param name="diffuse">diffuse/rounded5-197x295.png</param>
+						<param name="mdiffuse">diffuse/rounded10-197x295.png</param>
 						<param name="watchedstatussize">21</param>
 						<param name="watchedstatusoffset">14</param>
 						<param name="watchedstatustop">34</param>
@@ -322,7 +406,8 @@
 				<!-- Move 7 to 6 -->
 				<control type="group">
 					<visible>Container(506).OnNext</visible>
-					<animation effect="zoom" end="1395,125,283,415" time="300" reversible="false">Hidden</animation>
+					<animation effect="zoom" end="1395,125,283,415" time="300" reversible="false" condition="$EXP[MotionFull]">Hidden</animation>
+					<animation type="Hidden" reversible="false" condition="$EXP[MotionReduced]"><effect type="fade" start="100" end="0" time="150" /></animation>
 					<left>1543</left>
 					<top>150</top>
 					<width>250</width>
@@ -334,6 +419,7 @@
 						<param name="casereflectborder">16,17,16,34</param>
 						<param name="reflecttop">350</param>
 						<param name="diffuse">diffuse/rounded5-230x345.png</param>
+						<param name="mdiffuse">diffuse/rounded10-230x345.png</param>
 						<param name="watchedstatussize">25</param>
 						<param name="watchedstatusoffset">15</param>
 						<param name="watchedstatustop">36</param>
@@ -343,7 +429,8 @@
 				<!-- Move 8 to 5 -->
 				<control type="group">
 					<visible>Container(506).OnNext</visible>
-					<animation effect="zoom" end="1213,100,317,465" time="300" reversible="false">Hidden</animation>
+					<animation effect="zoom" end="1213,100,317,465" time="300" reversible="false" condition="$EXP[MotionFull]">Hidden</animation>
+					<animation type="Hidden" reversible="false" condition="$EXP[MotionReduced]"><effect type="fade" start="100" end="0" time="150" /></animation>
 					<left>1395</left>
 					<top>125</top>
 					<width>283</width>
@@ -355,6 +442,7 @@
 						<param name="casereflectborder">16,18,16,37</param>
 						<param name="reflecttop">400</param>
 						<param name="diffuse">diffuse/rounded5-263x395.png</param>
+						<param name="mdiffuse">diffuse/rounded10-263x395.png</param>
 						<param name="watchedstatussize">28</param>
 						<param name="watchedstatusoffset">15</param>
 						<param name="watchedstatustop">40</param>
@@ -364,7 +452,8 @@
 				<!-- Move 5 to 4 -->
 				<control type="group">
 					<visible>Container(506).OnNext</visible>
-					<animation effect="zoom" end="993,75,350,515" time="300" reversible="false">Hidden</animation>
+					<animation effect="zoom" end="993,75,350,515" time="300" reversible="false" condition="$EXP[MotionFull]">Hidden</animation>
+					<animation type="Hidden" reversible="false" condition="$EXP[MotionReduced]"><effect type="fade" start="100" end="0" time="150" /></animation>
 					<left>1213</left>
 					<top>100</top>
 					<width>317</width>
@@ -376,6 +465,7 @@
 						<param name="casereflectborder">16,19,16,40</param>
 						<param name="reflecttop">450</param>
 						<param name="diffuse">diffuse/rounded5-297x445.png</param>
+						<param name="mdiffuse">diffuse/rounded10-297x445.png</param>
 						<param name="watchedstatussize">31</param>
 						<param name="watchedstatusoffset">16</param>
 						<param name="watchedstatustop">44</param>
@@ -385,7 +475,8 @@
 				<!-- Move 4 to 3 -->
 				<control type="group">
 					<visible>Container(506).OnNext</visible>
-					<animation effect="zoom" end="728,50,383,565" time="300" reversible="false">Hidden</animation>
+					<animation effect="zoom" end="728,50,383,565" time="300" reversible="false" condition="$EXP[MotionFull]">Hidden</animation>
+					<animation type="Hidden" reversible="false" condition="$EXP[MotionReduced]"><effect type="fade" start="100" end="0" time="150" /></animation>
 					<left>993</left>
 					<top>75</top>
 					<width>350</width>
@@ -397,6 +488,7 @@
 						<param name="casereflectborder">16,19,16,43</param>
 						<param name="reflecttop">500</param>
 						<param name="diffuse">diffuse/rounded5-330x495.png</param>
+						<param name="mdiffuse">diffuse/rounded10-330x495.png</param>
 						<param name="watchedstatussize">35</param>
 						<param name="watchedstatusoffset">16</param>
 						<param name="watchedstatustop">47</param>
@@ -406,7 +498,8 @@
 				<!-- Move 3 to 2 -->
 				<control type="group">
 					<visible>Container(506).OnNext</visible>
-					<animation effect="zoom" end="412,25,417,615" time="300" reversible="false">Hidden</animation>
+					<animation effect="zoom" end="412,25,417,615" time="300" reversible="false" condition="$EXP[MotionFull]">Hidden</animation>
+					<animation type="Hidden" reversible="false" condition="$EXP[MotionReduced]"><effect type="fade" start="100" end="0" time="150" /></animation>
 					<left>728</left>
 					<top>50</top>
 					<width>383</width>
@@ -418,6 +511,7 @@
 						<param name="casereflectborder">17,19,17,46</param>
 						<param name="reflecttop">550</param>
 						<param name="diffuse">diffuse/rounded5-363x545.png</param>
+						<param name="mdiffuse">diffuse/rounded10-363x545.png</param>
 						<param name="watchedstatussize">38</param>
 						<param name="watchedstatusoffset">17</param>
 						<param name="watchedstatustop">50</param>
@@ -427,7 +521,8 @@
 				<!-- Move 2 to 1 -->
 				<control type="group">
 					<visible>Container(506).OnNext</visible>
-					<animation effect="zoom" end="40,0,450,665" time="300" reversible="false">Hidden</animation>
+					<animation effect="zoom" end="40,0,450,665" time="300" reversible="false" condition="$EXP[MotionFull]">Hidden</animation>
+					<animation type="Hidden" reversible="false" condition="$EXP[MotionReduced]"><effect type="fade" start="100" end="0" time="150" /></animation>
 					<left>412</left>
 					<top>25</top>
 					<width>417</width>
@@ -439,6 +534,7 @@
 						<param name="casereflectborder">17,20,17,50</param>
 						<param name="reflecttop">600</param>
 						<param name="diffuse">diffuse/rounded5-397x595.png</param>
+						<param name="mdiffuse">diffuse/rounded10-397x595.png</param>
 						<param name="watchedstatussize">42</param>
 						<param name="watchedstatustop">53</param>
 						<param name="watchedstatusfont">Font18_Cond_Bold</param>
@@ -447,10 +543,11 @@
 				<!-- Fade Out Focus Thumb -->
 				<control type="group">
 					<visible>Container(506).OnNext</visible>
-					<animation type="Hidden" reversible="false">
+					<animation type="Hidden" reversible="false" condition="$EXP[MotionFull]">
 						<effect type="fade" end="100" time="300" />
 						<effect type="slide" end="-440" time="300" />
 					</animation>
+					<animation type="Hidden" reversible="false" condition="$EXP[MotionReduced]"><effect type="fade" end="100" time="300" /></animation>
 					<left>40</left>
 					<top>0</top>
 					<width>450</width>
@@ -462,6 +559,7 @@
 						<param name="casereflectborder">17,20,17,53</param>
 						<param name="reflecttop">650</param>
 						<param name="diffuse">diffuse/rounded5-430x645.png</param>
+						<param name="mdiffuse">diffuse/rounded10-430x645.png</param>
 						<param name="watchedstatustop">56</param>
 					</include>
 				</control>
@@ -481,6 +579,7 @@
 						<param name="casereflectborder">15,16,15,28</param>
 						<param name="reflecttop">250</param>
 						<param name="diffuse">diffuse/rounded5-163x245.png</param>
+						<param name="mdiffuse">diffuse/rounded10-163x245.png</param>
 						<param name="watchedstatussize">18</param>
 						<param name="watchedstatusoffset">15</param>
 						<param name="watchedstatustop">31</param>
@@ -499,6 +598,7 @@
 						<param name="casereflectborder">15,17,15,31</param>
 						<param name="reflecttop">300</param>
 						<param name="diffuse">diffuse/rounded5-197x295.png</param>
+						<param name="mdiffuse">diffuse/rounded10-197x295.png</param>
 						<param name="watchedstatussize">21</param>
 						<param name="watchedstatusoffset">15</param>
 						<param name="watchedstatustop">34</param>
@@ -517,6 +617,7 @@
 						<param name="casereflectborder">16,17,16,34</param>
 						<param name="reflecttop">350</param>
 						<param name="diffuse">diffuse/rounded5-230x345.png</param>
+						<param name="mdiffuse">diffuse/rounded10-230x345.png</param>
 						<param name="watchedstatussize">25</param>
 						<param name="watchedstatusoffset">16</param>
 						<param name="watchedstatustop">36</param>
@@ -535,6 +636,7 @@
 						<param name="casereflectborder">16,18,16,37</param>
 						<param name="reflecttop">400</param>
 						<param name="diffuse">diffuse/rounded5-263x395.png</param>
+						<param name="mdiffuse">diffuse/rounded10-263x395.png</param>
 						<param name="watchedstatussize">28</param>
 						<param name="watchedstatusoffset">16</param>
 						<param name="watchedstatustop">40</param>
@@ -553,6 +655,7 @@
 						<param name="casereflectborder">16,19,16,40</param>
 						<param name="reflecttop">450</param>
 						<param name="diffuse">diffuse/rounded5-297x445.png</param>
+						<param name="mdiffuse">diffuse/rounded10-297x445.png</param>
 						<param name="watchedstatussize">31</param>
 						<param name="watchedstatusoffset">17</param>
 						<param name="watchedstatustop">44</param>
@@ -571,6 +674,7 @@
 						<param name="casereflectborder">16,19,16,43</param>
 						<param name="reflecttop">500</param>
 						<param name="diffuse">diffuse/rounded5-330x495.png</param>
+						<param name="mdiffuse">diffuse/rounded10-330x495.png</param>
 						<param name="watchedstatussize">35</param>
 						<param name="watchedstatusoffset">17</param>
 						<param name="watchedstatustop">47</param>
@@ -589,6 +693,7 @@
 						<param name="casereflectborder">17,19,17,46</param>
 						<param name="reflecttop">550</param>
 						<param name="diffuse">diffuse/rounded5-363x545.png</param>
+						<param name="mdiffuse">diffuse/rounded10-363x545.png</param>
 						<param name="watchedstatussize">38</param>
 						<param name="watchedstatusoffset">17</param>
 						<param name="watchedstatustop">50</param>
@@ -607,6 +712,7 @@
 						<param name="casereflectborder">17,20,17,50</param>
 						<param name="reflecttop">600</param>
 						<param name="diffuse">diffuse/rounded5-397x595.png</param>
+						<param name="mdiffuse">diffuse/rounded10-397x595.png</param>
 						<param name="watchedstatussize">42</param>
 						<param name="watchedstatustop">53</param>
 						<param name="watchedstatusfont">Font18_Cond_Bold</param>
@@ -624,6 +730,7 @@
 						<param name="casereflectborder">17,20,17,53</param>
 						<param name="reflecttop">650</param>
 						<param name="diffuse">diffuse/rounded5-430x645.png</param>
+						<param name="mdiffuse">diffuse/rounded10-430x645.png</param>
 						<param name="watchedstatustop">56</param>
 					</include>
 				</control>
@@ -636,12 +743,14 @@
 				<onfocus>RunScript(script.skin.madnox, action=trailer_rolling)</onfocus>
 				<!-- Global Collection View Sync: backup enforcer fires when list gains focus -->
 				<onfocus>RunScript(script.skin.madnox, action=collection_view_sync, mode=focus)</onfocus>
-				<onunfocus>RunScript(script.skin.madnox, action=trailer_cleanup)</onunfocus>
 				<onup>9050</onup>
 				<ondown>60506</ondown>
 				<pagecontrol>60506</pagecontrol>
 				<orientation>horizontal</orientation>
 				<viewtype label="$LOCALIZE[31246]">icon</viewtype>
+				<include content="ModernColourOnFocus">
+					<param name="id">506</param>
+				</include>
 				<focusposition>0</focusposition>
 				<preloaditems>2</preloaditems>
 				<itemlayout width="220" height="645" />
@@ -657,6 +766,7 @@
 
 			<control type="group">
 				<visible>Control.IsVisible(506) + String.Contains(ListItem.DBType, "movie")</visible>
+				<visible>!Skin.HasSetting(View506Modern)</visible>
 				<include condition="Window.IsVisible(MyVideoNav.xml)" content="MediaFlagsVideos4">
 					<param name="right">50</param>
 					<param name="bottom">35</param>
@@ -664,6 +774,7 @@
 			</control>
 			<control type="group">
 				<visible>Control.IsVisible(506) + String.Contains(ListItem.DBType, "season")</visible>
+				<visible>!Skin.HasSetting(View506Modern)</visible>
 				<include condition="Window.IsVisible(MyVideoNav.xml)" content="MediaFlagsTVShows">
 					<param name="right">50</param>
 					<param name="bottom">35</param>
@@ -671,6 +782,7 @@
 			</control>
 			<control type="group">
 				<visible>Control.IsVisible(506) + String.Contains(ListItem.DBType, "tvshow") | Container.Content(tvshows) </visible>
+				<visible>!Skin.HasSetting(View506Modern)</visible>
 				<include condition="Window.IsVisible(MyVideoNav.xml)" content="MediaFlagsTVShows">
 					<param name="right">50</param>
 					<param name="bottom">35</param>
@@ -692,5 +804,14 @@
 				<param name="width">1820</param>
 			</include>
 		</control>
+		<!-- Modern: flags row (video) -->
+		<include content="ModernFlags">
+			<param name="left">620</param>
+			<param name="top">1000</param>
+			<param name="width">1600</param>
+			<param name="zoom">75</param>
+			<param name="align">right</param>
+			<param name="visible">Control.IsVisible(506) + Skin.HasSetting(View506Modern) + !Container.Content(genres)</param>
+		</include>
 	</include>
 </includes>

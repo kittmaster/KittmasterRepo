@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8" ?>
+<?xml version="1.0" encoding="utf-8" ?>
 <includes>
 	<include name="Line1">
 		<param name="slide" />
@@ -8,10 +8,11 @@
 		<definition>
 			<control type="label">
 				<visible>!Container(110).OnNext + !Container(110).OnPrevious + !String.IsEqual(Container(110).ListItem.Property(part4),instrumental)</visible>
-				<animation type="Visible" reversible="false">
+				<animation type="Visible" reversible="false" condition="$EXP[MotionFull]">
 					<effect type="fade" end="100" time="200" />
 					<effect type="zoom" start="25" end="100" time="$PARAM[zoom]" />
 				</animation>
+				<animation type="Visible" reversible="false" condition="$EXP[MotionReduced]"><effect type="fade" end="100" time="200" /></animation>
 				<width>auto</width>
 				<height>100</height>
 				<align>center</align>
@@ -30,10 +31,11 @@
 		<definition>
 			<control type="label">
 				<visible>!Container(110).OnNext + !Container(110).OnPrevious</visible>
-				<animation type="Visible" reversible="false">
+				<animation type="Visible" reversible="false" condition="$EXP[MotionFull]">
 					<effect type="fade" end="100" time="200" />
 					<effect type="zoom" center="auto" start="$PARAM[start]" end="100" time="500" />
 				</animation>
+				<animation type="Visible" reversible="false" condition="$EXP[MotionReduced]"><effect type="fade" end="100" time="200" /></animation>
 				<width>auto</width>
 				<height>100</height>
 				<align>center</align>
@@ -52,11 +54,12 @@
 		<definition>
 			<control type="label">
 				<visible>!Container(110).OnNext + !Container(110).OnPrevious</visible>
-				<animation type="Visible" reversible="false">
+				<animation type="Visible" reversible="false" condition="$EXP[MotionFull]">
 					<effect type="fade" end="100" time="200" />
 					<effect type="slide" start="100,-300" end="0" time="250" />
 					<effect type="rotate" delay="300" center="auto" start="$PARAM[rotate]" end="0" time="200" />
 				</animation>
+				<animation type="Visible" reversible="false" condition="$EXP[MotionReduced]"><effect type="fade" end="100" time="200" /></animation>
 				<width>auto</width>
 				<height>100</height>
 				<align>center</align>
@@ -76,11 +79,13 @@
 		<definition>
 			<control type="label">
 				<visible>!Container(110).OnNext + !Container(110).OnPrevious</visible>
-				<animation type="Visible" reversible="false">
+				<animation type="Visible" reversible="false" condition="$EXP[MotionFull]">
 					<effect type="fade" end="100" time="200" />
 					<effect type="slide" start="$PARAM[slide]" end="0" time="$PARAM[time]" />
 					<effect type="slide" end="-5" />
 				</animation>
+				<animation type="Conditional" condition="!$EXP[MotionFull]"><effect type="slide" end="-5" time="0" /></animation>
+				<animation type="Visible" reversible="false" condition="$EXP[MotionReduced]"><effect type="fade" end="100" time="200" /></animation>
 				<width>auto</width>
 				<height>100</height>
 				<align>center</align>
@@ -101,10 +106,11 @@
 		<definition>
 			<control type="label">
 				<visible>!Container(110).OnNext + !Container(110).OnPrevious</visible>
-				<animation type="Visible" reversible="false">
+				<animation type="Visible" reversible="false" condition="$EXP[MotionFull]">
 					<effect type="fade" delay="$PARAM[delay]" end="100" time="200" />
 					<effect type="slide" delay="$PARAM[delay]" start="$PARAM[slide],0" time="300" />
 				</animation>
+				<animation type="Visible" reversible="false" condition="$EXP[MotionReduced]"><effect type="fade" delay="$PARAM[delay]" end="100" time="200" /></animation>
 				<width>945</width>
 				<height>100</height>
 				<align>$PARAM[align]</align>
@@ -123,11 +129,13 @@
 		<definition>
 			<control type="label">
 				<visible>!Container(110).OnNext + !Container(110).OnPrevious</visible>
-				<animation type="Visible" reversible="false">
+				<animation type="Visible" reversible="false" condition="$EXP[MotionFull]">
 					<effect type="fade" delay="$PARAM[delay]" end="100" time="200" />
 					<effect type="slide" delay="$PARAM[delay]" start="0,-400" time="600" tween="bounce" easing="out" />
 					<effect type="rotate" delay="$PARAM[delay]" start="440" center="auto" end="360" time="600" />
 				</animation>
+				<animation type="Conditional" condition="!$EXP[MotionFull]"><effect type="rotate" center="auto" end="360" time="0" /></animation>
+				<animation type="Visible" reversible="false" condition="$EXP[MotionReduced]"><effect type="fade" delay="$PARAM[delay]" end="100" time="200" /></animation>
 				<width>auto</width>
 				<height>100</height>
 				<align>center</align>
@@ -147,10 +155,11 @@
 		<definition>
 			<control type="label">
 				<visible>!Container(110).OnNext + !Container(110).OnPrevious</visible>
-				<animation type="Visible" reversible="false">
+				<animation type="Visible" reversible="false" condition="$EXP[MotionFull]">
 					<effect type="slide" delay="$PARAM[delay]" start="0,200" time="200" tween="cubic" easing="out" />
 					<effect type="fade" delay="$PARAM[delay]" start="0" time="200" />
 				</animation>
+				<animation type="Visible" reversible="false" condition="$EXP[MotionReduced]"><effect type="fade" delay="$PARAM[delay]" start="0" time="200" /></animation>
 				<width>945</width>
 				<height>100</height>
 				<align>right</align>
@@ -170,10 +179,11 @@
 		<definition>
 			<control type="label">
 				<visible>!Container(110).OnNext + !Container(110).OnPrevious</visible>
-				<animation type="Visible" reversible="false">
+				<animation type="Visible" reversible="false" condition="$EXP[MotionFull]">
 					<effect type="fade" start="0" time="$PARAM[time]" />
 					<effect type="$PARAM[rotate]" center="0,0" start="90" end="0" time="$PARAM[time]" />
 				</animation>
+				<animation type="Visible" reversible="false" condition="$EXP[MotionReduced]"><effect type="fade" start="0" time="$PARAM[time]" /></animation>
 				<width>auto</width>
 				<height>100</height>
 				<align>center</align>
@@ -192,11 +202,12 @@
 		<definition>
 			<control type="label">
 				<visible>!Container(110).OnNext + !Container(110).OnPrevious</visible>
-				<animation type="Visible" reversible="false">
+				<animation type="Visible" reversible="false" condition="$EXP[MotionFull]">
 					<effect type="fade" start="0" delay="$PARAM[delay]" time="$PARAM[time]" />
 					<effect type="slide" delay="$PARAM[delay]" start="0,-400" end="0,0" time="300" />
 					<effect type="rotate" center="auto" delay="300" start="35" end="0" time="200" />
 				</animation>
+				<animation type="Visible" reversible="false" condition="$EXP[MotionReduced]"><effect type="fade" start="0" delay="$PARAM[delay]" time="$PARAM[time]" /></animation>
 				<width>945</width>
 				<height>100</height>
 				<align>right</align>
@@ -215,11 +226,12 @@
 		<definition>
 			<control type="label">
 				<visible>!Container(110).OnNext + !Container(110).OnPrevious</visible>
-				<animation type="Visible" reversible="false">
+				<animation type="Visible" reversible="false" condition="$EXP[MotionFull]">
 					<effect type="fade" start="0" time="200" />
 					<effect type="zoom" center="auto" delay="$PARAM[delay]" start="200" time="300" />
 					<effect type="slide" delay="300" start="0,100" end="0,0" time="200" />
 				</animation>
+				<animation type="Visible" reversible="false" condition="$EXP[MotionReduced]"><effect type="fade" start="0" time="200" /></animation>
 				<width>auto</width>
 				<height>100</height>
 				<align>center</align>
@@ -239,10 +251,11 @@
 		<definition>
 			<control type="label">
 				<visible>!Container(110).OnNext + !Container(110).OnPrevious</visible>
-				<animation type="Visible" reversible="false">
+				<animation type="Visible" reversible="false" condition="$EXP[MotionFull]">
 					<effect type="fade" start="0" delay="$PARAM[delay]" time="200" />
 					<effect type="slide" delay="$PARAM[delay]" start="$PARAM[slide]" end="0" time="300" />
 				</animation>
+				<animation type="Visible" reversible="false" condition="$EXP[MotionReduced]"><effect type="fade" start="0" delay="$PARAM[delay]" time="200" /></animation>
 				<width>auto</width>
 				<height>100</height>
 				<align>center</align>
@@ -263,10 +276,11 @@
 		<definition>
 			<control type="label">
 				<visible>!Container(110).OnNext + !Container(110).OnPrevious</visible>
-				<animation type="Visible" reversible="false">
+				<animation type="Visible" reversible="false" condition="$EXP[MotionFull]">
 					<effect type="fade" start="0" delay="$PARAM[delay]" time="200" />
 					<effect type="zoom" delay="$PARAM[delay]" center="auto" start="0" end="100" time="200" />
 				</animation>
+				<animation type="Visible" reversible="false" condition="$EXP[MotionReduced]"><effect type="fade" start="0" delay="$PARAM[delay]" time="200" /></animation>
 				<top>$PARAM[top]</top>
 				<width>auto</width>
 				<height>100</height>
@@ -286,11 +300,12 @@
 		<definition>
 			<control type="label">
 				<visible>!Container(110).OnNext + !Container(110).OnPrevious</visible>
-				<animation type="Visible" reversible="false">
+				<animation type="Visible" reversible="false" condition="$EXP[MotionFull]">
 					<effect type="fade" start="0" time="200" />
 					<effect type="zoom" center="auto" start="25" end="100" time="$PARAM[time]" />
 					<effect type="rotate" center="auto" start="360" end="0" time="$PARAM[time]" />
 				</animation>
+				<animation type="Visible" reversible="false" condition="$EXP[MotionReduced]"><effect type="fade" start="0" time="200" /></animation>
 				<width>auto</width>
 				<height>100</height>
 				<align>center</align>
@@ -312,11 +327,13 @@
 			<control type="label">
 				<visible>!Container(110).OnNext + !Container(110).OnPrevious</visible>
 				<animation effect="rotate" center="auto" start="$PARAM[rotate]" end="$PARAM[rotate]" condition="true">Conditional</animation>
-				<animation type="Visible" reversible="false">
+				<animation type="Visible" reversible="false" condition="$EXP[MotionFull]">
 					<effect type="fade" start="0" time="200" />
 					<effect type="slide" end="0,$PARAM[slide]" />
 					<effect type="zoom" delay="$PARAM[delay]" start="0" end="100" time="200" />
 				</animation>
+				<animation type="Conditional" condition="!$EXP[MotionFull]"><effect type="slide" end="0,$PARAM[slide]" time="0" /></animation>
+				<animation type="Visible" reversible="false" condition="$EXP[MotionReduced]"><effect type="fade" start="0" time="200" /></animation>
 				<width>auto</width>
 				<height>100</height>
 				<align>center</align>
@@ -335,11 +352,12 @@
 		<definition>
 			<control type="label">
 				<visible>!Container(110).OnNext + !Container(110).OnPrevious</visible>
-				<animation type="Visible" reversible="false">
+				<animation type="Visible" reversible="false" condition="$EXP[MotionFull]">
 					<effect type="fade" start="0" time="200" />
 					<effect type="slide" delay="$PARAM[delay]" start="1000" end="0" time="200" />
 					<effect type="slide" delay="300" start="200" end="0" time="200" />
 				</animation>
+				<animation type="Visible" reversible="false" condition="$EXP[MotionReduced]"><effect type="fade" start="0" time="200" /></animation>
 				<width>945</width>
 				<height>100</height>
 				<align>right</align>

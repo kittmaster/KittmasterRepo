@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="utf-8" ?>
 <window>
 	<defaultcontrol always="true">90001</defaultcontrol>
 	<!-- <onunload condition="Window.IsActive(home)">SetProperty(skinshortcuts-build,1,Home)</onunload> -->
@@ -51,13 +51,24 @@
 			<include condition="Window.IsActive(home)">AnimationDialogPopupWindow</include>
 			<include content="PanelSide">
 				<param name="reflect">false</param>
-				<param name="visible">Window.IsActive(home)</param>
+				<param name="visible">Window.IsActive(home) + $EXP[SettingsClassicPanel]</param>
 			</include>
+			<control type="group">
+				<visible>Window.IsActive(home)</visible>
+				<include content="SettingsModernPanel">
+					<param name="glass">$VAR[ModernGlassF2Var]</param>
+				</include>
+			</control>
 			<!-- Left Content -->
 			<control type="label">
+				<visible>!Skin.HasSetting(SettingsModern)</visible>
 				<label>$VAR[SkinShortcutsLeftLabelVar]</label>
 				<include>SettingsLeftLabel</include>
 			</control>
+			<include content="SettingsModernHeader">
+				<param name="kicker">$LOCALIZE[21435]</param>
+				<param name="title">$VAR[SkinShortcutsLeftLabelVar]</param>
+			</include>
 			<control type="list" id="211">
 				<top>200</top>
 				<left>100</left>
@@ -66,10 +77,15 @@
 
 				<onfocus condition="!String.IsEmpty(Window(Home).Property(skinshortcuts-Widget))">ClearProperty(skinshortcuts-Widget,Home)</onfocus>
 				<onfocus condition="!String.IsEmpty(Window(Home).Property(skinshortcuts-CoverBackground))">ClearProperty(skinshortcuts-CoverBackground,Home)</onfocus>
-				<onfocus condition="!String.IsEmpty(Window(Home).Property(skinshortcuts-suffix))">ClearProperty(skinshortcuts-suffix,Home)</onfocus>
-				<onfocus condition="!String.IsEmpty(Window(Home).Property(skinshortcuts-dialog))">ClearProperty(skinshortcuts-dialog,Home)</onfocus>
-				<onfocus condition="!String.IsEmpty(Window.Property(skinshortcuts-dialog))">ClearProperty(skinshortcuts-dialog)</onfocus>
-				<onfocus condition="!String.IsEmpty(Window.Property(skinshortcuts-suffix))">ClearProperty(skinshortcuts-suffix)</onfocus>
+				<!-- v3: each "Select widget N" is its OWN modal window (dialog mode widget1-20), not v2's same-window -->
+				<!-- property switch. Leaving left from it must CLOSE that window (= Omega's "back"); clearing the -->
+				<!-- property instead redrew the main page inside it, so the next Select widget stacked a new window -->
+				<!-- (N widgets = N+1 backs). Window.Property is only set after the window's onInit, so this can't fire on open. -->
+				<onfocus condition="String.StartsWith(Window.Property(skinshortcuts-dialog),widget) + !String.IsEqual(Window.Property(skinshortcuts-dialog),widgets)">Action(Back)</onfocus>
+				<onfocus condition="!String.IsEmpty(Window(Home).Property(skinshortcuts-suffix)) + ![String.StartsWith(Window.Property(skinshortcuts-dialog),widget) + !String.IsEqual(Window.Property(skinshortcuts-dialog),widgets)]">ClearProperty(skinshortcuts-suffix,Home)</onfocus>
+				<onfocus condition="!String.IsEmpty(Window(Home).Property(skinshortcuts-dialog)) + ![String.StartsWith(Window.Property(skinshortcuts-dialog),widget) + !String.IsEqual(Window.Property(skinshortcuts-dialog),widgets)]">ClearProperty(skinshortcuts-dialog,Home)</onfocus>
+				<onfocus condition="!String.IsEmpty(Window.Property(skinshortcuts-dialog)) + ![String.StartsWith(Window.Property(skinshortcuts-dialog),widget) + !String.IsEqual(Window.Property(skinshortcuts-dialog),widgets)]">ClearProperty(skinshortcuts-dialog)</onfocus>
+				<onfocus condition="!String.IsEmpty(Window.Property(skinshortcuts-suffix)) + ![String.StartsWith(Window.Property(skinshortcuts-dialog),widget) + !String.IsEqual(Window.Property(skinshortcuts-dialog),widgets)]">ClearProperty(skinshortcuts-suffix)</onfocus>
 
 				<!-- Route 1: Normal Main Settings (When no cover background is active) -->
 				<onright condition="String.IsEmpty(Window(Home).Property(skinshortcuts-CoverBackground))">90001</onright>
@@ -94,19 +110,42 @@
 						<label>$INFO[ListItem.Label]</label>
 						<textcolor>$VAR[PanelSubTextColorVar]</textcolor>
 					</control>
+					<!-- Full-art icons (glossy main-menu PNGs) unchanged -->
 					<control type="image">
-						<visible>String.Contains(Skin.String(MainMenuLayout),icons) | String.IsEqual(Window.Property(menuname),shortcuts)</visible>
+						<visible>[String.Contains(Skin.String(MainMenuLayout),icons) | String.IsEqual(Window.Property(menuname),shortcuts)] + !String.Contains(ListItem.Icon,Default)</visible>
 						<top>9</top>
 						<left>248</left>
 						<width>50</width>
 						<height>50</height>
 						<texture>$INFO[ListItem.Icon]</texture>
 					</control>
+					<!-- Flat white Default* glyphs: ~30% transparent padding, so a larger box (visible art ~45px) + colordiffuse tint (per-category MenuGlyphColorVar at rest, Includes_Settings.xml) -->
+					<control type="image">
+						<visible>[String.Contains(Skin.String(MainMenuLayout),icons) | String.IsEqual(Window.Property(menuname),shortcuts)] + String.Contains(ListItem.Icon,Default)</visible>
+						<top>0</top>
+						<left>238</left>
+						<width>67</width>
+						<height>67</height>
+						<aspectratio>keep</aspectratio>
+						<texture colordiffuse="$VAR[MenuGlyphColorVar]">$INFO[ListItem.Icon]</texture>
+					</control>
 				</itemlayout>
 				<focusedlayout height="67">
 					<control type="image">
+						<visible>!Skin.HasSetting(SettingsModern)</visible>
 						<texture border="10" colordiffuse="$VAR[PanelHighlightColorVar]">buttons/list-select-focus.png</texture>
-						<animation effect="fade" start="100" end="50" time="40" condition="!Control.HasFocus(211)">Conditional</animation>
+						<animation effect="fade" start="100" end="50" time="40" condition="[!Control.HasFocus(211)] + $EXP[MotionNotStill]">Conditional</animation>
+						<animation type="Conditional" condition="[!Control.HasFocus(211)] + $EXP[MotionStill]"><effect type="fade" start="100" end="50" time="1" /></animation>
+					</control>
+					<control type="image">
+						<visible>Skin.HasSetting(SettingsModern)</visible>
+						<left>4</left>
+						<right>4</right>
+						<top>6</top>
+						<bottom>6</bottom>
+						<texture border="20" colordiffuse="$VAR[PanelHighlightColorVar]">buttons/modern-chip.png</texture>
+						<animation effect="fade" start="100" end="50" time="40" condition="[!Control.HasFocus(211)] + $EXP[MotionNotStill]">Conditional</animation>
+						<animation type="Conditional" condition="[!Control.HasFocus(211)] + $EXP[MotionStill]"><effect type="fade" start="100" end="50" time="1" /></animation>
 					</control>
 					<control type="label">
 						<visible>!String.Contains(Skin.String(MainMenuLayout),icons) + !String.IsEqual(Window.Property(menuname),shortcuts)</visible>
@@ -124,15 +163,57 @@
 						<label>$INFO[ListItem.Label]</label>
 						<textcolor>$VAR[PanelFocusTextColorVar]</textcolor>
 					</control>
+					<!-- Full-art icons (glossy main-menu PNGs) unchanged -->
 					<control type="image">
-						<visible>String.Contains(Skin.String(MainMenuLayout),icons) | String.IsEqual(Window.Property(menuname),shortcuts)</visible>
+						<visible>[String.Contains(Skin.String(MainMenuLayout),icons) | String.IsEqual(Window.Property(menuname),shortcuts)] + !String.Contains(ListItem.Icon,Default)</visible>
 						<top>9</top>
 						<left>248</left>
 						<width>50</width>
 						<height>50</height>
 						<texture>$INFO[ListItem.Icon]</texture>
 					</control>
+					<!-- Flat white Default* glyphs: ~30% transparent padding, so a larger box (visible art ~45px) + colordiffuse tint (focus text colour on the accent bar while 211 has focus) -->
+					<control type="image">
+						<visible>[String.Contains(Skin.String(MainMenuLayout),icons) | String.IsEqual(Window.Property(menuname),shortcuts)] + String.Contains(ListItem.Icon,Default) + Control.HasFocus(211)</visible>
+						<top>0</top>
+						<left>238</left>
+						<width>67</width>
+						<height>67</height>
+						<aspectratio>keep</aspectratio>
+						<texture colordiffuse="$VAR[PanelFocusTextColorVar]">$INFO[ListItem.Icon]</texture>
+					</control>
+					<!-- Selected row while the right pane has focus: bar is dimmed to 50%, so keep the category tint -->
+					<control type="image">
+						<visible>[String.Contains(Skin.String(MainMenuLayout),icons) | String.IsEqual(Window.Property(menuname),shortcuts)] + String.Contains(ListItem.Icon,Default) + !Control.HasFocus(211)</visible>
+						<top>0</top>
+						<left>238</left>
+						<width>67</width>
+						<height>67</height>
+						<aspectratio>keep</aspectratio>
+						<texture colordiffuse="$VAR[MenuGlyphColorVar]">$INFO[ListItem.Icon]</texture>
+					</control>
 				</focusedlayout>
+			</control>
+			<!-- More-items chevrons for list 211 (9 rows visible: 612/67). HasPrevious/HasNext = rows scrolled out of view
+			     above/below, so they only appear when the menu is longer than the pane and point the way there is more.
+			     Same style as DialogContextMenu.xml. Centred on the icon column (x 351-391), clear of the heading text; down = y 808-848 (last row ends 803, logo art starts ~851). -->
+			<control type="image">
+				<left>353</left>
+				<top>146</top>
+				<width>40</width>
+				<height>40</height>
+				<texture flipy="true" colordiffuse="$VAR[PanelHighlightColorVar]">icons/default/arrowdown.png</texture>
+				<include>AnimationVisibleFade</include>
+				<visible>Container(211).HasPrevious</visible>
+			</control>
+			<control type="image">
+				<left>353</left>
+				<top>808</top>
+				<width>40</width>
+				<height>40</height>
+				<texture colordiffuse="$VAR[PanelHighlightColorVar]">icons/default/arrowdown.png</texture>
+				<include>AnimationVisibleFade</include>
+				<visible>Container(211).HasNext</visible>
 			</control>
 			<!-- Right Content -->
 			<control type="label">
@@ -140,7 +221,7 @@
 				<include>SettingsRightLabel</include>
 			</control>
 			<control type="image">
-				<visible>ControlGroup(90000).HasFocus + String.IsEmpty(Window(Home).Property(skinshortcuts-dialog))</visible>
+				<visible>ControlGroup(90000).HasFocus + String.IsEmpty(Window(Home).Property(skinshortcuts-dialog)) + !Skin.HasSetting(SettingsModern)</visible>
 				<top>200</top>
 				<left>425</left>
 				<height>67</height>
@@ -148,12 +229,28 @@
 				<texture border="10" colordiffuse="$VAR[PanelHighlightColorVar]">buttons/list-select-focus.png</texture>
 			</control>
 			<control type="image">
-				<visible>!ControlGroup(90000).HasFocus + String.IsEmpty(Window(Home).Property(skinshortcuts-dialog))</visible>
+				<visible>ControlGroup(90000).HasFocus + String.IsEmpty(Window(Home).Property(skinshortcuts-dialog)) + Skin.HasSetting(SettingsModern)</visible>
+				<top>200</top>
+				<left>425</left>
+				<height>67</height>
+				<width>1395</width>
+				<texture border="54,30,54,30" colordiffuse="$VAR[PanelHighlightColorVar]">buttons/modern-settings-row.png</texture>
+			</control>
+			<control type="image">
+				<visible>!ControlGroup(90000).HasFocus + String.IsEmpty(Window(Home).Property(skinshortcuts-dialog)) + !Skin.HasSetting(SettingsModern)</visible>
 				<top>200</top>
 				<left>425</left>
 				<height>67</height>
 				<width>1395</width>
 				<texture border="30" colordiffuse="$VAR[PanelListSeparatorColorVar]">buttons/list-select-nofocus.png</texture>
+			</control>
+			<control type="image">
+				<visible>!ControlGroup(90000).HasFocus + String.IsEmpty(Window(Home).Property(skinshortcuts-dialog)) + Skin.HasSetting(SettingsModern)</visible>
+				<top>200</top>
+				<left>425</left>
+				<height>67</height>
+				<width>1395</width>
+				<texture border="54,30,54,30" colordiffuse="1AFFFFFF">buttons/modern-settings-line.png</texture>
 			</control>
 			<control type="grouplist" id="90000">
 				<visible>String.IsEmpty(Window(Home).Property(skinshortcuts-CoverBackground)) + String.IsEmpty(Window(Home).Property(skinshortcuts-dialog))</visible>
@@ -230,29 +327,35 @@
 				<ondown>90000</ondown>
 				<pagecontrol>60</pagecontrol>
 				<control type="button" id="401">
+					<include condition="Skin.HasSetting(SettingsModern)">SettingsModernButton</include>
 					<description>Choose shortcut</description>
 					<label>$ADDON[script.skinshortcuts 32048]</label>
 					<include>SettingsButton</include>
 				</control>
 				<control type="button" id="305">
+					<include condition="Skin.HasSetting(SettingsModern)">SettingsModernButton</include>
 					<description>Change label</description>
 					<label>$ADDON[script.skinshortcuts 32025]</label>
 					<label2>$INFO[Container(211).ListItem.Label]</label2>
 					<include>SettingsButton</include>
 				</control>
 				<control type="button" id="307">
+					<include condition="Skin.HasSetting(SettingsModern)">SettingsModernButton</include>
 					<description>Change action</description>
 					<label>$ADDON[script.skinshortcuts 32027]</label>
-					<label2>$INFO[Container(211).ListItem.Property(displaypath)]</label2>
+					<!-- V3: no displaypath; dialog/base.py sets Property(action) = full command (v2 displaypath equivalent) -->
+					<label2>$INFO[Container(211).ListItem.Property(action)]</label2>
 					<include>SettingsButton</include>
 				</control>
 				<control type="button" id="405">
+					<include condition="Skin.HasSetting(SettingsModern)">SettingsModernButton</include>
 					<description>Edit submenu</description>
 					<label>$ADDON[script.skinshortcuts 32072]</label>
 					<visible>String.IsEqual(Window.Property(menuname),mainmenu)</visible>
 					<include>SettingsButton</include>
 				</control>
 				<control type="button" id="310">
+					<include condition="Skin.HasSetting(SettingsModern)">SettingsModernButton</include>
 					<description>Background</description>
 					<label>$ADDON[script.skinshortcuts 32045]</label>
 					<label2>$INFO[Container(211).ListItem.Property(backgroundLabel)]</label2>
@@ -260,6 +363,7 @@
 					<include>SettingsButton</include>
 				</control>
 				<control type="button" id="531">
+					<include condition="Skin.HasSetting(SettingsModern)">SettingsModernButton</include>
 					<visible>!String.IsEqual(Window.Property(menuname),shortcuts) + String.IsEqual(Container(211).ListItem.Property(background),cover)</visible>
 					<description>Cover background settings</description>
 					<label>$LOCALIZE[31374]</label>
@@ -270,30 +374,78 @@
 				</control>
 				<!-- V3: InfoLine is a type="options" property mapped to button 500 in properties.xml; addon handles picker -->
 				<control type="button" id="500">
+					<include condition="Skin.HasSetting(SettingsModern)">SettingsModernButton</include>
 					<visible>String.IsEqual(Window.Property(menuname),mainmenu)</visible>
 					<description>Choose infoline</description>
 					<label>$LOCALIZE[31050]</label>
-					<label2>$INFO[Container(211).ListItem.Property(InfoLineLabel)]</label2>
+					<!-- v3 sets InfoLineLabel only when a value exists (blank when unset); the var falls back to "None" like Omega -->
+					<label2>$VAR[InfoLineLabelVar]</label2>
 					<include>SettingsButton</include>
 				</control>
-				<!-- V3: pvrWidget property needs full V3 definition in properties.xml before this button is wired -->
-				<!-- TODO: Define pvrWidget as a type="options" property + add <button id="532" property="pvrWidget" /> -->
+				<!-- item 13: Open as hub = type="options" property hubMode, button 545 (None = Use global setting) -->
+				<control type="button" id="545">
+					<include condition="Skin.HasSetting(SettingsModern)">SettingsModernButton</include>
+					<visible>String.IsEqual(Window.Property(menuname),mainmenu)</visible>
+					<label>$LOCALIZE[31834]</label>
+					<label2>$VAR[HubModeLabelVar]</label2>
+					<include>SettingsButton</include>
+				</control>
+				<!-- V3: pvrWidget = type="options" property, button 532 mapped in properties.xml (None/PVR/TV/Radio) -->
 				<control type="button" id="532">
+					<include condition="Skin.HasSetting(SettingsModern)">SettingsModernButton</include>
 					<visible>String.IsEqual(Window.Property(menuname),mainmenu)</visible>
 					<description>PVR widget selector</description>
 					<label>$LOCALIZE[31322]</label>
 					<label2>$VAR[PVRWidgetLabelVar]</label2>
 					<include>SettingsButton</include>
 				</control>
+				<!-- Icon: V3 button 306 sets item.icon (dialog/items.py _set_icon); V3 never sets Property(icon), so show a preview of ListItem.Icon instead of a label2 path -->
+				<!-- No Custom/Default word: V3 only exposes isResettable (any change to label/action/icon/properties), not icon-specific state -->
 				<control type="button" id="306">
+					<include condition="Skin.HasSetting(SettingsModern)">SettingsModernButton</include>
 					<visible>[String.IsEqual(Window.Property(menuname),mainmenu) + String.Contains(Skin.String(MainMenuLayout),icons)] | String.IsEqual(Window.Property(menuname),shortcuts)</visible>
-					<description>Background</description>
+					<description>Change icon</description>
 					<label>$LOCALIZE[31061]</label>
-					<label2>$INFO[Container(211).ListItem.Property(icon)]</label2>
 					<include>SettingsButton</include>
+				</control>
+				<!-- id required: grouplist links up/down by control ID; an id-less child breaks 306 <-> 501 navigation. Non-focusable, so Kodi passes through it -->
+				<!-- Zero-height sibling AFTER 306, pulled up 67px so it draws over the button without changing row spacing -->
+				<control type="group" id="3060">
+					<visible>[String.IsEqual(Window.Property(menuname),mainmenu) + String.Contains(Skin.String(MainMenuLayout),icons)] | String.IsEqual(Window.Property(menuname),shortcuts)</visible>
+					<width>1395</width>
+					<height>0</height>
+					<control type="image">
+						<visible>!String.Contains(Container(211).ListItem.Icon,Default)</visible>
+						<left>1310</left>
+						<top>-57</top>
+						<width>47</width>
+						<height>47</height>
+						<aspectratio>keep</aspectratio>
+						<texture background="true">$INFO[Container(211).ListItem.Icon]</texture>
+					</control>
+					<!-- Flat white Default* glyphs: larger box for their ~30% padding + tint (accent at rest, focus text colour on the bar) -->
+					<control type="image">
+						<visible>String.Contains(Container(211).ListItem.Icon,Default) + !Control.HasFocus(306)</visible>
+						<left>1300</left>
+						<top>-67</top>
+						<width>67</width>
+						<height>67</height>
+						<aspectratio>keep</aspectratio>
+						<texture background="true" colordiffuse="$VAR[MenuGlyphColorPreviewVar]">$INFO[Container(211).ListItem.Icon]</texture>
+					</control>
+					<control type="image">
+						<visible>String.Contains(Container(211).ListItem.Icon,Default) + Control.HasFocus(306)</visible>
+						<left>1300</left>
+						<top>-67</top>
+						<width>67</width>
+						<height>67</height>
+						<aspectratio>keep</aspectratio>
+						<texture background="true" colordiffuse="$VAR[PanelFocusTextColorVar]">$INFO[Container(211).ListItem.Icon]</texture>
+					</control>
 				</control>
 				<!-- Button 1 (Always Visible In Admin) -->
 				<control type="button" id="501">
+					<include condition="Skin.HasSetting(SettingsModern)">SettingsModernButton</include>
 					<visible>String.IsEqual(Window.Property(menuname),mainmenu)</visible>
 					<description>$LOCALIZE[31289] 1</description>
 					<label>$ADDON[script.skinshortcuts 32044] 1</label>
@@ -306,6 +458,7 @@
 
 				<!-- Button 2 (Always Visible In Admin) -->
 				<control type="button" id="502">
+					<include condition="Skin.HasSetting(SettingsModern)">SettingsModernButton</include>
 					<visible>String.IsEqual(Window.Property(menuname),mainmenu)</visible>
 					<description>$LOCALIZE[31289] 2</description>
 					<label>$ADDON[script.skinshortcuts 32044] 2</label>
@@ -318,6 +471,7 @@
 
 				<!-- Button 3 (Always Visible In Admin) -->
 				<control type="button" id="503">
+					<include condition="Skin.HasSetting(SettingsModern)">SettingsModernButton</include>
 					<visible>String.IsEqual(Window.Property(menuname),mainmenu)</visible>
 					<description>$LOCALIZE[31289] 3</description>
 					<label>$ADDON[script.skinshortcuts 32044] 3</label>
@@ -330,6 +484,7 @@
 
 				<!-- Button 4 (Always Visible In Admin) -->
 				<control type="button" id="504">
+					<include condition="Skin.HasSetting(SettingsModern)">SettingsModernButton</include>
 					<visible>String.IsEqual(Window.Property(menuname),mainmenu)</visible>
 					<description>$LOCALIZE[31289] 4</description>
 					<label>$ADDON[script.skinshortcuts 32044] 4</label>
@@ -342,6 +497,7 @@
 
 				<!-- Button 5 (Always Visible In Admin) -->
 				<control type="button" id="505">
+					<include condition="Skin.HasSetting(SettingsModern)">SettingsModernButton</include>
 					<visible>String.IsEqual(Window.Property(menuname),mainmenu)</visible>
 					<description>$LOCALIZE[31289] 5</description>
 					<label>$ADDON[script.skinshortcuts 32044] 5</label>
@@ -354,6 +510,7 @@
 
 				<!-- Button 6 (Always Visible In Admin) -->
 				<control type="button" id="506">
+					<include condition="Skin.HasSetting(SettingsModern)">SettingsModernButton</include>
 					<visible>String.IsEqual(Window.Property(menuname),mainmenu)</visible>
 					<description>$LOCALIZE[31289] 6</description>
 					<label>$ADDON[script.skinshortcuts 32044] 6</label>
@@ -366,6 +523,7 @@
 
 				<!-- Button 7 (Always Visible In Admin) -->
 				<control type="button" id="507">
+					<include condition="Skin.HasSetting(SettingsModern)">SettingsModernButton</include>
 					<visible>String.IsEqual(Window.Property(menuname),mainmenu)</visible>
 					<description>$LOCALIZE[31289] 7</description>
 					<label>$ADDON[script.skinshortcuts 32044] 7</label>
@@ -378,6 +536,7 @@
 
 				<!-- Button 8 (Always Visible In Admin) -->
 				<control type="button" id="508">
+					<include condition="Skin.HasSetting(SettingsModern)">SettingsModernButton</include>
 					<visible>String.IsEqual(Window.Property(menuname),mainmenu)</visible>
 					<description>$LOCALIZE[31289] 8</description>
 					<label>$ADDON[script.skinshortcuts 32044] 8</label>
@@ -390,6 +549,7 @@
 
 				<!-- Button 9 (Always Visible In Admin) -->
 				<control type="button" id="509">
+					<include condition="Skin.HasSetting(SettingsModern)">SettingsModernButton</include>
 					<visible>String.IsEqual(Window.Property(menuname),mainmenu)</visible>
 					<description>$LOCALIZE[31289] 9</description>
 					<label>$ADDON[script.skinshortcuts 32044] 9</label>
@@ -402,6 +562,7 @@
 
 				<!-- Button 10 (Always Visible In Admin) -->
 				<control type="button" id="510">
+					<include condition="Skin.HasSetting(SettingsModern)">SettingsModernButton</include>
 					<visible>String.IsEqual(Window.Property(menuname),mainmenu)</visible>
 					<description>$LOCALIZE[31289] 10</description>
 					<label>$ADDON[script.skinshortcuts 32044] 10</label>
@@ -414,6 +575,7 @@
 
 				<!-- Button 11 (Always Visible In Admin) -->
 				<control type="button" id="511">
+					<include condition="Skin.HasSetting(SettingsModern)">SettingsModernButton</include>
 					<visible>String.IsEqual(Window.Property(menuname),mainmenu)</visible>
 					<description>$LOCALIZE[31289] 11</description>
 					<label>$ADDON[script.skinshortcuts 32044] 11</label>
@@ -426,6 +588,7 @@
 
 				<!-- Button 12 (Always Visible In Admin) -->
 				<control type="button" id="512">
+					<include condition="Skin.HasSetting(SettingsModern)">SettingsModernButton</include>
 					<visible>String.IsEqual(Window.Property(menuname),mainmenu)</visible>
 					<description>$LOCALIZE[31289] 12</description>
 					<label>$ADDON[script.skinshortcuts 32044] 12</label>
@@ -438,6 +601,7 @@
 
 				<!-- Button 13 (Always Visible In Admin) -->
 				<control type="button" id="513">
+					<include condition="Skin.HasSetting(SettingsModern)">SettingsModernButton</include>
 					<visible>String.IsEqual(Window.Property(menuname),mainmenu)</visible>
 					<description>$LOCALIZE[31289] 13</description>
 					<label>$ADDON[script.skinshortcuts 32044] 13</label>
@@ -450,6 +614,7 @@
 
 				<!-- Button 14 (Always Visible In Admin) -->
 				<control type="button" id="514">
+					<include condition="Skin.HasSetting(SettingsModern)">SettingsModernButton</include>
 					<visible>String.IsEqual(Window.Property(menuname),mainmenu)</visible>
 					<description>$LOCALIZE[31289] 14</description>
 					<label>$ADDON[script.skinshortcuts 32044] 14</label>
@@ -462,6 +627,7 @@
 
 				<!-- Button 15 (Always Visible In Admin) -->
 				<control type="button" id="515">
+					<include condition="Skin.HasSetting(SettingsModern)">SettingsModernButton</include>
 					<visible>String.IsEqual(Window.Property(menuname),mainmenu)</visible>
 					<description>$LOCALIZE[31289] 15</description>
 					<label>$ADDON[script.skinshortcuts 32044] 15</label>
@@ -474,6 +640,7 @@
 
 				<!-- Button 16 (Always Visible In Admin) -->
 				<control type="button" id="516">
+					<include condition="Skin.HasSetting(SettingsModern)">SettingsModernButton</include>
 					<visible>String.IsEqual(Window.Property(menuname),mainmenu)</visible>
 					<description>$LOCALIZE[31289] 16</description>
 					<label>$ADDON[script.skinshortcuts 32044] 16</label>
@@ -486,6 +653,7 @@
 
 				<!-- Button 17 (Always Visible In Admin) -->
 				<control type="button" id="517">
+					<include condition="Skin.HasSetting(SettingsModern)">SettingsModernButton</include>
 					<visible>String.IsEqual(Window.Property(menuname),mainmenu)</visible>
 					<description>$LOCALIZE[31289] 17</description>
 					<label>$ADDON[script.skinshortcuts 32044] 17</label>
@@ -498,6 +666,7 @@
 
 				<!-- Button 18 (Always Visible In Admin) -->
 				<control type="button" id="518">
+					<include condition="Skin.HasSetting(SettingsModern)">SettingsModernButton</include>
 					<visible>String.IsEqual(Window.Property(menuname),mainmenu)</visible>
 					<description>$LOCALIZE[31289] 18</description>
 					<label>$ADDON[script.skinshortcuts 32044] 18</label>
@@ -510,6 +679,7 @@
 
 				<!-- Button 19 (Always Visible In Admin) -->
 				<control type="button" id="519">
+					<include condition="Skin.HasSetting(SettingsModern)">SettingsModernButton</include>
 					<visible>String.IsEqual(Window.Property(menuname),mainmenu)</visible>
 					<description>$LOCALIZE[31289] 19</description>
 					<label>$ADDON[script.skinshortcuts 32044] 19</label>
@@ -522,6 +692,7 @@
 
 				<!-- Button 20 (Always Visible In Admin) -->
 				<control type="button" id="520">
+					<include condition="Skin.HasSetting(SettingsModern)">SettingsModernButton</include>
 					<visible>String.IsEqual(Window.Property(menuname),mainmenu)</visible>
 					<description>$LOCALIZE[31289] 20</description>
 					<label>$ADDON[script.skinshortcuts 32044] 20</label>
@@ -536,9 +707,52 @@
 		<!-- Cover Background Settings -->
 		<control type="group">
 			<visible>String.IsEqual(Window(Home).Property(skinshortcuts-CoverBackground),1) + String.IsEmpty(Window.Property(additionalDialog))</visible>
+			<!-- Hover-outside exit: 4 invisible strips framing the right pane (x 425-1820, y 100-980; PanelSide texture area).
+			     Mouse entering any strip (incl. over the left menu) focuses it -> onfocus SetFocus(211) -> 211's onfocus clears
+			     skinshortcuts-CoverBackground -> this panel hides and the mouse then drives 211 directly.
+			     Was one full-screen button with onclick "back": in v3 Back closes the whole manager (not a child dialog),
+			     and it sat over list 211 so the mouse could never reach the menu. Never reachable by keyboard. -->
 			<control type="button" id="809">
-				<include>FullScreenDimensions</include>
-				<onclick>back</onclick>
+				<description>Exit strip: left (covers the menu list)</description>
+				<left>0</left>
+				<top>0</top>
+				<width>425</width>
+				<height>1080</height>
+				<onfocus>SetFocus(211)</onfocus>
+				<onclick>SetFocus(211)</onclick>
+				<texturefocus />
+				<texturenofocus />
+			</control>
+			<control type="button" id="8096">
+				<description>Exit strip: right</description>
+				<left>1820</left>
+				<top>0</top>
+				<width>100</width>
+				<height>1080</height>
+				<onfocus>SetFocus(211)</onfocus>
+				<onclick>SetFocus(211)</onclick>
+				<texturefocus />
+				<texturenofocus />
+			</control>
+			<control type="button" id="8097">
+				<description>Exit strip: top</description>
+				<left>425</left>
+				<top>0</top>
+				<width>1395</width>
+				<height>100</height>
+				<onfocus>SetFocus(211)</onfocus>
+				<onclick>SetFocus(211)</onclick>
+				<texturefocus />
+				<texturenofocus />
+			</control>
+			<control type="button" id="8098">
+				<description>Exit strip: bottom</description>
+				<left>425</left>
+				<top>980</top>
+				<width>1395</width>
+				<height>100</height>
+				<onfocus>SetFocus(211)</onfocus>
+				<onclick>SetFocus(211)</onclick>
 				<texturefocus />
 				<texturenofocus />
 			</control>
@@ -547,24 +761,32 @@
 				<left>425</left>
 				<width>1395</width>
 				<height>670</height>
+				<!-- Left exit (was missing, inherited from Omega): same as the main panel 90001 and widget panels 811N -->
+				<onleft>211</onleft>
 				<!-- V3: covercase toggle managed via properties.xml button mapping; onclick handled by addon -->
 				<control type="radiobutton" id="8092">
+					<include condition="Skin.HasSetting(SettingsModern)">SettingsModernRadio</include>
 					<label>$LOCALIZE[31084]</label>
 					<selected>!String.IsEmpty(Container(211).ListItem.Property(covercase))</selected>
 					<include>SettingsButton</include>
 				</control>
 				<control type="button" id="8093">
+					<include condition="Skin.HasSetting(SettingsModern)">SettingsModernButton</include>
 					<label>$LOCALIZE[33068]</label>
 					<label2>$VAR[BackgroundCoverLabelVar]</label2>
 					<include>SettingsButton</include>
 				</control>
+				<!-- 8094 = coverSortBy (title/date/year/random) -> "Sort method"; 8095 = coverSortOrder -> "Sort direction".
+				     Omega had 580/581 swapped. Both mapped in properties.xml. -->
 				<control type="button" id="8094">
-					<label>$LOCALIZE[580]</label>
+					<include condition="Skin.HasSetting(SettingsModern)">SettingsModernButton</include>
+					<label>$LOCALIZE[581]</label>
 					<label2>$VAR[BackgroundSortDirectionLabelVar]</label2>
 					<include>SettingsButton</include>
 				</control>
 				<control type="button" id="8095">
-					<label>$LOCALIZE[581]</label>
+					<include condition="Skin.HasSetting(SettingsModern)">SettingsModernButton</include>
+					<label>$LOCALIZE[580]</label>
 					<label2>$VAR[BackgroundSortOrderLabelVar]</label2>
 					<include>SettingsButton</include>
 				</control>

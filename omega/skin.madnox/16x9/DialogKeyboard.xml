@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="utf-8" ?>
 <window>
 	<defaultcontrol>300</defaultcontrol>
 	<include>AnimationDialogPopupWindow</include>
@@ -10,8 +10,8 @@
 			<visible>!Window.IsVisible(numericinput)</visible>
 			<include>AnimationDialogPopupVisible</include>
 			<include content="DialogBackground">
-				<param name="width" value="1160"/>
-				<param name="height" value="565"/>
+				<param name="width" value="1160" />
+				<param name="height" value="565" />
 				<param name="diffusetexture">diffuse/rounded10-1120x525.png</param>
 			</include>
 			<control type="label" id="311">
@@ -22,7 +22,7 @@
 				<scroll>true</scroll>
 				<align>center</align>
 				<font>Font33_Bold</font>
-				<textcolor>$VAR[PanelHighlightColorVar]</textcolor>
+				<textcolor>$VAR[SettingsModernDialogHeadVar]</textcolor>
 			</control>
 			<control type="label">
 				<visible>String.IsEmpty(Control.GetLabel(311))</visible>
@@ -33,7 +33,7 @@
 				<align>center</align>
 				<font>Font33_Bold</font>
 				<label>$LOCALIZE[10103]</label>
-				<textcolor>$VAR[PanelHighlightColorVar]</textcolor>
+				<textcolor>$VAR[SettingsModernDialogHeadVar]</textcolor>
 			</control>
 			<control type="image">
 				<bottom>84</bottom>
@@ -491,6 +491,7 @@
 					</control>
 				</control>
 			</control>
+			<include>SettingsModernKeyboardField</include>
 			<control type="edit" id="312">
 				<description>Edit Text</description>
 				<left>40</left>
@@ -498,8 +499,8 @@
 				<height>60</height>
 				<bottom>23</bottom>
 				<onup>515</onup>
-				<texturefocus/>
-				<texturenofocus/>
+				<texturefocus />
+				<texturenofocus />
 				<align>center</align>
 				<font>Font36_Reg</font>
 				<textcolor>$VAR[PanelSubTextColorVar]</textcolor>

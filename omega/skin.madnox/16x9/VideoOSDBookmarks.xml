@@ -3,8 +3,12 @@
 	<defaultcontrol always="true">2</defaultcontrol>
 	<controls>
 		<control type="group">
-			<animation effect="slide" end="0,176" time="480" condition="Integer.IsLess(Container(11).NumItems,5) + Control.IsEnabled(4)">Conditional</animation>
-			<animation effect="slide" end="0,228" time="480" condition="Integer.IsLess(Container(11).NumItems,5) + !Control.IsEnabled(4)">Conditional</animation>
+			<animation effect="slide" end="0,176" time="480" condition="[Integer.IsLess(Container(11).NumItems,5) + Control.IsEnabled(4)] + $EXP[MotionFull]">Conditional</animation>
+			<animation type="Conditional" condition="[Integer.IsLess(Container(11).NumItems,5) + Control.IsEnabled(4)] + $EXP[MotionReduced]"><effect type="slide" end="0,176" time="1" /></animation>
+			<animation type="Conditional" condition="[Integer.IsLess(Container(11).NumItems,5) + Control.IsEnabled(4)] + $EXP[MotionStill]"><effect type="slide" end="0,176" time="1" /></animation>
+			<animation effect="slide" end="0,228" time="480" condition="[Integer.IsLess(Container(11).NumItems,5) + !Control.IsEnabled(4)] + $EXP[MotionFull]">Conditional</animation>
+			<animation type="Conditional" condition="[Integer.IsLess(Container(11).NumItems,5) + !Control.IsEnabled(4)] + $EXP[MotionReduced]"><effect type="slide" end="0,228" time="1" /></animation>
+			<animation type="Conditional" condition="[Integer.IsLess(Container(11).NumItems,5) + !Control.IsEnabled(4)] + $EXP[MotionStill]"><effect type="slide" end="0,228" time="1" /></animation>
 			<include content="AnimationSlideBottomWindow">
 				<param name="slide">496</param>
 			</include>
@@ -16,6 +20,7 @@
 					<param name="height">496</param>
 					<param name="heighttexture">476</param>
 					<param name="flipy">false</param>
+					<param name="modern">$EXP[OSDModern]</param>
 				</include>
 			</control>
 			<!-- Left Menu -->

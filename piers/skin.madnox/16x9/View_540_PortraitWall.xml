@@ -1,9 +1,19 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <includes>
 	<include name="View540PortraitWall">
+		<!-- Mouse catcher: stops the trailer when the mouse leaves the view (see Includes_Views.xml) -->
+		<include content="ViewTrailerMouseCatcher">
+			<param name="id">540</param>
+		</include>
+		<!-- Modern style background (View540Modern) -->
+		<include content="ModernBackdrop">
+			<param name="id">540</param>
+			<param name="fanart">55FFFFFF</param>
+		</include>
 		<!-- Background Fade -->
 		<control type="group">
 			<visible>Control.IsVisible(540)</visible>
+			<visible>![Skin.HasSetting(View540Modern)] | Container.Content(genres)</visible>
 			<include>AnimationVisibleFade</include>
 			<include>AnimationWindowFade</include>
 			<control type="image">
@@ -15,10 +25,14 @@
 		<!-- Main Panel Group (Animates) -->
 		<control type="group">
 			<visible>Control.IsVisible(540)</visible>
-			<animation type="Conditional" condition="!String.IsEmpty(Window(Home).Property(IsPlayingTrailer))" reversible="true">
+			<animation type="Conditional" condition="[!String.IsEmpty(Window(Home).Property(IsPlayingTrailer))] + $EXP[MotionFull]" reversible="true">
 				<effect type="slide" end="-800,0" time="400" tween="cubic" easing="out" />
 			</animation>
-			<animation effect="slide" end="0,-40" time="240" condition="Skin.HasSetting(VideosHideTopBar)">Conditional</animation>
+			<animation type="Conditional" reversible="true" condition="[!String.IsEmpty(Window(Home).Property(IsPlayingTrailer))] + $EXP[MotionReduced]"><effect type="slide" end="-800,0" tween="cubic" easing="out" time="1" /></animation>
+			<animation type="Conditional" reversible="true" condition="[!String.IsEmpty(Window(Home).Property(IsPlayingTrailer))] + $EXP[MotionStill]"><effect type="slide" end="-800,0" tween="cubic" easing="out" time="1" /></animation>
+			<animation effect="slide" end="0,-40" time="240" condition="[Skin.HasSetting(VideosHideTopBar)] + $EXP[MotionFull]">Conditional</animation>
+			<animation type="Conditional" condition="[Skin.HasSetting(VideosHideTopBar)] + $EXP[MotionReduced]"><effect type="slide" end="0,-40" time="1" /></animation>
+			<animation type="Conditional" condition="[Skin.HasSetting(VideosHideTopBar)] + $EXP[MotionStill]"><effect type="slide" end="0,-40" time="1" /></animation>
 			<include>AnimationZoomWindow</include>
 			<include>AnimationZoomVisible</include>
 			<control type="panel" id="540">
@@ -28,17 +42,20 @@
 				<height>1000</height>
 				<onfocus>RunScript(script.skin.madnox, action=trailer_rolling)</onfocus>
 				<onfocus>RunScript(script.skin.madnox, action=collection_view_sync, mode=focus)</onfocus>
-				<onunfocus>RunScript(script.skin.madnox, action=trailer_cleanup)</onunfocus>
 				<onleft>9050</onleft>
 				<onright>60540</onright>
 				<pagecontrol>60540</pagecontrol>
 				<include>ContainerScrollTime</include>
 				<viewtype label="$LOCALIZE[31254]">bigicon</viewtype>
+				<include content="ModernColourOnFocus">
+					<param name="id">540</param>
+				</include>
 
 				<!-- ============================================== -->
 				<!-- PORTRAIT LARGE -->
 				<!-- ============================================== -->
-				<itemlayout height="384" width="262.8" condition="String.IsEmpty(Skin.String(View540IconSize))">
+				<itemlayout height="384" width="262.8" condition="[String.IsEmpty(Skin.String(View540IconSize))] + [![Skin.HasSetting(View540Modern)] | Container.Content(genres)]">
+<control type="group"><!-- TMDb not-in-library dim --><include>TMDbNotInLibraryDim</include>
 					<control type="group">
 						<visible>!Skin.HasSetting(View540VideoCase)</visible>
 						<include content="ViewArtwork">
@@ -63,13 +80,15 @@
 						<param name="bottom" value="24" />
 						<param name="height" value="8" />
 					</include>
-				</itemlayout>
+				</control>
+</itemlayout>
 
-				<focusedlayout height="384" width="262.8" condition="String.IsEmpty(Skin.String(View540IconSize))">
+				<focusedlayout height="384" width="262.8" condition="[String.IsEmpty(Skin.String(View540IconSize))] + [![Skin.HasSetting(View540Modern)] | Container.Content(genres)]">
+<control type="group"><!-- TMDb not-in-library dim --><include>TMDbNotInLibraryDimFocused</include>
 					<control type="group">
 						<camera x="131" y="192" />
-						<animation effect="zoom" start="100" end="115" center="auto" time="240">focus</animation>
-						<animation effect="zoom" start="115" end="100" center="auto" time="240">unfocus</animation>
+						<animation effect="zoom" start="100" end="115" center="auto" time="240" condition="$EXP[MotionFull]">focus</animation>
+						<animation effect="zoom" start="115" end="100" center="auto" time="240" condition="$EXP[MotionFull]">unfocus</animation>
 
 						<!-- Focus Border (No Video Case) -->
 						<control type="image">
@@ -86,8 +105,10 @@
 						<!-- LAYER 1: BACK TRAY & DISC -->
 						<control type="group">
 							<visible>Skin.HasSetting(View540VideoCase) + Skin.HasSetting(View540OpenCase) + [!String.IsEmpty(ListItem.Art(discart)) | !String.IsEqual(Skin.String(LibraryVideoDiscArtFallback),none)]</visible>
-							<animation effect="fade" start="0" end="100" time="300" delay="1000">focus</animation>
-							<animation effect="fade" start="100" end="0" time="150">unfocus</animation>
+							<animation effect="fade" start="0" end="100" time="300" delay="1000" condition="$EXP[MotionNotStill]">focus</animation>
+							<animation type="focus" condition="$EXP[MotionStill]"><effect type="fade" start="0" end="100" time="1" /></animation>
+							<animation effect="fade" start="100" end="0" time="150" condition="$EXP[MotionNotStill]">unfocus</animation>
+							<animation type="unfocus" condition="$EXP[MotionStill]"><effect type="fade" start="100" end="0" time="1" /></animation>
 							<control type="image">
 								<left>16</left>
 								<top>36</top>
@@ -107,8 +128,8 @@
 
 						<!-- LAYER 2: FRONT COVER HINGE -->
 						<control type="group">
-							<animation effect="rotatey" center="16,0" start="0" end="100" time="400" delay="1000" tween="quadratic" easing="out" condition="Skin.HasSetting(View540VideoCase) + Skin.HasSetting(View540OpenCase) + [!String.IsEmpty(ListItem.Art(discart)) | !String.IsEqual(Skin.String(LibraryVideoDiscArtFallback),none)]">focus</animation>
-							<animation effect="rotatey" center="16,0" start="100" end="0" time="250" tween="quadratic" easing="in" condition="Skin.HasSetting(View540VideoCase) + Skin.HasSetting(View540OpenCase) + [!String.IsEmpty(ListItem.Art(discart)) | !String.IsEqual(Skin.String(LibraryVideoDiscArtFallback),none)]">unfocus</animation>
+							<animation effect="rotatey" center="16,0" start="0" end="100" time="400" delay="1000" tween="quadratic" easing="out" condition="[Skin.HasSetting(View540VideoCase) + Skin.HasSetting(View540OpenCase) + [!String.IsEmpty(ListItem.Art(discart)) | !String.IsEqual(Skin.String(LibraryVideoDiscArtFallback),none)]] + $EXP[MotionFull]">focus</animation>
+							<animation effect="rotatey" center="16,0" start="100" end="0" time="250" tween="quadratic" easing="in" condition="[Skin.HasSetting(View540VideoCase) + Skin.HasSetting(View540OpenCase) + [!String.IsEmpty(ListItem.Art(discart)) | !String.IsEqual(Skin.String(LibraryVideoDiscArtFallback),none)]] + $EXP[MotionFull]">unfocus</animation>
 
 							<control type="group">
 								<visible>!Skin.HasSetting(View540VideoCase)</visible>
@@ -136,12 +157,14 @@
 							</include>
 						</control>
 					</control>
-				</focusedlayout>
+				</control>
+</focusedlayout>
 
 				<!-- ============================================== -->
 				<!-- PORTRAIT MEDIUM -->
 				<!-- ============================================== -->
-				<itemlayout height="335" width="230" condition="Skin.String(View540IconSize,1)">
+				<itemlayout height="335" width="230" condition="[Skin.String(View540IconSize,1)] + [![Skin.HasSetting(View540Modern)] | Container.Content(genres)]">
+<control type="group"><!-- TMDb not-in-library dim --><include>TMDbNotInLibraryDim</include>
 					<control type="group">
 						<visible>!Skin.HasSetting(View540VideoCase)</visible>
 						<include content="ViewArtwork">
@@ -166,13 +189,15 @@
 						<param name="bottom" value="24" />
 						<param name="height" value="8" />
 					</include>
-				</itemlayout>
+				</control>
+</itemlayout>
 
-				<focusedlayout height="335" width="230" condition="Skin.String(View540IconSize,1)">
+				<focusedlayout height="335" width="230" condition="[Skin.String(View540IconSize,1)] + [![Skin.HasSetting(View540Modern)] | Container.Content(genres)]">
+<control type="group"><!-- TMDb not-in-library dim --><include>TMDbNotInLibraryDimFocused</include>
 					<control type="group">
 						<camera x="115" y="167" />
-						<animation effect="zoom" start="100" end="115" center="auto" time="240">focus</animation>
-						<animation effect="zoom" start="115" end="100" center="auto" time="240">unfocus</animation>
+						<animation effect="zoom" start="100" end="115" center="auto" time="240" condition="$EXP[MotionFull]">focus</animation>
+						<animation effect="zoom" start="115" end="100" center="auto" time="240" condition="$EXP[MotionFull]">unfocus</animation>
 
 						<!-- Focus Border (No Video Case) -->
 						<control type="image">
@@ -189,8 +214,10 @@
 						<!-- LAYER 1: BACK TRAY & DISC -->
 						<control type="group">
 							<visible>Skin.HasSetting(View540VideoCase) + Skin.HasSetting(View540OpenCase) + [!String.IsEmpty(ListItem.Art(discart)) | !String.IsEqual(Skin.String(LibraryVideoDiscArtFallback),none)]</visible>
-							<animation effect="fade" start="0" end="100" time="300" delay="1000">focus</animation>
-							<animation effect="fade" start="100" end="0" time="150">unfocus</animation>
+							<animation effect="fade" start="0" end="100" time="300" delay="1000" condition="$EXP[MotionNotStill]">focus</animation>
+							<animation type="focus" condition="$EXP[MotionStill]"><effect type="fade" start="0" end="100" time="1" /></animation>
+							<animation effect="fade" start="100" end="0" time="150" condition="$EXP[MotionNotStill]">unfocus</animation>
+							<animation type="unfocus" condition="$EXP[MotionStill]"><effect type="fade" start="100" end="0" time="1" /></animation>
 							<control type="image">
 								<left>16</left>
 								<top>33</top>
@@ -210,8 +237,8 @@
 
 						<!-- LAYER 2: FRONT COVER HINGE -->
 						<control type="group">
-							<animation effect="rotatey" center="16,0" start="0" end="100" time="400" delay="1000" tween="quadratic" easing="out" condition="Skin.HasSetting(View540VideoCase) + Skin.HasSetting(View540OpenCase) + [!String.IsEmpty(ListItem.Art(discart)) | !String.IsEqual(Skin.String(LibraryVideoDiscArtFallback),none)]">focus</animation>
-							<animation effect="rotatey" center="16,0" start="100" end="0" time="250" tween="quadratic" easing="in" condition="Skin.HasSetting(View540VideoCase) + Skin.HasSetting(View540OpenCase) + [!String.IsEmpty(ListItem.Art(discart)) | !String.IsEqual(Skin.String(LibraryVideoDiscArtFallback),none)]">unfocus</animation>
+							<animation effect="rotatey" center="16,0" start="0" end="100" time="400" delay="1000" tween="quadratic" easing="out" condition="[Skin.HasSetting(View540VideoCase) + Skin.HasSetting(View540OpenCase) + [!String.IsEmpty(ListItem.Art(discart)) | !String.IsEqual(Skin.String(LibraryVideoDiscArtFallback),none)]] + $EXP[MotionFull]">focus</animation>
+							<animation effect="rotatey" center="16,0" start="100" end="0" time="250" tween="quadratic" easing="in" condition="[Skin.HasSetting(View540VideoCase) + Skin.HasSetting(View540OpenCase) + [!String.IsEmpty(ListItem.Art(discart)) | !String.IsEqual(Skin.String(LibraryVideoDiscArtFallback),none)]] + $EXP[MotionFull]">unfocus</animation>
 
 							<control type="group">
 								<visible>!Skin.HasSetting(View540VideoCase)</visible>
@@ -239,12 +266,14 @@
 							</include>
 						</control>
 					</control>
-				</focusedlayout>
+				</control>
+</focusedlayout>
 
 				<!-- ============================================== -->
 				<!-- PORTRAIT SMALL -->
 				<!-- ============================================== -->
-				<itemlayout height="266" width="184" condition="Skin.String(View540IconSize,2)">
+				<itemlayout height="266" width="184" condition="[Skin.String(View540IconSize,2)] + [![Skin.HasSetting(View540Modern)] | Container.Content(genres)]">
+<control type="group"><!-- TMDb not-in-library dim --><include>TMDbNotInLibraryDim</include>
 					<control type="group">
 						<visible>!Skin.HasSetting(View540VideoCase)</visible>
 						<include content="ViewArtwork">
@@ -269,13 +298,15 @@
 						<param name="bottom" value="20" />
 						<param name="height" value="8" />
 					</include>
-				</itemlayout>
+				</control>
+</itemlayout>
 
-				<focusedlayout height="266" width="184" condition="Skin.String(View540IconSize,2)">
+				<focusedlayout height="266" width="184" condition="[Skin.String(View540IconSize,2)] + [![Skin.HasSetting(View540Modern)] | Container.Content(genres)]">
+<control type="group"><!-- TMDb not-in-library dim --><include>TMDbNotInLibraryDimFocused</include>
 					<control type="group">
 						<camera x="92" y="133" />
-						<animation effect="zoom" start="100" end="115" center="auto" time="240">focus</animation>
-						<animation effect="zoom" start="115" end="100" center="auto" time="240">unfocus</animation>
+						<animation effect="zoom" start="100" end="115" center="auto" time="240" condition="$EXP[MotionFull]">focus</animation>
+						<animation effect="zoom" start="115" end="100" center="auto" time="240" condition="$EXP[MotionFull]">unfocus</animation>
 
 						<!-- Focus Border (No Video Case) -->
 						<control type="image">
@@ -292,8 +323,10 @@
 						<!-- LAYER 1: BACK TRAY & DISC -->
 						<control type="group">
 							<visible>Skin.HasSetting(View540VideoCase) + Skin.HasSetting(View540OpenCase) + [!String.IsEmpty(ListItem.Art(discart)) | !String.IsEqual(Skin.String(LibraryVideoDiscArtFallback),none)]</visible>
-							<animation effect="fade" start="0" end="100" time="300" delay="1000">focus</animation>
-							<animation effect="fade" start="100" end="0" time="150">unfocus</animation>
+							<animation effect="fade" start="0" end="100" time="300" delay="1000" condition="$EXP[MotionNotStill]">focus</animation>
+							<animation type="focus" condition="$EXP[MotionStill]"><effect type="fade" start="0" end="100" time="1" /></animation>
+							<animation effect="fade" start="100" end="0" time="150" condition="$EXP[MotionNotStill]">unfocus</animation>
+							<animation type="unfocus" condition="$EXP[MotionStill]"><effect type="fade" start="100" end="0" time="1" /></animation>
 							<control type="image">
 								<left>16</left>
 								<top>29</top>
@@ -313,8 +346,8 @@
 
 						<!-- LAYER 2: FRONT COVER HINGE -->
 						<control type="group">
-							<animation effect="rotatey" center="16,0" start="0" end="100" time="400" delay="1000" tween="quadratic" easing="out" condition="Skin.HasSetting(View540VideoCase) + Skin.HasSetting(View540OpenCase) + [!String.IsEmpty(ListItem.Art(discart)) | !String.IsEqual(Skin.String(LibraryVideoDiscArtFallback),none)]">focus</animation>
-							<animation effect="rotatey" center="16,0" start="100" end="0" time="250" tween="quadratic" easing="in" condition="Skin.HasSetting(View540VideoCase) + Skin.HasSetting(View540OpenCase) + [!String.IsEmpty(ListItem.Art(discart)) | !String.IsEqual(Skin.String(LibraryVideoDiscArtFallback),none)]">unfocus</animation>
+							<animation effect="rotatey" center="16,0" start="0" end="100" time="400" delay="1000" tween="quadratic" easing="out" condition="[Skin.HasSetting(View540VideoCase) + Skin.HasSetting(View540OpenCase) + [!String.IsEmpty(ListItem.Art(discart)) | !String.IsEqual(Skin.String(LibraryVideoDiscArtFallback),none)]] + $EXP[MotionFull]">focus</animation>
+							<animation effect="rotatey" center="16,0" start="100" end="0" time="250" tween="quadratic" easing="in" condition="[Skin.HasSetting(View540VideoCase) + Skin.HasSetting(View540OpenCase) + [!String.IsEmpty(ListItem.Art(discart)) | !String.IsEqual(Skin.String(LibraryVideoDiscArtFallback),none)]] + $EXP[MotionFull]">unfocus</animation>
 
 							<control type="group">
 								<visible>!Skin.HasSetting(View540VideoCase)</visible>
@@ -342,7 +375,104 @@
 							</include>
 						</control>
 					</control>
-				</focusedlayout>
+				</control>
+</focusedlayout>
+				<!-- Modern (View540Modern): rounded, ring + tight glow on focus -->
+				<itemlayout height="384" width="262.8" condition="Skin.HasSetting(View540Modern) + !Container.Content(genres) + String.IsEmpty(Skin.String(View540IconSize))">
+<control type="group"><!-- TMDb not-in-library dim --><include>TMDbNotInLibraryDim</include>
+					<include content="ModernCoverItem">
+						<param name="edge">01000000</param>
+						<param name="diffuse">diffuse/rounded10-243x364.png</param>
+						<param name="watchedstatusvisible">!Skin.HasSetting(View540DisableWatchedStatus)</param>
+					</include>
+				</control>
+</itemlayout>
+				<focusedlayout height="384" width="262.8" condition="Skin.HasSetting(View540Modern) + !Container.Content(genres) + String.IsEmpty(Skin.String(View540IconSize))">
+<control type="group"><!-- TMDb not-in-library dim --><include>TMDbNotInLibraryDimFocused</include>
+					<control type="group">
+							<animation effect="zoom" start="100" end="115" center="auto" time="240" condition="$EXP[MotionFull]">focus</animation>
+							<animation effect="zoom" start="115" end="100" center="auto" time="240" condition="$EXP[MotionFull]">unfocus</animation>
+							<include content="ModernHalo">
+								<param name="id">540</param>
+								<param name="left">-31</param>
+								<param name="top">-52</param>
+								<param name="width">325</param>
+								<param name="height">488</param>
+								<param name="opacity">70</param>
+							</include>
+							<include content="ModernCoverItem">
+								<param name="diffuse">diffuse/rounded10-243x364.png</param>
+								<param name="watchedstatusvisible">!Skin.HasSetting(View540DisableWatchedStatus)</param>
+								<param name="edge">$VAR[ModernAccentVar]</param>
+								<param name="color">FFFFFFFF</param>
+							</include>
+					</control>
+				</control>
+</focusedlayout>
+				<!-- Modern (View540Modern): rounded, ring + tight glow on focus -->
+				<itemlayout height="335" width="230" condition="Skin.HasSetting(View540Modern) + !Container.Content(genres) + Skin.String(View540IconSize,1)">
+<control type="group"><!-- TMDb not-in-library dim --><include>TMDbNotInLibraryDim</include>
+					<include content="ModernCoverItem">
+						<param name="edge">01000000</param>
+						<param name="diffuse">diffuse/rounded10-210x315.png</param>
+						<param name="watchedstatusvisible">!Skin.HasSetting(View540DisableWatchedStatus)</param>
+					</include>
+				</control>
+</itemlayout>
+				<focusedlayout height="335" width="230" condition="Skin.HasSetting(View540Modern) + !Container.Content(genres) + Skin.String(View540IconSize,1)">
+<control type="group"><!-- TMDb not-in-library dim --><include>TMDbNotInLibraryDimFocused</include>
+					<control type="group">
+							<animation effect="zoom" start="100" end="115" center="auto" time="240" condition="$EXP[MotionFull]">focus</animation>
+							<animation effect="zoom" start="115" end="100" center="auto" time="240" condition="$EXP[MotionFull]">unfocus</animation>
+							<include content="ModernHalo">
+								<param name="id">540</param>
+								<param name="left">-26</param>
+								<param name="top">-44</param>
+								<param name="width">281</param>
+								<param name="height">422</param>
+								<param name="opacity">70</param>
+							</include>
+							<include content="ModernCoverItem">
+								<param name="diffuse">diffuse/rounded10-210x315.png</param>
+								<param name="watchedstatusvisible">!Skin.HasSetting(View540DisableWatchedStatus)</param>
+								<param name="edge">$VAR[ModernAccentVar]</param>
+								<param name="color">FFFFFFFF</param>
+							</include>
+					</control>
+				</control>
+</focusedlayout>
+				<!-- Modern (View540Modern): rounded, ring + tight glow on focus -->
+				<itemlayout height="266" width="184" condition="Skin.HasSetting(View540Modern) + !Container.Content(genres) + Skin.String(View540IconSize,2)">
+<control type="group"><!-- TMDb not-in-library dim --><include>TMDbNotInLibraryDim</include>
+					<include content="ModernCoverItem">
+						<param name="edge">01000000</param>
+						<param name="diffuse">diffuse/rounded10-164x246.png</param>
+						<param name="watchedstatusvisible">!Skin.HasSetting(View540DisableWatchedStatus)</param>
+					</include>
+				</control>
+</itemlayout>
+				<focusedlayout height="266" width="184" condition="Skin.HasSetting(View540Modern) + !Container.Content(genres) + Skin.String(View540IconSize,2)">
+<control type="group"><!-- TMDb not-in-library dim --><include>TMDbNotInLibraryDimFocused</include>
+					<control type="group">
+							<animation effect="zoom" start="100" end="115" center="auto" time="240" condition="$EXP[MotionFull]">focus</animation>
+							<animation effect="zoom" start="115" end="100" center="auto" time="240" condition="$EXP[MotionFull]">unfocus</animation>
+							<include content="ModernHalo">
+								<param name="id">540</param>
+								<param name="left">-18</param>
+								<param name="top">-32</param>
+								<param name="width">220</param>
+								<param name="height">330</param>
+								<param name="opacity">70</param>
+							</include>
+							<include content="ModernCoverItem">
+								<param name="diffuse">diffuse/rounded10-164x246.png</param>
+								<param name="watchedstatusvisible">!Skin.HasSetting(View540DisableWatchedStatus)</param>
+								<param name="edge">$VAR[ModernAccentVar]</param>
+								<param name="color">FFFFFFFF</param>
+							</include>
+					</control>
+				</control>
+</focusedlayout>
 			</control>
 			<include content="ViewWallScrollBar">
 				<param name="id">540</param>
@@ -355,20 +485,29 @@
 			<include content="AnimationSlideBottomWindow">
 				<param name="slide">220</param>
 			</include>
-			<include>FloorShadowWall</include>
-			<include content="ViewCoverFlowBottomInfo">
-				<param name="logovisible">View540Logo</param>
-			</include>
-			<include content="MediaFlagsPanelVideos" condition="Window.IsVisible(MyVideoNav.xml)">
-				<param name="left">50</param>
-				<param name="right">50</param>
-				<param name="bottom">28</param>
-			</include>
+			<control type="group">
+				<visible>![Skin.HasSetting(View540Modern)] | Container.Content(genres)</visible>
+				<include>FloorShadowWall</include>
+			</control>
+			<control type="group">
+				<visible>![Skin.HasSetting(View540Modern)] | Container.Content(genres)</visible>
+				<include content="ViewCoverFlowBottomInfo">
+					<param name="logovisible">View540Logo</param>
+				</include>
+			</control>
+			<control type="group">
+				<visible>![Skin.HasSetting(View540Modern)] | Container.Content(genres)</visible>
+				<include content="MediaFlagsPanelVideos" condition="Window.IsVisible(MyVideoNav.xml)">
+					<param name="left">50</param>
+					<param name="right">50</param>
+					<param name="bottom">28</param>
+				</include>
+			</control>
 		</control>
 
 		<!-- Pop-Up Video Player Group -->
 		<control type="group">
-			<visible>Control.IsVisible(540) + !String.IsEmpty(Window(Home).Property(IsPlayingTrailer))</visible>
+			<visible>Control.IsVisible(540) + !String.IsEmpty(Window(Home).Property(IsPlayingTrailer)) + ![Skin.HasSetting(View540Modern)]</visible>
 			<include>AnimationVideoPreviewPopup400</include>
 			<right>50</right>
 			<top>120</top>
@@ -379,16 +518,15 @@
 				<width>700</width>
 				<height>394</height>
 				<control type="image">
-					<texture>colors/black.png</texture>
+					<texture diffuse="diffuse/rounded5-700x394.png">colors/black.png</texture>
 				</control>
 				<control type="videowindow">
 					<colordiffuse>FFA0A0A0</colordiffuse>
 				</control>
 				<!-- Theme-Aware Border To Prevent Covering The Video -->
 				<control type="image">
-					<bordersize>-15</bordersize>
-					<!-- <texture border="20">thumbs/overlay.png</texture> -->
-					<texture border="20" colordiffuse="$VAR[PanelHighlightColorVar]">thumbs/overlay.png</texture>
+					<bordersize>-10</bordersize>
+					<texture border="20">thumbs/overlay2.png</texture>
 				</control>
 			</control>
 			<!-- Info Panel for Video -->
@@ -399,11 +537,11 @@
 					<width>700</width>
 					<height>90</height>
 					<font>Font28_Bold</font>
-					<textcolor>ff00aaff</textcolor>
+					<textcolor>$VAR[PanelHighlightColorVar]</textcolor>
 					<shadowcolor>ff000000</shadowcolor>
 					<align>left</align>
 					<aligny>top</aligny>
-					<label>$INFO[ListItem.Title]</label>
+					<label>$VAR[SpoilerTitleVar]</label>
 					<scroll>true</scroll>
 				</control>
 				<!-- Top Separator -->
@@ -418,11 +556,11 @@
 					<width>700</width>
 					<height>280</height>
 					<font>Font28_Reg</font>
-					<textcolor>ffcccccc</textcolor>
+					<textcolor>$VAR[PanelTextColorVar]</textcolor>
 					<shadowcolor>ff000000</shadowcolor>
 					<align>justify</align>
 					<label>$INFO[ListItem.Plot]</label>
-					<animation effect="scroll" time="20000" delay="5000" end="100%" condition="true" loop="true" reversible="false">Conditional</animation>
+					<include>AutoScrollPlot</include>
 				</control>
 				<!-- Bottom Separator -->
 				<control type="image">
@@ -432,5 +570,27 @@
 				</control>
 			</control>
 		</control>
+		<!-- Modern: info strip under the wall -->
+		<include content="ModernWallStrip">
+			<param name="dense">true</param>
+			<param name="id">540</param>
+			<param name="logo">Skin.HasSetting(View540Logo)</param>
+			<param name="logovisible">true</param>
+			<param name="metaleft">720</param>
+			<param name="visible">Skin.HasSetting(View540Modern) + !Container.Content(genres)</param>
+		</include>
+		<!-- Modern: flags row (video) -->
+		<include content="ModernFlags">
+			<param name="left">700</param>
+			<param name="top">1012</param>
+			<param name="width">1600</param>
+			<param name="zoom">70</param>
+			<param name="align">right</param>
+			<param name="visible">Control.IsVisible(540) + Skin.HasSetting(View540Modern) + !Container.Content(genres)</param>
+		</include>
+		<!-- Modern: trailer pop-up -->
+		<include content="ModernPopup">
+			<param name="id">540</param>
+		</include>
 	</include>
 </includes>

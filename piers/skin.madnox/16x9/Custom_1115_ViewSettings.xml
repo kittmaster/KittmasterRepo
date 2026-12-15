@@ -2,6 +2,7 @@
 <window id="1115" type="dialog">
 	<defaultcontrol always="true">100</defaultcontrol>
 	<onunload>ClearProperty(MediaMenuSelect,home)</onunload>
+	<onunload>RunScript(script.skin.madnox,action=settings_history,cmd=capture,source=blade)</onunload>
 	<controls>
 		<control type="group">
 			<visible>!Window.IsActive(DialogSelect.xml) + !Window.IsActive(1110) + !Window.IsActive(1111) + !Window.IsActive(filebrowser)</visible>
@@ -10,12 +11,16 @@
 			<animation effect="slide" start="0,0" end="1430,0" time="0" condition="Skin.HasSetting(MainMenuVertical)">Conditional</animation>
 
 			<!-- Window Open/Close Animation for Left Menu (relative to 0) -->
-			<animation effect="slide" start="-490,0" end="0,0" time="480" tween="cubic" easing="out" condition="!Skin.HasSetting(MainMenuVertical) + !Window.IsClosing">WindowOpen</animation>
-			<animation effect="slide" start="0,0" end="-490,0" time="480" tween="cubic" easing="in" condition="!Skin.HasSetting(MainMenuVertical) + !Window.IsOpening">WindowClose</animation>
+			<animation effect="slide" start="-490,0" end="0,0" time="480" tween="cubic" easing="out" condition="[!Skin.HasSetting(MainMenuVertical)] + $EXP[MotionFull]">WindowOpen</animation>
+			<animation type="WindowOpen" condition="[!Skin.HasSetting(MainMenuVertical)] + $EXP[MotionReduced]"><effect type="fade" start="0" end="100" time="150" /></animation>
+			<animation effect="slide" start="0,0" end="-490,0" time="480" tween="cubic" easing="in" condition="[!Skin.HasSetting(MainMenuVertical)] + $EXP[MotionFull]">WindowClose</animation>
+			<animation type="WindowClose" condition="[!Skin.HasSetting(MainMenuVertical)] + $EXP[MotionReduced]"><effect type="fade" start="100" end="0" time="150" /></animation>
 
 			<!-- Window Open/Close Animation for Right Menu (relative to 1430) -->
-			<animation effect="slide" start="490,0" end="0,0" time="480" tween="cubic" easing="out" condition="Skin.HasSetting(MainMenuVertical) + !Window.IsClosing">WindowOpen</animation>
-			<animation effect="slide" start="0,0" end="490,0" time="480" tween="cubic" easing="in" condition="Skin.HasSetting(MainMenuVertical) + !Window.IsOpening">WindowClose</animation>
+			<animation effect="slide" start="490,0" end="0,0" time="480" tween="cubic" easing="out" condition="[Skin.HasSetting(MainMenuVertical)] + $EXP[MotionFull]">WindowOpen</animation>
+			<animation type="WindowOpen" condition="[Skin.HasSetting(MainMenuVertical)] + $EXP[MotionReduced]"><effect type="fade" start="0" end="100" time="150" /></animation>
+			<animation effect="slide" start="0,0" end="490,0" time="480" tween="cubic" easing="in" condition="[Skin.HasSetting(MainMenuVertical)] + $EXP[MotionFull]">WindowClose</animation>
+			<animation type="WindowClose" condition="[Skin.HasSetting(MainMenuVertical)] + $EXP[MotionReduced]"><effect type="fade" start="100" end="0" time="150" /></animation>
 
 			<!-- Background for Left Menu -->
 			<control type="group">
@@ -86,6 +91,15 @@
 					<include condition="String.IsEqual(Container.Viewmode,$LOCALIZE[31532])">View61SettingsEditorial</include>
 					<include condition="String.IsEqual(Container.Viewmode,$LOCALIZE[31533])">View62SettingsImmersive</include>
 					<include condition="String.IsEqual(Container.Viewmode,$LOCALIZE[31534])">View63SettingsStage</include>
+					<include condition="String.IsEqual(Container.Viewmode,$LOCALIZE[31607])">View64SettingsBloom</include>
+					<include condition="String.IsEqual(Container.Viewmode,$LOCALIZE[31585])">View65SettingsLedger</include>
+					<include condition="String.IsEqual(Container.Viewmode,$LOCALIZE[31610])">View66SettingsHorizon</include>
+					<include condition="String.IsEqual(Container.Viewmode,$LOCALIZE[31612])">View67SettingsAmbient</include>
+					<include condition="String.IsEqual(Container.Viewmode,$LOCALIZE[31614])">View68SettingsLeanBack</include>
+					<include condition="String.IsEqual(Container.Viewmode,$LOCALIZE[31616])">View69SettingsIndex</include>
+					<include condition="String.IsEqual(Container.Viewmode,$LOCALIZE[31618])">View513SettingsEpisodeGuide</include>
+					<include condition="String.IsEqual(Container.Viewmode,$LOCALIZE[31621])">View514SettingsTurntable</include>
+					<include condition="String.IsEqual(Container.Viewmode,$LOCALIZE[31626])">View515SettingsBento</include>
 					<include condition="Window.IsVisible(1112)">ViewCustom1112Search</include>
 					<include condition="Window.IsVisible(1114)">ViewCustom1114Addons</include>
 					<include condition="Window.IsVisible(1102)">ViewCustom1102NextAired</include>
@@ -95,6 +109,7 @@
 					<include condition="Window.IsVisible(home) + String.IsEqual(Window(home).Property(MediaMenuSelect),nowplaying)">MediaMenuViewsettingsNowPlayingHome</include>
 					<include condition="Window.IsVisible(home) + String.IsEqual(Window(home).Property(MediaMenuSelect),background)">MediaMenuViewsettingsBackgroundHome</include>
 					<include condition="Window.IsVisible(home) + String.IsEqual(Window(home).Property(MediaMenuSelect),colors)">MediaMenuViewsettingsColorsHome</include>
+					<include condition="Window.IsVisible(home) + String.IsEqual(Window(home).Property(MediaMenuSelect),favourites)">MediaMenuViewsettingsFavouritesHome</include>
 					<include condition="$EXP[AreaVisibleVideos]">MediaMenuCommonViewsettingsVideos</include>
 					<include condition="$EXP[AreaVisibleMusic]">MediaMenuCommonViewsettingsMusic</include>
 					<include condition="Window.IsVisible(games)">MediaMenuViewsettingsGames</include>
@@ -134,6 +149,32 @@
 						<texturefocus border="10" colordiffuse="$VAR[PanelHighlightColorVar]">buttons/list-select-focus.png</texturefocus>
 						<texturenofocus />
 					</control>
+				</control>
+			</control>
+			<!-- Hint card (2026-10-27): what the focused option does. Text + visibility from ViewOptionsHintVar /
+			     ViewOptionsHintAny (includes.xml), keyed on the option's label. Beside the blade; the right-hand blade
+			     (MainMenuVertical, group already slid 1430) puts it on the blade's left instead. -->
+			<control type="group">
+				<visible>$EXP[ViewOptionsHintAny]</visible>
+				<left>500</left>
+				<!-- above the view's bottom info / media flags row -->
+				<bottom>150</bottom>
+				<width>640</width>
+				<height>130</height>
+				<animation effect="slide" start="0,0" end="-1150,0" time="0" condition="Skin.HasSetting(MainMenuVertical)">Conditional</animation>
+				<animation effect="fade" start="0" end="100" time="200" condition="$EXP[MotionNotStill]">Visible</animation>
+				<control type="image">
+					<!-- filled rounded card (DialogStyleVar is only a frame); border 30 = half of the pill's 60 px height -->
+					<texture colordiffuse="EB101418" border="30">buttons/modern-pill.png</texture>
+				</control>
+				<control type="label">
+					<left>30</left>
+					<right>30</right>
+					<aligny>center</aligny>
+					<wrapmultiline>true</wrapmultiline>
+					<font>Font28_Reg</font>
+					<textcolor>$VAR[PanelTextColorVar]</textcolor>
+					<label>$VAR[ViewOptionsHintVar]</label>
 				</control>
 			</control>
 		</control>

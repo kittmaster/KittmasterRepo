@@ -19,16 +19,23 @@
 			<include>AnimationZoomWindow</include>
 			<include content="PanelSide">
 				<param name="reflect">!Skin.HasSetting(SettingsHideReflect)</param>
+				<param name="visible">$EXP[SettingsClassicPanel]</param>
 			</include>
+			<include>SettingsModernPanel</include>
 		</control>
 		<!-- Content -->
 		<control type="group">
 			<include>AnimationZoomWindow</include>
 			<!-- Left Menu -->
 			<control type="label">
+				<visible>!$EXP[SettingsModern]</visible>
 				<label>$LOCALIZE[130]</label>
 				<include>SettingsLeftLabel</include>
 			</control>
+			<include content="SettingsModernHeader">
+				<param name="kicker">$LOCALIZE[13000]</param>
+				<param name="title">$LOCALIZE[130]</param>
+			</include>
 			<control type="grouplist" id="8000">
 				<top>200</top>
 				<left>100</left>
@@ -37,36 +44,43 @@
 				<onleft>9050</onleft>
 				<onright>60</onright>
 				<control type="button" id="95">
+					<include condition="Skin.HasSetting(SettingsModern)">SettingsModernLeft</include>
 					<description>Button Summary Values</description>
 					<label>$LOCALIZE[20037]</label>
 					<include>SettingsLeftButton</include>
 				</control>
 				<control type="button" id="94">
+					<include condition="Skin.HasSetting(SettingsModern)">SettingsModernLeft</include>
 					<description>Button Storage</description>
 					<label>$LOCALIZE[13277]</label>
 					<include>SettingsLeftButton</include>
 				</control>
 				<control type="button" id="96">
+					<include condition="Skin.HasSetting(SettingsModern)">SettingsModernLeft</include>
 					<description>Button Network</description>
 					<label>$LOCALIZE[13279]</label>
 					<include>SettingsLeftButton</include>
 				</control>
 				<control type="button" id="97">
+					<include condition="Skin.HasSetting(SettingsModern)">SettingsModernLeft</include>
 					<description>Button Video</description>
 					<label>$LOCALIZE[13280]</label>
 					<include>SettingsLeftButton</include>
 				</control>
 				<control type="button" id="98">
+					<include condition="Skin.HasSetting(SettingsModern)">SettingsModernLeft</include>
 					<description>Button Hardware</description>
 					<label>$LOCALIZE[13281]</label>
 					<include>SettingsLeftButton</include>
 				</control>
 				<control type="button" id="99">
+					<include condition="Skin.HasSetting(SettingsModern)">SettingsModernLeft</include>
 					<description>Button PVR</description>
 					<label>$LOCALIZE[19191]</label>
 					<include>SettingsLeftButton</include>
 				</control>
 				<control type="button" id="100">
+					<include condition="Skin.HasSetting(SettingsModern)">SettingsModernLeft</include>
 					<description>Button Privacy policy</description>
 					<label>$LOCALIZE[12389]</label>
 					<include>SettingsLeftButton</include>
@@ -80,12 +94,14 @@
 				<height>67</height>
 				<orientation>horizontal</orientation>
 				<control type="label" id="52">
+					<include condition="Skin.HasSetting(SettingsModern)">SettingsModernSysInfoTitle</include>
 					<!-- Kodi Build Label -->
 					<width>auto</width>
 					<font>Font33_Bold_Caps</font>
 					<textcolor>$VAR[PanelTextColorVar]</textcolor>
 				</control>
 				<control type="label">
+					<include condition="Skin.HasSetting(SettingsModern)">SettingsModernSysInfoTitle</include>
 					<width>auto</width>
 					<font>Font33_Bold_Caps</font>
 					<label> - </label>
@@ -93,51 +109,64 @@
 					<textcolor>$VAR[PanelTextColorVar]</textcolor>
 				</control>
 				<control type="label" id="53">
+					<include condition="Skin.HasSetting(SettingsModern)">SettingsModernSysInfoTitle</include>
 					<!-- Kodi Build Date Label -->
 					<width>auto</width>
 					<font>Font33_Bold_Caps</font>
 					<textcolor>$VAR[PanelTextColorVar]</textcolor>
 				</control>
 			</control>
-			<control type="grouplist" id="8000">
+			<control type="grouplist" id="7999">
 				<top>243</top>
 				<left>425</left>
 				<width>1395</width>
 				<height>615</height>
 				<control type="label" id="2">
+					<include condition="Skin.HasSetting(SettingsModern)">SettingsModernInfoRow</include>
 					<include>SettingsLabelSystemInfo</include>
 				</control>
 				<control type="label" id="3">
+					<include condition="Skin.HasSetting(SettingsModern)">SettingsModernInfoRow</include>
 					<include>SettingsLabelSystemInfo</include>
 				</control>
 				<control type="label" id="4">
+					<include condition="Skin.HasSetting(SettingsModern)">SettingsModernInfoRow</include>
 					<include>SettingsLabelSystemInfo</include>
 				</control>
 				<control type="label" id="5">
+					<include condition="Skin.HasSetting(SettingsModern)">SettingsModernInfoRow</include>
 					<include>SettingsLabelSystemInfo</include>
 				</control>
 				<control type="label" id="6">
+					<include condition="Skin.HasSetting(SettingsModern)">SettingsModernInfoRow</include>
 					<include>SettingsLabelSystemInfo</include>
 				</control>
 				<control type="label" id="7">
+					<include condition="Skin.HasSetting(SettingsModern)">SettingsModernInfoRow</include>
 					<include>SettingsLabelSystemInfo</include>
 				</control>
 				<control type="label" id="8">
+					<include condition="Skin.HasSetting(SettingsModern)">SettingsModernInfoRow</include>
 					<include>SettingsLabelSystemInfo</include>
 				</control>
 				<control type="label" id="9">
+					<include condition="Skin.HasSetting(SettingsModern)">SettingsModernInfoRow</include>
 					<include>SettingsLabelSystemInfo</include>
 				</control>
 				<control type="label" id="10">
+					<include condition="Skin.HasSetting(SettingsModern)">SettingsModernInfoRow</include>
 					<include>SettingsLabelSystemInfo</include>
 				</control>
 				<control type="label" id="11">
+					<include condition="Skin.HasSetting(SettingsModern)">SettingsModernInfoRow</include>
 					<include>SettingsLabelSystemInfo</include>
 				</control>
 				<control type="label" id="12">
+					<include condition="Skin.HasSetting(SettingsModern)">SettingsModernInfoRow</include>
 					<include>SettingsLabelSystemInfo</include>
 				</control>
 				<control type="label" id="13">
+					<include condition="Skin.HasSetting(SettingsModern)">SettingsModernInfoRow</include>
 					<include>SettingsLabelSystemInfo</include>
 				</control>
 			</control>

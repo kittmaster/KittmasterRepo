@@ -1,0 +1,73 @@
+{
+  "menus": {
+    "mainmenu": {
+      "items": [
+        {
+          "name": "pictures",
+          "properties": {
+            "InfoLine": "systeminfo"
+          }
+        },
+        {
+          "name": "music",
+          "properties": {
+            "widget.1": "albums-recentlyadded",
+            "widgetStyle.1": "medium",
+            "widgetLimit.1": "15",
+            "widgetShowLabel.1": "hidden"
+          }
+        },
+        {
+          "name": "movies",
+          "properties": {
+            "background": "cover",
+            "backgroundLabel": "$LOCALIZE[342]",
+            "backgroundPath": "special://skin/extras/playlists/recentmovies.xsp",
+            "backgroundType": "playlist",
+            "backgroundPlaylistType": "movies",
+            "InfoLine": "movies",
+            "widget.1": "movies-recentlyadded",
+            "widgetStyle.1": "medium",
+            "widgetLimit.1": "15",
+            "widgetArtwork.1": "portraiticon",
+            "widgetShowLabel.1": "hidden",
+            "widget.2": "movies-inprogress",
+            "widgetStyle.2": "medium",
+            "widgetLimit.2": "15",
+            "widgetArtwork.2": "portraiticon",
+            "widgetShowLabel.2": "hidden"
+          }
+        },
+        {
+          "name": "tvshows",
+          "properties": {
+            "background": "cover",
+            "backgroundLabel": "$LOCALIZE[20343]",
+            "backgroundPath": "special://skin/extras/playlists/recenttvshows.xsp",
+            "backgroundType": "playlist",
+            "backgroundPlaylistType": "tvshows",
+            "InfoLine": "tvshows",
+            "widget.1": "tvshows-recentlyadded",
+            "widgetStyle.1": "medium",
+            "widgetLimit.1": "15",
+            "widgetArtwork.1": "portraiticon",
+            "widgetShowLabel.1": "hidden",
+            "widget.2": "tvshows-inprogress",
+            "widgetStyle.2": "medium",
+            "widgetLimit.2": "15",
+            "widgetArtwork.2": "portraiticon",
+            "widgetShowLabel.2": "hidden"
+          }
+        },
+        {
+          "name": "weather",
+          "properties": {
+            "InfoLine": "weather",
+            "widget.1": "weather-daily",
+            "widgetShowLabel.1": "hidden"
+          }
+        }
+      ]
+    }
+  }
+}

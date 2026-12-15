@@ -26,6 +26,7 @@
 			<include>View51SimpleList</include>
 			<include condition="!Skin.HasSetting(DisableViewInfo1)">View53InfoList1</include>
 			<!-- Topbar -->
+			<include>NowPlayingMiniBar</include>
 			<include content="TopBar">
 				<param name="visible">[[Window.IsVisible(videoplaylist) + !Skin.HasSetting(VideosHideTopBar)] | [Window.IsVisible(musicplaylist) + !Skin.HasSetting(MusicHideTopBar)]]</param>
 				<param name="icon">playlist.png</param>

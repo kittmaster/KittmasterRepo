@@ -16,68 +16,109 @@ color_keys = {
     'Applied_Color_GUISettings.Shadow': 'subtitles.shadowcolor',
     'Applied_Color_GUISettings.Background': 'subtitles.bgcolorpick'
 }
+# Kodi's own labels for the four settings (same strings as Kodi's subtitle settings page)
+setting_labels = {
+    'subtitles.colorpick': 737, 'subtitles.bordercolorpick': 39160,
+    'subtitles.shadowcolor': 39171, 'subtitles.bgcolorpick': 745
+}
+
+
+def rpc_get(setting):
+    req = {'jsonrpc': '2.0', 'id': 1, 'method': 'Settings.GetSettingValue', 'params': {'setting': setting}}
+    resp = json.loads(xbmc.executeJSONRPC(json.dumps(req)))
+    return resp.get('result', {}).get('value', '')
+
+
+def rpc_set(setting, value):
+    req = {'jsonrpc': '2.0', 'id': 1, 'method': 'Settings.SetSettingValue', 'params': {'setting': setting, 'value': value}}
+    xbmc.executeJSONRPC(json.dumps(req))
+
 
 def get_focused_color_hex():
     return xbmc.getInfoLabel('Container(6).ListItem.Label2').upper()
 
+
+def clickable_settings():
+    # Only settings Kodi's subtitle page lets you click right now (same dependencies as system/settings/settings.xml),
+    # which removes most "same colour" ambiguity: with the default background type only Text and Border are clickable.
+    try:
+        bgtype = int(window.getProperty('SubtitleBgType') or 0)
+    except ValueError:
+        bgtype = 0
+    ids = ['subtitles.colorpick']
+    if bgtype != 2:
+        ids.append('subtitles.bordercolorpick')
+    if bgtype in (1, 2):
+        ids.append('subtitles.shadowcolor')
+    if bgtype in (2, 3):
+        ids.append('subtitles.bgcolorpick')
+    return ids
+
+
 def set_dialog_title_from_context():
     focused_hex = get_focused_color_hex()
-    active_prop_name = 'Applied_Color_GUISettings.Text'
-    active_setting_id = 'subtitles.colorpick'
-    if not focused_hex:
-        window.setProperty("MyPickerTitle", "Color Settings")
-    else:
-        prefix_map = {'Applied_Color_GUISettings.Text': 'Subtitle', 'Applied_Color_GUISettings.Border': 'Border',
-                      'Applied_Color_GUISettings.Shadow': 'Shadow', 'Applied_Color_GUISettings.Background': 'Background'}
-        prefix = "System"
-        for prop, friendly_name in prefix_map.items():
-            if window.getProperty(prop).upper() == focused_hex:
-                prefix, active_prop_name, active_setting_id = friendly_name, prop, color_keys[prop]
-                break
-        window.setProperty("MyPickerTitle", f"{prefix}: Color")
-    window.setProperty("ActiveAppliedColor", window.getProperty(active_prop_name))
-    window.setProperty("ActiveSettingID", active_setting_id)
+    by_setting = {v: k for k, v in color_keys.items()}
+    candidates = clickable_settings()
+    matches = [s for s in candidates if focused_hex and window.getProperty(by_setting[s]).upper() == focused_hex]
+    if not matches:
+        matches = candidates
+    labels = " / ".join(xbmc.getLocalizedString(setting_labels[s]) for s in matches)
+    window.setProperty("MyPickerTitle", f"{xbmc.getLocalizedString(287)}: {labels}")
+    window.setProperty("ActiveAppliedColor", window.getProperty(by_setting[matches[0]]))
+    # ActiveSettingID is only set when we know for sure; Reset asks otherwise
+    window.setProperty("ActiveSettingID", matches[0] if len(matches) == 1 else "")
+    window.setProperty("ActiveSettingIDs", ",".join(matches))
+
 
 def run_title_logic_in_background():
     time.sleep(0.2)
     set_dialog_title_from_context()
 
+
 def get_and_store_colors():
     for prop, setting in color_keys.items():
-        req = {'jsonrpc': '2.0', 'id': 1, 'method': 'Settings.GetSettingValue', 'params': {'setting': setting}}
-        resp = json.loads(xbmc.executeJSONRPC(json.dumps(req)))
-        window.setProperty(prop, str(resp.get('result', {}).get('value', '')))
+        window.setProperty(prop, str(rpc_get(setting)).upper())
+    window.setProperty('SubtitleBgType', str(rpc_get('subtitles.backgroundtype') or 0))
+
 
 def reset_to_default():
     setting_id = window.getProperty("ActiveSettingID")
-    if setting_id and setting_id in DEFAULT_COLORS:
-        req = {'jsonrpc': '2.0', 'id': 1, 'method': 'Settings.SetSettingValue',
-               'params': {'setting': setting_id, 'value': DEFAULT_COLORS[setting_id]}}
-        xbmc.executeJSONRPC(json.dumps(req))
+    if not setting_id:
+        ids = [s for s in window.getProperty("ActiveSettingIDs").split(",") if s in DEFAULT_COLORS]
+        if not ids:
+            return
+        choice = xbmcgui.Dialog().select(xbmc.getLocalizedString(571), [xbmc.getLocalizedString(setting_labels[s]) for s in ids])
+        if choice < 0:
+            return
+        setting_id = ids[choice]
+    if setting_id in DEFAULT_COLORS:
+        rpc_set(setting_id, DEFAULT_COLORS[setting_id])
+
 
 def apply_stored_colors():
     for prop, setting in color_keys.items():
         value = window.getProperty(prop)
         if value:
-            req = {'jsonrpc': '2.0', 'id': 1, 'method': 'Settings.SetSettingValue',
-                   'params': {'setting': setting, 'value': value}}
-            xbmc.executeJSONRPC(json.dumps(req))
+            rpc_set(setting, value)
 
 # --- MODULE ENTRY POINT ---
 def run(params=None):
     if params is None: params = {}
-    
+
     # Use .get and default to empty string to prevent crashes
     action = params.get('mode', '').lower()
-    
+
     if action == 'set':
         apply_stored_colors()
+    elif action == 'read':
+        # Skin Settings > Colours > Subtitles rows: current values for the swatches
+        get_and_store_colors()
     elif action == 'reset':
         reset_to_default()
         get_and_store_colors()
         set_dialog_title_from_context()
         xbmc.executebuiltin('Container.Refresh')
-    else: 
+    else:
         # Initial load logic
         window.setProperty("DialogTitle", " ")
         get_and_store_colors()

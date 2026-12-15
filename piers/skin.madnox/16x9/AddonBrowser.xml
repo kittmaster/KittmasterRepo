@@ -30,6 +30,7 @@
 		<!-- Wall -->
 		<include condition="!Skin.HasSetting(DisableViewSquareWall)">View541SquareWall</include>
 		<!-- Topbar -->
+		<include>NowPlayingMiniBar</include>
 		<include content="TopBar">
 			<param name="visible">!Skin.HasSetting(AddonsHideTopBar)</param>
 			<param name="icon">addons.png</param>

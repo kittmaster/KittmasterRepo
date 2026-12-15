@@ -4,68 +4,61 @@
 	<controls>
 		<control type="group">
 			<include>AnimationDialogPopupNotification</include>
-			<top>49</top>
-			<left>610</left>
-			<height>176</height>
-			<width>700</width>
-			<control type="image">
-				<texture colordiffuse="$VAR[PanelShadowColorVar]" border="50">$VAR[DialogShadowVar]</texture>
+			<!-- Classic: 700x176 panel at the top. Modern (ChromeModern, 2026-10-07): glass card 640x128 at the bottom centre. -->
+			<include condition="!Skin.HasSetting(ChromeModern)">SliderClassicRect</include>
+			<include condition="Skin.HasSetting(ChromeModern)">SliderModernRect</include>
+			<control type="group">
+				<visible>!Skin.HasSetting(ChromeModern)</visible>
+				<control type="image">
+					<texture colordiffuse="$VAR[PanelShadowColorVar]" border="50">$VAR[DialogShadowVar]</texture>
+				</control>
+				<control type="image">
+					<texture colordiffuse="$VAR[PanelStyleColorVar]" border="40">$VAR[DialogStyleVar]</texture>
+				</control>
+				<control type="image">
+					<visible>!Skin.HasSetting(PanelSquare.texture)</visible>
+					<top>20</top>
+					<left>20</left>
+					<right>20</right>
+					<bottom>20</bottom>
+					<aspectratio scalediffuse="false">scale</aspectratio>
+					<texture diffuse="diffuse/rounded10-660x156.png" colordiffuse="$VAR[PanelTextureColorVar]">$INFO[Skin.String(PanelTexture.texture)]</texture>
+				</control>
+				<control type="image">
+					<visible>Skin.HasSetting(PanelSquare.texture)</visible>
+					<top>20</top>
+					<left>20</left>
+					<right>20</right>
+					<bottom>20</bottom>
+					<aspectratio scalediffuse="false">scale</aspectratio>
+					<texture colordiffuse="$VAR[PanelTextureColorVar]">$INFO[Skin.String(PanelTexture.texture)]</texture>
+				</control>
+				<control type="image">
+					<texture colordiffuse="$VAR[PanelEmbossColorVar]" border="40">$VAR[DialogEmbossVar]</texture>
+				</control>
+				<control type="image">
+					<left>20</left>
+					<right>20</right>
+					<height>90</height>
+					<texture border="30" colordiffuse="$VAR[PanelListSeparatorColorVar]">buttons/list-select-nofocus.png</texture>
+				</control>
 			</control>
 			<control type="image">
-				<texture colordiffuse="$VAR[PanelStyleColorVar]" border="40">$VAR[DialogStyleVar]</texture>
-			</control>
-			<control type="image">
-				<visible>!Skin.HasSetting(PanelSquare.texture)</visible>
-				<top>20</top>
-				<left>20</left>
-				<right>20</right>
-				<bottom>20</bottom>
-				<aspectratio scalediffuse="false">scale</aspectratio>
-				<texture diffuse="diffuse/rounded10-660x156.png" colordiffuse="$VAR[PanelTextureColorVar]">$INFO[Skin.String(PanelTexture.texture)]</texture>
-			</control>
-			<control type="image">
-				<visible>Skin.HasSetting(PanelSquare.texture)</visible>
-				<top>20</top>
-				<left>20</left>
-				<right>20</right>
-				<bottom>20</bottom>
-				<aspectratio scalediffuse="false">scale</aspectratio>
-				<texture colordiffuse="$VAR[PanelTextureColorVar]">$INFO[Skin.String(PanelTexture.texture)]</texture>
-			</control>
-			<control type="image">
-				<texture colordiffuse="$VAR[PanelEmbossColorVar]" border="40">$VAR[DialogEmbossVar]</texture>
+				<visible>Skin.HasSetting(ChromeModern)</visible>
+				<texture border="20" colordiffuse="$VAR[ModernGlassFAVar]">buttons/modern-panel.png</texture>
 			</control>
 			<control type="label" id="10">
-				<top>19</top>
-				<left>60</left>
-				<right>60</right>
-				<height>70</height>
-				<font>Font30_Bold</font>
-				<textcolor>$VAR[PanelHighlightColorVar]</textcolor>
-			</control>
-			<control type="image">
-				<left>20</left>
-				<right>20</right>
-				<height>90</height>
-				<texture border="30" colordiffuse="$VAR[PanelListSeparatorColorVar]">buttons/list-select-nofocus.png</texture>
+				<include condition="!Skin.HasSetting(ChromeModern)">SliderClassicHeading</include>
+				<include condition="Skin.HasSetting(ChromeModern)">SliderModernHeading</include>
 			</control>
 			<control type="label" id="12">
-				<top>19</top>
-				<right>60</right>
-				<width>400</width>
-				<height>70</height>
+				<include condition="!Skin.HasSetting(ChromeModern)">SliderClassicValue</include>
+				<include condition="Skin.HasSetting(ChromeModern)">SliderModernValue</include>
 				<align>right</align>
-				<font>Font30_Reg</font>
-				<textcolor>$VAR[PanelSubTextColorVar]</textcolor>
 			</control>
 			<control type="slider" id="11">
-				<top>105</top>
-				<left>50</left>
-				<width>600</width>
-				<height>35</height>
-				<texturesliderbar colordiffuse="$VAR[PanelTextColorVar]">buttons/slider-back2.png</texturesliderbar>
-				<textureslidernib>buttons/slider-nofocus.png</textureslidernib>
-				<textureslidernibfocus>buttons/slider-focus.png</textureslidernibfocus>
+				<include condition="!Skin.HasSetting(ChromeModern)">SliderClassicBar</include>
+				<include condition="Skin.HasSetting(ChromeModern)">SliderModernBar</include>
 				<orientation>horizontal</orientation>
 				<onleft>11</onleft>
 				<onright>11</onright>

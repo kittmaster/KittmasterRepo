@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8" ?>
+<?xml version="1.0" encoding="utf-8" ?>
 <window type="dialog" id="1105">
 	<defaultcontrol always="true">900</defaultcontrol>
 	<onload>SetProperty(BinCategory,UHD)</onload>
@@ -11,7 +11,7 @@
 				<height>900</height>
 				<!-- Use the skin's native dialog shape with an opaque color to block bleed-through perfectly -->
 				<texture colordiffuse="FF080808" border="40">$VAR[DialogStyleVar]</texture>
-				<animation effect="fade" time="400">WindowOpen</animation>
+				<animation effect="fade" time="400" condition="$EXP[MotionNotStill]">WindowOpen</animation>
 			</control>
 			<include content="DialogBackground">
 				<description>Window Header Label</description>
@@ -21,6 +21,7 @@
 				<param name="diffusetexture">diffuse/rounded10-877x470.png</param>
 			</include>
 			<control type="label">
+				<include condition="Skin.HasSetting(SettingsModern)">SettingsModernPanelTitle</include>
 				<top>30</top>
 				<left>25</left>
 				<width>1200</width>
@@ -122,6 +123,7 @@
 				</control>
 			</control>
 			<control type="image">
+				<include condition="Skin.HasSetting(SettingsModern)">SettingsModernDialogHSep</include>
 				<top>145</top>
 				<left>20</left>
 				<right>20</right>
@@ -239,6 +241,7 @@
 			</control>
 			<!-- Shortened Left Vertical Separator to make room for bottom footer -->
 			<control type="image">
+				<include condition="Skin.HasSetting(SettingsModern)">SettingsModernDialogVSep</include>
 				<top>146</top>
 				<left>370</left>
 				<bottom>86</bottom>
@@ -279,7 +282,15 @@
 					</itemlayout>
 					<focusedlayout height="80" width="100">
 						<control type="group">
-							<animation effect="zoom" time="200" tween="sine" easing="inout" start="100" end="115" center="auto">Focus</animation>
+							<animation effect="zoom" time="200" tween="sine" easing="inout" start="100" end="115" center="auto" condition="$EXP[MotionFull]">Focus</animation>
+							<control type="image">
+								<visible>Skin.HasSetting(SettingsModern)</visible>
+								<left>-4</left>
+								<top>-4</top>
+								<width>98</width>
+								<height>78</height>
+								<texture border="16" colordiffuse="1AFFFFFF">buttons/modern-chip.png</texture>
+							</control>
 							<control type="image">
 								<width>90</width>
 								<height>70</height>
@@ -287,7 +298,14 @@
 								<texture>flags/colored/videocodec/$INFO[ListItem.Label]</texture>
 								<bordertexture border="5">colors/white33.png</bordertexture>
 								<bordersize>5</bordersize>
-								<visible>Skin.HasSetting(MediaFlagsVideoCodecColored)</visible>
+								<visible>Skin.HasSetting(MediaFlagsVideoCodecColored) + !Skin.HasSetting(SettingsModern)</visible>
+							</control>
+							<control type="image">
+								<width>90</width>
+								<height>70</height>
+								<aspectratio>keep</aspectratio>
+								<texture>flags/colored/videocodec/$INFO[ListItem.Label]</texture>
+								<visible>Skin.HasSetting(MediaFlagsVideoCodecColored) + Skin.HasSetting(SettingsModern)</visible>
 							</control>
 							<control type="image">
 								<width>90</width>
@@ -296,7 +314,22 @@
 								<texture>flags/default/videocodec/$INFO[ListItem.Label]</texture>
 								<bordertexture border="5">colors/white33.png</bordertexture>
 								<bordersize>5</bordersize>
-								<visible>!Skin.HasSetting(MediaFlagsVideoCodecColored)</visible>
+								<visible>!Skin.HasSetting(MediaFlagsVideoCodecColored) + !Skin.HasSetting(SettingsModern)</visible>
+							</control>
+							<control type="image">
+								<width>90</width>
+								<height>70</height>
+								<aspectratio>keep</aspectratio>
+								<texture>flags/default/videocodec/$INFO[ListItem.Label]</texture>
+								<visible>!Skin.HasSetting(MediaFlagsVideoCodecColored) + Skin.HasSetting(SettingsModern)</visible>
+							</control>
+							<control type="image">
+								<visible>Skin.HasSetting(SettingsModern)</visible>
+								<left>-4</left>
+								<top>-4</top>
+								<width>98</width>
+								<height>78</height>
+								<texture border="20" colordiffuse="$VAR[PanelHighlightColorVar]">buttons/modern-settings-tilering.png</texture>
 							</control>
 						</control>
 					</focusedlayout>
@@ -347,7 +380,15 @@
 					</itemlayout>
 					<focusedlayout height="80" width="100">
 						<control type="group">
-							<animation effect="zoom" time="200" tween="sine" easing="inout" start="100" end="115" center="auto">Focus</animation>
+							<animation effect="zoom" time="200" tween="sine" easing="inout" start="100" end="115" center="auto" condition="$EXP[MotionFull]">Focus</animation>
+							<control type="image">
+								<visible>Skin.HasSetting(SettingsModern)</visible>
+								<left>-4</left>
+								<top>-4</top>
+								<width>98</width>
+								<height>78</height>
+								<texture border="16" colordiffuse="1AFFFFFF">buttons/modern-chip.png</texture>
+							</control>
 							<control type="image">
 								<width>90</width>
 								<height>70</height>
@@ -355,7 +396,14 @@
 								<texture>flags/colored/videocodec/$INFO[ListItem.Label]</texture>
 								<bordertexture border="5">colors/white33.png</bordertexture>
 								<bordersize>5</bordersize>
-								<visible>Skin.HasSetting(MediaFlagsVideoCodecColored)</visible>
+								<visible>Skin.HasSetting(MediaFlagsVideoCodecColored) + !Skin.HasSetting(SettingsModern)</visible>
+							</control>
+							<control type="image">
+								<width>90</width>
+								<height>70</height>
+								<aspectratio>keep</aspectratio>
+								<texture>flags/colored/videocodec/$INFO[ListItem.Label]</texture>
+								<visible>Skin.HasSetting(MediaFlagsVideoCodecColored) + Skin.HasSetting(SettingsModern)</visible>
 							</control>
 							<control type="image">
 								<width>90</width>
@@ -364,7 +412,22 @@
 								<texture>flags/default/videocodec/$INFO[ListItem.Label]</texture>
 								<bordertexture border="5">colors/white33.png</bordertexture>
 								<bordersize>5</bordersize>
-								<visible>!Skin.HasSetting(MediaFlagsVideoCodecColored)</visible>
+								<visible>!Skin.HasSetting(MediaFlagsVideoCodecColored) + !Skin.HasSetting(SettingsModern)</visible>
+							</control>
+							<control type="image">
+								<width>90</width>
+								<height>70</height>
+								<aspectratio>keep</aspectratio>
+								<texture>flags/default/videocodec/$INFO[ListItem.Label]</texture>
+								<visible>!Skin.HasSetting(MediaFlagsVideoCodecColored) + Skin.HasSetting(SettingsModern)</visible>
+							</control>
+							<control type="image">
+								<visible>Skin.HasSetting(SettingsModern)</visible>
+								<left>-4</left>
+								<top>-4</top>
+								<width>98</width>
+								<height>78</height>
+								<texture border="20" colordiffuse="$VAR[PanelHighlightColorVar]">buttons/modern-settings-tilering.png</texture>
 							</control>
 						</control>
 					</focusedlayout>
@@ -411,7 +474,15 @@
 					</itemlayout>
 					<focusedlayout height="80" width="100">
 						<control type="group">
-							<animation effect="zoom" time="200" tween="sine" easing="inout" start="100" end="115" center="auto">Focus</animation>
+							<animation effect="zoom" time="200" tween="sine" easing="inout" start="100" end="115" center="auto" condition="$EXP[MotionFull]">Focus</animation>
+							<control type="image">
+								<visible>Skin.HasSetting(SettingsModern)</visible>
+								<left>-4</left>
+								<top>-4</top>
+								<width>98</width>
+								<height>78</height>
+								<texture border="16" colordiffuse="1AFFFFFF">buttons/modern-chip.png</texture>
+							</control>
 							<control type="image">
 								<width>90</width>
 								<height>70</height>
@@ -419,7 +490,14 @@
 								<texture>flags/colored/videocodec/$INFO[ListItem.Label]</texture>
 								<bordertexture border="5">colors/white33.png</bordertexture>
 								<bordersize>5</bordersize>
-								<visible>Skin.HasSetting(MediaFlagsVideoCodecColored)</visible>
+								<visible>Skin.HasSetting(MediaFlagsVideoCodecColored) + !Skin.HasSetting(SettingsModern)</visible>
+							</control>
+							<control type="image">
+								<width>90</width>
+								<height>70</height>
+								<aspectratio>keep</aspectratio>
+								<texture>flags/colored/videocodec/$INFO[ListItem.Label]</texture>
+								<visible>Skin.HasSetting(MediaFlagsVideoCodecColored) + Skin.HasSetting(SettingsModern)</visible>
 							</control>
 							<control type="image">
 								<width>90</width>
@@ -428,7 +506,22 @@
 								<texture>flags/default/videocodec/$INFO[ListItem.Label]</texture>
 								<bordertexture border="5">colors/white33.png</bordertexture>
 								<bordersize>5</bordersize>
-								<visible>!Skin.HasSetting(MediaFlagsVideoCodecColored)</visible>
+								<visible>!Skin.HasSetting(MediaFlagsVideoCodecColored) + !Skin.HasSetting(SettingsModern)</visible>
+							</control>
+							<control type="image">
+								<width>90</width>
+								<height>70</height>
+								<aspectratio>keep</aspectratio>
+								<texture>flags/default/videocodec/$INFO[ListItem.Label]</texture>
+								<visible>!Skin.HasSetting(MediaFlagsVideoCodecColored) + Skin.HasSetting(SettingsModern)</visible>
+							</control>
+							<control type="image">
+								<visible>Skin.HasSetting(SettingsModern)</visible>
+								<left>-4</left>
+								<top>-4</top>
+								<width>98</width>
+								<height>78</height>
+								<texture border="20" colordiffuse="$VAR[PanelHighlightColorVar]">buttons/modern-settings-tilering.png</texture>
 							</control>
 						</control>
 					</focusedlayout>
@@ -483,7 +576,15 @@
 					</itemlayout>
 					<focusedlayout height="80" width="100">
 						<control type="group">
-							<animation effect="zoom" time="200" tween="sine" easing="inout" start="100" end="115" center="auto">Focus</animation>
+							<animation effect="zoom" time="200" tween="sine" easing="inout" start="100" end="115" center="auto" condition="$EXP[MotionFull]">Focus</animation>
+							<control type="image">
+								<visible>Skin.HasSetting(SettingsModern)</visible>
+								<left>-4</left>
+								<top>-4</top>
+								<width>98</width>
+								<height>78</height>
+								<texture border="16" colordiffuse="1AFFFFFF">buttons/modern-chip.png</texture>
+							</control>
 							<control type="image">
 								<width>90</width>
 								<height>70</height>
@@ -491,7 +592,14 @@
 								<texture>flags/colored/videocodec/$INFO[ListItem.Label]</texture>
 								<bordertexture border="5">colors/white33.png</bordertexture>
 								<bordersize>5</bordersize>
-								<visible>Skin.HasSetting(MediaFlagsVideoCodecColored)</visible>
+								<visible>Skin.HasSetting(MediaFlagsVideoCodecColored) + !Skin.HasSetting(SettingsModern)</visible>
+							</control>
+							<control type="image">
+								<width>90</width>
+								<height>70</height>
+								<aspectratio>keep</aspectratio>
+								<texture>flags/colored/videocodec/$INFO[ListItem.Label]</texture>
+								<visible>Skin.HasSetting(MediaFlagsVideoCodecColored) + Skin.HasSetting(SettingsModern)</visible>
 							</control>
 							<control type="image">
 								<width>90</width>
@@ -500,7 +608,22 @@
 								<texture>flags/default/videocodec/$INFO[ListItem.Label]</texture>
 								<bordertexture border="5">colors/white33.png</bordertexture>
 								<bordersize>5</bordersize>
-								<visible>!Skin.HasSetting(MediaFlagsVideoCodecColored)</visible>
+								<visible>!Skin.HasSetting(MediaFlagsVideoCodecColored) + !Skin.HasSetting(SettingsModern)</visible>
+							</control>
+							<control type="image">
+								<width>90</width>
+								<height>70</height>
+								<aspectratio>keep</aspectratio>
+								<texture>flags/default/videocodec/$INFO[ListItem.Label]</texture>
+								<visible>!Skin.HasSetting(MediaFlagsVideoCodecColored) + Skin.HasSetting(SettingsModern)</visible>
+							</control>
+							<control type="image">
+								<visible>Skin.HasSetting(SettingsModern)</visible>
+								<left>-4</left>
+								<top>-4</top>
+								<width>98</width>
+								<height>78</height>
+								<texture border="20" colordiffuse="$VAR[PanelHighlightColorVar]">buttons/modern-settings-tilering.png</texture>
 							</control>
 						</control>
 					</focusedlayout>
@@ -567,7 +690,15 @@
 					</itemlayout>
 					<focusedlayout height="80" width="100">
 						<control type="group">
-							<animation effect="zoom" time="200" tween="sine" easing="inout" start="100" end="115" center="auto">Focus</animation>
+							<animation effect="zoom" time="200" tween="sine" easing="inout" start="100" end="115" center="auto" condition="$EXP[MotionFull]">Focus</animation>
+							<control type="image">
+								<visible>Skin.HasSetting(SettingsModern)</visible>
+								<left>-4</left>
+								<top>-4</top>
+								<width>98</width>
+								<height>78</height>
+								<texture border="16" colordiffuse="1AFFFFFF">buttons/modern-chip.png</texture>
+							</control>
 							<control type="image">
 								<width>90</width>
 								<height>70</height>
@@ -575,7 +706,14 @@
 								<texture>flags/colored/videocodec/$INFO[ListItem.Label]</texture>
 								<bordertexture border="5">colors/white33.png</bordertexture>
 								<bordersize>5</bordersize>
-								<visible>Skin.HasSetting(MediaFlagsVideoCodecColored)</visible>
+								<visible>Skin.HasSetting(MediaFlagsVideoCodecColored) + !Skin.HasSetting(SettingsModern)</visible>
+							</control>
+							<control type="image">
+								<width>90</width>
+								<height>70</height>
+								<aspectratio>keep</aspectratio>
+								<texture>flags/colored/videocodec/$INFO[ListItem.Label]</texture>
+								<visible>Skin.HasSetting(MediaFlagsVideoCodecColored) + Skin.HasSetting(SettingsModern)</visible>
 							</control>
 							<control type="image">
 								<width>90</width>
@@ -584,7 +722,22 @@
 								<texture>flags/default/videocodec/$INFO[ListItem.Label]</texture>
 								<bordertexture border="5">colors/white33.png</bordertexture>
 								<bordersize>5</bordersize>
-								<visible>!Skin.HasSetting(MediaFlagsVideoCodecColored)</visible>
+								<visible>!Skin.HasSetting(MediaFlagsVideoCodecColored) + !Skin.HasSetting(SettingsModern)</visible>
+							</control>
+							<control type="image">
+								<width>90</width>
+								<height>70</height>
+								<aspectratio>keep</aspectratio>
+								<texture>flags/default/videocodec/$INFO[ListItem.Label]</texture>
+								<visible>!Skin.HasSetting(MediaFlagsVideoCodecColored) + Skin.HasSetting(SettingsModern)</visible>
+							</control>
+							<control type="image">
+								<visible>Skin.HasSetting(SettingsModern)</visible>
+								<left>-4</left>
+								<top>-4</top>
+								<width>98</width>
+								<height>78</height>
+								<texture border="20" colordiffuse="$VAR[PanelHighlightColorVar]">buttons/modern-settings-tilering.png</texture>
 							</control>
 						</control>
 					</focusedlayout>
@@ -674,7 +827,15 @@
 					</itemlayout>
 					<focusedlayout height="80" width="100">
 						<control type="group">
-							<animation effect="zoom" time="200" tween="sine" easing="inout" start="100" end="115" center="auto">Focus</animation>
+							<animation effect="zoom" time="200" tween="sine" easing="inout" start="100" end="115" center="auto" condition="$EXP[MotionFull]">Focus</animation>
+							<control type="image">
+								<visible>Skin.HasSetting(SettingsModern)</visible>
+								<left>-4</left>
+								<top>-4</top>
+								<width>98</width>
+								<height>78</height>
+								<texture border="16" colordiffuse="1AFFFFFF">buttons/modern-chip.png</texture>
+							</control>
 							<control type="image">
 								<width>90</width>
 								<height>70</height>
@@ -682,7 +843,14 @@
 								<texture>flags/colored/videocodec/$INFO[ListItem.Label]</texture>
 								<bordertexture border="5">colors/white33.png</bordertexture>
 								<bordersize>5</bordersize>
-								<visible>Skin.HasSetting(MediaFlagsVideoCodecColored)</visible>
+								<visible>Skin.HasSetting(MediaFlagsVideoCodecColored) + !Skin.HasSetting(SettingsModern)</visible>
+							</control>
+							<control type="image">
+								<width>90</width>
+								<height>70</height>
+								<aspectratio>keep</aspectratio>
+								<texture>flags/colored/videocodec/$INFO[ListItem.Label]</texture>
+								<visible>Skin.HasSetting(MediaFlagsVideoCodecColored) + Skin.HasSetting(SettingsModern)</visible>
 							</control>
 							<control type="image">
 								<width>90</width>
@@ -691,7 +859,22 @@
 								<texture>flags/default/videocodec/$INFO[ListItem.Label]</texture>
 								<bordertexture border="5">colors/white33.png</bordertexture>
 								<bordersize>5</bordersize>
-								<visible>!Skin.HasSetting(MediaFlagsVideoCodecColored)</visible>
+								<visible>!Skin.HasSetting(MediaFlagsVideoCodecColored) + !Skin.HasSetting(SettingsModern)</visible>
+							</control>
+							<control type="image">
+								<width>90</width>
+								<height>70</height>
+								<aspectratio>keep</aspectratio>
+								<texture>flags/default/videocodec/$INFO[ListItem.Label]</texture>
+								<visible>!Skin.HasSetting(MediaFlagsVideoCodecColored) + Skin.HasSetting(SettingsModern)</visible>
+							</control>
+							<control type="image">
+								<visible>Skin.HasSetting(SettingsModern)</visible>
+								<left>-4</left>
+								<top>-4</top>
+								<width>98</width>
+								<height>78</height>
+								<texture border="20" colordiffuse="$VAR[PanelHighlightColorVar]">buttons/modern-settings-tilering.png</texture>
 							</control>
 						</control>
 					</focusedlayout>
@@ -773,7 +956,15 @@
 					</itemlayout>
 					<focusedlayout height="80" width="100">
 						<control type="group">
-							<animation effect="zoom" time="200" tween="sine" easing="inout" start="100" end="115" center="auto">Focus</animation>
+							<animation effect="zoom" time="200" tween="sine" easing="inout" start="100" end="115" center="auto" condition="$EXP[MotionFull]">Focus</animation>
+							<control type="image">
+								<visible>Skin.HasSetting(SettingsModern)</visible>
+								<left>-4</left>
+								<top>-4</top>
+								<width>98</width>
+								<height>78</height>
+								<texture border="16" colordiffuse="1AFFFFFF">buttons/modern-chip.png</texture>
+							</control>
 							<control type="image">
 								<width>90</width>
 								<height>70</height>
@@ -781,7 +972,14 @@
 								<texture>flags/colored/videocodec/$INFO[ListItem.Label]</texture>
 								<bordertexture border="5">colors/white33.png</bordertexture>
 								<bordersize>5</bordersize>
-								<visible>Skin.HasSetting(MediaFlagsVideoCodecColored)</visible>
+								<visible>Skin.HasSetting(MediaFlagsVideoCodecColored) + !Skin.HasSetting(SettingsModern)</visible>
+							</control>
+							<control type="image">
+								<width>90</width>
+								<height>70</height>
+								<aspectratio>keep</aspectratio>
+								<texture>flags/colored/videocodec/$INFO[ListItem.Label]</texture>
+								<visible>Skin.HasSetting(MediaFlagsVideoCodecColored) + Skin.HasSetting(SettingsModern)</visible>
 							</control>
 							<control type="image">
 								<width>90</width>
@@ -790,7 +988,22 @@
 								<texture>flags/default/videocodec/$INFO[ListItem.Label]</texture>
 								<bordertexture border="5">colors/white33.png</bordertexture>
 								<bordersize>5</bordersize>
-								<visible>!Skin.HasSetting(MediaFlagsVideoCodecColored)</visible>
+								<visible>!Skin.HasSetting(MediaFlagsVideoCodecColored) + !Skin.HasSetting(SettingsModern)</visible>
+							</control>
+							<control type="image">
+								<width>90</width>
+								<height>70</height>
+								<aspectratio>keep</aspectratio>
+								<texture>flags/default/videocodec/$INFO[ListItem.Label]</texture>
+								<visible>!Skin.HasSetting(MediaFlagsVideoCodecColored) + Skin.HasSetting(SettingsModern)</visible>
+							</control>
+							<control type="image">
+								<visible>Skin.HasSetting(SettingsModern)</visible>
+								<left>-4</left>
+								<top>-4</top>
+								<width>98</width>
+								<height>78</height>
+								<texture border="20" colordiffuse="$VAR[PanelHighlightColorVar]">buttons/modern-settings-tilering.png</texture>
 							</control>
 						</control>
 					</focusedlayout>
@@ -872,6 +1085,7 @@
 			</control>
 			<!-- Shortened Right Vertical Separator to make room for bottom footer -->
 			<control type="image">
+				<include condition="Skin.HasSetting(SettingsModern)">SettingsModernDialogVSep</include>
 				<top>146</top>
 				<left>930</left>
 				<bottom>86</bottom>
@@ -901,8 +1115,13 @@
 					<height>150</height>
 					<!-- Layer 1 (bottom): black shadow underlay — same pattern as ViewArtwork movie/tvshow sandwich -->
 					<control type="image">
+						<visible>!Skin.HasSetting(SettingsModern)</visible>
 						<bordersize>10</bordersize>
 						<texture colordiffuse="ff000000" border="10">buttons/thumb-select-focus.png</texture>
+					</control>
+					<control type="image">
+						<visible>Skin.HasSetting(SettingsModern)</visible>
+						<texture border="20" colordiffuse="17FFFFFF">buttons/modern-chip.png</texture>
 					</control>
 					<!-- Layer 2: flag artwork -->
 					<control type="image">
@@ -921,6 +1140,7 @@
 					</control>
 					<!-- Layer 3 (top): inset bevel/gloss overlay — same pattern as ViewArtwork movie/tvshow sandwich -->
 					<control type="image">
+						<visible>!Skin.HasSetting(SettingsModern)</visible>
 						<texture border="20">thumbs/overlay.png</texture>
 					</control>
 				</control>
@@ -935,6 +1155,7 @@
 					<wrapmultiline>true</wrapmultiline>
 				</control>
 				<control type="image">
+					<include condition="Skin.HasSetting(SettingsModern)">SettingsModernDialogHSep</include>
 					<left>940</left>
 					<top>380</top>
 					<width>280</width>
@@ -962,8 +1183,13 @@
 					<height>150</height>
 					<!-- Layer 1 (bottom): black shadow underlay — same pattern as ViewArtwork movie/tvshow sandwich -->
 					<control type="image">
+						<visible>!Skin.HasSetting(SettingsModern)</visible>
 						<bordersize>10</bordersize>
 						<texture colordiffuse="ff000000" border="10">buttons/thumb-select-focus.png</texture>
+					</control>
+					<control type="image">
+						<visible>Skin.HasSetting(SettingsModern)</visible>
+						<texture border="20" colordiffuse="17FFFFFF">buttons/modern-chip.png</texture>
 					</control>
 					<!-- Layer 2: flag artwork -->
 					<control type="image">
@@ -982,6 +1208,7 @@
 					</control>
 					<!-- Layer 3 (top): inset bevel/gloss overlay — same pattern as ViewArtwork movie/tvshow sandwich -->
 					<control type="image">
+						<visible>!Skin.HasSetting(SettingsModern)</visible>
 						<texture border="20">thumbs/overlay.png</texture>
 					</control>
 				</control>
@@ -996,6 +1223,7 @@
 					<wrapmultiline>true</wrapmultiline>
 				</control>
 				<control type="image">
+					<include condition="Skin.HasSetting(SettingsModern)">SettingsModernDialogHSep</include>
 					<left>940</left>
 					<top>620</top>
 					<width>280</width>
@@ -1011,7 +1239,7 @@
 					<width>280</width>
 					<height>60</height>
 					<include>DialogKeyboardToggleButton</include>
-					<label>$LOCALIZE[31094] [LOWERCASE]$LOCALIZE[31061][/LOWERCASE]</label>
+					<label>$LOCALIZE[31774] [LOWERCASE]$LOCALIZE[31061][/LOWERCASE]</label>
 					<onup>900</onup>
 					<!-- Manual Nav Up -->
 					<ondown>98</ondown>
@@ -1029,6 +1257,7 @@
                         Skin.SetString(UserSel_Flag_DVD,)</onclick>
 				</control>
 				<control type="radiobutton" id="98">
+					<include condition="Skin.HasSetting(SettingsModern)">SettingsModernRadioW280</include>
 					<left>940</left>
 					<top>700</top>
 					<width>280</width>
@@ -1047,6 +1276,7 @@
 			<!-- Bottom Tooltip Section (Renders Focus-Based Helper Descriptions)          -->
 			<!-- ========================================================================= -->
 			<control type="image">
+				<include condition="Skin.HasSetting(SettingsModern)">SettingsModernDialogHSep</include>
 				<top>813</top>
 				<left>20</left>
 				<right>20</right>

@@ -2,6 +2,8 @@
 <window type="window" id="1102">
 	<defaultcontrol always="true">8000</defaultcontrol>
 	<menucontrol>9050</menucontrol>
+	<!-- TMDb Helper 5.x crashes this list on Kodi 22: v6+ only (2026-12-09) -->
+	<onload condition="!$EXP[MadnoxTMDbHelperV6]">Action(Back)</onload>
 	<controls>
 		<!-- Background -->
 		<include content="BackgroundDefault">
@@ -161,8 +163,8 @@
 				</itemlayout>
 				<focusedlayout width="256" height="374">
 					<control type="group">
-						<animation effect="zoom" start="100" end="120" center="auto" time="240">focus</animation>
-						<animation effect="zoom" start="120" end="100" center="auto" time="240">unfocus</animation>
+						<animation effect="zoom" start="100" end="120" center="auto" time="240" condition="$EXP[MotionFull]">focus</animation>
+						<animation effect="zoom" start="120" end="100" center="auto" time="240" condition="$EXP[MotionFull]">unfocus</animation>
 						<control type="group">
 							<visible>!Skin.HasSetting(ViewCustom1102VideoCase)</visible>
 							<control type="group">
@@ -198,7 +200,7 @@
 						</control>
 					</control>
 				</focusedlayout>
-				<content>plugin://plugin.video.themoviedb.helper/?info=library_nextaired&amp;startdate=0&amp;widget=True&amp;type=episode&amp;days=365&amp;reload=$INFO[Window(Home).Property(widgetreload-movies)]</content>
+				<content>$VAR[MadnoxNextAiredContent]</content>
 			</control>
 			<include content="ViewCoverFlowScrollBar">
 				<param name="id">8000</param>
@@ -258,7 +260,7 @@
 				<width>100</width>
 				<height>100</height>
 				<control type="image">
-					<animation effect="rotate" end="-360" center="auto" time="2000" loop="true" condition="true">Conditional</animation>
+					<animation effect="rotate" end="-360" center="auto" time="2000" loop="true" condition="[true] + $EXP[MotionFull]">Conditional</animation>
 					<texture colordiffuse="$VAR[PanelHighlightColorVar]">panels/spinner.png</texture>
 					<aspectratio>keep</aspectratio>
 				</control>

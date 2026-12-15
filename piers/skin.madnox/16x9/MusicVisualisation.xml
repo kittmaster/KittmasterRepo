@@ -51,7 +51,7 @@
 		<control type="image">
 			<visible>!String.IsEmpty(Skin.String(MusicOSD.dim))</visible>
 			<include>FullScreenDimensions</include>
-			<texture colordiffuse="Skin.String(MusicOSD.dim)">colors/black.png</texture>
+			<texture colordiffuse="$INFO[Skin.String(MusicOSD.dim)]">colors/black.png</texture>
 		</control>
 		<control type="image">
 			<visible>Skin.HasSetting(MusicOSDDisableAnimatedLyrics) + Window.IsVisible(script-cu-lrclyrics-main.xml)</visible>
@@ -114,8 +114,17 @@
 				<height>600</height>
 				<texture colordiffuse="FF000000">panels/background-gradient.png</texture>
 			</control>
+			<!-- Modern Now playing card (Includes_PlayerModern.xml) -->
+			<include content="MusicNowPlayingModern">
+				<param name="visible">$EXP[OSDModern] + $EXP[MusicNowPlayingModernWide]</param>
+			</include>
+			<include content="MusicNowPlayingModern">
+				<param name="visible">$EXP[OSDModern] + !$EXP[MusicNowPlayingModernWide]</param>
+				<param name="right">680</param>
+			</include>
 			<control type="group">
 				<visible>![Pvr.IsPlayingTv | Pvr.IsPlayingRadio | Player.IsInternetStream]</visible>
+				<visible>!$EXP[OSDModern]</visible>
 				<control type="group">
 					<visible>Skin.String(MusicOSDMusicInfo,none)</visible>
 					<include>AnimationVisibleFade</include>
@@ -138,6 +147,7 @@
 			</control>
 			<control type="group">
 				<visible>Pvr.IsPlayingTv | Pvr.IsPlayingRadio | Player.IsInternetStream</visible>
+				<visible>!$EXP[OSDModern]</visible>
 				<control type="group">
 					<visible>Skin.String(MusicOSDAudioInfo,none)</visible>
 					<include>AnimationVisibleFade</include>
@@ -172,6 +182,7 @@
 				</control>
 				<control type="grouplist">
 					<visible>String.IsEmpty(Skin.String(MusicOSDMusicInfo))</visible>
+					<visible>!$EXP[OSDModern]</visible>
 					<include>NowPlayingMusicOSDInfo</include>
 				</control>
 			</control>
@@ -191,6 +202,7 @@
 				</control>
 				<control type="grouplist">
 					<visible>String.IsEmpty(Skin.String(MusicOSDAudioInfo))</visible>
+					<visible>!$EXP[OSDModern]</visible>
 					<include>NowPlayingMusicOSDInfo</include>
 				</control>
 			</control>

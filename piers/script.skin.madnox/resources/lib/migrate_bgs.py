@@ -4,6 +4,9 @@ import json
 import xbmc
 import xbmcvfs
 
+from resources.lib import lane
+from resources.lib.texts import T, toast
+
 # ---------------------------------------------------------------------------
 # CHANGELOG
 # v4 fixes:
@@ -421,6 +424,8 @@ def fix_icon_paths(entries):
 # ---------------------------------------------------------------------------
 
 def run(params=None):
+    # mode=auto = Home's first-run check: stays quiet when nothing needed repair
+    auto = (params or {}).get('mode', '').lower() == 'auto'
     userdata_dir = xbmcvfs.translatePath(
         'special://profile/addon_data/script.skinshortcuts/'
     )
@@ -566,9 +571,7 @@ def run(params=None):
             "{}: Migration complete — triggering skinshortcuts rebuild.".format(LOG_PREFIX),
             xbmc.LOGINFO
         )
-        xbmc.executebuiltin(
-            'RunScript(script.skinshortcuts,type=buildxml&mainmenuID=9000&group=mainmenu|shortcuts)'
-        )
+        xbmc.executebuiltin(lane.skinshortcuts_buildxml())   # v2 or v3 args, per installed skinshortcuts
     else:
         xbmc.log(
             "{}: No changes needed — all paths already current.".format(LOG_PREFIX),
@@ -579,9 +582,12 @@ def run(params=None):
     # fire this script again on subsequent boots.
     xbmc.executebuiltin('Skin.SetBool(Madnox_Backgrounds_Migrated)')
 
-    # Wait 3 seconds to allow skinshortcuts rebuild to initialize
+    if auto and not changes_made:
+        return
+
+    # Wait 2 seconds to allow skinshortcuts rebuild to initialize
     xbmc.sleep(2000)
     
     # Show notification: Notification(header, message, time_in_ms, icon)
     # 7000ms = 7 seconds
-    xbmc.executebuiltin('Notification("Madnox", "Migrator repair complete", 7000, "info")')
+    toast("Madnox", T(32476), 7000)

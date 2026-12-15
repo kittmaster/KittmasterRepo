@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8" ?>
+<?xml version="1.0" encoding="utf-8" ?>
 <window type="dialog" id="1132">
 	<defaultcontrol>9001</defaultcontrol>
 	<controls>
@@ -9,7 +9,7 @@
 				<height>855</height>
 				<!-- Use the skin's native dialog shape with an opaque color to block bleed-through perfectly -->
 				<texture colordiffuse="FF080808" border="40">$VAR[DialogStyleVar]</texture>
-				<animation effect="fade" time="400">WindowOpen</animation>
+				<animation effect="fade" time="400" condition="$EXP[MotionNotStill]">WindowOpen</animation>
 			</control>
 
 			<include content="DialogBackground">
@@ -91,6 +91,7 @@
 
 				<!-- NEW AM/PM TOGGLE -->
 				<control type="radiobutton" id="9006">
+					<include condition="Skin.HasSetting(SettingsModern)">SettingsModernRadioW400</include>
 					<width>400</width>
 					<include>DialogButton</include>
 					<label>$LOCALIZE[12383]</label>
@@ -281,6 +282,9 @@
 				<onleft>900</onleft>
 				<onright>9100</onright>
 				<left>950</left>
+				<width>12</width>
+				<!-- explicit width: without it the scrollbar stretched to the dialog's right edge, invisibly
+				     on top of the Load/Rename/Delete column (2026-10-17) -->
 				<include>DialogScrollBar</include>
 			</control>
 

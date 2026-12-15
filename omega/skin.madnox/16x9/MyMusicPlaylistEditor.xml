@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="utf-8" ?>
 <window>
 	<defaultcontrol always="true">50</defaultcontrol>
 	<views>50</views>
@@ -24,6 +24,7 @@
 					<param name="righttexture">985</param>
 					<param name="diffusetexture">diffuse/rounded20-835x880.png</param>
 					<param name="reflect">!Skin.HasSetting(ViewMusicPlaylistEditorHideReflect)</param>
+					<param name="modern">$EXP[SettingsModernGlass]</param>
 				</include>
 			</control>
 			<control type="group">
@@ -33,6 +34,7 @@
 					<param name="lefttexture">985</param>
 					<param name="diffusetexture">diffuse/rounded20-835x880.png</param>
 					<param name="reflect">!Skin.HasSetting(ViewMusicPlaylistEditorHideReflect)</param>
+					<param name="modern">$EXP[SettingsModernGlass]</param>
 				</include>
 			</control>
 			<!-- Content -->

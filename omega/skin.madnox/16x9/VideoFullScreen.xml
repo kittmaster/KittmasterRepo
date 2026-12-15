@@ -24,6 +24,7 @@
 				<param name="height">169</param>
 				<param name="heighttexture">149</param>
 				<param name="flipy">true</param>
+				<param name="modern">$EXP[OSDModern]</param>
 			</include>
 			<control type="grouplist">
 				<top>14</top>

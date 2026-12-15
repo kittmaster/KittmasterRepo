@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8" ?>
+<?xml version="1.0" encoding="utf-8" ?>
 <!-- [PHASE 4: TMDB EXTERNAL MODULES - COMPLETED] -->
 <window type="dialog" id="1190">
 	<defaultcontrol always="true">9000</defaultcontrol>
@@ -40,11 +40,14 @@
 			<include>FullScreenDimensions</include>
 		</control>
 
-		<!-- Fanart Background (Using new standardized base) -->
-		<include content="DialogInfo_Base">
-			<param name="blur">Skin.HasSetting(VideoBlurEnabled)</param>
-			<param name="art">$INFO[Window.Property(fanart)]</param>
-		</include>
+		<!-- Fanart Background (Using new standardized base); Modern adds a slow drift -->
+		<control type="group">
+			<animation effect="zoom" start="100" end="106" center="auto" time="30000" tween="sine" easing="inout" pulse="true" condition="[Skin.HasSetting(InfoDialogModern)] + $EXP[MotionFull]">Conditional</animation>
+			<include content="DialogInfo_Base">
+				<param name="blur">Skin.HasSetting(VideoBlurEnabled)</param>
+				<param name="art">$INFO[Window.Property(fanart)]</param>
+			</include>
+		</control>
 
 		<!-- Inject the modular layout -->
 		<include>DialogInfo_TMDbExternal</include>

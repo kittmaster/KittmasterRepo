@@ -1,5 +1,7 @@
 import xbmc
 
+from resources.lib.texts import S, T, toast
+
 def run(params):
     # 1. Try to get path from the parameters passed
     trailer_path = params.get('path', '').strip('"')
@@ -11,7 +13,7 @@ def run(params):
     # 3. If still empty, the movie actually has no trailer assigned
     if not trailer_path:
         xbmc.log("[play_trailer] No trailer found for this item.", xbmc.LOGWARNING)
-        xbmc.executebuiltin('Notification(Trailer, No trailer available for this item, 5000)')
+        toast(S(20410), T(32471))
         return
 
     # Proceed with playback

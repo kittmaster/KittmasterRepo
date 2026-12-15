@@ -1,13 +1,41 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <includes>
-	<!-- Fallback to prevent log error when Skin Shortcuts doesn't generate this submenu template -->
-	<include name="skinshortcuts-template-coverBackgroundSubmenu">
-		<description>Empty fallback</description>
-	</include>
-
+	<!-- TMDb Helper v6-only widget fallback (2026-12-09). all_studios / all_networks / all_collections only exist in  -->
+	<!-- TMDb Helper 6+. The widget template routes those three saved paths through these vars: on 6+ the TMDb path   -->
+	<!-- (with the boot TMDbWait gate); on 5.x or with TMDb Helper missing/disabled, Kodi's own library equivalent.     -->
+	<!-- TMDb branch only with positive proof of 6+ (enabled, version readable, not 5.x): at boot the version can read -->
+	<!-- empty for a moment, which must fall to the harmless library path, never the v6 route (5.4 log error, 2026-12-09). -->
+	<expression name="MadnoxTMDbHelperV6">System.AddonIsEnabled(plugin.video.themoviedb.helper) + !String.IsEmpty(System.AddonVersion(plugin.video.themoviedb.helper)) + !String.StartsWith(System.AddonVersion(plugin.video.themoviedb.helper),5.)</expression>
+	<!-- Next Aired window (1102): 5.4.16 crashes library_nextaired on Kodi 22 (None/int list properties), so empty on 5.x -->
+	<variable name="MadnoxNextAiredContent">
+		<value condition="$EXP[MadnoxTMDbHelperV6]">plugin://plugin.video.themoviedb.helper/?info=library_nextaired&amp;startdate=0&amp;widget=True&amp;type=episode&amp;days=365&amp;reload=$INFO[Window(Home).Property(widgetreload-movies)]</value>
+		<value />
+	</variable>
+	<variable name="MadnoxTMDbStudiosContent">
+		<value condition="$EXP[MadnoxTMDbHelperV6]">$INFO[Window(Home).Property(Madnox.TMDbWait)]plugin://plugin.video.themoviedb.helper/?info=all_studios&amp;type=movie&amp;widget=True</value>
+		<value>videodb://movies/studios/</value>
+	</variable>
+	<variable name="MadnoxTMDbNetworksContent">
+		<value condition="$EXP[MadnoxTMDbHelperV6]">$INFO[Window(Home).Property(Madnox.TMDbWait)]plugin://plugin.video.themoviedb.helper/?info=all_networks&amp;tmdb_type=tv&amp;widget=True</value>
+		<value>videodb://tvshows/studios/</value>
+	</variable>
+	<variable name="MadnoxTMDbCollectionsContent">
+		<value condition="$EXP[MadnoxTMDbHelperV6]">$INFO[Window(Home).Property(Madnox.TMDbWait)]plugin://plugin.video.themoviedb.helper/?info=all_collections&amp;type=movie&amp;widget=True</value>
+		<value>videodb://movies/sets/</value>
+	</variable>
 	<!-- Guaranteed-empty include. The main widget template loads this as the include-content for every -->
 	<!-- NON-system widget (system widgets load their SystemX stub instead). Expands to zero items.      -->
-	<include name="skinshortcuts-empty-content" />
+	<!-- Kodi 22 RC1 rejects a self-closing (childless) include as "invalid include", leaving a literal -->
+	<!-- <include> in <content> that is fetched as path "include" (GetDirectory error). Keep a child.     -->
+	<!-- Empty fallback for widget <content> blocks. Must stay EMPTY: any child text/element inside a <content>
+	     becomes a path (a <description> here made Kodi load a folder called "description" on every Home load), so
+	     it holds one hidden static item: a static list, nothing to load, no log errors. -->
+	<include name="skinshortcuts-empty-content">
+		<item>
+			<label />
+			<visible>false</visible>
+		</item>
+	</include>
 
 	<!-- Single-item system widget stubs (Omega-faithful). The main widget template in templates.xml     -->
 	<!-- loads the matching one as a per-item panel's CONTENT for widgetType=system menu items, producing -->
@@ -1506,82 +1534,162 @@
 	<!-- Hidden list paths to prevent Kodi from trying to load $INCLUDE[...] strings as physical directories -->
 	<variable name="GridHiddenListPath_1">
 		<value condition="String.Contains(Container(9000).ListItem.Property(widgetPath.1),skinshortcuts-template-)" />
+		<!-- GridHiddenListPath TMDb v6-only routes: library fallback on TMDb Helper 5.x (2026-12-09) -->
+		<value condition="String.Contains(Container(9000).ListItem.Property(widgetPath.1),info=all_studios)">$VAR[MadnoxTMDbStudiosContent]</value>
+		<value condition="String.Contains(Container(9000).ListItem.Property(widgetPath.1),info=all_networks)">$VAR[MadnoxTMDbNetworksContent]</value>
+		<value condition="String.Contains(Container(9000).ListItem.Property(widgetPath.1),info=all_collections)">$VAR[MadnoxTMDbCollectionsContent]</value>
 		<value>$INFO[Container(9000).ListItem.Property(widgetPath.1)]</value>
 	</variable>
 	<variable name="GridHiddenListPath_2">
 		<value condition="String.Contains(Container(9000).ListItem.Property(widgetPath.2),skinshortcuts-template-)" />
+		<!-- GridHiddenListPath TMDb v6-only routes: library fallback on TMDb Helper 5.x (2026-12-09) -->
+		<value condition="String.Contains(Container(9000).ListItem.Property(widgetPath.2),info=all_studios)">$VAR[MadnoxTMDbStudiosContent]</value>
+		<value condition="String.Contains(Container(9000).ListItem.Property(widgetPath.2),info=all_networks)">$VAR[MadnoxTMDbNetworksContent]</value>
+		<value condition="String.Contains(Container(9000).ListItem.Property(widgetPath.2),info=all_collections)">$VAR[MadnoxTMDbCollectionsContent]</value>
 		<value>$INFO[Container(9000).ListItem.Property(widgetPath.2)]</value>
 	</variable>
 	<variable name="GridHiddenListPath_3">
 		<value condition="String.Contains(Container(9000).ListItem.Property(widgetPath.3),skinshortcuts-template-)" />
+		<!-- GridHiddenListPath TMDb v6-only routes: library fallback on TMDb Helper 5.x (2026-12-09) -->
+		<value condition="String.Contains(Container(9000).ListItem.Property(widgetPath.3),info=all_studios)">$VAR[MadnoxTMDbStudiosContent]</value>
+		<value condition="String.Contains(Container(9000).ListItem.Property(widgetPath.3),info=all_networks)">$VAR[MadnoxTMDbNetworksContent]</value>
+		<value condition="String.Contains(Container(9000).ListItem.Property(widgetPath.3),info=all_collections)">$VAR[MadnoxTMDbCollectionsContent]</value>
 		<value>$INFO[Container(9000).ListItem.Property(widgetPath.3)]</value>
 	</variable>
 	<variable name="GridHiddenListPath_4">
 		<value condition="String.Contains(Container(9000).ListItem.Property(widgetPath.4),skinshortcuts-template-)" />
+		<!-- GridHiddenListPath TMDb v6-only routes: library fallback on TMDb Helper 5.x (2026-12-09) -->
+		<value condition="String.Contains(Container(9000).ListItem.Property(widgetPath.4),info=all_studios)">$VAR[MadnoxTMDbStudiosContent]</value>
+		<value condition="String.Contains(Container(9000).ListItem.Property(widgetPath.4),info=all_networks)">$VAR[MadnoxTMDbNetworksContent]</value>
+		<value condition="String.Contains(Container(9000).ListItem.Property(widgetPath.4),info=all_collections)">$VAR[MadnoxTMDbCollectionsContent]</value>
 		<value>$INFO[Container(9000).ListItem.Property(widgetPath.4)]</value>
 	</variable>
 	<variable name="GridHiddenListPath_5">
 		<value condition="String.Contains(Container(9000).ListItem.Property(widgetPath.5),skinshortcuts-template-)" />
+		<!-- GridHiddenListPath TMDb v6-only routes: library fallback on TMDb Helper 5.x (2026-12-09) -->
+		<value condition="String.Contains(Container(9000).ListItem.Property(widgetPath.5),info=all_studios)">$VAR[MadnoxTMDbStudiosContent]</value>
+		<value condition="String.Contains(Container(9000).ListItem.Property(widgetPath.5),info=all_networks)">$VAR[MadnoxTMDbNetworksContent]</value>
+		<value condition="String.Contains(Container(9000).ListItem.Property(widgetPath.5),info=all_collections)">$VAR[MadnoxTMDbCollectionsContent]</value>
 		<value>$INFO[Container(9000).ListItem.Property(widgetPath.5)]</value>
 	</variable>
 	<variable name="GridHiddenListPath_6">
 		<value condition="String.Contains(Container(9000).ListItem.Property(widgetPath.6),skinshortcuts-template-)" />
+		<!-- GridHiddenListPath TMDb v6-only routes: library fallback on TMDb Helper 5.x (2026-12-09) -->
+		<value condition="String.Contains(Container(9000).ListItem.Property(widgetPath.6),info=all_studios)">$VAR[MadnoxTMDbStudiosContent]</value>
+		<value condition="String.Contains(Container(9000).ListItem.Property(widgetPath.6),info=all_networks)">$VAR[MadnoxTMDbNetworksContent]</value>
+		<value condition="String.Contains(Container(9000).ListItem.Property(widgetPath.6),info=all_collections)">$VAR[MadnoxTMDbCollectionsContent]</value>
 		<value>$INFO[Container(9000).ListItem.Property(widgetPath.6)]</value>
 	</variable>
 	<variable name="GridHiddenListPath_7">
 		<value condition="String.Contains(Container(9000).ListItem.Property(widgetPath.7),skinshortcuts-template-)" />
+		<!-- GridHiddenListPath TMDb v6-only routes: library fallback on TMDb Helper 5.x (2026-12-09) -->
+		<value condition="String.Contains(Container(9000).ListItem.Property(widgetPath.7),info=all_studios)">$VAR[MadnoxTMDbStudiosContent]</value>
+		<value condition="String.Contains(Container(9000).ListItem.Property(widgetPath.7),info=all_networks)">$VAR[MadnoxTMDbNetworksContent]</value>
+		<value condition="String.Contains(Container(9000).ListItem.Property(widgetPath.7),info=all_collections)">$VAR[MadnoxTMDbCollectionsContent]</value>
 		<value>$INFO[Container(9000).ListItem.Property(widgetPath.7)]</value>
 	</variable>
 	<variable name="GridHiddenListPath_8">
 		<value condition="String.Contains(Container(9000).ListItem.Property(widgetPath.8),skinshortcuts-template-)" />
+		<!-- GridHiddenListPath TMDb v6-only routes: library fallback on TMDb Helper 5.x (2026-12-09) -->
+		<value condition="String.Contains(Container(9000).ListItem.Property(widgetPath.8),info=all_studios)">$VAR[MadnoxTMDbStudiosContent]</value>
+		<value condition="String.Contains(Container(9000).ListItem.Property(widgetPath.8),info=all_networks)">$VAR[MadnoxTMDbNetworksContent]</value>
+		<value condition="String.Contains(Container(9000).ListItem.Property(widgetPath.8),info=all_collections)">$VAR[MadnoxTMDbCollectionsContent]</value>
 		<value>$INFO[Container(9000).ListItem.Property(widgetPath.8)]</value>
 	</variable>
 	<variable name="GridHiddenListPath_9">
 		<value condition="String.Contains(Container(9000).ListItem.Property(widgetPath.9),skinshortcuts-template-)" />
+		<!-- GridHiddenListPath TMDb v6-only routes: library fallback on TMDb Helper 5.x (2026-12-09) -->
+		<value condition="String.Contains(Container(9000).ListItem.Property(widgetPath.9),info=all_studios)">$VAR[MadnoxTMDbStudiosContent]</value>
+		<value condition="String.Contains(Container(9000).ListItem.Property(widgetPath.9),info=all_networks)">$VAR[MadnoxTMDbNetworksContent]</value>
+		<value condition="String.Contains(Container(9000).ListItem.Property(widgetPath.9),info=all_collections)">$VAR[MadnoxTMDbCollectionsContent]</value>
 		<value>$INFO[Container(9000).ListItem.Property(widgetPath.9)]</value>
 	</variable>
 	<variable name="GridHiddenListPath_10">
 		<value condition="String.Contains(Container(9000).ListItem.Property(widgetPath.10),skinshortcuts-template-)" />
+		<!-- GridHiddenListPath TMDb v6-only routes: library fallback on TMDb Helper 5.x (2026-12-09) -->
+		<value condition="String.Contains(Container(9000).ListItem.Property(widgetPath.10),info=all_studios)">$VAR[MadnoxTMDbStudiosContent]</value>
+		<value condition="String.Contains(Container(9000).ListItem.Property(widgetPath.10),info=all_networks)">$VAR[MadnoxTMDbNetworksContent]</value>
+		<value condition="String.Contains(Container(9000).ListItem.Property(widgetPath.10),info=all_collections)">$VAR[MadnoxTMDbCollectionsContent]</value>
 		<value>$INFO[Container(9000).ListItem.Property(widgetPath.10)]</value>
 	</variable>
 	<variable name="GridHiddenListPath_11">
 		<value condition="String.Contains(Container(9000).ListItem.Property(widgetPath.11),skinshortcuts-template-)" />
+		<!-- GridHiddenListPath TMDb v6-only routes: library fallback on TMDb Helper 5.x (2026-12-09) -->
+		<value condition="String.Contains(Container(9000).ListItem.Property(widgetPath.11),info=all_studios)">$VAR[MadnoxTMDbStudiosContent]</value>
+		<value condition="String.Contains(Container(9000).ListItem.Property(widgetPath.11),info=all_networks)">$VAR[MadnoxTMDbNetworksContent]</value>
+		<value condition="String.Contains(Container(9000).ListItem.Property(widgetPath.11),info=all_collections)">$VAR[MadnoxTMDbCollectionsContent]</value>
 		<value>$INFO[Container(9000).ListItem.Property(widgetPath.11)]</value>
 	</variable>
 	<variable name="GridHiddenListPath_12">
 		<value condition="String.Contains(Container(9000).ListItem.Property(widgetPath.12),skinshortcuts-template-)" />
+		<!-- GridHiddenListPath TMDb v6-only routes: library fallback on TMDb Helper 5.x (2026-12-09) -->
+		<value condition="String.Contains(Container(9000).ListItem.Property(widgetPath.12),info=all_studios)">$VAR[MadnoxTMDbStudiosContent]</value>
+		<value condition="String.Contains(Container(9000).ListItem.Property(widgetPath.12),info=all_networks)">$VAR[MadnoxTMDbNetworksContent]</value>
+		<value condition="String.Contains(Container(9000).ListItem.Property(widgetPath.12),info=all_collections)">$VAR[MadnoxTMDbCollectionsContent]</value>
 		<value>$INFO[Container(9000).ListItem.Property(widgetPath.12)]</value>
 	</variable>
 	<variable name="GridHiddenListPath_13">
 		<value condition="String.Contains(Container(9000).ListItem.Property(widgetPath.13),skinshortcuts-template-)" />
+		<!-- GridHiddenListPath TMDb v6-only routes: library fallback on TMDb Helper 5.x (2026-12-09) -->
+		<value condition="String.Contains(Container(9000).ListItem.Property(widgetPath.13),info=all_studios)">$VAR[MadnoxTMDbStudiosContent]</value>
+		<value condition="String.Contains(Container(9000).ListItem.Property(widgetPath.13),info=all_networks)">$VAR[MadnoxTMDbNetworksContent]</value>
+		<value condition="String.Contains(Container(9000).ListItem.Property(widgetPath.13),info=all_collections)">$VAR[MadnoxTMDbCollectionsContent]</value>
 		<value>$INFO[Container(9000).ListItem.Property(widgetPath.13)]</value>
 	</variable>
 	<variable name="GridHiddenListPath_14">
 		<value condition="String.Contains(Container(9000).ListItem.Property(widgetPath.14),skinshortcuts-template-)" />
+		<!-- GridHiddenListPath TMDb v6-only routes: library fallback on TMDb Helper 5.x (2026-12-09) -->
+		<value condition="String.Contains(Container(9000).ListItem.Property(widgetPath.14),info=all_studios)">$VAR[MadnoxTMDbStudiosContent]</value>
+		<value condition="String.Contains(Container(9000).ListItem.Property(widgetPath.14),info=all_networks)">$VAR[MadnoxTMDbNetworksContent]</value>
+		<value condition="String.Contains(Container(9000).ListItem.Property(widgetPath.14),info=all_collections)">$VAR[MadnoxTMDbCollectionsContent]</value>
 		<value>$INFO[Container(9000).ListItem.Property(widgetPath.14)]</value>
 	</variable>
 	<variable name="GridHiddenListPath_15">
 		<value condition="String.Contains(Container(9000).ListItem.Property(widgetPath.15),skinshortcuts-template-)" />
+		<!-- GridHiddenListPath TMDb v6-only routes: library fallback on TMDb Helper 5.x (2026-12-09) -->
+		<value condition="String.Contains(Container(9000).ListItem.Property(widgetPath.15),info=all_studios)">$VAR[MadnoxTMDbStudiosContent]</value>
+		<value condition="String.Contains(Container(9000).ListItem.Property(widgetPath.15),info=all_networks)">$VAR[MadnoxTMDbNetworksContent]</value>
+		<value condition="String.Contains(Container(9000).ListItem.Property(widgetPath.15),info=all_collections)">$VAR[MadnoxTMDbCollectionsContent]</value>
 		<value>$INFO[Container(9000).ListItem.Property(widgetPath.15)]</value>
 	</variable>
 	<variable name="GridHiddenListPath_16">
 		<value condition="String.Contains(Container(9000).ListItem.Property(widgetPath.16),skinshortcuts-template-)" />
+		<!-- GridHiddenListPath TMDb v6-only routes: library fallback on TMDb Helper 5.x (2026-12-09) -->
+		<value condition="String.Contains(Container(9000).ListItem.Property(widgetPath.16),info=all_studios)">$VAR[MadnoxTMDbStudiosContent]</value>
+		<value condition="String.Contains(Container(9000).ListItem.Property(widgetPath.16),info=all_networks)">$VAR[MadnoxTMDbNetworksContent]</value>
+		<value condition="String.Contains(Container(9000).ListItem.Property(widgetPath.16),info=all_collections)">$VAR[MadnoxTMDbCollectionsContent]</value>
 		<value>$INFO[Container(9000).ListItem.Property(widgetPath.16)]</value>
 	</variable>
 	<variable name="GridHiddenListPath_17">
 		<value condition="String.Contains(Container(9000).ListItem.Property(widgetPath.17),skinshortcuts-template-)" />
+		<!-- GridHiddenListPath TMDb v6-only routes: library fallback on TMDb Helper 5.x (2026-12-09) -->
+		<value condition="String.Contains(Container(9000).ListItem.Property(widgetPath.17),info=all_studios)">$VAR[MadnoxTMDbStudiosContent]</value>
+		<value condition="String.Contains(Container(9000).ListItem.Property(widgetPath.17),info=all_networks)">$VAR[MadnoxTMDbNetworksContent]</value>
+		<value condition="String.Contains(Container(9000).ListItem.Property(widgetPath.17),info=all_collections)">$VAR[MadnoxTMDbCollectionsContent]</value>
 		<value>$INFO[Container(9000).ListItem.Property(widgetPath.17)]</value>
 	</variable>
 	<variable name="GridHiddenListPath_18">
 		<value condition="String.Contains(Container(9000).ListItem.Property(widgetPath.18),skinshortcuts-template-)" />
+		<!-- GridHiddenListPath TMDb v6-only routes: library fallback on TMDb Helper 5.x (2026-12-09) -->
+		<value condition="String.Contains(Container(9000).ListItem.Property(widgetPath.18),info=all_studios)">$VAR[MadnoxTMDbStudiosContent]</value>
+		<value condition="String.Contains(Container(9000).ListItem.Property(widgetPath.18),info=all_networks)">$VAR[MadnoxTMDbNetworksContent]</value>
+		<value condition="String.Contains(Container(9000).ListItem.Property(widgetPath.18),info=all_collections)">$VAR[MadnoxTMDbCollectionsContent]</value>
 		<value>$INFO[Container(9000).ListItem.Property(widgetPath.18)]</value>
 	</variable>
 	<variable name="GridHiddenListPath_19">
 		<value condition="String.Contains(Container(9000).ListItem.Property(widgetPath.19),skinshortcuts-template-)" />
+		<!-- GridHiddenListPath TMDb v6-only routes: library fallback on TMDb Helper 5.x (2026-12-09) -->
+		<value condition="String.Contains(Container(9000).ListItem.Property(widgetPath.19),info=all_studios)">$VAR[MadnoxTMDbStudiosContent]</value>
+		<value condition="String.Contains(Container(9000).ListItem.Property(widgetPath.19),info=all_networks)">$VAR[MadnoxTMDbNetworksContent]</value>
+		<value condition="String.Contains(Container(9000).ListItem.Property(widgetPath.19),info=all_collections)">$VAR[MadnoxTMDbCollectionsContent]</value>
 		<value>$INFO[Container(9000).ListItem.Property(widgetPath.19)]</value>
 	</variable>
 	<variable name="GridHiddenListPath_20">
 		<value condition="String.Contains(Container(9000).ListItem.Property(widgetPath.20),skinshortcuts-template-)" />
+		<!-- GridHiddenListPath TMDb v6-only routes: library fallback on TMDb Helper 5.x (2026-12-09) -->
+		<value condition="String.Contains(Container(9000).ListItem.Property(widgetPath.20),info=all_studios)">$VAR[MadnoxTMDbStudiosContent]</value>
+		<value condition="String.Contains(Container(9000).ListItem.Property(widgetPath.20),info=all_networks)">$VAR[MadnoxTMDbNetworksContent]</value>
+		<value condition="String.Contains(Container(9000).ListItem.Property(widgetPath.20),info=all_collections)">$VAR[MadnoxTMDbCollectionsContent]</value>
 		<value>$INFO[Container(9000).ListItem.Property(widgetPath.20)]</value>
 	</variable>
 
@@ -1640,6 +1748,10 @@
 			<onclick condition="!String.IsEqual(Container(9000).ListItem.Property(widgetType.$PARAM[slotnum]),system)">SetProperty(MadnoxWidgetName,$INFO[Container(9000).ListItem.Property(widgetLabel.$PARAM[slotnum])],Home)</onclick>
 			<onclick condition="!String.IsEqual(Container(9000).ListItem.Property(widgetType.$PARAM[slotnum]),system)">ClearProperty(MadnoxWidgetArtwork,Home)</onclick>
 			<onclick condition="!String.IsEqual(Container(9000).ListItem.Property(widgetType.$PARAM[slotnum]),system)">SetProperty(MadnoxWidgetPath,$INFO[Container(9000).ListItem.Property(widgetPath.$PARAM[slotnum])],Home)</onclick>
+			<!-- TMDb v6-only routes: library fallback on TMDb Helper 5.x for the full widget view (2026-12-09) -->
+			<onclick condition="!$EXP[MadnoxTMDbHelperV6] + String.Contains(Container(9000).ListItem.Property(widgetPath.$PARAM[slotnum]),info=all_studios)">SetProperty(MadnoxWidgetPath,videodb://movies/studios/,Home)</onclick>
+			<onclick condition="!$EXP[MadnoxTMDbHelperV6] + String.Contains(Container(9000).ListItem.Property(widgetPath.$PARAM[slotnum]),info=all_networks)">SetProperty(MadnoxWidgetPath,videodb://tvshows/studios/,Home)</onclick>
+			<onclick condition="!$EXP[MadnoxTMDbHelperV6] + String.Contains(Container(9000).ListItem.Property(widgetPath.$PARAM[slotnum]),info=all_collections)">SetProperty(MadnoxWidgetPath,videodb://movies/sets/,Home)</onclick>
 			<onclick condition="!String.IsEqual(Container(9000).ListItem.Property(widgetType.$PARAM[slotnum]),system)">SetProperty(MadnoxWidgetTarget,$INFO[Container(9000).ListItem.Property(widgetTarget.$PARAM[slotnum])],Home)</onclick>
 			<onclick condition="!String.IsEqual(Container(9000).ListItem.Property(widgetType.$PARAM[slotnum]),system) + !String.IsEmpty(Container(9000).ListItem.Property(widgetLimit.$PARAM[slotnum]))">SetProperty(MadnoxWidgetLimit,$INFO[Container(9000).ListItem.Property(widgetLimit.$PARAM[slotnum])],Home)</onclick>
 			<onclick condition="!String.IsEqual(Container(9000).ListItem.Property(widgetType.$PARAM[slotnum]),system) + String.IsEmpty(Container(9000).ListItem.Property(widgetLimit.$PARAM[slotnum]))">SetProperty(MadnoxWidgetLimit,20,Home)</onclick>
@@ -1661,9 +1773,18 @@
 			<onclick condition="!String.IsEqual(Container(9000).ListItem.Property(widgetType.$PARAM[slotnum]),system) + String.IsEqual(Container(9000).ListItem.Property(widgetTarget.$PARAM[slotnum]),favourites)">SetProperty(MadnoxFocusControlId,56,Home)</onclick>
 			<!-- =================== New Logic End ===================== -->
 
+			<!-- Hub TODO b: when the item opens as a hub, the tile opens the hub on that row instead of the 1130 viewer
+			     ("grid = table of contents, hub = the book"); script.skin.madnox hub_step action=focus_slot finds the row -->
+			<onclick condition="!String.IsEqual(Container(9000).ListItem.Property(widgetType.$PARAM[slotnum]),system) + !String.Contains(Container(9000).ListItem.Property(widgetPath.$PARAM[slotnum]),WeatherContent) + !String.IsEmpty(Container(9000).ListItem.Property(widgetTarget.$PARAM[slotnum])) + $EXP[HubOpenFocused]">SetProperty(HubItem,$INFO[Container(9000).ListItem.Property(name)],home)</onclick>
+			<onclick condition="!String.IsEqual(Container(9000).ListItem.Property(widgetType.$PARAM[slotnum]),system) + !String.Contains(Container(9000).ListItem.Property(widgetPath.$PARAM[slotnum]),WeatherContent) + !String.IsEmpty(Container(9000).ListItem.Property(widgetTarget.$PARAM[slotnum])) + $EXP[HubOpenFocused]">SetProperty(HubLabel,$INFO[Container(9000).ListItem.Label],home)</onclick>
+			<onclick condition="!String.IsEqual(Container(9000).ListItem.Property(widgetType.$PARAM[slotnum]),system) + !String.Contains(Container(9000).ListItem.Property(widgetPath.$PARAM[slotnum]),WeatherContent) + !String.IsEmpty(Container(9000).ListItem.Property(widgetTarget.$PARAM[slotnum])) + $EXP[HubOpenFocused]">SetProperty(HubIcon,$INFO[Container(9000).ListItem.Icon],home)</onclick>
+			<onclick condition="!String.IsEqual(Container(9000).ListItem.Property(widgetType.$PARAM[slotnum]),system) + !String.Contains(Container(9000).ListItem.Property(widgetPath.$PARAM[slotnum]),WeatherContent) + !String.IsEmpty(Container(9000).ListItem.Property(widgetTarget.$PARAM[slotnum])) + $EXP[HubOpenFocused]">SetProperty(HubAction,"$INFO[Container(9000).ListItem.Property(action)]",home)</onclick>
+			<onclick condition="!String.IsEqual(Container(9000).ListItem.Property(widgetType.$PARAM[slotnum]),system) + !String.Contains(Container(9000).ListItem.Property(widgetPath.$PARAM[slotnum]),WeatherContent) + !String.IsEmpty(Container(9000).ListItem.Property(widgetTarget.$PARAM[slotnum])) + $EXP[HubOpenFocused]">SetProperty(HubBackground,$INFO[Container(9000).ListItem.Property(backgroundPath)],home)</onclick>
+			<onclick condition="!String.IsEqual(Container(9000).ListItem.Property(widgetType.$PARAM[slotnum]),system) + !String.Contains(Container(9000).ListItem.Property(widgetPath.$PARAM[slotnum]),WeatherContent) + !String.IsEmpty(Container(9000).ListItem.Property(widgetTarget.$PARAM[slotnum])) + $EXP[HubOpenFocused]">SetProperty(HubFocusSlot,$PARAM[slotnum],home)</onclick>
+			<onclick condition="!String.IsEqual(Container(9000).ListItem.Property(widgetType.$PARAM[slotnum]),system) + !String.Contains(Container(9000).ListItem.Property(widgetPath.$PARAM[slotnum]),WeatherContent) + !String.IsEmpty(Container(9000).ListItem.Property(widgetTarget.$PARAM[slotnum])) + $EXP[HubOpenFocused]">ActivateWindow(1136)</onclick>
 			<!-- If Widget Is A Media Folder, Open The 1130 Viewer (Blocked For Weather) -->
-			<onclick condition="!String.IsEqual(Container(9000).ListItem.Property(widgetType.$PARAM[slotnum]),system) + !String.Contains(Container(9000).ListItem.Property(widgetPath.$PARAM[slotnum]),WeatherContent) + !String.IsEmpty(Container(9000).ListItem.Property(widgetTarget.$PARAM[slotnum]))">SetProperty(FocusWidgetView,true,Home)</onclick>
-			<onclick condition="!String.IsEqual(Container(9000).ListItem.Property(widgetType.$PARAM[slotnum]),system) + !String.Contains(Container(9000).ListItem.Property(widgetPath.$PARAM[slotnum]),WeatherContent) + !String.IsEmpty(Container(9000).ListItem.Property(widgetTarget.$PARAM[slotnum]))">ActivateWindow(1130)</onclick>
+			<onclick condition="!String.IsEqual(Container(9000).ListItem.Property(widgetType.$PARAM[slotnum]),system) + !String.Contains(Container(9000).ListItem.Property(widgetPath.$PARAM[slotnum]),WeatherContent) + !String.IsEmpty(Container(9000).ListItem.Property(widgetTarget.$PARAM[slotnum])) + ![$EXP[HubOpenFocused]]">SetProperty(FocusWidgetView,true,Home)</onclick>
+			<onclick condition="!String.IsEqual(Container(9000).ListItem.Property(widgetType.$PARAM[slotnum]),system) + !String.Contains(Container(9000).ListItem.Property(widgetPath.$PARAM[slotnum]),WeatherContent) + !String.IsEmpty(Container(9000).ListItem.Property(widgetTarget.$PARAM[slotnum])) + ![$EXP[HubOpenFocused]]">ActivateWindow(1130)</onclick>
 
 			<!-- If Widget Has No Folder Target, Execute Action Natively Like Carousel (Blocked For Weather) -->
 			<onclick condition="!String.IsEqual(Container(9000).ListItem.Property(widgetType.$PARAM[slotnum]),system) + !String.Contains(Container(9000).ListItem.Property(widgetPath.$PARAM[slotnum]),WeatherContent) + String.IsEmpty(Container(9000).ListItem.Property(widgetTarget.$PARAM[slotnum]))">$INFO[Container(9000).ListItem.Property(widgetPath.$PARAM[slotnum])]</onclick>
@@ -1677,9 +1798,11 @@
 			<top>50</top>
 
 			<!-- Animation Locked: 100% to 100% -->
-			<animation type="Conditional" condition="Control.HasFocus($PARAM[id])" reversible="true">
+			<animation type="Conditional" condition="[Control.HasFocus($PARAM[id])] + $EXP[MotionFull]" reversible="true">
 				<effect type="zoom" start="100" end="100" center="auto" time="200" tween="cubic" easing="out" />
 			</animation>
+			<animation type="Conditional" reversible="true" condition="[Control.HasFocus($PARAM[id])] + $EXP[MotionReduced]"><effect type="zoom" start="100" end="100" center="auto" tween="cubic" easing="out" time="1" /></animation>
+			<animation type="Conditional" reversible="true" condition="[Control.HasFocus($PARAM[id])] + $EXP[MotionStill]"><effect type="zoom" start="100" end="100" center="auto" tween="cubic" easing="out" time="1" /></animation>
 
 			<!-- Focus Glow -->
 			<control type="image">

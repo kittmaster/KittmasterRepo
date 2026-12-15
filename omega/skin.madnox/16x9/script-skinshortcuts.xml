@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="utf-8"?>
 <window>
 	<defaultcontrol always="true">90001</defaultcontrol>
 	<!-- <onunload condition="Window.IsActive(home)">SetProperty(skinshortcuts-build,1,Home)</onunload> -->
@@ -119,7 +119,8 @@
 				<focusedlayout height="67">
 					<control type="image">
 						<texture border="10" colordiffuse="$VAR[PanelHighlightColorVar]">buttons/list-select-focus.png</texture>
-						<animation effect="fade" start="100" end="50" time="40" condition="!Control.HasFocus(211)">Conditional</animation>
+						<animation effect="fade" start="100" end="50" time="40" condition="[!Control.HasFocus(211)] + $EXP[MotionNotStill]">Conditional</animation>
+						<animation type="Conditional" condition="[!Control.HasFocus(211)] + $EXP[MotionStill]"><effect type="fade" start="100" end="50" time="1" /></animation>
 					</control>
 					<control type="label">
 						<visible>!String.Contains(Skin.String(MainMenuLayout),icons) + !String.IsEqual(Window.Property(groupname),shortcuts)</visible>
@@ -291,6 +292,14 @@
 					<onclick>SendClick(404)</onclick>
 					<include>SettingsButton</include>
 				</control>
+				<!-- item 13: Open as hub = propertySettings hubMode buttonID 545 in shortcuts/overrides.xml (None = Use global setting) -->
+				<control type="button" id="545">
+					<visible>String.IsEqual(Window.Property(groupname),mainmenu)</visible>
+					<description>Open as hub</description>
+					<label>$LOCALIZE[31834]</label>
+					<label2>$VAR[HubModeLabelVar]</label2>
+					<include>SettingsButton</include>
+				</control>
 				<control type="button" id="532">
 					<visible>String.IsEqual(Window.Property(groupname),mainmenu)</visible>
 					<description>Choose infoline</description>
@@ -301,12 +310,76 @@
 					<onclick>SendClick(404)</onclick>
 					<include>SettingsButton</include>
 				</control>
+				<!-- Icon: button 306 sets the thumb (ListItem.Icon returns thumb, else icon); show preview + short state instead of the raw path -->
+				<!-- 306 must stay a direct grouplist child or keyboard navigation skips it; overlay is a zero-height sibling AFTER it, pulled up 67px so it draws over the button -->
 				<control type="button" id="306">
 					<visible>[String.IsEqual(Window.Property(groupname),mainmenu) + String.Contains(Skin.String(MainMenuLayout),icons)] | String.IsEqual(Window.Property(groupname),shortcuts)</visible>
-					<description>Background</description>
+					<description>Change thumbnail</description>
 					<label>$LOCALIZE[31061]</label>
-					<label2>$INFO[Container(211).ListItem.Property(icon)]</label2>
 					<include>SettingsButton</include>
+				</control>
+				<!-- id required: grouplist links up/down by control ID; an id-less child breaks 306 <-> 501 navigation. Non-focusable, so Kodi passes through it -->
+				<control type="group" id="3060">
+					<visible>[String.IsEqual(Window.Property(groupname),mainmenu) + String.Contains(Skin.String(MainMenuLayout),icons)] | String.IsEqual(Window.Property(groupname),shortcuts)</visible>
+					<width>1395</width>
+					<height>0</height>
+					<control type="label">
+						<visible>String.IsEmpty(Container(211).ListItem.Property(thumbnail)) + !Control.HasFocus(306)</visible>
+						<top>-67</top>
+						<left>0</left>
+						<width>1290</width>
+						<height>67</height>
+						<align>right</align>
+						<label>$LOCALIZE[571]</label>
+					</control>
+					<control type="label">
+						<visible>String.IsEmpty(Container(211).ListItem.Property(thumbnail)) + Control.HasFocus(306)</visible>
+						<top>-67</top>
+						<left>0</left>
+						<width>1290</width>
+						<height>67</height>
+						<align>right</align>
+						<textcolor>$VAR[PanelFocusTextColorVar]</textcolor>
+						<label>$LOCALIZE[571]</label>
+					</control>
+					<control type="label">
+						<visible>!String.IsEmpty(Container(211).ListItem.Property(thumbnail)) + !String.EndsWith(Container(211).ListItem.Property(thumbnail),/) + !Control.HasFocus(306)</visible>
+						<top>-67</top>
+						<left>0</left>
+						<width>1290</width>
+						<height>67</height>
+						<align>right</align>
+						<label>$LOCALIZE[636]</label>
+					</control>
+					<control type="label">
+						<visible>!String.IsEmpty(Container(211).ListItem.Property(thumbnail)) + !String.EndsWith(Container(211).ListItem.Property(thumbnail),/) + Control.HasFocus(306)</visible>
+						<top>-67</top>
+						<left>0</left>
+						<width>1290</width>
+						<height>67</height>
+						<align>right</align>
+						<textcolor>$VAR[PanelFocusTextColorVar]</textcolor>
+						<label>$LOCALIZE[636]</label>
+					</control>
+					<!-- Folder-only thumb: browse dialog was cancelled and returned thumbnailBrowseDefault -->
+					<control type="label">
+						<visible>String.EndsWith(Container(211).ListItem.Property(thumbnail),/)</visible>
+						<top>-67</top>
+						<left>0</left>
+						<width>1290</width>
+						<height>67</height>
+						<align>right</align>
+						<textcolor>invalid</textcolor>
+						<label>$LOCALIZE[257]</label>
+					</control>
+					<control type="image">
+						<left>1310</left>
+						<top>-57</top>
+						<width>47</width>
+						<height>47</height>
+						<aspectratio>keep</aspectratio>
+						<texture background="true">$INFO[Container(211).ListItem.Icon]</texture>
+					</control>
 				</control>
 				<!-- Button 1 (Always Visible In Admin) -->
 				<control type="button" id="501">
@@ -777,15 +850,7 @@
 			<visible>False</visible>
 			<include>HiddenObject</include>
 		</control>
-		<control type="button" id="306">
-			<visible>False</visible>
-			<include>HiddenObject</include>
-		</control>
 		<control type="button" id="309">
-			<visible>False</visible>
-			<include>HiddenObject</include>
-		</control>
-		<control type="button" id="310">
 			<visible>False</visible>
 			<include>HiddenObject</include>
 		</control>

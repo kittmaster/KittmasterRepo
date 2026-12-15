@@ -1,32 +1,36 @@
-<?xml version="1.0" encoding="UTF-8" ?>
+<?xml version="1.0" encoding="utf-8" ?>
 <window id="1101">
 	<!-- TMDb Helper skin settings -->
 	<onload condition="Skin.HasSetting(Madnox.Settings.Initialized)">Skin.SetBool(TMDbHelper.Service)</onload>
 	<onload condition="Skin.HasSetting(Madnox.Settings.Initialized)">Skin.SetString(TMDbHelper.MonitorContainer,7005)</onload>
 	<onload condition="Skin.HasSetting(Madnox.Settings.Initialized)">Skin.SetBool(TMDbHelper.DirectCallAuto)</onload>
-	<onload condition="Skin.HasSetting(Madnox.Settings.Initialized) + !IsEmpty(Skin.String(TMDbHelper.MonitorContainer))">Skin.Reset(TMDBHelper.MonitorContainer)</onload>
+	<onload condition="Skin.HasSetting(Madnox.Settings.Initialized) + !String.IsEmpty(Skin.String(TMDbHelper.MonitorContainer))">Skin.Reset(TMDBHelper.MonitorContainer)</onload>
 	<onload condition="Skin.HasSetting(Madnox.Settings.Initialized) + [!System.AddonIsEnabled(plugin.video.themoviedb.helper) | !Skin.HasSetting(BlurEnabled)]">Skin.Reset(TMDbHelper.EnableBlur)</onload>
 	<onload condition="Skin.HasSetting(Madnox.Settings.Initialized) + System.AddonIsEnabled(plugin.video.themoviedb.helper) + Skin.HasSetting(BlurEnabled)">Skin.SetBool(TMDbHelper.EnableBlur)</onload>
 
 	<!-- Intro Video Logic -->
-	<!-- SetFocus(10) triggers the button post-render — safe to call PlayMedia from onfocus -->
+	<!-- 2026-10-08 boot-hang fix: this window no longer starts playback. PlayMedia used to run from button 10's
+	     onfocus (SetFocus in onload), i.e. synchronously on the GUI thread in the middle of window init + a
+	     ReplaceWindow. VideoPlayer::OpenFile then waited for the renderer, which needs that same GUI thread to
+	     render a frame -> deadlock ("Not Responding", no CPU). 1108 now dispatches PlayMedia via AlarmClock. -->
 	<onload condition="Skin.HasSetting(Madnox.Settings.Initialized) + !String.IsEmpty(Skin.String(IntroVideoSelectStartupValue))">Skin.SetBool(Madnox.IntroActive)</onload>
-	<onload condition="Skin.HasSetting(Madnox.Settings.Initialized) + !String.IsEmpty(Skin.String(IntroVideoSelectStartupValue))">SetFocus(10)</onload>
+	<onload condition="Skin.HasSetting(Madnox.Settings.Initialized) + !String.IsEmpty(Skin.String(IntroVideoSelectStartupValue))">ClearProperty(IntroStarted,Home)</onload>
+	<onload condition="Skin.HasSetting(Madnox.Settings.Initialized) + !String.IsEmpty(Skin.String(IntroVideoSelectStartupValue))">ReplaceWindow(1108)</onload>
 	<onload condition="Skin.HasSetting(Madnox.Settings.Initialized) + String.IsEmpty(Skin.String(IntroVideoSelectStartupValue))">ReplaceWindow(1103)</onload>
 
 	<!-- Unconditional fallback: if not initialized yet, go straight to 1103 -->
 	<onload condition="!Skin.HasSetting(Madnox.Settings.Initialized)">ReplaceWindow(1103)</onload>
 
-	<!-- Escape hatch: if still on this window after 2s (intro path failed silently), force to 1103 -->
-	<!-- AlarmClock replaces the invalid onend animation attribute approach -->
-	<onload>AlarmClock(IntroEscapeHatch,ReplaceWindow(1103),00:00:02,true,false)</onload>
+	<!-- (2026-10-08) The old 2s IntroEscapeHatch AlarmClock was removed: it was declared after the ReplaceWindow
+	     lines, so it got armed after this window had already unloaded (its CancelAlarm never ran) and fired
+	     ReplaceWindow(1103) on top of the playing intro. Every path above leaves this window immediately;
+	     1108 has its own failsafe. -->
 
-	<onunload>CancelAlarm(IntroEscapeHatch,true)</onunload>
 	<onunload>ClearProperty(TMDbHelper.Blur.SourceImage,Home)</onunload>
 	<onunload>ClearProperty(TMDbHelper.Blur.Fallback,Home)</onunload>
 
-	<animation effect="fade" delay="1000" time="480">WindowOpen</animation>
-	<animation effect="fade" time="480">WindowClose</animation>
+	<animation effect="fade" delay="1000" time="480" condition="$EXP[MotionNotStill]">WindowOpen</animation>
+	<animation effect="fade" time="480" condition="$EXP[MotionNotStill]">WindowClose</animation>
 	<include>onunload_SkinSettings</include>
 
 	<controls>
@@ -39,12 +43,5 @@
 			<texture>colors/black.png</texture>
 		</control>
 
-		<!-- Intro trigger: onfocus fires post-render, safe for PlayMedia -->
-		<!-- VideoFullScreen.xml onplaybackended/stopped handles the exit  -->
-		<control type="button" id="10">
-			<include>HiddenObject</include>
-			<onfocus>ReplaceWindow(1108)</onfocus>
-			<onfocus>PlayMedia($ESCINFO[Skin.String(IntroVideoSelectStartupValue)])</onfocus>
-		</control>
 	</controls>
 </window>

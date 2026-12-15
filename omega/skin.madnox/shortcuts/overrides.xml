@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8" ?>
+<?xml version="1.0" encoding="utf-8"?>
 <overrides>
 	<!-- Override actions -->
 	<override action="ActivateWindow(Favourites)">
@@ -72,6 +72,7 @@
 	<background label="13000" icon="special://home/addons/resource.images.skin.madnox/resources/backgrounds/system.jpg">special://home/addons/resource.images.skin.madnox/resources/backgrounds/system.jpg</background>
 	<background label="19020" icon="special://home/addons/resource.images.skin.madnox/resources/backgrounds/tv.jpg">special://home/addons/resource.images.skin.madnox/resources/backgrounds/tv.jpg</background>
 	<background label="20343" icon="special://home/addons/resource.images.skin.madnox/resources/backgrounds/tvshows.jpg">special://home/addons/resource.images.skin.madnox/resources/backgrounds/tvshows.jpg</background>
+	<background label="31320" icon="special://home/addons/resource.images.skin.madnox/resources/backgrounds/surprise_me.jpg">special://home/addons/resource.images.skin.madnox/resources/backgrounds/surprise_me.jpg</background>
 	<background label="3" icon="special://home/addons/resource.images.skin.madnox/resources/backgrounds/videos.jpg">special://home/addons/resource.images.skin.madnox/resources/backgrounds/videos.jpg</background>
 	<background label="8" icon="special://home/addons/resource.images.skin.madnox/resources/backgrounds/weather.jpg">special://home/addons/resource.images.skin.madnox/resources/backgrounds/weather.jpg</background>
 	<!-- Widget groupings -->
@@ -79,9 +80,9 @@
 		<!-- Streaming Studios -->
 		<node label="$ADDON[plugin.video.themoviedb.helper 32174]">
 			<!-- Movie Studios (Disney, WB, etc) -->
-			<shortcut label="$ADDON[plugin.video.themoviedb.helper 32190]" icon="icons/addons/tmdb.png" widget="tmdb" widgetType="movies" widgetTarget="videos" condition="System.HasAddon(plugin.video.themoviedb.helper)">plugin://plugin.video.themoviedb.helper/?info=all_studios&amp;type=movie&amp;widget=True</shortcut>
+			<shortcut label="$ADDON[plugin.video.themoviedb.helper 32190]" icon="icons/addons/tmdb.png" widget="tmdb" widgetType="movies" widgetTarget="videos" condition="System.HasAddon(plugin.video.themoviedb.helper) + !String.StartsWith(System.AddonVersion(plugin.video.themoviedb.helper),5.)">plugin://plugin.video.themoviedb.helper/?info=all_studios&amp;type=movie&amp;widget=True</shortcut>
 			<!-- TV Networks (HBO, Netflix, etc) -->
-			<shortcut label="$ADDON[plugin.video.themoviedb.helper 32189]" icon="icons/addons/tmdb.png" widget="tmdb" widgetType="tvshows" widgetTarget="videos" condition="System.HasAddon(plugin.video.themoviedb.helper)">plugin://plugin.video.themoviedb.helper/?info=all_networks&amp;type=tvshow&amp;widget=True</shortcut>
+			<shortcut label="$ADDON[plugin.video.themoviedb.helper 32189]" icon="icons/addons/tmdb.png" widget="tmdb" widgetType="tvshows" widgetTarget="videos" condition="System.HasAddon(plugin.video.themoviedb.helper) + !String.StartsWith(System.AddonVersion(plugin.video.themoviedb.helper),5.)">plugin://plugin.video.themoviedb.helper/?info=all_networks&amp;type=tvshow&amp;widget=True</shortcut>
 			<!-- Movie Genres -->
 			<shortcut label="$LOCALIZE[135]" icon="icons/addons/tmdb.png" widget="tmdb" widgetType="movies" widgetTarget="videos" condition="System.HasAddon(plugin.video.themoviedb.helper)">plugin://plugin.video.themoviedb.helper/?info=genres&amp;type=movie&amp;widget=True</shortcut>
 			<!-- Watch Providers (Netflix, Hulu, etc) -->
@@ -109,7 +110,7 @@
 			<!-- Most Voted Movies -->
 			<shortcut label="$ADDON[plugin.video.themoviedb.helper 32185]" icon="icons/addons/tmdb.png" widget="tmdb" widgetType="movies" widgetTarget="videos" condition="System.HasAddon(plugin.video.themoviedb.helper)">plugin://plugin.video.themoviedb.helper/?info=most_voted&amp;type=movie&amp;widget=True</shortcut>
 			<!-- Movie Collections (Displays folders of sets) -->
-			<shortcut label="$ADDON[plugin.video.themoviedb.helper 32187]" icon="icons/addons/tmdb.png" widget="tmdb" widgetType="movies" widgetTarget="videos" condition="System.HasAddon(plugin.video.themoviedb.helper)">plugin://plugin.video.themoviedb.helper/?info=all_collections&amp;type=movie&amp;widget=True</shortcut>
+			<shortcut label="$ADDON[plugin.video.themoviedb.helper 32187]" icon="icons/addons/tmdb.png" widget="tmdb" widgetType="movies" widgetTarget="videos" condition="System.HasAddon(plugin.video.themoviedb.helper) + !String.StartsWith(System.AddonVersion(plugin.video.themoviedb.helper),5.)">plugin://plugin.video.themoviedb.helper/?info=all_collections&amp;type=movie&amp;widget=True</shortcut>
 			<shortcut label="13409" icon="icons/addons/kodi-pl.png" widget="library" widgetType="movies" widgetTarget="videos" condition="Library.HasContent(movies)">special://home/addons/resource.images.skin.madnox/resources/playlists/01movies/top250.xsp</shortcut>
 			<shortcut label="20434" icon="icons/addons/kodi.png" widget="library" widgetType="movies" widgetTarget="videos" condition="Library.HasContent(movies)">library://video/01movies/sets.xml/</shortcut>
 		</node>
@@ -120,7 +121,7 @@
 			<shortcut label="31204" icon="icons/addons/kodi-pl.png" widget="library" widgetType="episodes" widgetTarget="videos" condition="Library.HasContent(tvshows)">special://home/addons/resource.images.skin.madnox/resources/playlists/02episodes/recentlyreleased.xsp</shortcut>
 			<shortcut label="31387" icon="icons/addons/kodi-pl.png" widget="library" widgetType="episodes" widgetTarget="videos" condition="Library.HasContent(tvshows)">special://home/addons/resource.images.skin.madnox/resources/playlists/02episodes/recentlyreleased(includewatched).xsp</shortcut>
 			<!-- In Progress Episodes (Your In-Progress) -->
-			<shortcut label="$ADDON[plugin.video.themoviedb.helper 32196]" icon="icons/addons/tmdb.png" widget="library" widgetType="episodes" widgetTarget="videos" condition="Library.HasContent(tvshows)">plugin://plugin.video.themoviedb.helper/?info=inprogress&amp;type=episode&amp;widget=True</shortcut>
+			<shortcut label="$ADDON[plugin.video.themoviedb.helper 32196]" icon="icons/addons/tmdb.png" widget="library" widgetType="episodes" widgetTarget="videos" condition="Library.HasContent(tvshows)">plugin://plugin.video.themoviedb.helper/?info=trakt_inprogress&amp;type=episode&amp;widget=True</shortcut>
 			<!-- Next Up (Your Next Episodes) -->
 			<shortcut label="$ADDON[plugin.video.themoviedb.helper 32197]" icon="icons/addons/tmdb.png" widget="library" widgetType="episodes" widgetTarget="videos" condition="Library.HasContent(tvshows)">plugin://plugin.video.themoviedb.helper/?info=library_nextup&amp;widget=True</shortcut>
 		</node>
@@ -266,6 +267,11 @@
 			<shortcut label="31294" icon="icons/addons/favourites.png" widget="favourites" widgetType="favourites">$INCLUDE[skinshortcuts-template-CustomFavouriteAddonContent]</shortcut>
 		</node>
 	</widget-groupings>
+	<!-- PVR widget (button 532: chooseProperty,pvrWidget + SendClick(404)); values read by PVRWidgetLabelVar / PVRWidget include.
+	     Was missing, so the button offered nothing (2026-10-20); same options as Piers properties.xml -->
+	<property property="pvrWidget" label="PVR">pvr</property>
+	<property property="pvrWidget" label="$LOCALIZE[19020]">tv</property>
+	<property property="pvrWidget" label="$LOCALIZE[19021]">radio</property>
 	<!-- Widget Style -->
 	<propertySettings property="widgetStyle.1" buttonID="8131" showNone="false" title="$LOCALIZE[29902]" requires="widgetPath.1" />
 	<property property="widgetStyle.1" label="$LOCALIZE[31210]">big</property>
@@ -370,6 +376,7 @@
 	<property property="widgetArtwork.1" label="$LOCALIZE[31201]" condition="[String.IsEqual(Container(211).ListItem.Property(widget.1),library) | String.IsEqual(Container(211).ListItem.Property(widget.1),playlist)] + [String.IsEqual(Container(211).ListItem.Property(widgetType.1),movies) | String.IsEqual(Container(211).ListItem.Property(widgetType.1),episodes) | String.IsEqual(Container(211).ListItem.Property(widgetType.1),tvshows) | String.IsEqual(Container(211).ListItem.Property(widgetType.1),musicvideos) | String.IsEqual(Container(211).ListItem.Property(widgetType.1),artists)]">landscape</property>
 	<property property="widgetArtwork.1" label="$LOCALIZE[31165]" condition="[String.IsEqual(Container(211).ListItem.Property(widget.1),library) | String.IsEqual(Container(211).ListItem.Property(widget.1),playlist)] + [String.IsEqual(Container(211).ListItem.Property(widgetType.1),movies) | String.IsEqual(Container(211).ListItem.Property(widgetType.1),episodes) | String.IsEqual(Container(211).ListItem.Property(widgetType.1),tvshows) | String.IsEqual(Container(211).ListItem.Property(widgetType.1),musicvideos) | String.IsEqual(Container(211).ListItem.Property(widgetType.1),artists)]">clearart</property>
 	<property property="widgetArtwork.1" label="$LOCALIZE[31202]" condition="[String.IsEqual(Container(211).ListItem.Property(widget.1),library) | String.IsEqual(Container(211).ListItem.Property(widget.1),playlist)] + [String.IsEqual(Container(211).ListItem.Property(widgetType.1),movies) | String.IsEqual(Container(211).ListItem.Property(widgetType.1),episodes) | String.IsEqual(Container(211).ListItem.Property(widgetType.1),tvshows) | String.IsEqual(Container(211).ListItem.Property(widgetType.1),musicvideos) | String.IsEqual(Container(211).ListItem.Property(widgetType.1),artists)]">clearlogo</property>
+	<property property="widgetArtwork.1" label="$LOCALIZE[31831]" condition="[String.IsEqual(Container(211).ListItem.Property(widget.1),library) | String.IsEqual(Container(211).ListItem.Property(widget.1),playlist)] + [String.IsEqual(Container(211).ListItem.Property(widgetType.1),movies) | String.IsEqual(Container(211).ListItem.Property(widgetType.1),tvshows) | String.IsEqual(Container(211).ListItem.Property(widgetType.1),seasons) | String.IsEqual(Container(211).ListItem.Property(widgetType.1),episodes) | String.IsEqual(Container(211).ListItem.Property(widgetType.1),artists)]">banner</property>
 	<!-- Widget 2 Artwork -->
 	<propertySettings property="widgetArtwork.2" buttonID="8142" showNone="false" title="Artwork" requires="widgetStyle.2" />
 	<property property="widgetArtwork.2" label="$LOCALIZE[31248]" condition="!String.IsEqual(Container(211).ListItem.Property(widget.2),info)">portraiticon</property>
@@ -380,6 +387,7 @@
 	<property property="widgetArtwork.2" label="$LOCALIZE[31201]" condition="[String.IsEqual(Container(211).ListItem.Property(widget.2),library) | String.IsEqual(Container(211).ListItem.Property(widget.2),playlist)] + [String.IsEqual(Container(211).ListItem.Property(widgetType.2),movies) | String.IsEqual(Container(211).ListItem.Property(widgetType.2),episodes) | String.IsEqual(Container(211).ListItem.Property(widgetType.2),tvshows) | String.IsEqual(Container(211).ListItem.Property(widgetType.2),musicvideos) | String.IsEqual(Container(211).ListItem.Property(widgetType.2),artists)]">landscape</property>
 	<property property="widgetArtwork.2" label="$LOCALIZE[31165]" condition="[String.IsEqual(Container(211).ListItem.Property(widget.2),library) | String.IsEqual(Container(211).ListItem.Property(widget.2),playlist)] + [String.IsEqual(Container(211).ListItem.Property(widgetType.2),movies) | String.IsEqual(Container(211).ListItem.Property(widgetType.2),episodes) | String.IsEqual(Container(211).ListItem.Property(widgetType.2),tvshows) | String.IsEqual(Container(211).ListItem.Property(widgetType.2),musicvideos) | String.IsEqual(Container(211).ListItem.Property(widgetType.2),artists)]">clearart</property>
 	<property property="widgetArtwork.2" label="$LOCALIZE[31202]" condition="[String.IsEqual(Container(211).ListItem.Property(widget.2),library) | String.IsEqual(Container(211).ListItem.Property(widget.2),playlist)] + [String.IsEqual(Container(211).ListItem.Property(widgetType.2),movies) | String.IsEqual(Container(211).ListItem.Property(widgetType.2),episodes) | String.IsEqual(Container(211).ListItem.Property(widgetType.2),tvshows) | String.IsEqual(Container(211).ListItem.Property(widgetType.2),musicvideos) | String.IsEqual(Container(211).ListItem.Property(widgetType.2),artists)]">clearlogo</property>
+	<property property="widgetArtwork.2" label="$LOCALIZE[31831]" condition="[String.IsEqual(Container(211).ListItem.Property(widget.2),library) | String.IsEqual(Container(211).ListItem.Property(widget.2),playlist)] + [String.IsEqual(Container(211).ListItem.Property(widgetType.2),movies) | String.IsEqual(Container(211).ListItem.Property(widgetType.2),tvshows) | String.IsEqual(Container(211).ListItem.Property(widgetType.2),seasons) | String.IsEqual(Container(211).ListItem.Property(widgetType.2),episodes) | String.IsEqual(Container(211).ListItem.Property(widgetType.2),artists)]">banner</property>
 	<!-- Widget 3 Artwork -->
 	<propertySettings property="widgetArtwork.3" buttonID="8143" showNone="false" title="$LOCALIZE[39123]" requires="widgetStyle.3" />
 	<property property="widgetArtwork.3" label="$LOCALIZE[31248]" condition="!String.IsEqual(Container(211).ListItem.Property(widget.3),info)">portraiticon</property>
@@ -390,6 +398,7 @@
 	<property property="widgetArtwork.3" label="$LOCALIZE[31201]" condition="[String.IsEqual(Container(211).ListItem.Property(widget.3),library) | String.IsEqual(Container(211).ListItem.Property(widget.3),playlist)] + [String.IsEqual(Container(211).ListItem.Property(widgetType.3),movies) | String.IsEqual(Container(211).ListItem.Property(widgetType.3),episodes) | String.IsEqual(Container(211).ListItem.Property(widgetType.3),tvshows) | String.IsEqual(Container(211).ListItem.Property(widgetType.3),musicvideos) | String.IsEqual(Container(211).ListItem.Property(widgetType.3),artists)]">landscape</property>
 	<property property="widgetArtwork.3" label="$LOCALIZE[31165]" condition="[String.IsEqual(Container(211).ListItem.Property(widget.3),library) | String.IsEqual(Container(211).ListItem.Property(widget.3),playlist)] + [String.IsEqual(Container(211).ListItem.Property(widgetType.3),movies) | String.IsEqual(Container(211).ListItem.Property(widgetType.3),episodes) | String.IsEqual(Container(211).ListItem.Property(widgetType.3),tvshows) | String.IsEqual(Container(211).ListItem.Property(widgetType.3),musicvideos) | String.IsEqual(Container(211).ListItem.Property(widgetType.3),artists)]">clearart</property>
 	<property property="widgetArtwork.3" label="$LOCALIZE[31202]" condition="[String.IsEqual(Container(211).ListItem.Property(widget.3),library) | String.IsEqual(Container(211).ListItem.Property(widget.3),playlist)] + [String.IsEqual(Container(211).ListItem.Property(widgetType.3),movies) | String.IsEqual(Container(211).ListItem.Property(widgetType.3),episodes) | String.IsEqual(Container(211).ListItem.Property(widgetType.3),tvshows) | String.IsEqual(Container(211).ListItem.Property(widgetType.3),musicvideos) | String.IsEqual(Container(211).ListItem.Property(widgetType.3),artists)]">clearlogo</property>
+	<property property="widgetArtwork.3" label="$LOCALIZE[31831]" condition="[String.IsEqual(Container(211).ListItem.Property(widget.3),library) | String.IsEqual(Container(211).ListItem.Property(widget.3),playlist)] + [String.IsEqual(Container(211).ListItem.Property(widgetType.3),movies) | String.IsEqual(Container(211).ListItem.Property(widgetType.3),tvshows) | String.IsEqual(Container(211).ListItem.Property(widgetType.3),seasons) | String.IsEqual(Container(211).ListItem.Property(widgetType.3),episodes) | String.IsEqual(Container(211).ListItem.Property(widgetType.3),artists)]">banner</property>
 	<!-- Widget 4 Artwork -->
 	<propertySettings property="widgetArtwork.4" buttonID="8144" showNone="false" title="$LOCALIZE[39123]" requires="widgetStyle.4" />
 	<property property="widgetArtwork.4" label="$LOCALIZE[31248]" condition="!String.IsEqual(Container(211).ListItem.Property(widget.4),info)">portraiticon</property>
@@ -400,6 +409,7 @@
 	<property property="widgetArtwork.4" label="$LOCALIZE[31201]" condition="[String.IsEqual(Container(211).ListItem.Property(widget.4),library) | String.IsEqual(Container(211).ListItem.Property(widget.4),playlist)] + [String.IsEqual(Container(211).ListItem.Property(widgetType.4),movies) | String.IsEqual(Container(211).ListItem.Property(widgetType.4),episodes) | String.IsEqual(Container(211).ListItem.Property(widgetType.4),tvshows) | String.IsEqual(Container(211).ListItem.Property(widgetType.4),musicvideos) | String.IsEqual(Container(211).ListItem.Property(widgetType.4),artists)]">landscape</property>
 	<property property="widgetArtwork.4" label="$LOCALIZE[31165]" condition="[String.IsEqual(Container(211).ListItem.Property(widget.4),library) | String.IsEqual(Container(211).ListItem.Property(widget.4),playlist)] + [String.IsEqual(Container(211).ListItem.Property(widgetType.4),movies) | String.IsEqual(Container(211).ListItem.Property(widgetType.4),episodes) | String.IsEqual(Container(211).ListItem.Property(widgetType.4),tvshows) | String.IsEqual(Container(211).ListItem.Property(widgetType.4),musicvideos) | String.IsEqual(Container(211).ListItem.Property(widgetType.4),artists)]">clearart</property>
 	<property property="widgetArtwork.4" label="$LOCALIZE[31202]" condition="[String.IsEqual(Container(211).ListItem.Property(widget.4),library) | String.IsEqual(Container(211).ListItem.Property(widget.4),playlist)] + [String.IsEqual(Container(211).ListItem.Property(widgetType.4),movies) | String.IsEqual(Container(211).ListItem.Property(widgetType.4),episodes) | String.IsEqual(Container(211).ListItem.Property(widgetType.4),tvshows) | String.IsEqual(Container(211).ListItem.Property(widgetType.4),musicvideos) | String.IsEqual(Container(211).ListItem.Property(widgetType.4),artists)]">clearlogo</property>
+	<property property="widgetArtwork.4" label="$LOCALIZE[31831]" condition="[String.IsEqual(Container(211).ListItem.Property(widget.4),library) | String.IsEqual(Container(211).ListItem.Property(widget.4),playlist)] + [String.IsEqual(Container(211).ListItem.Property(widgetType.4),movies) | String.IsEqual(Container(211).ListItem.Property(widgetType.4),tvshows) | String.IsEqual(Container(211).ListItem.Property(widgetType.4),seasons) | String.IsEqual(Container(211).ListItem.Property(widgetType.4),episodes) | String.IsEqual(Container(211).ListItem.Property(widgetType.4),artists)]">banner</property>
 	<!-- Widget 5 Artwork -->
 	<propertySettings property="widgetArtwork.5" buttonID="8145" showNone="false" title="$LOCALIZE[39123]" requires="widgetStyle.5" />
 	<property property="widgetArtwork.5" label="$LOCALIZE[31248]" condition="!String.IsEqual(Container(211).ListItem.Property(widget.5),info)">portraiticon</property>
@@ -410,6 +420,7 @@
 	<property property="widgetArtwork.5" label="$LOCALIZE[31201]" condition="[String.IsEqual(Container(211).ListItem.Property(widget.5),library) | String.IsEqual(Container(211).ListItem.Property(widget.5),playlist)] + [String.IsEqual(Container(211).ListItem.Property(widgetType.5),movies) | String.IsEqual(Container(211).ListItem.Property(widgetType.5),episodes) | String.IsEqual(Container(211).ListItem.Property(widgetType.5),tvshows) | String.IsEqual(Container(211).ListItem.Property(widgetType.5),musicvideos) | String.IsEqual(Container(211).ListItem.Property(widgetType.5),artists)]">landscape</property>
 	<property property="widgetArtwork.5" label="$LOCALIZE[31165]" condition="[String.IsEqual(Container(211).ListItem.Property(widget.5),library) | String.IsEqual(Container(211).ListItem.Property(widget.5),playlist)] + [String.IsEqual(Container(211).ListItem.Property(widgetType.5),movies) | String.IsEqual(Container(211).ListItem.Property(widgetType.5),episodes) | String.IsEqual(Container(211).ListItem.Property(widgetType.5),tvshows) | String.IsEqual(Container(211).ListItem.Property(widgetType.5),musicvideos) | String.IsEqual(Container(211).ListItem.Property(widgetType.5),artists)]">clearart</property>
 	<property property="widgetArtwork.5" label="$LOCALIZE[31202]" condition="[String.IsEqual(Container(211).ListItem.Property(widget.5),library) | String.IsEqual(Container(211).ListItem.Property(widget.5),playlist)] + [String.IsEqual(Container(211).ListItem.Property(widgetType.5),movies) | String.IsEqual(Container(211).ListItem.Property(widgetType.5),episodes) | String.IsEqual(Container(211).ListItem.Property(widgetType.5),tvshows) | String.IsEqual(Container(211).ListItem.Property(widgetType.5),musicvideos) | String.IsEqual(Container(211).ListItem.Property(widgetType.5),artists)]">clearlogo</property>
+	<property property="widgetArtwork.5" label="$LOCALIZE[31831]" condition="[String.IsEqual(Container(211).ListItem.Property(widget.5),library) | String.IsEqual(Container(211).ListItem.Property(widget.5),playlist)] + [String.IsEqual(Container(211).ListItem.Property(widgetType.5),movies) | String.IsEqual(Container(211).ListItem.Property(widgetType.5),tvshows) | String.IsEqual(Container(211).ListItem.Property(widgetType.5),seasons) | String.IsEqual(Container(211).ListItem.Property(widgetType.5),episodes) | String.IsEqual(Container(211).ListItem.Property(widgetType.5),artists)]">banner</property>
 	<!-- Widget 6 Artwork -->
 	<propertySettings property="widgetArtwork.6" buttonID="8146" showNone="false" title="$LOCALIZE[39123]" requires="widgetStyle.6" />
 	<property property="widgetArtwork.6" label="$LOCALIZE[31248]" condition="!String.IsEqual(Container(211).ListItem.Property(widget.6),info)">portraiticon</property>
@@ -420,6 +431,7 @@
 	<property property="widgetArtwork.6" label="$LOCALIZE[31201]" condition="[String.IsEqual(Container(211).ListItem.Property(widget.6),library) | String.IsEqual(Container(211).ListItem.Property(widget.6),playlist)] + [String.IsEqual(Container(211).ListItem.Property(widgetType.6),movies) | String.IsEqual(Container(211).ListItem.Property(widgetType.6),episodes) | String.IsEqual(Container(211).ListItem.Property(widgetType.6),tvshows) | String.IsEqual(Container(211).ListItem.Property(widgetType.6),musicvideos) | String.IsEqual(Container(211).ListItem.Property(widgetType.6),artists)]">landscape</property>
 	<property property="widgetArtwork.6" label="$LOCALIZE[31165]" condition="[String.IsEqual(Container(211).ListItem.Property(widget.6),library) | String.IsEqual(Container(211).ListItem.Property(widget.6),playlist)] + [String.IsEqual(Container(211).ListItem.Property(widgetType.6),movies) | String.IsEqual(Container(211).ListItem.Property(widgetType.6),episodes) | String.IsEqual(Container(211).ListItem.Property(widgetType.6),tvshows) | String.IsEqual(Container(211).ListItem.Property(widgetType.6),musicvideos) | String.IsEqual(Container(211).ListItem.Property(widgetType.6),artists)]">clearart</property>
 	<property property="widgetArtwork.6" label="$LOCALIZE[31202]" condition="[String.IsEqual(Container(211).ListItem.Property(widget.6),library) | String.IsEqual(Container(211).ListItem.Property(widget.6),playlist)] + [String.IsEqual(Container(211).ListItem.Property(widgetType.6),movies) | String.IsEqual(Container(211).ListItem.Property(widgetType.6),episodes) | String.IsEqual(Container(211).ListItem.Property(widgetType.6),tvshows) | String.IsEqual(Container(211).ListItem.Property(widgetType.6),musicvideos) | String.IsEqual(Container(211).ListItem.Property(widgetType.6),artists)]">clearlogo</property>
+	<property property="widgetArtwork.6" label="$LOCALIZE[31831]" condition="[String.IsEqual(Container(211).ListItem.Property(widget.6),library) | String.IsEqual(Container(211).ListItem.Property(widget.6),playlist)] + [String.IsEqual(Container(211).ListItem.Property(widgetType.6),movies) | String.IsEqual(Container(211).ListItem.Property(widgetType.6),tvshows) | String.IsEqual(Container(211).ListItem.Property(widgetType.6),seasons) | String.IsEqual(Container(211).ListItem.Property(widgetType.6),episodes) | String.IsEqual(Container(211).ListItem.Property(widgetType.6),artists)]">banner</property>
 	<!-- Widget 7 Artwork -->
 	<propertySettings property="widgetArtwork.7" buttonID="8147" showNone="false" title="$LOCALIZE[39123]" requires="widgetStyle.7" />
 	<property property="widgetArtwork.7" label="$LOCALIZE[31248]" condition="!String.IsEqual(Container(211).ListItem.Property(widget.7),info)">portraiticon</property>
@@ -430,6 +442,7 @@
 	<property property="widgetArtwork.7" label="$LOCALIZE[31201]" condition="[String.IsEqual(Container(211).ListItem.Property(widget.7),library) | String.IsEqual(Container(211).ListItem.Property(widget.7),playlist)] + [String.IsEqual(Container(211).ListItem.Property(widgetType.7),movies) | String.IsEqual(Container(211).ListItem.Property(widgetType.7),episodes) | String.IsEqual(Container(211).ListItem.Property(widgetType.7),tvshows) | String.IsEqual(Container(211).ListItem.Property(widgetType.7),musicvideos) | String.IsEqual(Container(211).ListItem.Property(widgetType.7),artists)]">landscape</property>
 	<property property="widgetArtwork.7" label="$LOCALIZE[31165]" condition="[String.IsEqual(Container(211).ListItem.Property(widget.7),library) | String.IsEqual(Container(211).ListItem.Property(widget.7),playlist)] + [String.IsEqual(Container(211).ListItem.Property(widgetType.7),movies) | String.IsEqual(Container(211).ListItem.Property(widgetType.7),episodes) | String.IsEqual(Container(211).ListItem.Property(widgetType.7),tvshows) | String.IsEqual(Container(211).ListItem.Property(widgetType.7),musicvideos) | String.IsEqual(Container(211).ListItem.Property(widgetType.7),artists)]">clearart</property>
 	<property property="widgetArtwork.7" label="$LOCALIZE[31202]" condition="[String.IsEqual(Container(211).ListItem.Property(widget.7),library) | String.IsEqual(Container(211).ListItem.Property(widget.7),playlist)] + [String.IsEqual(Container(211).ListItem.Property(widgetType.7),movies) | String.IsEqual(Container(211).ListItem.Property(widgetType.7),episodes) | String.IsEqual(Container(211).ListItem.Property(widgetType.7),tvshows) | String.IsEqual(Container(211).ListItem.Property(widgetType.7),musicvideos) | String.IsEqual(Container(211).ListItem.Property(widgetType.7),artists)]">clearlogo</property>
+	<property property="widgetArtwork.7" label="$LOCALIZE[31831]" condition="[String.IsEqual(Container(211).ListItem.Property(widget.7),library) | String.IsEqual(Container(211).ListItem.Property(widget.7),playlist)] + [String.IsEqual(Container(211).ListItem.Property(widgetType.7),movies) | String.IsEqual(Container(211).ListItem.Property(widgetType.7),tvshows) | String.IsEqual(Container(211).ListItem.Property(widgetType.7),seasons) | String.IsEqual(Container(211).ListItem.Property(widgetType.7),episodes) | String.IsEqual(Container(211).ListItem.Property(widgetType.7),artists)]">banner</property>
 	<!-- Widget 8 Artwork -->
 	<propertySettings property="widgetArtwork.8" buttonID="8148" showNone="false" title="$LOCALIZE[39123]" requires="widgetStyle.8" />
 	<property property="widgetArtwork.8" label="$LOCALIZE[31248]" condition="!String.IsEqual(Container(211).ListItem.Property(widget.8),info)">portraiticon</property>
@@ -440,6 +453,7 @@
 	<property property="widgetArtwork.8" label="$LOCALIZE[31201]" condition="[String.IsEqual(Container(211).ListItem.Property(widget.8),library) | String.IsEqual(Container(211).ListItem.Property(widget.8),playlist)] + [String.IsEqual(Container(211).ListItem.Property(widgetType.8),movies) | String.IsEqual(Container(211).ListItem.Property(widgetType.8),episodes) | String.IsEqual(Container(211).ListItem.Property(widgetType.8),tvshows) | String.IsEqual(Container(211).ListItem.Property(widgetType.8),musicvideos) | String.IsEqual(Container(211).ListItem.Property(widgetType.8),artists)]">landscape</property>
 	<property property="widgetArtwork.8" label="$LOCALIZE[31165]" condition="[String.IsEqual(Container(211).ListItem.Property(widget.8),library) | String.IsEqual(Container(211).ListItem.Property(widget.8),playlist)] + [String.IsEqual(Container(211).ListItem.Property(widgetType.8),movies) | String.IsEqual(Container(211).ListItem.Property(widgetType.8),episodes) | String.IsEqual(Container(211).ListItem.Property(widgetType.8),tvshows) | String.IsEqual(Container(211).ListItem.Property(widgetType.8),musicvideos) | String.IsEqual(Container(211).ListItem.Property(widgetType.8),artists)]">clearart</property>
 	<property property="widgetArtwork.8" label="$LOCALIZE[31202]" condition="[String.IsEqual(Container(211).ListItem.Property(widget.8),library) | String.IsEqual(Container(211).ListItem.Property(widget.8),playlist)] + [String.IsEqual(Container(211).ListItem.Property(widgetType.8),movies) | String.IsEqual(Container(211).ListItem.Property(widgetType.8),episodes) | String.IsEqual(Container(211).ListItem.Property(widgetType.8),tvshows) | String.IsEqual(Container(211).ListItem.Property(widgetType.8),musicvideos) | String.IsEqual(Container(211).ListItem.Property(widgetType.8),artists)]">clearlogo</property>
+	<property property="widgetArtwork.8" label="$LOCALIZE[31831]" condition="[String.IsEqual(Container(211).ListItem.Property(widget.8),library) | String.IsEqual(Container(211).ListItem.Property(widget.8),playlist)] + [String.IsEqual(Container(211).ListItem.Property(widgetType.8),movies) | String.IsEqual(Container(211).ListItem.Property(widgetType.8),tvshows) | String.IsEqual(Container(211).ListItem.Property(widgetType.8),seasons) | String.IsEqual(Container(211).ListItem.Property(widgetType.8),episodes) | String.IsEqual(Container(211).ListItem.Property(widgetType.8),artists)]">banner</property>
 	<!-- Widget 9 Artwork -->
 	<propertySettings property="widgetArtwork.9" buttonID="8149" showNone="false" title="$LOCALIZE[39123]" requires="widgetStyle.9" />
 	<property property="widgetArtwork.9" label="$LOCALIZE[31248]" condition="!String.IsEqual(Container(211).ListItem.Property(widget.9),info)">portraiticon</property>
@@ -450,6 +464,7 @@
 	<property property="widgetArtwork.9" label="$LOCALIZE[31201]" condition="[String.IsEqual(Container(211).ListItem.Property(widget.9),library) | String.IsEqual(Container(211).ListItem.Property(widget.9),playlist)] + [String.IsEqual(Container(211).ListItem.Property(widgetType.9),movies) | String.IsEqual(Container(211).ListItem.Property(widgetType.9),episodes) | String.IsEqual(Container(211).ListItem.Property(widgetType.9),tvshows) | String.IsEqual(Container(211).ListItem.Property(widgetType.9),musicvideos) | String.IsEqual(Container(211).ListItem.Property(widgetType.9),artists)]">landscape</property>
 	<property property="widgetArtwork.9" label="$LOCALIZE[31165]" condition="[String.IsEqual(Container(211).ListItem.Property(widget.9),library) | String.IsEqual(Container(211).ListItem.Property(widget.9),playlist)] + [String.IsEqual(Container(211).ListItem.Property(widgetType.9),movies) | String.IsEqual(Container(211).ListItem.Property(widgetType.9),episodes) | String.IsEqual(Container(211).ListItem.Property(widgetType.9),tvshows) | String.IsEqual(Container(211).ListItem.Property(widgetType.9),musicvideos) | String.IsEqual(Container(211).ListItem.Property(widgetType.9),artists)]">clearart</property>
 	<property property="widgetArtwork.9" label="$LOCALIZE[31202]" condition="[String.IsEqual(Container(211).ListItem.Property(widget.9),library) | String.IsEqual(Container(211).ListItem.Property(widget.9),playlist)] + [String.IsEqual(Container(211).ListItem.Property(widgetType.9),movies) | String.IsEqual(Container(211).ListItem.Property(widgetType.9),episodes) | String.IsEqual(Container(211).ListItem.Property(widgetType.9),tvshows) | String.IsEqual(Container(211).ListItem.Property(widgetType.9),musicvideos) | String.IsEqual(Container(211).ListItem.Property(widgetType.9),artists)]">clearlogo</property>
+	<property property="widgetArtwork.9" label="$LOCALIZE[31831]" condition="[String.IsEqual(Container(211).ListItem.Property(widget.9),library) | String.IsEqual(Container(211).ListItem.Property(widget.9),playlist)] + [String.IsEqual(Container(211).ListItem.Property(widgetType.9),movies) | String.IsEqual(Container(211).ListItem.Property(widgetType.9),tvshows) | String.IsEqual(Container(211).ListItem.Property(widgetType.9),seasons) | String.IsEqual(Container(211).ListItem.Property(widgetType.9),episodes) | String.IsEqual(Container(211).ListItem.Property(widgetType.9),artists)]">banner</property>
 
 	<!-- Widget 10 Artwork -->
 	<propertySettings property="widgetArtwork.10" buttonID="81410" showNone="false" title="$LOCALIZE[39123]" requires="widgetStyle.10" />
@@ -461,6 +476,7 @@
 	<property property="widgetArtwork.10" label="$LOCALIZE[31201]" condition="[String.IsEqual(Container(211).ListItem.Property(widget.10),library) | String.IsEqual(Container(211).ListItem.Property(widget.10),playlist)] + [String.IsEqual(Container(211).ListItem.Property(widgetType.10),movies) | String.IsEqual(Container(211).ListItem.Property(widgetType.10),episodes) | String.IsEqual(Container(211).ListItem.Property(widgetType.10),tvshows) | String.IsEqual(Container(211).ListItem.Property(widgetType.10),musicvideos) | String.IsEqual(Container(211).ListItem.Property(widgetType.10),artists)]">landscape</property>
 	<property property="widgetArtwork.10" label="$LOCALIZE[31165]" condition="[String.IsEqual(Container(211).ListItem.Property(widget.10),library) | String.IsEqual(Container(211).ListItem.Property(widget.10),playlist)] + [String.IsEqual(Container(211).ListItem.Property(widgetType.10),movies) | String.IsEqual(Container(211).ListItem.Property(widgetType.10),episodes) | String.IsEqual(Container(211).ListItem.Property(widgetType.10),tvshows) | String.IsEqual(Container(211).ListItem.Property(widgetType.10),musicvideos) | String.IsEqual(Container(211).ListItem.Property(widgetType.10),artists)]">clearart</property>
 	<property property="widgetArtwork.10" label="$LOCALIZE[31202]" condition="[String.IsEqual(Container(211).ListItem.Property(widget.10),library) | String.IsEqual(Container(211).ListItem.Property(widget.10),playlist)] + [String.IsEqual(Container(211).ListItem.Property(widgetType.10),movies) | String.IsEqual(Container(211).ListItem.Property(widgetType.10),episodes) | String.IsEqual(Container(211).ListItem.Property(widgetType.10),tvshows) | String.IsEqual(Container(211).ListItem.Property(widgetType.10),musicvideos) | String.IsEqual(Container(211).ListItem.Property(widgetType.10),artists)]">clearlogo</property>
+	<property property="widgetArtwork.10" label="$LOCALIZE[31831]" condition="[String.IsEqual(Container(211).ListItem.Property(widget.10),library) | String.IsEqual(Container(211).ListItem.Property(widget.10),playlist)] + [String.IsEqual(Container(211).ListItem.Property(widgetType.10),movies) | String.IsEqual(Container(211).ListItem.Property(widgetType.10),tvshows) | String.IsEqual(Container(211).ListItem.Property(widgetType.10),seasons) | String.IsEqual(Container(211).ListItem.Property(widgetType.10),episodes) | String.IsEqual(Container(211).ListItem.Property(widgetType.10),artists)]">banner</property>
 	<!-- Widget 11 Artwork -->
 	<propertySettings property="widgetArtwork.11" buttonID="81411" showNone="false" title="$LOCALIZE[39123]" requires="widgetStyle.11" />
 	<property property="widgetArtwork.11" label="$LOCALIZE[31248]" condition="!String.IsEqual(Container(211).ListItem.Property(widget.11),info)">portraiticon</property>
@@ -471,6 +487,7 @@
 	<property property="widgetArtwork.11" label="$LOCALIZE[31201]" condition="[String.IsEqual(Container(211).ListItem.Property(widget.11),library) | String.IsEqual(Container(211).ListItem.Property(widget.11),playlist)] + [String.IsEqual(Container(211).ListItem.Property(widgetType.11),movies) | String.IsEqual(Container(211).ListItem.Property(widgetType.11),episodes) | String.IsEqual(Container(211).ListItem.Property(widgetType.11),tvshows) | String.IsEqual(Container(211).ListItem.Property(widgetType.11),musicvideos) | String.IsEqual(Container(211).ListItem.Property(widgetType.11),artists)]">landscape</property>
 	<property property="widgetArtwork.11" label="$LOCALIZE[31165]" condition="[String.IsEqual(Container(211).ListItem.Property(widget.11),library) | String.IsEqual(Container(211).ListItem.Property(widget.11),playlist)] + [String.IsEqual(Container(211).ListItem.Property(widgetType.11),movies) | String.IsEqual(Container(211).ListItem.Property(widgetType.11),episodes) | String.IsEqual(Container(211).ListItem.Property(widgetType.11),tvshows) | String.IsEqual(Container(211).ListItem.Property(widgetType.11),musicvideos) | String.IsEqual(Container(211).ListItem.Property(widgetType.11),artists)]">clearart</property>
 	<property property="widgetArtwork.11" label="$LOCALIZE[31202]" condition="[String.IsEqual(Container(211).ListItem.Property(widget.11),library) | String.IsEqual(Container(211).ListItem.Property(widget.11),playlist)] + [String.IsEqual(Container(211).ListItem.Property(widgetType.11),movies) | String.IsEqual(Container(211).ListItem.Property(widgetType.11),episodes) | String.IsEqual(Container(211).ListItem.Property(widgetType.11),tvshows) | String.IsEqual(Container(211).ListItem.Property(widgetType.11),musicvideos) | String.IsEqual(Container(211).ListItem.Property(widgetType.11),artists)]">clearlogo</property>
+	<property property="widgetArtwork.11" label="$LOCALIZE[31831]" condition="[String.IsEqual(Container(211).ListItem.Property(widget.11),library) | String.IsEqual(Container(211).ListItem.Property(widget.11),playlist)] + [String.IsEqual(Container(211).ListItem.Property(widgetType.11),movies) | String.IsEqual(Container(211).ListItem.Property(widgetType.11),tvshows) | String.IsEqual(Container(211).ListItem.Property(widgetType.11),seasons) | String.IsEqual(Container(211).ListItem.Property(widgetType.11),episodes) | String.IsEqual(Container(211).ListItem.Property(widgetType.11),artists)]">banner</property>
 	<!-- Widget 12 Artwork -->
 	<propertySettings property="widgetArtwork.12" buttonID="81412" showNone="false" title="$LOCALIZE[39123]" requires="widgetStyle.12" />
 	<property property="widgetArtwork.12" label="$LOCALIZE[31248]" condition="!String.IsEqual(Container(211).ListItem.Property(widget.12),info)">portraiticon</property>
@@ -481,6 +498,7 @@
 	<property property="widgetArtwork.12" label="$LOCALIZE[31201]" condition="[String.IsEqual(Container(211).ListItem.Property(widget.12),library) | String.IsEqual(Container(211).ListItem.Property(widget.12),playlist)] + [String.IsEqual(Container(211).ListItem.Property(widgetType.12),movies) | String.IsEqual(Container(211).ListItem.Property(widgetType.12),episodes) | String.IsEqual(Container(211).ListItem.Property(widgetType.12),tvshows) | String.IsEqual(Container(211).ListItem.Property(widgetType.12),musicvideos) | String.IsEqual(Container(211).ListItem.Property(widgetType.12),artists)]">landscape</property>
 	<property property="widgetArtwork.12" label="$LOCALIZE[31165]" condition="[String.IsEqual(Container(211).ListItem.Property(widget.12),library) | String.IsEqual(Container(211).ListItem.Property(widget.12),playlist)] + [String.IsEqual(Container(211).ListItem.Property(widgetType.12),movies) | String.IsEqual(Container(211).ListItem.Property(widgetType.12),episodes) | String.IsEqual(Container(211).ListItem.Property(widgetType.12),tvshows) | String.IsEqual(Container(211).ListItem.Property(widgetType.12),musicvideos) | String.IsEqual(Container(211).ListItem.Property(widgetType.12),artists)]">clearart</property>
 	<property property="widgetArtwork.12" label="$LOCALIZE[31202]" condition="[String.IsEqual(Container(211).ListItem.Property(widget.12),library) | String.IsEqual(Container(211).ListItem.Property(widget.12),playlist)] + [String.IsEqual(Container(211).ListItem.Property(widgetType.12),movies) | String.IsEqual(Container(211).ListItem.Property(widgetType.12),episodes) | String.IsEqual(Container(211).ListItem.Property(widgetType.12),tvshows) | String.IsEqual(Container(211).ListItem.Property(widgetType.12),musicvideos) | String.IsEqual(Container(211).ListItem.Property(widgetType.12),artists)]">clearlogo</property>
+	<property property="widgetArtwork.12" label="$LOCALIZE[31831]" condition="[String.IsEqual(Container(211).ListItem.Property(widget.12),library) | String.IsEqual(Container(211).ListItem.Property(widget.12),playlist)] + [String.IsEqual(Container(211).ListItem.Property(widgetType.12),movies) | String.IsEqual(Container(211).ListItem.Property(widgetType.12),tvshows) | String.IsEqual(Container(211).ListItem.Property(widgetType.12),seasons) | String.IsEqual(Container(211).ListItem.Property(widgetType.12),episodes) | String.IsEqual(Container(211).ListItem.Property(widgetType.12),artists)]">banner</property>
 	<!-- Widget 13 Artwork -->
 	<propertySettings property="widgetArtwork.13" buttonID="81413" showNone="false" title="$LOCALIZE[39123]" requires="widgetStyle.13" />
 	<property property="widgetArtwork.13" label="$LOCALIZE[31248]" condition="!String.IsEqual(Container(211).ListItem.Property(widget.13),info)">portraiticon</property>
@@ -491,6 +509,7 @@
 	<property property="widgetArtwork.13" label="$LOCALIZE[31201]" condition="[String.IsEqual(Container(211).ListItem.Property(widget.13),library) | String.IsEqual(Container(211).ListItem.Property(widget.13),playlist)] + [String.IsEqual(Container(211).ListItem.Property(widgetType.13),movies) | String.IsEqual(Container(211).ListItem.Property(widgetType.13),episodes) | String.IsEqual(Container(211).ListItem.Property(widgetType.13),tvshows) | String.IsEqual(Container(211).ListItem.Property(widgetType.13),musicvideos) | String.IsEqual(Container(211).ListItem.Property(widgetType.13),artists)]">landscape</property>
 	<property property="widgetArtwork.13" label="$LOCALIZE[31165]" condition="[String.IsEqual(Container(211).ListItem.Property(widget.13),library) | String.IsEqual(Container(211).ListItem.Property(widget.13),playlist)] + [String.IsEqual(Container(211).ListItem.Property(widgetType.13),movies) | String.IsEqual(Container(211).ListItem.Property(widgetType.13),episodes) | String.IsEqual(Container(211).ListItem.Property(widgetType.13),tvshows) | String.IsEqual(Container(211).ListItem.Property(widgetType.13),musicvideos) | String.IsEqual(Container(211).ListItem.Property(widgetType.13),artists)]">clearart</property>
 	<property property="widgetArtwork.13" label="$LOCALIZE[31202]" condition="[String.IsEqual(Container(211).ListItem.Property(widget.13),library) | String.IsEqual(Container(211).ListItem.Property(widget.13),playlist)] + [String.IsEqual(Container(211).ListItem.Property(widgetType.13),movies) | String.IsEqual(Container(211).ListItem.Property(widgetType.13),episodes) | String.IsEqual(Container(211).ListItem.Property(widgetType.13),tvshows) | String.IsEqual(Container(211).ListItem.Property(widgetType.13),musicvideos) | String.IsEqual(Container(211).ListItem.Property(widgetType.13),artists)]">clearlogo</property>
+	<property property="widgetArtwork.13" label="$LOCALIZE[31831]" condition="[String.IsEqual(Container(211).ListItem.Property(widget.13),library) | String.IsEqual(Container(211).ListItem.Property(widget.13),playlist)] + [String.IsEqual(Container(211).ListItem.Property(widgetType.13),movies) | String.IsEqual(Container(211).ListItem.Property(widgetType.13),tvshows) | String.IsEqual(Container(211).ListItem.Property(widgetType.13),seasons) | String.IsEqual(Container(211).ListItem.Property(widgetType.13),episodes) | String.IsEqual(Container(211).ListItem.Property(widgetType.13),artists)]">banner</property>
 	<!-- Widget 14 Artwork -->
 	<propertySettings property="widgetArtwork.14" buttonID="81414" showNone="false" title="$LOCALIZE[39123]" requires="widgetStyle.14" />
 	<property property="widgetArtwork.14" label="$LOCALIZE[31248]" condition="!String.IsEqual(Container(211).ListItem.Property(widget.14),info)">portraiticon</property>
@@ -501,6 +520,7 @@
 	<property property="widgetArtwork.14" label="$LOCALIZE[31201]" condition="[String.IsEqual(Container(211).ListItem.Property(widget.14),library) | String.IsEqual(Container(211).ListItem.Property(widget.14),playlist)] + [String.IsEqual(Container(211).ListItem.Property(widgetType.14),movies) | String.IsEqual(Container(211).ListItem.Property(widgetType.14),episodes) | String.IsEqual(Container(211).ListItem.Property(widgetType.14),tvshows) | String.IsEqual(Container(211).ListItem.Property(widgetType.14),musicvideos) | String.IsEqual(Container(211).ListItem.Property(widgetType.14),artists)]">landscape</property>
 	<property property="widgetArtwork.14" label="$LOCALIZE[31165]" condition="[String.IsEqual(Container(211).ListItem.Property(widget.14),library) | String.IsEqual(Container(211).ListItem.Property(widget.14),playlist)] + [String.IsEqual(Container(211).ListItem.Property(widgetType.14),movies) | String.IsEqual(Container(211).ListItem.Property(widgetType.14),episodes) | String.IsEqual(Container(211).ListItem.Property(widgetType.14),tvshows) | String.IsEqual(Container(211).ListItem.Property(widgetType.14),musicvideos) | String.IsEqual(Container(211).ListItem.Property(widgetType.14),artists)]">clearart</property>
 	<property property="widgetArtwork.14" label="$LOCALIZE[31202]" condition="[String.IsEqual(Container(211).ListItem.Property(widget.14),library) | String.IsEqual(Container(211).ListItem.Property(widget.14),playlist)] + [String.IsEqual(Container(211).ListItem.Property(widgetType.14),movies) | String.IsEqual(Container(211).ListItem.Property(widgetType.14),episodes) | String.IsEqual(Container(211).ListItem.Property(widgetType.14),tvshows) | String.IsEqual(Container(211).ListItem.Property(widgetType.14),musicvideos) | String.IsEqual(Container(211).ListItem.Property(widgetType.14),artists)]">clearlogo</property>
+	<property property="widgetArtwork.14" label="$LOCALIZE[31831]" condition="[String.IsEqual(Container(211).ListItem.Property(widget.14),library) | String.IsEqual(Container(211).ListItem.Property(widget.14),playlist)] + [String.IsEqual(Container(211).ListItem.Property(widgetType.14),movies) | String.IsEqual(Container(211).ListItem.Property(widgetType.14),tvshows) | String.IsEqual(Container(211).ListItem.Property(widgetType.14),seasons) | String.IsEqual(Container(211).ListItem.Property(widgetType.14),episodes) | String.IsEqual(Container(211).ListItem.Property(widgetType.14),artists)]">banner</property>
 	<!-- Widget 15 Artwork -->
 	<propertySettings property="widgetArtwork.15" buttonID="81415" showNone="false" title="$LOCALIZE[39123]" requires="widgetStyle.15" />
 	<property property="widgetArtwork.15" label="$LOCALIZE[31248]" condition="!String.IsEqual(Container(211).ListItem.Property(widget.15),info)">portraiticon</property>
@@ -511,6 +531,7 @@
 	<property property="widgetArtwork.15" label="$LOCALIZE[31201]" condition="[String.IsEqual(Container(211).ListItem.Property(widget.15),library) | String.IsEqual(Container(211).ListItem.Property(widget.15),playlist)] + [String.IsEqual(Container(211).ListItem.Property(widgetType.15),movies) | String.IsEqual(Container(211).ListItem.Property(widgetType.15),episodes) | String.IsEqual(Container(211).ListItem.Property(widgetType.15),tvshows) | String.IsEqual(Container(211).ListItem.Property(widgetType.15),musicvideos) | String.IsEqual(Container(211).ListItem.Property(widgetType.15),artists)]">landscape</property>
 	<property property="widgetArtwork.15" label="$LOCALIZE[31165]" condition="[String.IsEqual(Container(211).ListItem.Property(widget.15),library) | String.IsEqual(Container(211).ListItem.Property(widget.15),playlist)] + [String.IsEqual(Container(211).ListItem.Property(widgetType.15),movies) | String.IsEqual(Container(211).ListItem.Property(widgetType.15),episodes) | String.IsEqual(Container(211).ListItem.Property(widgetType.15),tvshows) | String.IsEqual(Container(211).ListItem.Property(widgetType.15),musicvideos) | String.IsEqual(Container(211).ListItem.Property(widgetType.15),artists)]">clearart</property>
 	<property property="widgetArtwork.15" label="$LOCALIZE[31202]" condition="[String.IsEqual(Container(211).ListItem.Property(widget.15),library) | String.IsEqual(Container(211).ListItem.Property(widget.15),playlist)] + [String.IsEqual(Container(211).ListItem.Property(widgetType.15),movies) | String.IsEqual(Container(211).ListItem.Property(widgetType.15),episodes) | String.IsEqual(Container(211).ListItem.Property(widgetType.15),tvshows) | String.IsEqual(Container(211).ListItem.Property(widgetType.15),musicvideos) | String.IsEqual(Container(211).ListItem.Property(widgetType.15),artists)]">clearlogo</property>
+	<property property="widgetArtwork.15" label="$LOCALIZE[31831]" condition="[String.IsEqual(Container(211).ListItem.Property(widget.15),library) | String.IsEqual(Container(211).ListItem.Property(widget.15),playlist)] + [String.IsEqual(Container(211).ListItem.Property(widgetType.15),movies) | String.IsEqual(Container(211).ListItem.Property(widgetType.15),tvshows) | String.IsEqual(Container(211).ListItem.Property(widgetType.15),seasons) | String.IsEqual(Container(211).ListItem.Property(widgetType.15),episodes) | String.IsEqual(Container(211).ListItem.Property(widgetType.15),artists)]">banner</property>
 	<!-- Widget 16 Artwork -->
 	<propertySettings property="widgetArtwork.16" buttonID="81416" showNone="false" title="$LOCALIZE[39123]" requires="widgetStyle.16" />
 	<property property="widgetArtwork.16" label="$LOCALIZE[31248]" condition="!String.IsEqual(Container(211).ListItem.Property(widget.16),info)">portraiticon</property>
@@ -521,6 +542,7 @@
 	<property property="widgetArtwork.16" label="$LOCALIZE[31201]" condition="[String.IsEqual(Container(211).ListItem.Property(widget.16),library) | String.IsEqual(Container(211).ListItem.Property(widget.16),playlist)] + [String.IsEqual(Container(211).ListItem.Property(widgetType.16),movies) | String.IsEqual(Container(211).ListItem.Property(widgetType.16),episodes) | String.IsEqual(Container(211).ListItem.Property(widgetType.16),tvshows) | String.IsEqual(Container(211).ListItem.Property(widgetType.16),musicvideos) | String.IsEqual(Container(211).ListItem.Property(widgetType.16),artists)]">landscape</property>
 	<property property="widgetArtwork.16" label="$LOCALIZE[31165]" condition="[String.IsEqual(Container(211).ListItem.Property(widget.16),library) | String.IsEqual(Container(211).ListItem.Property(widget.16),playlist)] + [String.IsEqual(Container(211).ListItem.Property(widgetType.16),movies) | String.IsEqual(Container(211).ListItem.Property(widgetType.16),episodes) | String.IsEqual(Container(211).ListItem.Property(widgetType.16),tvshows) | String.IsEqual(Container(211).ListItem.Property(widgetType.16),musicvideos) | String.IsEqual(Container(211).ListItem.Property(widgetType.16),artists)]">clearart</property>
 	<property property="widgetArtwork.16" label="$LOCALIZE[31202]" condition="[String.IsEqual(Container(211).ListItem.Property(widget.16),library) | String.IsEqual(Container(211).ListItem.Property(widget.16),playlist)] + [String.IsEqual(Container(211).ListItem.Property(widgetType.16),movies) | String.IsEqual(Container(211).ListItem.Property(widgetType.16),episodes) | String.IsEqual(Container(211).ListItem.Property(widgetType.16),tvshows) | String.IsEqual(Container(211).ListItem.Property(widgetType.16),musicvideos) | String.IsEqual(Container(211).ListItem.Property(widgetType.16),artists)]">clearlogo</property>
+	<property property="widgetArtwork.16" label="$LOCALIZE[31831]" condition="[String.IsEqual(Container(211).ListItem.Property(widget.16),library) | String.IsEqual(Container(211).ListItem.Property(widget.16),playlist)] + [String.IsEqual(Container(211).ListItem.Property(widgetType.16),movies) | String.IsEqual(Container(211).ListItem.Property(widgetType.16),tvshows) | String.IsEqual(Container(211).ListItem.Property(widgetType.16),seasons) | String.IsEqual(Container(211).ListItem.Property(widgetType.16),episodes) | String.IsEqual(Container(211).ListItem.Property(widgetType.16),artists)]">banner</property>
 	<!-- Widget 17 Artwork -->
 	<propertySettings property="widgetArtwork.17" buttonID="81417" showNone="false" title="$LOCALIZE[39123]" requires="widgetStyle.17" />
 	<property property="widgetArtwork.17" label="$LOCALIZE[31248]" condition="!String.IsEqual(Container(211).ListItem.Property(widget.17),info)">portraiticon</property>
@@ -531,6 +553,7 @@
 	<property property="widgetArtwork.17" label="$LOCALIZE[31201]" condition="[String.IsEqual(Container(211).ListItem.Property(widget.17),library) | String.IsEqual(Container(211).ListItem.Property(widget.17),playlist)] + [String.IsEqual(Container(211).ListItem.Property(widgetType.17),movies) | String.IsEqual(Container(211).ListItem.Property(widgetType.17),episodes) | String.IsEqual(Container(211).ListItem.Property(widgetType.17),tvshows) | String.IsEqual(Container(211).ListItem.Property(widgetType.17),musicvideos) | String.IsEqual(Container(211).ListItem.Property(widgetType.17),artists)]">landscape</property>
 	<property property="widgetArtwork.17" label="$LOCALIZE[31165]" condition="[String.IsEqual(Container(211).ListItem.Property(widget.17),library) | String.IsEqual(Container(211).ListItem.Property(widget.17),playlist)] + [String.IsEqual(Container(211).ListItem.Property(widgetType.17),movies) | String.IsEqual(Container(211).ListItem.Property(widgetType.17),episodes) | String.IsEqual(Container(211).ListItem.Property(widgetType.17),tvshows) | String.IsEqual(Container(211).ListItem.Property(widgetType.17),musicvideos) | String.IsEqual(Container(211).ListItem.Property(widgetType.17),artists)]">clearart</property>
 	<property property="widgetArtwork.17" label="$LOCALIZE[31202]" condition="[String.IsEqual(Container(211).ListItem.Property(widget.17),library) | String.IsEqual(Container(211).ListItem.Property(widget.17),playlist)] + [String.IsEqual(Container(211).ListItem.Property(widgetType.17),movies) | String.IsEqual(Container(211).ListItem.Property(widgetType.17),episodes) | String.IsEqual(Container(211).ListItem.Property(widgetType.17),tvshows) | String.IsEqual(Container(211).ListItem.Property(widgetType.17),musicvideos) | String.IsEqual(Container(211).ListItem.Property(widgetType.17),artists)]">clearlogo</property>
+	<property property="widgetArtwork.17" label="$LOCALIZE[31831]" condition="[String.IsEqual(Container(211).ListItem.Property(widget.17),library) | String.IsEqual(Container(211).ListItem.Property(widget.17),playlist)] + [String.IsEqual(Container(211).ListItem.Property(widgetType.17),movies) | String.IsEqual(Container(211).ListItem.Property(widgetType.17),tvshows) | String.IsEqual(Container(211).ListItem.Property(widgetType.17),seasons) | String.IsEqual(Container(211).ListItem.Property(widgetType.17),episodes) | String.IsEqual(Container(211).ListItem.Property(widgetType.17),artists)]">banner</property>
 	<!-- Widget 18 Artwork -->
 	<propertySettings property="widgetArtwork.18" buttonID="81418" showNone="false" title="$LOCALIZE[39123]" requires="widgetStyle.18" />
 	<property property="widgetArtwork.18" label="$LOCALIZE[31248]" condition="!String.IsEqual(Container(211).ListItem.Property(widget.18),info)">portraiticon</property>
@@ -541,6 +564,7 @@
 	<property property="widgetArtwork.18" label="$LOCALIZE[31201]" condition="[String.IsEqual(Container(211).ListItem.Property(widget.18),library) | String.IsEqual(Container(211).ListItem.Property(widget.18),playlist)] + [String.IsEqual(Container(211).ListItem.Property(widgetType.18),movies) | String.IsEqual(Container(211).ListItem.Property(widgetType.18),episodes) | String.IsEqual(Container(211).ListItem.Property(widgetType.18),tvshows) | String.IsEqual(Container(211).ListItem.Property(widgetType.18),musicvideos) | String.IsEqual(Container(211).ListItem.Property(widgetType.18),artists)]">landscape</property>
 	<property property="widgetArtwork.18" label="$LOCALIZE[31165]" condition="[String.IsEqual(Container(211).ListItem.Property(widget.18),library) | String.IsEqual(Container(211).ListItem.Property(widget.18),playlist)] + [String.IsEqual(Container(211).ListItem.Property(widgetType.18),movies) | String.IsEqual(Container(211).ListItem.Property(widgetType.18),episodes) | String.IsEqual(Container(211).ListItem.Property(widgetType.18),tvshows) | String.IsEqual(Container(211).ListItem.Property(widgetType.18),musicvideos) | String.IsEqual(Container(211).ListItem.Property(widgetType.18),artists)]">clearart</property>
 	<property property="widgetArtwork.18" label="$LOCALIZE[31202]" condition="[String.IsEqual(Container(211).ListItem.Property(widget.18),library) | String.IsEqual(Container(211).ListItem.Property(widget.18),playlist)] + [String.IsEqual(Container(211).ListItem.Property(widgetType.18),movies) | String.IsEqual(Container(211).ListItem.Property(widgetType.18),episodes) | String.IsEqual(Container(211).ListItem.Property(widgetType.18),tvshows) | String.IsEqual(Container(211).ListItem.Property(widgetType.18),musicvideos) | String.IsEqual(Container(211).ListItem.Property(widgetType.18),artists)]">clearlogo</property>
+	<property property="widgetArtwork.18" label="$LOCALIZE[31831]" condition="[String.IsEqual(Container(211).ListItem.Property(widget.18),library) | String.IsEqual(Container(211).ListItem.Property(widget.18),playlist)] + [String.IsEqual(Container(211).ListItem.Property(widgetType.18),movies) | String.IsEqual(Container(211).ListItem.Property(widgetType.18),tvshows) | String.IsEqual(Container(211).ListItem.Property(widgetType.18),seasons) | String.IsEqual(Container(211).ListItem.Property(widgetType.18),episodes) | String.IsEqual(Container(211).ListItem.Property(widgetType.18),artists)]">banner</property>
 	<!-- Widget 19 Artwork -->
 	<propertySettings property="widgetArtwork.19" buttonID="81419" showNone="false" title="$LOCALIZE[39123]" requires="widgetStyle.19" />
 	<property property="widgetArtwork.19" label="$LOCALIZE[31248]" condition="!String.IsEqual(Container(211).ListItem.Property(widget.19),info)">portraiticon</property>
@@ -551,6 +575,7 @@
 	<property property="widgetArtwork.19" label="$LOCALIZE[31201]" condition="[String.IsEqual(Container(211).ListItem.Property(widget.19),library) | String.IsEqual(Container(211).ListItem.Property(widget.19),playlist)] + [String.IsEqual(Container(211).ListItem.Property(widgetType.19),movies) | String.IsEqual(Container(211).ListItem.Property(widgetType.19),episodes) | String.IsEqual(Container(211).ListItem.Property(widgetType.19),tvshows) | String.IsEqual(Container(211).ListItem.Property(widgetType.19),musicvideos) | String.IsEqual(Container(211).ListItem.Property(widgetType.19),artists)]">landscape</property>
 	<property property="widgetArtwork.19" label="$LOCALIZE[31165]" condition="[String.IsEqual(Container(211).ListItem.Property(widget.19),library) | String.IsEqual(Container(211).ListItem.Property(widget.19),playlist)] + [String.IsEqual(Container(211).ListItem.Property(widgetType.19),movies) | String.IsEqual(Container(211).ListItem.Property(widgetType.19),episodes) | String.IsEqual(Container(211).ListItem.Property(widgetType.19),tvshows) | String.IsEqual(Container(211).ListItem.Property(widgetType.19),musicvideos) | String.IsEqual(Container(211).ListItem.Property(widgetType.19),artists)]">clearart</property>
 	<property property="widgetArtwork.19" label="$LOCALIZE[31202]" condition="[String.IsEqual(Container(211).ListItem.Property(widget.19),library) | String.IsEqual(Container(211).ListItem.Property(widget.19),playlist)] + [String.IsEqual(Container(211).ListItem.Property(widgetType.19),movies) | String.IsEqual(Container(211).ListItem.Property(widgetType.19),episodes) | String.IsEqual(Container(211).ListItem.Property(widgetType.19),tvshows) | String.IsEqual(Container(211).ListItem.Property(widgetType.19),musicvideos) | String.IsEqual(Container(211).ListItem.Property(widgetType.19),artists)]">clearlogo</property>
+	<property property="widgetArtwork.19" label="$LOCALIZE[31831]" condition="[String.IsEqual(Container(211).ListItem.Property(widget.19),library) | String.IsEqual(Container(211).ListItem.Property(widget.19),playlist)] + [String.IsEqual(Container(211).ListItem.Property(widgetType.19),movies) | String.IsEqual(Container(211).ListItem.Property(widgetType.19),tvshows) | String.IsEqual(Container(211).ListItem.Property(widgetType.19),seasons) | String.IsEqual(Container(211).ListItem.Property(widgetType.19),episodes) | String.IsEqual(Container(211).ListItem.Property(widgetType.19),artists)]">banner</property>
 	<!-- Widget 20 Artwork -->
 	<propertySettings property="widgetArtwork.20" buttonID="81420" showNone="false" title="$LOCALIZE[39123]" requires="widgetStyle.20" />
 	<property property="widgetArtwork.20" label="$LOCALIZE[31248]" condition="!String.IsEqual(Container(211).ListItem.Property(widget.20),info)">portraiticon</property>
@@ -561,6 +586,168 @@
 	<property property="widgetArtwork.20" label="$LOCALIZE[31201]" condition="[String.IsEqual(Container(211).ListItem.Property(widget.20),library) | String.IsEqual(Container(211).ListItem.Property(widget.20),playlist)] + [String.IsEqual(Container(211).ListItem.Property(widgetType.20),movies) | String.IsEqual(Container(211).ListItem.Property(widgetType.20),episodes) | String.IsEqual(Container(211).ListItem.Property(widgetType.20),tvshows) | String.IsEqual(Container(211).ListItem.Property(widgetType.20),musicvideos) | String.IsEqual(Container(211).ListItem.Property(widgetType.20),artists)]">landscape</property>
 	<property property="widgetArtwork.20" label="$LOCALIZE[31165]" condition="[String.IsEqual(Container(211).ListItem.Property(widget.20),library) | String.IsEqual(Container(211).ListItem.Property(widget.20),playlist)] + [String.IsEqual(Container(211).ListItem.Property(widgetType.20),movies) | String.IsEqual(Container(211).ListItem.Property(widgetType.20),episodes) | String.IsEqual(Container(211).ListItem.Property(widgetType.20),tvshows) | String.IsEqual(Container(211).ListItem.Property(widgetType.20),musicvideos) | String.IsEqual(Container(211).ListItem.Property(widgetType.20),artists)]">clearart</property>
 	<property property="widgetArtwork.20" label="$LOCALIZE[31202]" condition="[String.IsEqual(Container(211).ListItem.Property(widget.20),library) | String.IsEqual(Container(211).ListItem.Property(widget.20),playlist)] + [String.IsEqual(Container(211).ListItem.Property(widgetType.20),movies) | String.IsEqual(Container(211).ListItem.Property(widgetType.20),episodes) | String.IsEqual(Container(211).ListItem.Property(widgetType.20),tvshows) | String.IsEqual(Container(211).ListItem.Property(widgetType.20),musicvideos) | String.IsEqual(Container(211).ListItem.Property(widgetType.20),artists)]">clearlogo</property>
+	<property property="widgetArtwork.20" label="$LOCALIZE[31831]" condition="[String.IsEqual(Container(211).ListItem.Property(widget.20),library) | String.IsEqual(Container(211).ListItem.Property(widget.20),playlist)] + [String.IsEqual(Container(211).ListItem.Property(widgetType.20),movies) | String.IsEqual(Container(211).ListItem.Property(widgetType.20),tvshows) | String.IsEqual(Container(211).ListItem.Property(widgetType.20),seasons) | String.IsEqual(Container(211).ListItem.Property(widgetType.20),episodes) | String.IsEqual(Container(211).ListItem.Property(widgetType.20),artists)]">banner</property>
+
+	<!-- item 12: widget row Layout (None = Default size/artwork rows) -->
+	<propertySettings property="widgetLayout.1" buttonID="8231" title="$LOCALIZE[31827]" requires="widgetStyle.1" />
+	<property property="widgetLayout.1" label="$LOCALIZE[31828]">card</property>
+	<property property="widgetLayout.1" label="$LOCALIZE[31829]">placard</property>
+	<property property="widgetLayout.1" label="$LOCALIZE[31830]">circle</property>
+	<property property="widgetLayout.1" label="$LOCALIZE[31831]">banner</property>
+	<property property="widgetLayout.1" label="$LOCALIZE[31832]">flyer</property>
+	<propertySettings property="widgetLayout.2" buttonID="8232" title="$LOCALIZE[31827]" requires="widgetStyle.2" />
+	<property property="widgetLayout.2" label="$LOCALIZE[31828]">card</property>
+	<property property="widgetLayout.2" label="$LOCALIZE[31829]">placard</property>
+	<property property="widgetLayout.2" label="$LOCALIZE[31830]">circle</property>
+	<property property="widgetLayout.2" label="$LOCALIZE[31831]">banner</property>
+	<property property="widgetLayout.2" label="$LOCALIZE[31832]">flyer</property>
+	<propertySettings property="widgetLayout.3" buttonID="8233" title="$LOCALIZE[31827]" requires="widgetStyle.3" />
+	<property property="widgetLayout.3" label="$LOCALIZE[31828]">card</property>
+	<property property="widgetLayout.3" label="$LOCALIZE[31829]">placard</property>
+	<property property="widgetLayout.3" label="$LOCALIZE[31830]">circle</property>
+	<property property="widgetLayout.3" label="$LOCALIZE[31831]">banner</property>
+	<property property="widgetLayout.3" label="$LOCALIZE[31832]">flyer</property>
+	<propertySettings property="widgetLayout.4" buttonID="8234" title="$LOCALIZE[31827]" requires="widgetStyle.4" />
+	<property property="widgetLayout.4" label="$LOCALIZE[31828]">card</property>
+	<property property="widgetLayout.4" label="$LOCALIZE[31829]">placard</property>
+	<property property="widgetLayout.4" label="$LOCALIZE[31830]">circle</property>
+	<property property="widgetLayout.4" label="$LOCALIZE[31831]">banner</property>
+	<property property="widgetLayout.4" label="$LOCALIZE[31832]">flyer</property>
+	<propertySettings property="widgetLayout.5" buttonID="8235" title="$LOCALIZE[31827]" requires="widgetStyle.5" />
+	<property property="widgetLayout.5" label="$LOCALIZE[31828]">card</property>
+	<property property="widgetLayout.5" label="$LOCALIZE[31829]">placard</property>
+	<property property="widgetLayout.5" label="$LOCALIZE[31830]">circle</property>
+	<property property="widgetLayout.5" label="$LOCALIZE[31831]">banner</property>
+	<property property="widgetLayout.5" label="$LOCALIZE[31832]">flyer</property>
+	<propertySettings property="widgetLayout.6" buttonID="8236" title="$LOCALIZE[31827]" requires="widgetStyle.6" />
+	<property property="widgetLayout.6" label="$LOCALIZE[31828]">card</property>
+	<property property="widgetLayout.6" label="$LOCALIZE[31829]">placard</property>
+	<property property="widgetLayout.6" label="$LOCALIZE[31830]">circle</property>
+	<property property="widgetLayout.6" label="$LOCALIZE[31831]">banner</property>
+	<property property="widgetLayout.6" label="$LOCALIZE[31832]">flyer</property>
+	<propertySettings property="widgetLayout.7" buttonID="8237" title="$LOCALIZE[31827]" requires="widgetStyle.7" />
+	<property property="widgetLayout.7" label="$LOCALIZE[31828]">card</property>
+	<property property="widgetLayout.7" label="$LOCALIZE[31829]">placard</property>
+	<property property="widgetLayout.7" label="$LOCALIZE[31830]">circle</property>
+	<property property="widgetLayout.7" label="$LOCALIZE[31831]">banner</property>
+	<property property="widgetLayout.7" label="$LOCALIZE[31832]">flyer</property>
+	<propertySettings property="widgetLayout.8" buttonID="8238" title="$LOCALIZE[31827]" requires="widgetStyle.8" />
+	<property property="widgetLayout.8" label="$LOCALIZE[31828]">card</property>
+	<property property="widgetLayout.8" label="$LOCALIZE[31829]">placard</property>
+	<property property="widgetLayout.8" label="$LOCALIZE[31830]">circle</property>
+	<property property="widgetLayout.8" label="$LOCALIZE[31831]">banner</property>
+	<property property="widgetLayout.8" label="$LOCALIZE[31832]">flyer</property>
+	<propertySettings property="widgetLayout.9" buttonID="8239" title="$LOCALIZE[31827]" requires="widgetStyle.9" />
+	<property property="widgetLayout.9" label="$LOCALIZE[31828]">card</property>
+	<property property="widgetLayout.9" label="$LOCALIZE[31829]">placard</property>
+	<property property="widgetLayout.9" label="$LOCALIZE[31830]">circle</property>
+	<property property="widgetLayout.9" label="$LOCALIZE[31831]">banner</property>
+	<property property="widgetLayout.9" label="$LOCALIZE[31832]">flyer</property>
+	<propertySettings property="widgetLayout.10" buttonID="82310" title="$LOCALIZE[31827]" requires="widgetStyle.10" />
+	<property property="widgetLayout.10" label="$LOCALIZE[31828]">card</property>
+	<property property="widgetLayout.10" label="$LOCALIZE[31829]">placard</property>
+	<property property="widgetLayout.10" label="$LOCALIZE[31830]">circle</property>
+	<property property="widgetLayout.10" label="$LOCALIZE[31831]">banner</property>
+	<property property="widgetLayout.10" label="$LOCALIZE[31832]">flyer</property>
+	<propertySettings property="widgetLayout.11" buttonID="82311" title="$LOCALIZE[31827]" requires="widgetStyle.11" />
+	<property property="widgetLayout.11" label="$LOCALIZE[31828]">card</property>
+	<property property="widgetLayout.11" label="$LOCALIZE[31829]">placard</property>
+	<property property="widgetLayout.11" label="$LOCALIZE[31830]">circle</property>
+	<property property="widgetLayout.11" label="$LOCALIZE[31831]">banner</property>
+	<property property="widgetLayout.11" label="$LOCALIZE[31832]">flyer</property>
+	<propertySettings property="widgetLayout.12" buttonID="82312" title="$LOCALIZE[31827]" requires="widgetStyle.12" />
+	<property property="widgetLayout.12" label="$LOCALIZE[31828]">card</property>
+	<property property="widgetLayout.12" label="$LOCALIZE[31829]">placard</property>
+	<property property="widgetLayout.12" label="$LOCALIZE[31830]">circle</property>
+	<property property="widgetLayout.12" label="$LOCALIZE[31831]">banner</property>
+	<property property="widgetLayout.12" label="$LOCALIZE[31832]">flyer</property>
+	<propertySettings property="widgetLayout.13" buttonID="82313" title="$LOCALIZE[31827]" requires="widgetStyle.13" />
+	<property property="widgetLayout.13" label="$LOCALIZE[31828]">card</property>
+	<property property="widgetLayout.13" label="$LOCALIZE[31829]">placard</property>
+	<property property="widgetLayout.13" label="$LOCALIZE[31830]">circle</property>
+	<property property="widgetLayout.13" label="$LOCALIZE[31831]">banner</property>
+	<property property="widgetLayout.13" label="$LOCALIZE[31832]">flyer</property>
+	<propertySettings property="widgetLayout.14" buttonID="82314" title="$LOCALIZE[31827]" requires="widgetStyle.14" />
+	<property property="widgetLayout.14" label="$LOCALIZE[31828]">card</property>
+	<property property="widgetLayout.14" label="$LOCALIZE[31829]">placard</property>
+	<property property="widgetLayout.14" label="$LOCALIZE[31830]">circle</property>
+	<property property="widgetLayout.14" label="$LOCALIZE[31831]">banner</property>
+	<property property="widgetLayout.14" label="$LOCALIZE[31832]">flyer</property>
+	<propertySettings property="widgetLayout.15" buttonID="82315" title="$LOCALIZE[31827]" requires="widgetStyle.15" />
+	<property property="widgetLayout.15" label="$LOCALIZE[31828]">card</property>
+	<property property="widgetLayout.15" label="$LOCALIZE[31829]">placard</property>
+	<property property="widgetLayout.15" label="$LOCALIZE[31830]">circle</property>
+	<property property="widgetLayout.15" label="$LOCALIZE[31831]">banner</property>
+	<property property="widgetLayout.15" label="$LOCALIZE[31832]">flyer</property>
+	<propertySettings property="widgetLayout.16" buttonID="82316" title="$LOCALIZE[31827]" requires="widgetStyle.16" />
+	<property property="widgetLayout.16" label="$LOCALIZE[31828]">card</property>
+	<property property="widgetLayout.16" label="$LOCALIZE[31829]">placard</property>
+	<property property="widgetLayout.16" label="$LOCALIZE[31830]">circle</property>
+	<property property="widgetLayout.16" label="$LOCALIZE[31831]">banner</property>
+	<property property="widgetLayout.16" label="$LOCALIZE[31832]">flyer</property>
+	<propertySettings property="widgetLayout.17" buttonID="82317" title="$LOCALIZE[31827]" requires="widgetStyle.17" />
+	<property property="widgetLayout.17" label="$LOCALIZE[31828]">card</property>
+	<property property="widgetLayout.17" label="$LOCALIZE[31829]">placard</property>
+	<property property="widgetLayout.17" label="$LOCALIZE[31830]">circle</property>
+	<property property="widgetLayout.17" label="$LOCALIZE[31831]">banner</property>
+	<property property="widgetLayout.17" label="$LOCALIZE[31832]">flyer</property>
+	<propertySettings property="widgetLayout.18" buttonID="82318" title="$LOCALIZE[31827]" requires="widgetStyle.18" />
+	<property property="widgetLayout.18" label="$LOCALIZE[31828]">card</property>
+	<property property="widgetLayout.18" label="$LOCALIZE[31829]">placard</property>
+	<property property="widgetLayout.18" label="$LOCALIZE[31830]">circle</property>
+	<property property="widgetLayout.18" label="$LOCALIZE[31831]">banner</property>
+	<property property="widgetLayout.18" label="$LOCALIZE[31832]">flyer</property>
+	<propertySettings property="widgetLayout.19" buttonID="82319" title="$LOCALIZE[31827]" requires="widgetStyle.19" />
+	<property property="widgetLayout.19" label="$LOCALIZE[31828]">card</property>
+	<property property="widgetLayout.19" label="$LOCALIZE[31829]">placard</property>
+	<property property="widgetLayout.19" label="$LOCALIZE[31830]">circle</property>
+	<property property="widgetLayout.19" label="$LOCALIZE[31831]">banner</property>
+	<property property="widgetLayout.19" label="$LOCALIZE[31832]">flyer</property>
+	<propertySettings property="widgetLayout.20" buttonID="82320" title="$LOCALIZE[31827]" requires="widgetStyle.20" />
+	<property property="widgetLayout.20" label="$LOCALIZE[31828]">card</property>
+	<property property="widgetLayout.20" label="$LOCALIZE[31829]">placard</property>
+	<property property="widgetLayout.20" label="$LOCALIZE[31830]">circle</property>
+	<property property="widgetLayout.20" label="$LOCALIZE[31831]">banner</property>
+	<property property="widgetLayout.20" label="$LOCALIZE[31832]">flyer</property>
+	<!-- item 13 Hub menus: per item Open as hub (button 545; None = Use global setting = Skin settings radio 542) -->
+	<propertySettings property="hubMode" buttonID="545" title="$LOCALIZE[31834]" />
+	<property property="hubMode" label="$LOCALIZE[31836]">always</property>
+	<property property="hubMode" label="$LOCALIZE[31837]">never</property>
+	<!-- item 13 Hub menus: a main menu item that opens as a hub ($EXP[HubOpenFocused], Includes_Hub.xml) remembers itself
+	     and opens window 1136 straight from Home (Back returns to Home). Every other item runs only its own action.
+	     v2 quirk: only the LAST action of an override is combined with the item's own condition (e.g. the
+	     Library.HasContent variants), and the whole set is repeated per variant. So: one action per override, or the
+	     other variant's copy runs too (two library windows, or SetProperty re-run after the hub opened = blank props). -->
+	<!-- the Favourites item keeps only its own ActivateWindow(Favourites) override above (this one would add a second window) -->
+	<!-- FIRST on purpose: v2 copies the first onclick into Property(path), which HubAction / Open library reads -->
+	<override action="globaloverride" group="mainmenu">
+		<condition>![$EXP[HubOpenFocused]] + !String.Contains(Container(9000).ListItem.Property(path),favouritesbrowser)</condition>
+		<action>::ACTION::</action>
+	</override>
+	<override action="globaloverride" group="mainmenu">
+		<condition>$EXP[HubOpenFocused]</condition>
+		<action>SetProperty(HubItem,$INFO[Container(9000).ListItem.Property(submenuVisibility)],home)</action>
+	</override>
+	<override action="globaloverride" group="mainmenu">
+		<condition>$EXP[HubOpenFocused]</condition>
+		<action>SetProperty(HubLabel,$INFO[Container(9000).ListItem.Label],home)</action>
+	</override>
+	<override action="globaloverride" group="mainmenu">
+		<condition>$EXP[HubOpenFocused]</condition>
+		<action>SetProperty(HubIcon,$INFO[Container(9000).ListItem.Icon],home)</action>
+	</override>
+	<override action="globaloverride" group="mainmenu">
+		<condition>$EXP[HubOpenFocused]</condition>
+		<action>SetProperty(HubAction,"$INFO[Container(9000).ListItem.Property(path)]",home)</action>
+	</override>
+	<override action="globaloverride" group="mainmenu">
+		<condition>$EXP[HubOpenFocused]</condition>
+		<action>SetProperty(HubBackground,$INFO[Container(9000).ListItem.Property(background)],home)</action>
+	</override>
+	<override action="globaloverride" group="mainmenu">
+		<condition>$EXP[HubOpenFocused]</condition>
+		<action>ActivateWindow(1136)</action>
+	</override>
 
 	<!-- Widget 1 Limit -->
 	<propertySettings property="widgetLimit.1" buttonID="8151" title="$LOCALIZE[31385]" showNone="false" />
@@ -1155,6 +1342,7 @@
 	<property property="InfoLine" label="$LOCALIZE[8]">weather</property>
 	<property property="InfoLine" label="$LOCALIZE[427]">disc</property>
 	<property property="InfoLine" label="$LOCALIZE[130]">systeminfo</property>
+	<property property="InfoLine" label="$LOCALIZE[31320]">surpriseme</property>
 	<!-- Override action of shortcuts to close modal dialog -->
 	<override action="globaloverride" group="shortcuts">
 		<action>Action(Close)</action>

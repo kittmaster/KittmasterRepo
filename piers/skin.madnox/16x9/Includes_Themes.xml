@@ -222,11 +222,6 @@
 		<value>disabled</value>
 	</variable>
 
-	<variable name="PanelDisabledTextColorLabelVar">
-		<value condition="!String.IsEmpty(Skin.String(PanelDisabledText.color)) + !String.IsEqual(Skin.String(PanelDisabledText.color),None)">[UPPERCASE]#$INFO[Skin.String(PanelDisabledText.color)][/UPPERCASE]</value>
-		<value>$LOCALIZE[13278]</value>
-	</variable>
-
 	<variable name="PanelListSeparatorColorVar">
 		<value condition="!String.IsEmpty(Skin.String(PanelListSeparator.color)) + !String.IsEqual(Skin.String(PanelListSeparator.color),None)">$INFO[Skin.String(PanelListSeparator.color)]</value>
 		<value>listseparator</value>
@@ -345,20 +340,6 @@
 		<value condition="Skin.String(BackgroundEffect.texture,confetti)">$LOCALIZE[31147]</value>
 		<value condition="Skin.String(BackgroundEffect.texture,valentine)">$LOCALIZE[31148]</value>
 		<value condition="Skin.String(BackgroundEffect.texture,easter)">$LOCALIZE[31149]</value>
-		<value>$LOCALIZE[231]</value>
-	</variable>
-
-	<variable name="ResolutionFlagUserLabelVar">
-		<value condition="Skin.String(BackgroundEffect.texture,flags/colored/videoresolution/1-Red)">$LOCALIZE[13343]</value>
-		<value condition="Skin.String(BackgroundEffect.texture,flags/colored/videoresolution/2-Orange)">$LOCALIZE[13342]</value>
-		<value condition="Skin.String(BackgroundEffect.texture,flags/colored/videoresolution/3-Green)">$LOCALIZE[13341]</value>
-		<value condition="Skin.String(BackgroundEffect.texture,flags/colored/videoresolution/4-Blue)">$LOCALIZE[762]</value>
-		<value condition="Skin.String(BackgroundEffect.texture,flags/colored/videoresolution/5-Cyan)">$LOCALIZE[765]</value>
-		<value condition="Skin.String(BackgroundEffect.texture,flags/colored/videoresolution/6-Violet)">$LOCALIZE[31396]</value>
-		<value condition="Skin.String(BackgroundEffect.texture,flags/colored/videoresolution/7-Magenta)">$LOCALIZE[31397]</value>
-		<value condition="Skin.String(BackgroundEffect.texture,flags/colored/videoresolution/8-Yellow)">$LOCALIZE[743]</value>
-		<value condition="Skin.String(BackgroundEffect.texture,flags/colored/videoresolution/9-Turquoise)">$LOCALIZE[31398]</value>
-		<value condition="Skin.String(BackgroundEffect.texture,flags/colored/videoresolution/10-Brown)">$LOCALIZE[31399]</value>
 		<value>$LOCALIZE[231]</value>
 	</variable>
 
@@ -512,13 +493,6 @@
 		<value>$LOCALIZE[13278]</value>
 	</variable>
 
-	<!-- Color Picker -->
-	<variable name="ColorPickerLabelVar">
-		<value condition="!String.IsEmpty(Window.Property(colorname)) + !String.IsEqual(Window.Property(colorname),None)">$LOCALIZE[737] [COLOR $INFO[Window.Property(colorstring)]]$INFO[Window.Property(colorname)][/COLOR]</value>
-		<value condition="!String.IsEmpty(Window.Property(colorstring))">$LOCALIZE[737] [COLOR $INFO[Window.Property(colorstring)]]$INFO[Window.Property(colorstring)][/COLOR]</value>
-		<value>$LOCALIZE[737] [COLOR $VAR[PanelTextColorVar]]$LOCALIZE[571][/COLOR]</value>
-	</variable>
-
 	<!-- <variable name="ColorPickerLabelVar2">
 		<value>[COLOR $VAR[PanelHighlightColorVar]][CAPITALIZE]$LOCALIZE[33051][/CAPITALIZE] $LOCALIZE[737]:  [/COLOR]$INFO[Container(6).ListItem.Label,, - ]$INFO[Container(6).ListItem.Label2,#,]</value>
 	</variable> -->
@@ -529,6 +503,10 @@
 			<width>1395</width>
 			<height>67</height>
 			<textoffsetx>35</textoffsetx>
+			<!-- Modern settings: rounded swatch inside the pill, same spot as SettingsModernColor (Classic swatch hit the pill edge) -->
+			<include condition="Skin.HasSetting(SettingsModern)" content="SettingsModernSwatchRadio">
+				<param name="ColorStringVar">$PARAM[ColorStringVar]</param>
+			</include>
 			<textureradioonfocus colordiffuse="$PARAM[ColorStringVar]">colors/white.png</textureradioonfocus>
 			<textureradioonnofocus colordiffuse="$PARAM[ColorStringVar]">colors/white.png</textureradioonnofocus>
 			<textureradioofffocus colordiffuse="$PARAM[ColorStringVar]">colors/white.png</textureradioofffocus>
@@ -557,6 +535,9 @@
 	<include name="CustomColorRadioButtonInProgressSettings">
 		<param name="ColorStringVar" />
 		<definition>
+			<include condition="Skin.HasSetting(SettingsModern)" content="SettingsModernSwatchRadio">
+				<param name="ColorStringVar">$PARAM[ColorStringVar]</param>
+			</include>
 			<width>1395</width>
 			<height>75</height>
 			<textoffsetx>40</textoffsetx>
@@ -569,34 +550,5 @@
 			<!-- <onclick condition="!System.HasAddon(script.skin.helper.colorpicker)">InstallAddon(script.skin.helper.colorpicker)</onclick> -->
 		</definition>
 	</include>
-
-	<include name="CustomColorRadioButtonIcons">
-		<param name="ColorStringVar" />
-		<definition>
-			<width>1395</width>
-			<height>67</height>
-			<textoffsetx>35</textoffsetx>
-			<textureradioonfocus colordiffuse="$PARAM[ColorStringVar]">colors/white.png</textureradioonfocus>
-			<textureradioonnofocus colordiffuse="$PARAM[ColorStringVar]">colors/white.png</textureradioonnofocus>
-			<textureradioofffocus colordiffuse="$PARAM[ColorStringVar]">colors/white.png</textureradioofffocus>
-			<textureradiooffnofocus colordiffuse="$PARAM[ColorStringVar]">colors/white.png</textureradiooffnofocus>
-			<!-- <onclick condition="!System.AddonIsEnabled(script.skin.helper.colorpicker)">EnableAddon(script.skin.helper.colorpicker)</onclick> -->
-			<!-- <onclick condition="!System.HasAddon(script.skin.helper.colorpicker)">InstallAddon(script.skin.helper.colorpicker)</onclick> -->
-		</definition>
-	</include>
-
-	<include name="CustomStarsColorRadioButton">
-		<definition>
-			<width>1395</width>
-			<height>67</height>
-			<textoffsetx>35</textoffsetx>
-			<radiowidth>150</radiowidth>
-			<radioheight>40</radioheight>
-			<radioposx>1220</radioposx>
-			<textureradioonfocus colordiffuse="$VAR[StarRatingColorDiffuseVar]">$VAR[MyStarVar]</textureradioonfocus>
-			<textureradioonnofocus colordiffuse="$VAR[StarRatingColorDiffuseVar]">$VAR[MyStarVar]</textureradioonnofocus>
-			<textureradioofffocus colordiffuse="$VAR[StarRatingColorDiffuseVar]">$VAR[MyStarVar]</textureradioofffocus>
-			<textureradiooffnofocus colordiffuse="$VAR[StarRatingColorDiffuseVar]">$VAR[MyStarVar]</textureradiooffnofocus>
-		</definition>
-	</include>
+
 </includes>

@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8" ?>
+<?xml version="1.0" encoding="utf-8" ?>
 <includes>
 	<!-- [PHASE 1: BASE TEMPLATE - COMPLETED] -->
 	<!-- Blur & Dimmable Fallback -->
@@ -49,11 +49,16 @@
 	<!-- Begin Video GUI Interface -->
 	<!-- [PHASE 2: VIDEO MODULE - COMPLETED] -->
 	<!-- Isolated Standard Movie & TV Show Interface -->
+	<!-- No request until TMDb Helper's service has set the id (was an empty tmdb_id= log error on every dialog open, 2026-12-09) -->
+	<variable name="TMDbDetails7005Content">
+		<value condition="!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.TMDb_ID))">plugin://plugin.video.themoviedb.helper/?info=details&amp;$VAR[TMDbHelperTypeVar]&amp;tmdb_id=$INFO[Window(Home).Property(TMDbHelper.ListItem.TMDb_ID)]</value>
+		<value />
+	</variable>
 	<include name="DialogInfo_Video">
 		<control type="list" id="7005">
 			<visible>!Control.HasFocus(1050) + [String.IsEqual(ListItem.DBTYPE,movie) | String.IsEqual(ListItem.DBTYPE,tvshow) | String.IsEqual(ListItem.DBTYPE,season) | String.IsEqual(ListItem.DBTYPE,episode)]</visible>
 			<include>HiddenList</include>
-			<content>plugin://plugin.video.themoviedb.helper/?info=details&amp;$VAR[TMDbHelperTypeVar]&amp;tmdb_id=$INFO[Window(Home).Property(TMDbHelper.ListItem.Monitor.TMDb_ID)]</content>
+			<content>$VAR[TMDbDetails7005Content]</content>
 		</control>
 		<!-- Local Database Fallbacks to recover Studio data on return trips -->
 		<control type="list" id="7011">
@@ -73,7 +78,7 @@
 		</control>
 		<!-- Artwork -->
 		<control type="group">
-			<visible>!Skin.HasSetting(VideoInfoCase)</visible>
+			<visible>!Skin.HasSetting(VideoInfoCase) + !Skin.HasSetting(InfoDialogModern)</visible>
 			<include>AnimationVisibleFade</include>
 			<top>15</top>
 			<left>15</left>
@@ -87,7 +92,7 @@
 		</control>
 		<!-- Video Case Artwork -->
 		<control type="group">
-			<visible>Skin.HasSetting(VideoInfoCase)</visible>
+			<visible>Skin.HasSetting(VideoInfoCase) + !Skin.HasSetting(InfoDialogModern)</visible>
 			<include>AnimationVisibleFade</include>
 			<top>15</top>
 			<left>15</left>
@@ -101,12 +106,15 @@
 				<param name="studioicon">$VAR[VideoInfoStudioIconsVar]</param>
 			</include>
 		</control>
+		<!-- Modern art panel (InfoDialogModern) -->
+		<include>DialogInfo_Video_ModernArt</include>
 		<!-- Plot Art -->
 		<control type="image" id="200">
-			<animation type="WindowOpen" condition="String.IsEqual(ListItem.DBTYPE,movie)" reversible="false">
+			<animation type="WindowOpen" condition="[String.IsEqual(ListItem.DBTYPE,movie)] + $EXP[MotionFull]" reversible="false">
 				<effect type="slide" start="620" end="0" delay="200" time="1000" tween="quadratic" easing="out" />
 				<effect type="rotate" start="-360" center="auto" end="0" delay="200" time="1000" tween="quadratic" easing="out" />
 			</animation>
+			<animation type="WindowOpen" reversible="false" condition="[String.IsEqual(ListItem.DBTYPE,movie)] + $EXP[MotionReduced]"><effect type="fade" start="0" end="100" time="150" /></animation>
 			<fadetime>TextureFadeTime</fadetime>
 			<top>660</top>
 			<right>25</right>
@@ -122,14 +130,27 @@
 			<!-- Arrows -->
 			<include>3PageArrowIndicators</include>
 			<control type="label">
-				<visible>Container(9000).HasFocus(112) + !Skin.HasSetting(enablemovietvshowslidercountdowntimer) + [Integer.IsGreater(Container(9002).NumItems, 8) | Integer.IsGreater(Container(9004).NumItems, 8) | Integer.IsGreater(Container(9010).NumItems, 8)]</visible>
-				<top>-874</top>
-				<right>59</right>
-				<align>right</align>
+				<visible>Container(9000).HasFocus(112) + !Skin.HasSetting(enablemovietvshowslidercountdowntimer) + [Integer.IsGreater(Container(9002).NumItems, 8) | Integer.IsGreater(Container(9004).NumItems, 7) | Integer.IsGreater(Container(9010).NumItems, 8)]</visible>
+				<!-- centred between the page arrows (left 1031 / right 1086, 50 wide, top 48) -->
+				<top>48</top>
+				<height>50</height>
+				<left>1056</left>
+				<width>55</width>
+				<align>center</align>
+				<aligny>center</aligny>
 				<label>$VAR[CountDownTimerColorMovieLabelVar]</label>
 			</control>
-			<!-- Title -->
+			<!-- Title (Modern: mixed-case bold; the clearlogo on the left carries the display type) -->
 			<control type="label">
+				<visible>Skin.HasSetting(InfoDialogModern)</visible>
+				<height>50</height>
+				<font>Font44_Bold</font>
+				<label>$VAR[VideoInfoTitleVar]</label>
+				<textcolor>$VAR[PanelTextColorVar]</textcolor>
+				<scroll>true</scroll>
+			</control>
+			<control type="label">
+				<visible>!Skin.HasSetting(InfoDialogModern)</visible>
 				<height>50</height>
 				<font>Font49_Bold_Caps</font>
 				<label>$VAR[VideoInfoTitleVar]</label>
@@ -148,19 +169,24 @@
 			</control>
 			<!-- Info Line -->
 			<control type="group">
-				<top>105</top>
+				<top>92</top>
 				<include>VideoInfoLine_Video</include>
+			</control>
+			<!-- Rating badges (second line) -->
+			<control type="group">
+				<top>132</top>
+				<include>VideoInfoLine_Ratings</include>
 			</control>
 			<!-- Separator -->
 			<control type="image">
-				<top>152</top>
+				<top>172</top>
 				<height>4</height>
 				<texture border="0,0,220,0" colordiffuse="$VAR[PanelListSeparatorColorVar]">panels/separator.png</texture>
 			</control>
 			<!-- Container Icons & Labels Info -->
 			<control type="grouplist">
-				<top>162</top>
-				<height>40</height>
+				<top>174</top>
+				<height>36</height>
 				<usecontrolcoords>true</usecontrolcoords>
 				<orientation>horizontal</orientation>
 				<control type="image">
@@ -197,14 +223,28 @@
 				<content>
 					<item id="101">
 						<description>Play</description>
-						<visible>[String.IsEqual(ListItem.DBTYPE,movie) + !Skin.HasSetting(CinemaModePlay) + Skin.HasSetting(CinemaMode)] |[String.IsEqual(ListItem.DBTYPE,movie) + !Skin.HasSetting(CinemaMode)] | String.IsEqual(ListItem.DBTYPE,episode)</visible>
+						<visible>[[String.IsEqual(ListItem.DBTYPE,movie) + !Skin.HasSetting(CinemaModePlay) + Skin.HasSetting(CinemaMode)] |[String.IsEqual(ListItem.DBTYPE,movie) + !Skin.HasSetting(CinemaMode)] | String.IsEqual(ListItem.DBTYPE,episode)] + !$EXP[TMDbNotInLibrary]</visible>
 						<label></label>
 						<label2>$LOCALIZE[208]</label2>
 						<onclick>SendClick(8)</onclick>
 					</item>
+					<item id="190">
+						<description>Spoiler guard: Show anyway (item 13 #7)</description>
+						<visible>$EXP[SpoilerItem] + [!Skin.HasSetting(SpoilerShowPlots) | !Skin.HasSetting(SpoilerShowTitles) | !Skin.HasSetting(SpoilerShowRatings)]</visible>
+						<label></label>
+						<label2>$ADDON[script.madnox.strings 32389]</label2>
+						<onclick>SetProperty(SpoilerReveal,$INFO[ListItem.DBID],Home)</onclick>
+					</item>
+					<item id="101">
+						<description>Not in your library (TMDb Helper, replaces Play; 2026-10-08)</description>
+						<visible>$EXP[TMDbNotInLibrary]</visible>
+						<label></label>
+						<label2>$LOCALIZE[31756]</label2>
+						<onclick>Notification($LOCALIZE[31756],$LOCALIZE[31760],8000)</onclick>
+					</item>
 					<item id="101">
 						<description>Cinema mode</description>
-						<visible>String.IsEqual(ListItem.DBTYPE,movie) + Skin.HasSetting(CinemaMode)</visible>
+						<visible>String.IsEqual(ListItem.DBTYPE,movie) + Skin.HasSetting(CinemaMode) + !$EXP[TMDbNotInLibrary]</visible>
 						<label></label>
 						<label2>$LOCALIZE[31295]</label2>
 						<onclick>RunScript(script.skin.madnox, action=madnox_cinema, dbid=$INFO[ListItem.DBID], dbtype=$INFO[ListItem.DBType])</onclick>
@@ -324,6 +364,7 @@
 						<label></label>
 						<label2>$LOCALIZE[1390]</label2>
 						<onclick>SetProperty(CustomSelectGroup,$LOCALIZE[31330],home)</onclick>
+						<onclick>SetProperty(InfoSettingsDBType,$INFO[ListItem.DBType],home)</onclick>
 						<onclick>RunScript(script.skin.madnox, action=madnox_cinema, mode=check)</onclick>
 						<onclick>ActivateWindow(1111)</onclick>
 					</item>
@@ -374,7 +415,7 @@
 						<param name="aspect">scale</param>
 						<param name="labelvisible">true</param>
 					</include>
-					<content>plugin://plugin.video.themoviedb.helper/?info=cast&amp;$VAR[TMDbHelperTypeVar]&amp;$VAR[TMDbHelperIDVar]$VAR[TMDbHelper_SeasonParams_Var]</content>
+					<content>$VAR[TMDbCastContentVar]</content>
 				</control>
 
 				<!-- TMDB HELPER Cast (Only for Seasons to fix the missing cast gap) -->
@@ -392,7 +433,7 @@
 						<param name="aspect">scale</param>
 						<param name="labelvisible">true</param>
 					</include>
-					<content>plugin://plugin.video.themoviedb.helper/?info=cast&amp;$VAR[TMDbHelperTypeVar]&amp;$VAR[TMDbHelperIDVar]$VAR[TMDbHelper_SeasonParams_Var]</content>
+					<content>$VAR[TMDbCastContentVar]</content>
 				</control>
 				<!-- Actor Movies/Tv Shows Todo Review -->
 				<control type="panel" id="1020">
@@ -486,6 +527,9 @@
 			<control type="panel" id="9004">
 				<include content="InfoDialogDetails">
 					<param name="visible">[Container(9000).HasFocus(110) | Container(9000).HasFocus(112)]</param>
+					<!-- below the rating badges line (VideoInfoLine_Ratings) -->
+					<param name="top">176</param>
+					<param name="height">373</param>
 					<param name="label">$INFO[ListItem.Label]</param>
 					<param name="label2">$INFO[ListItem.Label2]</param>
 					<param name="icon">$INFO[ListItem.Property(icon)]</param>
@@ -639,6 +683,14 @@
 			</control>
 			<!-- Media Flags -->
 			<include>3PageArrowIndicators</include>
+			<!-- Modern: glass dock under the flag row (flag colours still follow MediaFlagsColored) -->
+			<control type="image">
+				<visible>Skin.HasSetting(InfoDialogModern) + !String.IsEqual(ListItem.DBType,actor)</visible>
+				<left>-15</left>
+				<bottom>15</bottom>
+				<height>100</height>
+				<texture colordiffuse="1AFFFFFF" border="20">buttons/modern-chip.png</texture>
+			</control>
 			<include>MediaFlagsVideoInfo</include>
 		</control>
 	</include>
@@ -651,8 +703,99 @@
 			<include>HiddenObject</include>
 			<texture fallback="DefaultStudios.png">$VAR[ActorPanel_StudioVar]</texture>
 		</control>
-		<!-- Actor Artwork (Poster/Thumb) -->
+		<!-- Actor Artwork, Modern: fanart card (photo when no fanart), portrait card, name, Known-for chip -->
 		<control type="group">
+			<visible>Skin.HasSetting(InfoDialogModern)</visible>
+			<include>AnimationVisibleFade</include>
+			<top>15</top>
+			<left>15</left>
+			<width>706</width>
+			<height>1050</height>
+			<include content="ModernGlow">
+				<param name="left">-250</param>
+				<param name="top">-200</param>
+				<param name="width">1200</param>
+				<param name="height">1450</param>
+				<param name="color">$VAR[ModernAccentVar]</param>
+				<param name="opacity">30</param>
+			</include>
+			<control type="image">
+				<bordersize>10</bordersize>
+				<texture colordiffuse="ff000000" border="10">buttons/thumb-select-focus.png</texture>
+			</control>
+			<control type="image">
+				<left>10</left>
+				<top>10</top>
+				<width>686</width>
+				<height>1030</height>
+				<aspectratio scalediffuse="false">scale</aspectratio>
+				<fadetime>TextureFadeTime</fadetime>
+				<texture background="true" diffuse="diffuse/rounded5-686x1030.png">$VAR[PersonPhotoVar]</texture>
+			</control>
+			<control type="image">
+				<visible>!String.IsEmpty(ListItem.Art(fanart))</visible>
+				<left>10</left>
+				<top>10</top>
+				<width>686</width>
+				<height>1030</height>
+				<aspectratio scalediffuse="false">scale</aspectratio>
+				<fadetime>TextureFadeTime</fadetime>
+				<texture background="true" diffuse="diffuse/rounded5-686x1030.png">$INFO[ListItem.Art(fanart)]</texture>
+			</control>
+			<control type="image">
+				<left>10</left>
+				<top>10</top>
+				<width>686</width>
+				<height>1030</height>
+				<texture diffuse="diffuse/rounded5-686x1030.png" colordiffuse="B3000000">colors/white.png</texture>
+			</control>
+			<control type="image">
+				<left>40</left>
+				<top>40</top>
+				<width>247</width>
+				<height>370</height>
+				<aspectratio scalediffuse="false">scale</aspectratio>
+				<fadetime>TextureFadeTime</fadetime>
+				<texture background="true" diffuse="diffuse/rounded5-247x370.png">$VAR[PersonPhotoVar]</texture>
+			</control>
+			<!-- Name + chips, anchored to the bottom of the card (a wrapped label ignores aligny bottom) -->
+			<control type="grouplist">
+				<left>40</left>
+				<top>620</top>
+				<width>626</width>
+				<height>400</height>
+				<orientation>vertical</orientation>
+				<align>right</align>
+				<itemgap>14</itemgap>
+				<usecontrolcoords>true</usecontrolcoords>
+				<control type="label">
+					<width>626</width>
+					<height>60</height>
+					<font>Font49_Bold_Caps</font>
+					<label>$INFO[ListItem.Title]</label>
+					<textcolor>$VAR[PanelTextColorVar]</textcolor>
+					<scroll>true</scroll>
+				</control>
+				<control type="button">
+					<visible>!String.IsEmpty(ListItem.Property(Deathday))</visible>
+					<width max="626">auto</width>
+					<height>40</height>
+					<font>Font26_Cond_07</font>
+					<textoffsetx>16</textoffsetx>
+					<align>center</align>
+					<aligny>center</aligny>
+					<label>$LOCALIZE[31762]</label>
+					<disabledcolor>$VAR[ModernPillTextVar]</disabledcolor>
+					<textcolor>$VAR[ModernPillTextVar]</textcolor>
+					<texturenofocus border="20" colordiffuse="$VAR[ModernAccentVar]">buttons/modern-chip.png</texturenofocus>
+					<texturefocus border="20" colordiffuse="$VAR[ModernAccentVar]">buttons/modern-chip.png</texturefocus>
+					<enable>false</enable>
+				</control>
+			</control>
+		</control>
+		<!-- Actor Artwork (Poster/Thumb), Classic -->
+		<control type="group">
+			<visible>!Skin.HasSetting(InfoDialogModern)</visible>
 			<include>AnimationVisibleFade</include>
 			<top>15</top>
 			<left>15</left>
@@ -669,8 +812,17 @@
 			<left>736</left>
 			<right>25</right>
 			<include>3PageArrowIndicators</include>
-			<!-- Actor Name (Title) -->
+			<!-- Actor Name (Title) (Modern: mixed-case bold, like the Modern video title) -->
 			<control type="label">
+				<visible>Skin.HasSetting(InfoDialogModern)</visible>
+				<height>50</height>
+				<font>Font44_Bold</font>
+				<label>$INFO[ListItem.Title]</label>
+				<textcolor>$VAR[PanelTextColorVar]</textcolor>
+				<scroll>true</scroll>
+			</control>
+			<control type="label">
+				<visible>!Skin.HasSetting(InfoDialogModern)</visible>
 				<height>50</height>
 				<font>Font49_Bold_Caps</font>
 				<label>$INFO[ListItem.Title]</label>
@@ -846,22 +998,30 @@
 				<!-- Movies -->
 				<control type="panel" id="20052">
 					<include content="DialogExtraInfo">
+						<param name="libraryflags">true</param>
 						<param name="visible">Container(9000).HasFocus(100002) | Control.HasFocus(20052)</param>
 						<param name="art">$INFO[ListItem.Art(poster)]</param>
 						<param name="labelvisible">true</param>
 					</include>
 					<content>$VAR[PersonMoviesContentVar]</content>
-					<onclick>RunScript(plugin.video.themoviedb.helper,add_tmdb=$INFO[Container(20052).ListItem.Property(tmdb_id)],type=movie,call_auto=1190)</onclick>
+					<onclick condition="!String.Contains(Container(20052).ListItem.FolderPath,&amp;page=)">RunScript(plugin.video.themoviedb.helper,add_path=plugin://plugin.video.themoviedb.helper/?info=details&amp;tmdb_type=movie&amp;tmdb_id=$INFO[Container(20052).ListItem.Property(tmdb_id)],call_auto=1190)</onclick>
+					<!-- item 7: last tile = TMDb Helper next page; "More..." loads it into this row (no window change: keeps the TMDb Helper dialog chain for Back) -->
+					<onclick condition="String.Contains(Container(20052).ListItem.FolderPath,&amp;page=)">SetProperty(MadnoxFilmMovies,$INFO[Container(20052).ListItem.FolderPath],home)</onclick>
+					<onclick condition="String.Contains(Container(20052).ListItem.FolderPath,&amp;page=)">AlarmClock(MadnoxMoreFocus,SetFocus(20052,0,absolute),00:01,silent)</onclick>
 				</control>
 				<!-- TV Shows -->
 				<control type="panel" id="20053">
 					<include content="DialogExtraInfo">
+						<param name="libraryflags">true</param>
 						<param name="visible">Container(9000).HasFocus(100003) | Control.HasFocus(20053)</param>
 						<param name="art">$INFO[ListItem.Art(poster)]</param>
 						<param name="labelvisible">true</param>
 					</include>
 					<content>$VAR[PersonTVShowsContentVar]</content>
-					<onclick>RunScript(plugin.video.themoviedb.helper,add_tmdb=$INFO[Container(20053).ListItem.Property(tmdb_id)],type=tv,call_auto=1190)</onclick>
+					<onclick condition="!String.Contains(Container(20053).ListItem.FolderPath,&amp;page=)">RunScript(plugin.video.themoviedb.helper,add_path=plugin://plugin.video.themoviedb.helper/?info=details&amp;tmdb_type=tv&amp;tmdb_id=$INFO[Container(20053).ListItem.Property(tmdb_id)],call_auto=1190)</onclick>
+					<!-- item 7: last tile = TMDb Helper next page; "More..." loads it into this row (no window change: keeps the TMDb Helper dialog chain for Back) -->
+					<onclick condition="String.Contains(Container(20053).ListItem.FolderPath,&amp;page=)">SetProperty(MadnoxFilmTV,$INFO[Container(20053).ListItem.FolderPath],home)</onclick>
+					<onclick condition="String.Contains(Container(20053).ListItem.FolderPath,&amp;page=)">AlarmClock(MadnoxMoreFocus,SetFocus(20053,0,absolute),00:01,silent)</onclick>
 				</control>
 				<!-- Images -->
 				<control type="panel" id="20054">
@@ -871,17 +1031,119 @@
 						<param name="label">$INFO[ListItem.Title]</param>
 					</include>
 					<content>$VAR[PersonImagesContentVar]</content>
-					<onclick>SetFocus(99)</onclick>
 					<onclick>SetProperty(fullscreen_actor,True)</onclick>
+					<onclick condition="!Skin.HasSetting(InfoDialogModern)">SetFocus(99)</onclick>
+					<!-- Modern: open the hidden list 20055 on the same image (SetFocus is 0-based, CurrentItem 1-based) -->
+					<onclick condition="Skin.HasSetting(InfoDialogModern) + Integer.IsEqual(Container(20054).CurrentItem,1)">SetFocus(20055,0,absolute)</onclick>
+					<onclick condition="Skin.HasSetting(InfoDialogModern) + Integer.IsEqual(Container(20054).CurrentItem,2)">SetFocus(20055,1,absolute)</onclick>
+					<onclick condition="Skin.HasSetting(InfoDialogModern) + Integer.IsEqual(Container(20054).CurrentItem,3)">SetFocus(20055,2,absolute)</onclick>
+					<onclick condition="Skin.HasSetting(InfoDialogModern) + Integer.IsEqual(Container(20054).CurrentItem,4)">SetFocus(20055,3,absolute)</onclick>
+					<onclick condition="Skin.HasSetting(InfoDialogModern) + Integer.IsEqual(Container(20054).CurrentItem,5)">SetFocus(20055,4,absolute)</onclick>
+					<onclick condition="Skin.HasSetting(InfoDialogModern) + Integer.IsEqual(Container(20054).CurrentItem,6)">SetFocus(20055,5,absolute)</onclick>
+					<onclick condition="Skin.HasSetting(InfoDialogModern) + Integer.IsEqual(Container(20054).CurrentItem,7)">SetFocus(20055,6,absolute)</onclick>
+					<onclick condition="Skin.HasSetting(InfoDialogModern) + Integer.IsEqual(Container(20054).CurrentItem,8)">SetFocus(20055,7,absolute)</onclick>
+					<onclick condition="Skin.HasSetting(InfoDialogModern) + Integer.IsEqual(Container(20054).CurrentItem,9)">SetFocus(20055,8,absolute)</onclick>
+					<onclick condition="Skin.HasSetting(InfoDialogModern) + Integer.IsEqual(Container(20054).CurrentItem,10)">SetFocus(20055,9,absolute)</onclick>
+					<onclick condition="Skin.HasSetting(InfoDialogModern) + Integer.IsEqual(Container(20054).CurrentItem,11)">SetFocus(20055,10,absolute)</onclick>
+					<onclick condition="Skin.HasSetting(InfoDialogModern) + Integer.IsEqual(Container(20054).CurrentItem,12)">SetFocus(20055,11,absolute)</onclick>
+					<onclick condition="Skin.HasSetting(InfoDialogModern) + Integer.IsEqual(Container(20054).CurrentItem,13)">SetFocus(20055,12,absolute)</onclick>
+					<onclick condition="Skin.HasSetting(InfoDialogModern) + Integer.IsEqual(Container(20054).CurrentItem,14)">SetFocus(20055,13,absolute)</onclick>
+					<onclick condition="Skin.HasSetting(InfoDialogModern) + Integer.IsEqual(Container(20054).CurrentItem,15)">SetFocus(20055,14,absolute)</onclick>
+					<onclick condition="Skin.HasSetting(InfoDialogModern) + Integer.IsEqual(Container(20054).CurrentItem,16)">SetFocus(20055,15,absolute)</onclick>
+					<onclick condition="Skin.HasSetting(InfoDialogModern) + Integer.IsEqual(Container(20054).CurrentItem,17)">SetFocus(20055,16,absolute)</onclick>
+					<onclick condition="Skin.HasSetting(InfoDialogModern) + Integer.IsEqual(Container(20054).CurrentItem,18)">SetFocus(20055,17,absolute)</onclick>
+					<onclick condition="Skin.HasSetting(InfoDialogModern) + Integer.IsEqual(Container(20054).CurrentItem,19)">SetFocus(20055,18,absolute)</onclick>
+					<onclick condition="Skin.HasSetting(InfoDialogModern) + Integer.IsEqual(Container(20054).CurrentItem,20)">SetFocus(20055,19,absolute)</onclick>
+					<onclick condition="Skin.HasSetting(InfoDialogModern) + Integer.IsEqual(Container(20054).CurrentItem,21)">SetFocus(20055,20,absolute)</onclick>
+					<onclick condition="Skin.HasSetting(InfoDialogModern) + Integer.IsEqual(Container(20054).CurrentItem,22)">SetFocus(20055,21,absolute)</onclick>
+					<onclick condition="Skin.HasSetting(InfoDialogModern) + Integer.IsEqual(Container(20054).CurrentItem,23)">SetFocus(20055,22,absolute)</onclick>
+					<onclick condition="Skin.HasSetting(InfoDialogModern) + Integer.IsEqual(Container(20054).CurrentItem,24)">SetFocus(20055,23,absolute)</onclick>
+					<onclick condition="Skin.HasSetting(InfoDialogModern) + Integer.IsEqual(Container(20054).CurrentItem,25)">SetFocus(20055,24,absolute)</onclick>
+					<onclick condition="Skin.HasSetting(InfoDialogModern) + Integer.IsEqual(Container(20054).CurrentItem,26)">SetFocus(20055,25,absolute)</onclick>
+					<onclick condition="Skin.HasSetting(InfoDialogModern) + Integer.IsEqual(Container(20054).CurrentItem,27)">SetFocus(20055,26,absolute)</onclick>
+					<onclick condition="Skin.HasSetting(InfoDialogModern) + Integer.IsEqual(Container(20054).CurrentItem,28)">SetFocus(20055,27,absolute)</onclick>
+					<onclick condition="Skin.HasSetting(InfoDialogModern) + Integer.IsEqual(Container(20054).CurrentItem,29)">SetFocus(20055,28,absolute)</onclick>
+					<onclick condition="Skin.HasSetting(InfoDialogModern) + Integer.IsEqual(Container(20054).CurrentItem,30)">SetFocus(20055,29,absolute)</onclick>
+					<onclick condition="Skin.HasSetting(InfoDialogModern) + Integer.IsEqual(Container(20054).CurrentItem,31)">SetFocus(20055,30,absolute)</onclick>
+					<onclick condition="Skin.HasSetting(InfoDialogModern) + Integer.IsEqual(Container(20054).CurrentItem,32)">SetFocus(20055,31,absolute)</onclick>
+					<onclick condition="Skin.HasSetting(InfoDialogModern) + Integer.IsEqual(Container(20054).CurrentItem,33)">SetFocus(20055,32,absolute)</onclick>
+					<onclick condition="Skin.HasSetting(InfoDialogModern) + Integer.IsEqual(Container(20054).CurrentItem,34)">SetFocus(20055,33,absolute)</onclick>
+					<onclick condition="Skin.HasSetting(InfoDialogModern) + Integer.IsEqual(Container(20054).CurrentItem,35)">SetFocus(20055,34,absolute)</onclick>
+					<onclick condition="Skin.HasSetting(InfoDialogModern) + Integer.IsEqual(Container(20054).CurrentItem,36)">SetFocus(20055,35,absolute)</onclick>
+					<onclick condition="Skin.HasSetting(InfoDialogModern) + Integer.IsEqual(Container(20054).CurrentItem,37)">SetFocus(20055,36,absolute)</onclick>
+					<onclick condition="Skin.HasSetting(InfoDialogModern) + Integer.IsEqual(Container(20054).CurrentItem,38)">SetFocus(20055,37,absolute)</onclick>
+					<onclick condition="Skin.HasSetting(InfoDialogModern) + Integer.IsEqual(Container(20054).CurrentItem,39)">SetFocus(20055,38,absolute)</onclick>
+					<onclick condition="Skin.HasSetting(InfoDialogModern) + Integer.IsEqual(Container(20054).CurrentItem,40)">SetFocus(20055,39,absolute)</onclick>
+					<onclick condition="Skin.HasSetting(InfoDialogModern) + Integer.IsEqual(Container(20054).CurrentItem,41)">SetFocus(20055,40,absolute)</onclick>
+					<onclick condition="Skin.HasSetting(InfoDialogModern) + Integer.IsEqual(Container(20054).CurrentItem,42)">SetFocus(20055,41,absolute)</onclick>
+					<onclick condition="Skin.HasSetting(InfoDialogModern) + Integer.IsEqual(Container(20054).CurrentItem,43)">SetFocus(20055,42,absolute)</onclick>
+					<onclick condition="Skin.HasSetting(InfoDialogModern) + Integer.IsEqual(Container(20054).CurrentItem,44)">SetFocus(20055,43,absolute)</onclick>
+					<onclick condition="Skin.HasSetting(InfoDialogModern) + Integer.IsEqual(Container(20054).CurrentItem,45)">SetFocus(20055,44,absolute)</onclick>
+					<onclick condition="Skin.HasSetting(InfoDialogModern) + Integer.IsEqual(Container(20054).CurrentItem,46)">SetFocus(20055,45,absolute)</onclick>
+					<onclick condition="Skin.HasSetting(InfoDialogModern) + Integer.IsEqual(Container(20054).CurrentItem,47)">SetFocus(20055,46,absolute)</onclick>
+					<onclick condition="Skin.HasSetting(InfoDialogModern) + Integer.IsEqual(Container(20054).CurrentItem,48)">SetFocus(20055,47,absolute)</onclick>
+					<onclick condition="Skin.HasSetting(InfoDialogModern) + Integer.IsEqual(Container(20054).CurrentItem,49)">SetFocus(20055,48,absolute)</onclick>
+					<onclick condition="Skin.HasSetting(InfoDialogModern) + Integer.IsEqual(Container(20054).CurrentItem,50)">SetFocus(20055,49,absolute)</onclick>
+					<onclick condition="Skin.HasSetting(InfoDialogModern) + Integer.IsEqual(Container(20054).CurrentItem,51)">SetFocus(20055,50,absolute)</onclick>
+					<onclick condition="Skin.HasSetting(InfoDialogModern) + Integer.IsEqual(Container(20054).CurrentItem,52)">SetFocus(20055,51,absolute)</onclick>
+					<onclick condition="Skin.HasSetting(InfoDialogModern) + Integer.IsEqual(Container(20054).CurrentItem,53)">SetFocus(20055,52,absolute)</onclick>
+					<onclick condition="Skin.HasSetting(InfoDialogModern) + Integer.IsEqual(Container(20054).CurrentItem,54)">SetFocus(20055,53,absolute)</onclick>
+					<onclick condition="Skin.HasSetting(InfoDialogModern) + Integer.IsEqual(Container(20054).CurrentItem,55)">SetFocus(20055,54,absolute)</onclick>
+					<onclick condition="Skin.HasSetting(InfoDialogModern) + Integer.IsEqual(Container(20054).CurrentItem,56)">SetFocus(20055,55,absolute)</onclick>
+					<onclick condition="Skin.HasSetting(InfoDialogModern) + Integer.IsEqual(Container(20054).CurrentItem,57)">SetFocus(20055,56,absolute)</onclick>
+					<onclick condition="Skin.HasSetting(InfoDialogModern) + Integer.IsEqual(Container(20054).CurrentItem,58)">SetFocus(20055,57,absolute)</onclick>
+					<onclick condition="Skin.HasSetting(InfoDialogModern) + Integer.IsEqual(Container(20054).CurrentItem,59)">SetFocus(20055,58,absolute)</onclick>
+					<onclick condition="Skin.HasSetting(InfoDialogModern) + Integer.IsEqual(Container(20054).CurrentItem,60)">SetFocus(20055,59,absolute)</onclick>
+					<onclick condition="Skin.HasSetting(InfoDialogModern) + Integer.IsEqual(Container(20054).CurrentItem,61)">SetFocus(20055,60,absolute)</onclick>
+					<onclick condition="Skin.HasSetting(InfoDialogModern) + Integer.IsEqual(Container(20054).CurrentItem,62)">SetFocus(20055,61,absolute)</onclick>
+					<onclick condition="Skin.HasSetting(InfoDialogModern) + Integer.IsEqual(Container(20054).CurrentItem,63)">SetFocus(20055,62,absolute)</onclick>
+					<onclick condition="Skin.HasSetting(InfoDialogModern) + Integer.IsEqual(Container(20054).CurrentItem,64)">SetFocus(20055,63,absolute)</onclick>
+					<onclick condition="Skin.HasSetting(InfoDialogModern) + Integer.IsEqual(Container(20054).CurrentItem,65)">SetFocus(20055,64,absolute)</onclick>
+					<onclick condition="Skin.HasSetting(InfoDialogModern) + Integer.IsEqual(Container(20054).CurrentItem,66)">SetFocus(20055,65,absolute)</onclick>
+					<onclick condition="Skin.HasSetting(InfoDialogModern) + Integer.IsEqual(Container(20054).CurrentItem,67)">SetFocus(20055,66,absolute)</onclick>
+					<onclick condition="Skin.HasSetting(InfoDialogModern) + Integer.IsEqual(Container(20054).CurrentItem,68)">SetFocus(20055,67,absolute)</onclick>
+					<onclick condition="Skin.HasSetting(InfoDialogModern) + Integer.IsEqual(Container(20054).CurrentItem,69)">SetFocus(20055,68,absolute)</onclick>
+					<onclick condition="Skin.HasSetting(InfoDialogModern) + Integer.IsEqual(Container(20054).CurrentItem,70)">SetFocus(20055,69,absolute)</onclick>
+					<onclick condition="Skin.HasSetting(InfoDialogModern) + Integer.IsEqual(Container(20054).CurrentItem,71)">SetFocus(20055,70,absolute)</onclick>
+					<onclick condition="Skin.HasSetting(InfoDialogModern) + Integer.IsEqual(Container(20054).CurrentItem,72)">SetFocus(20055,71,absolute)</onclick>
+					<onclick condition="Skin.HasSetting(InfoDialogModern) + Integer.IsEqual(Container(20054).CurrentItem,73)">SetFocus(20055,72,absolute)</onclick>
+					<onclick condition="Skin.HasSetting(InfoDialogModern) + Integer.IsEqual(Container(20054).CurrentItem,74)">SetFocus(20055,73,absolute)</onclick>
+					<onclick condition="Skin.HasSetting(InfoDialogModern) + Integer.IsEqual(Container(20054).CurrentItem,75)">SetFocus(20055,74,absolute)</onclick>
+					<onclick condition="Skin.HasSetting(InfoDialogModern) + Integer.IsEqual(Container(20054).CurrentItem,76)">SetFocus(20055,75,absolute)</onclick>
+					<onclick condition="Skin.HasSetting(InfoDialogModern) + Integer.IsEqual(Container(20054).CurrentItem,77)">SetFocus(20055,76,absolute)</onclick>
+					<onclick condition="Skin.HasSetting(InfoDialogModern) + Integer.IsEqual(Container(20054).CurrentItem,78)">SetFocus(20055,77,absolute)</onclick>
+					<onclick condition="Skin.HasSetting(InfoDialogModern) + Integer.IsEqual(Container(20054).CurrentItem,79)">SetFocus(20055,78,absolute)</onclick>
+					<onclick condition="Skin.HasSetting(InfoDialogModern) + Integer.IsEqual(Container(20054).CurrentItem,80)">SetFocus(20055,79,absolute)</onclick>
+					<onclick condition="Skin.HasSetting(InfoDialogModern) + Integer.IsEqual(Container(20054).CurrentItem,81)">SetFocus(20055,80,absolute)</onclick>
+					<onclick condition="Skin.HasSetting(InfoDialogModern) + Integer.IsEqual(Container(20054).CurrentItem,82)">SetFocus(20055,81,absolute)</onclick>
+					<onclick condition="Skin.HasSetting(InfoDialogModern) + Integer.IsEqual(Container(20054).CurrentItem,83)">SetFocus(20055,82,absolute)</onclick>
+					<onclick condition="Skin.HasSetting(InfoDialogModern) + Integer.IsEqual(Container(20054).CurrentItem,84)">SetFocus(20055,83,absolute)</onclick>
+					<onclick condition="Skin.HasSetting(InfoDialogModern) + Integer.IsEqual(Container(20054).CurrentItem,85)">SetFocus(20055,84,absolute)</onclick>
+					<onclick condition="Skin.HasSetting(InfoDialogModern) + Integer.IsEqual(Container(20054).CurrentItem,86)">SetFocus(20055,85,absolute)</onclick>
+					<onclick condition="Skin.HasSetting(InfoDialogModern) + Integer.IsEqual(Container(20054).CurrentItem,87)">SetFocus(20055,86,absolute)</onclick>
+					<onclick condition="Skin.HasSetting(InfoDialogModern) + Integer.IsEqual(Container(20054).CurrentItem,88)">SetFocus(20055,87,absolute)</onclick>
+					<onclick condition="Skin.HasSetting(InfoDialogModern) + Integer.IsEqual(Container(20054).CurrentItem,89)">SetFocus(20055,88,absolute)</onclick>
+					<onclick condition="Skin.HasSetting(InfoDialogModern) + Integer.IsEqual(Container(20054).CurrentItem,90)">SetFocus(20055,89,absolute)</onclick>
+					<onclick condition="Skin.HasSetting(InfoDialogModern) + Integer.IsEqual(Container(20054).CurrentItem,91)">SetFocus(20055,90,absolute)</onclick>
+					<onclick condition="Skin.HasSetting(InfoDialogModern) + Integer.IsEqual(Container(20054).CurrentItem,92)">SetFocus(20055,91,absolute)</onclick>
+					<onclick condition="Skin.HasSetting(InfoDialogModern) + Integer.IsEqual(Container(20054).CurrentItem,93)">SetFocus(20055,92,absolute)</onclick>
+					<onclick condition="Skin.HasSetting(InfoDialogModern) + Integer.IsEqual(Container(20054).CurrentItem,94)">SetFocus(20055,93,absolute)</onclick>
+					<onclick condition="Skin.HasSetting(InfoDialogModern) + Integer.IsEqual(Container(20054).CurrentItem,95)">SetFocus(20055,94,absolute)</onclick>
+					<onclick condition="Skin.HasSetting(InfoDialogModern) + Integer.IsEqual(Container(20054).CurrentItem,96)">SetFocus(20055,95,absolute)</onclick>
+					<onclick condition="Skin.HasSetting(InfoDialogModern) + Integer.IsEqual(Container(20054).CurrentItem,97)">SetFocus(20055,96,absolute)</onclick>
+					<onclick condition="Skin.HasSetting(InfoDialogModern) + Integer.IsEqual(Container(20054).CurrentItem,98)">SetFocus(20055,97,absolute)</onclick>
+					<onclick condition="Skin.HasSetting(InfoDialogModern) + Integer.IsEqual(Container(20054).CurrentItem,99)">SetFocus(20055,98,absolute)</onclick>
+					<onclick condition="Skin.HasSetting(InfoDialogModern) + Integer.IsEqual(Container(20054).CurrentItem,100)">SetFocus(20055,99,absolute)</onclick>
 					<onfocus>ClearProperty(fullscreen_actor,movieinformation)</onfocus>
 				</control>
 			</control>
 			<!-- Plot Art (Discart) -->
 			<control type="image" id="200">
-				<animation type="WindowOpen" reversible="false">
+				<animation type="WindowOpen" reversible="false" condition="$EXP[MotionFull]">
 					<effect type="slide" start="620" end="0" delay="200" time="1000" tween="quadratic" easing="out" />
 					<effect type="rotate" start="-360" center="auto" end="0" delay="200" time="1000" tween="quadratic" easing="out" />
 				</animation>
+				<animation type="WindowOpen" reversible="false" condition="$EXP[MotionReduced]"><effect type="fade" start="0" end="100" time="150" /></animation>
 				<fadetime>TextureFadeTime</fadetime>
 				<top>660</top>
 				<right>25</right>
@@ -895,9 +1157,13 @@
 			<!-- Countdown Timer -->
 			<control type="label">
 				<visible>Container(9000).Hasfocus(100001) + !Skin.HasSetting(enablemovietvshowslidercountdowntimer) + [Integer.IsGreater(Container(9004).NumItems, 8)]</visible>
-				<top>-874</top>
-				<right>59</right>
-				<align>right</align>
+				<!-- centred between the page arrows (left 1031 / right 1086, 50 wide, top 48) -->
+				<top>48</top>
+				<height>50</height>
+				<left>1056</left>
+				<width>55</width>
+				<align>center</align>
+				<aligny>center</aligny>
 				<label>$VAR[CountDownTimerColorPersonLabelVar]</label>
 			</control>
 		</control>
@@ -906,16 +1172,152 @@
 		<!-- ACTOR GALLERY CONTROLS                         -->
 		<!-- ============================================== -->
 		<control id="99" type="button">
-			<onup>noop</onup>
-			<ondown>noop</ondown>
+			<onup condition="!String.IsEmpty(Container(20054).ListItemNoWrap(-1).Label)">Control.Move(20054,-1)</onup>
+			<ondown condition="!String.IsEmpty(Container(20054).ListItemNoWrap(1).Label)">Control.Move(20054,1)</ondown>
 			<onleft condition="!String.IsEmpty(Container(20054).ListItemNoWrap(-1).Label)">Control.Move(20054,-1)</onleft>
 			<onright condition="!String.IsEmpty(Container(20054).ListItemNoWrap(1).Label)">Control.Move(20054,1)</onright>
 			<onback>20054</onback>
 			<include>HiddenControl</include>
 		</control>
+		<!-- Modern viewer list: invisible, full screen, one image per page, so the mouse wheel pages ONE image.
+		     Always loaded (no visible condition) but disabled while the viewer is closed, so it never takes the mouse on the page.
+		     It sits under 999: clicks hit 999, the wheel falls through the buttons to this list. -->
+		<control type="list" id="20055">
+			<!-- Kodi 22 RC1: no <enable> here. The opening click sets fullscreen_actor and calls SetFocus(20055) in one go; the enable state
+			     had not caught up yet, so the SetFocus hit a disabled list and focus fell to 9000 behind the viewer (arrows moved the page).
+			     While closed, the list is slid off-screen instead, so it still never takes the mouse on the page. -->
+			<animation effect="slide" start="0,0" end="0,3000" time="0" condition="String.IsEmpty(Window(movieinformation).Property(fullscreen_actor)) | !Skin.HasSetting(InfoDialogModern)">Conditional</animation>
+			<left>0</left>
+			<top>0</top>
+			<width>1920</width>
+			<height>1080</height>
+			<orientation>horizontal</orientation>
+			<scrolltime>0</scrolltime>
+			<itemlayout width="1920" height="1080" />
+			<focusedlayout width="1920" height="1080" />
+			<content>$VAR[PersonImagesContentVar]</content>
+			<onup>noop</onup>
+			<ondown condition="!Skin.HasSetting(GalleryNoGrid)">9903</ondown>
+			<onback>9921</onback>
+		</control>
+		<!-- Modern close: sync the page row 20054 to the image being viewed, then focus it (its onfocus clears fullscreen_actor) -->
+		<control type="button" id="9921">
+			<onfocus condition="Integer.IsEqual(Container(20055).CurrentItem,1)">SetFocus(20054,0,absolute)</onfocus>
+			<onfocus condition="Integer.IsEqual(Container(20055).CurrentItem,2)">SetFocus(20054,1,absolute)</onfocus>
+			<onfocus condition="Integer.IsEqual(Container(20055).CurrentItem,3)">SetFocus(20054,2,absolute)</onfocus>
+			<onfocus condition="Integer.IsEqual(Container(20055).CurrentItem,4)">SetFocus(20054,3,absolute)</onfocus>
+			<onfocus condition="Integer.IsEqual(Container(20055).CurrentItem,5)">SetFocus(20054,4,absolute)</onfocus>
+			<onfocus condition="Integer.IsEqual(Container(20055).CurrentItem,6)">SetFocus(20054,5,absolute)</onfocus>
+			<onfocus condition="Integer.IsEqual(Container(20055).CurrentItem,7)">SetFocus(20054,6,absolute)</onfocus>
+			<onfocus condition="Integer.IsEqual(Container(20055).CurrentItem,8)">SetFocus(20054,7,absolute)</onfocus>
+			<onfocus condition="Integer.IsEqual(Container(20055).CurrentItem,9)">SetFocus(20054,8,absolute)</onfocus>
+			<onfocus condition="Integer.IsEqual(Container(20055).CurrentItem,10)">SetFocus(20054,9,absolute)</onfocus>
+			<onfocus condition="Integer.IsEqual(Container(20055).CurrentItem,11)">SetFocus(20054,10,absolute)</onfocus>
+			<onfocus condition="Integer.IsEqual(Container(20055).CurrentItem,12)">SetFocus(20054,11,absolute)</onfocus>
+			<onfocus condition="Integer.IsEqual(Container(20055).CurrentItem,13)">SetFocus(20054,12,absolute)</onfocus>
+			<onfocus condition="Integer.IsEqual(Container(20055).CurrentItem,14)">SetFocus(20054,13,absolute)</onfocus>
+			<onfocus condition="Integer.IsEqual(Container(20055).CurrentItem,15)">SetFocus(20054,14,absolute)</onfocus>
+			<onfocus condition="Integer.IsEqual(Container(20055).CurrentItem,16)">SetFocus(20054,15,absolute)</onfocus>
+			<onfocus condition="Integer.IsEqual(Container(20055).CurrentItem,17)">SetFocus(20054,16,absolute)</onfocus>
+			<onfocus condition="Integer.IsEqual(Container(20055).CurrentItem,18)">SetFocus(20054,17,absolute)</onfocus>
+			<onfocus condition="Integer.IsEqual(Container(20055).CurrentItem,19)">SetFocus(20054,18,absolute)</onfocus>
+			<onfocus condition="Integer.IsEqual(Container(20055).CurrentItem,20)">SetFocus(20054,19,absolute)</onfocus>
+			<onfocus condition="Integer.IsEqual(Container(20055).CurrentItem,21)">SetFocus(20054,20,absolute)</onfocus>
+			<onfocus condition="Integer.IsEqual(Container(20055).CurrentItem,22)">SetFocus(20054,21,absolute)</onfocus>
+			<onfocus condition="Integer.IsEqual(Container(20055).CurrentItem,23)">SetFocus(20054,22,absolute)</onfocus>
+			<onfocus condition="Integer.IsEqual(Container(20055).CurrentItem,24)">SetFocus(20054,23,absolute)</onfocus>
+			<onfocus condition="Integer.IsEqual(Container(20055).CurrentItem,25)">SetFocus(20054,24,absolute)</onfocus>
+			<onfocus condition="Integer.IsEqual(Container(20055).CurrentItem,26)">SetFocus(20054,25,absolute)</onfocus>
+			<onfocus condition="Integer.IsEqual(Container(20055).CurrentItem,27)">SetFocus(20054,26,absolute)</onfocus>
+			<onfocus condition="Integer.IsEqual(Container(20055).CurrentItem,28)">SetFocus(20054,27,absolute)</onfocus>
+			<onfocus condition="Integer.IsEqual(Container(20055).CurrentItem,29)">SetFocus(20054,28,absolute)</onfocus>
+			<onfocus condition="Integer.IsEqual(Container(20055).CurrentItem,30)">SetFocus(20054,29,absolute)</onfocus>
+			<onfocus condition="Integer.IsEqual(Container(20055).CurrentItem,31)">SetFocus(20054,30,absolute)</onfocus>
+			<onfocus condition="Integer.IsEqual(Container(20055).CurrentItem,32)">SetFocus(20054,31,absolute)</onfocus>
+			<onfocus condition="Integer.IsEqual(Container(20055).CurrentItem,33)">SetFocus(20054,32,absolute)</onfocus>
+			<onfocus condition="Integer.IsEqual(Container(20055).CurrentItem,34)">SetFocus(20054,33,absolute)</onfocus>
+			<onfocus condition="Integer.IsEqual(Container(20055).CurrentItem,35)">SetFocus(20054,34,absolute)</onfocus>
+			<onfocus condition="Integer.IsEqual(Container(20055).CurrentItem,36)">SetFocus(20054,35,absolute)</onfocus>
+			<onfocus condition="Integer.IsEqual(Container(20055).CurrentItem,37)">SetFocus(20054,36,absolute)</onfocus>
+			<onfocus condition="Integer.IsEqual(Container(20055).CurrentItem,38)">SetFocus(20054,37,absolute)</onfocus>
+			<onfocus condition="Integer.IsEqual(Container(20055).CurrentItem,39)">SetFocus(20054,38,absolute)</onfocus>
+			<onfocus condition="Integer.IsEqual(Container(20055).CurrentItem,40)">SetFocus(20054,39,absolute)</onfocus>
+			<onfocus condition="Integer.IsEqual(Container(20055).CurrentItem,41)">SetFocus(20054,40,absolute)</onfocus>
+			<onfocus condition="Integer.IsEqual(Container(20055).CurrentItem,42)">SetFocus(20054,41,absolute)</onfocus>
+			<onfocus condition="Integer.IsEqual(Container(20055).CurrentItem,43)">SetFocus(20054,42,absolute)</onfocus>
+			<onfocus condition="Integer.IsEqual(Container(20055).CurrentItem,44)">SetFocus(20054,43,absolute)</onfocus>
+			<onfocus condition="Integer.IsEqual(Container(20055).CurrentItem,45)">SetFocus(20054,44,absolute)</onfocus>
+			<onfocus condition="Integer.IsEqual(Container(20055).CurrentItem,46)">SetFocus(20054,45,absolute)</onfocus>
+			<onfocus condition="Integer.IsEqual(Container(20055).CurrentItem,47)">SetFocus(20054,46,absolute)</onfocus>
+			<onfocus condition="Integer.IsEqual(Container(20055).CurrentItem,48)">SetFocus(20054,47,absolute)</onfocus>
+			<onfocus condition="Integer.IsEqual(Container(20055).CurrentItem,49)">SetFocus(20054,48,absolute)</onfocus>
+			<onfocus condition="Integer.IsEqual(Container(20055).CurrentItem,50)">SetFocus(20054,49,absolute)</onfocus>
+			<onfocus condition="Integer.IsEqual(Container(20055).CurrentItem,51)">SetFocus(20054,50,absolute)</onfocus>
+			<onfocus condition="Integer.IsEqual(Container(20055).CurrentItem,52)">SetFocus(20054,51,absolute)</onfocus>
+			<onfocus condition="Integer.IsEqual(Container(20055).CurrentItem,53)">SetFocus(20054,52,absolute)</onfocus>
+			<onfocus condition="Integer.IsEqual(Container(20055).CurrentItem,54)">SetFocus(20054,53,absolute)</onfocus>
+			<onfocus condition="Integer.IsEqual(Container(20055).CurrentItem,55)">SetFocus(20054,54,absolute)</onfocus>
+			<onfocus condition="Integer.IsEqual(Container(20055).CurrentItem,56)">SetFocus(20054,55,absolute)</onfocus>
+			<onfocus condition="Integer.IsEqual(Container(20055).CurrentItem,57)">SetFocus(20054,56,absolute)</onfocus>
+			<onfocus condition="Integer.IsEqual(Container(20055).CurrentItem,58)">SetFocus(20054,57,absolute)</onfocus>
+			<onfocus condition="Integer.IsEqual(Container(20055).CurrentItem,59)">SetFocus(20054,58,absolute)</onfocus>
+			<onfocus condition="Integer.IsEqual(Container(20055).CurrentItem,60)">SetFocus(20054,59,absolute)</onfocus>
+			<onfocus condition="Integer.IsEqual(Container(20055).CurrentItem,61)">SetFocus(20054,60,absolute)</onfocus>
+			<onfocus condition="Integer.IsEqual(Container(20055).CurrentItem,62)">SetFocus(20054,61,absolute)</onfocus>
+			<onfocus condition="Integer.IsEqual(Container(20055).CurrentItem,63)">SetFocus(20054,62,absolute)</onfocus>
+			<onfocus condition="Integer.IsEqual(Container(20055).CurrentItem,64)">SetFocus(20054,63,absolute)</onfocus>
+			<onfocus condition="Integer.IsEqual(Container(20055).CurrentItem,65)">SetFocus(20054,64,absolute)</onfocus>
+			<onfocus condition="Integer.IsEqual(Container(20055).CurrentItem,66)">SetFocus(20054,65,absolute)</onfocus>
+			<onfocus condition="Integer.IsEqual(Container(20055).CurrentItem,67)">SetFocus(20054,66,absolute)</onfocus>
+			<onfocus condition="Integer.IsEqual(Container(20055).CurrentItem,68)">SetFocus(20054,67,absolute)</onfocus>
+			<onfocus condition="Integer.IsEqual(Container(20055).CurrentItem,69)">SetFocus(20054,68,absolute)</onfocus>
+			<onfocus condition="Integer.IsEqual(Container(20055).CurrentItem,70)">SetFocus(20054,69,absolute)</onfocus>
+			<onfocus condition="Integer.IsEqual(Container(20055).CurrentItem,71)">SetFocus(20054,70,absolute)</onfocus>
+			<onfocus condition="Integer.IsEqual(Container(20055).CurrentItem,72)">SetFocus(20054,71,absolute)</onfocus>
+			<onfocus condition="Integer.IsEqual(Container(20055).CurrentItem,73)">SetFocus(20054,72,absolute)</onfocus>
+			<onfocus condition="Integer.IsEqual(Container(20055).CurrentItem,74)">SetFocus(20054,73,absolute)</onfocus>
+			<onfocus condition="Integer.IsEqual(Container(20055).CurrentItem,75)">SetFocus(20054,74,absolute)</onfocus>
+			<onfocus condition="Integer.IsEqual(Container(20055).CurrentItem,76)">SetFocus(20054,75,absolute)</onfocus>
+			<onfocus condition="Integer.IsEqual(Container(20055).CurrentItem,77)">SetFocus(20054,76,absolute)</onfocus>
+			<onfocus condition="Integer.IsEqual(Container(20055).CurrentItem,78)">SetFocus(20054,77,absolute)</onfocus>
+			<onfocus condition="Integer.IsEqual(Container(20055).CurrentItem,79)">SetFocus(20054,78,absolute)</onfocus>
+			<onfocus condition="Integer.IsEqual(Container(20055).CurrentItem,80)">SetFocus(20054,79,absolute)</onfocus>
+			<onfocus condition="Integer.IsEqual(Container(20055).CurrentItem,81)">SetFocus(20054,80,absolute)</onfocus>
+			<onfocus condition="Integer.IsEqual(Container(20055).CurrentItem,82)">SetFocus(20054,81,absolute)</onfocus>
+			<onfocus condition="Integer.IsEqual(Container(20055).CurrentItem,83)">SetFocus(20054,82,absolute)</onfocus>
+			<onfocus condition="Integer.IsEqual(Container(20055).CurrentItem,84)">SetFocus(20054,83,absolute)</onfocus>
+			<onfocus condition="Integer.IsEqual(Container(20055).CurrentItem,85)">SetFocus(20054,84,absolute)</onfocus>
+			<onfocus condition="Integer.IsEqual(Container(20055).CurrentItem,86)">SetFocus(20054,85,absolute)</onfocus>
+			<onfocus condition="Integer.IsEqual(Container(20055).CurrentItem,87)">SetFocus(20054,86,absolute)</onfocus>
+			<onfocus condition="Integer.IsEqual(Container(20055).CurrentItem,88)">SetFocus(20054,87,absolute)</onfocus>
+			<onfocus condition="Integer.IsEqual(Container(20055).CurrentItem,89)">SetFocus(20054,88,absolute)</onfocus>
+			<onfocus condition="Integer.IsEqual(Container(20055).CurrentItem,90)">SetFocus(20054,89,absolute)</onfocus>
+			<onfocus condition="Integer.IsEqual(Container(20055).CurrentItem,91)">SetFocus(20054,90,absolute)</onfocus>
+			<onfocus condition="Integer.IsEqual(Container(20055).CurrentItem,92)">SetFocus(20054,91,absolute)</onfocus>
+			<onfocus condition="Integer.IsEqual(Container(20055).CurrentItem,93)">SetFocus(20054,92,absolute)</onfocus>
+			<onfocus condition="Integer.IsEqual(Container(20055).CurrentItem,94)">SetFocus(20054,93,absolute)</onfocus>
+			<onfocus condition="Integer.IsEqual(Container(20055).CurrentItem,95)">SetFocus(20054,94,absolute)</onfocus>
+			<onfocus condition="Integer.IsEqual(Container(20055).CurrentItem,96)">SetFocus(20054,95,absolute)</onfocus>
+			<onfocus condition="Integer.IsEqual(Container(20055).CurrentItem,97)">SetFocus(20054,96,absolute)</onfocus>
+			<onfocus condition="Integer.IsEqual(Container(20055).CurrentItem,98)">SetFocus(20054,97,absolute)</onfocus>
+			<onfocus condition="Integer.IsEqual(Container(20055).CurrentItem,99)">SetFocus(20054,98,absolute)</onfocus>
+			<onfocus condition="Integer.IsEqual(Container(20055).CurrentItem,100)">SetFocus(20054,99,absolute)</onfocus>
+			<onfocus>ClearProperty(gallery_grid,movieinformation)</onfocus>
+			<onfocus>SetFocus(20054)</onfocus>
+			<include>HiddenControl</include>
+		</control>
 		<control type="button" id="999">
-			<onfocus>SetFocus(99)</onfocus>
-			<onclick>SetFocus(20054)</onclick>
+			<onfocus condition="!Skin.HasSetting(InfoDialogModern)">SetFocus(99)</onfocus>
+			<onfocus condition="Skin.HasSetting(InfoDialogModern) + String.IsEmpty(Window(movieinformation).Property(gallery_grid))">SetFocus(20055)</onfocus>
+			<onfocus condition="Skin.HasSetting(InfoDialogModern) + !String.IsEmpty(Window(movieinformation).Property(gallery_grid))">SetFocus(20056)</onfocus>
+			<onup condition="!Skin.HasSetting(InfoDialogModern) + !String.IsEmpty(Container(20054).ListItemNoWrap(-1).Label)">Control.Move(20054,-1)</onup>
+			<ondown condition="!Skin.HasSetting(InfoDialogModern) + !String.IsEmpty(Container(20054).ListItemNoWrap(1).Label)">Control.Move(20054,1)</ondown>
+			<onup condition="Skin.HasSetting(InfoDialogModern) + !String.IsEmpty(Container(20055).ListItemNoWrap(-1).Label)">Control.Move(20055,-1)</onup>
+			<ondown condition="Skin.HasSetting(InfoDialogModern) + !String.IsEmpty(Container(20055).ListItemNoWrap(1).Label)">Control.Move(20055,1)</ondown>
+			<!-- A click never closes the viewer (only Back / Escape / right-click do): stray clicks while paging used to drop out -->
+			<onclick condition="!Skin.HasSetting(InfoDialogModern)">SetFocus(99)</onclick>
+			<onclick condition="Skin.HasSetting(InfoDialogModern) + String.IsEmpty(Window(movieinformation).Property(gallery_grid))">SetFocus(20055)</onclick>
+			<onclick condition="Skin.HasSetting(InfoDialogModern) + !String.IsEmpty(Window(movieinformation).Property(gallery_grid))">SetFocus(20056)</onclick>
 			<left>0</left>
 			<top>0</top>
 			<include>FullScreenDimensions</include>
@@ -924,20 +1326,543 @@
 		</control>
 		<!-- MASTER GALLERY GROUP WITH FADE ANIMATION -->
 		<control type="group">
-			<visible>Control.HasFocus(99) | Control.HasFocus(999)</visible>
+			<!-- Open/closed by the fullscreen_actor property (set on image click, cleared when focus returns to 20054), not by focus:
+			     a focus hop during a mouse click flipped the condition for one frame and Kodi left a stale frame on screen -->
+			<visible>!String.IsEmpty(Window(movieinformation).Property(fullscreen_actor))</visible>
 			<include>AnimationVisibleFade</include>
 			<control type="image">
 				<texture>colors/black90.png</texture>
 			</control>
+			<!-- Modern ambient backdrop: the same image filling the screen, heavily darkened (no per-image blur is available) -->
 			<control type="image">
+				<visible>Skin.HasSetting(InfoDialogModern) + !Skin.HasSetting(GalleryNoAmbient)</visible>
+				<width>1920</width>
+				<height>1080</height>
+				<aspectratio>scale</aspectratio>
+				<fadetime>200</fadetime>
+				<texture colordiffuse="47FFFFFF">$INFO[Container(20055).ListItem.Icon]</texture>
+			</control>
+			<!-- Modern framed photo: shadow, optional accent glow, light rim, rounded 600x900 card -->
+			<control type="group">
+				<visible>Skin.HasSetting(InfoDialogModern) + !Skin.HasSetting(GalleryNoFrame)</visible>
+				<animation type="Conditional" condition="Skin.HasSetting(InfoDialogModern) + !Skin.HasSetting(GalleryNoFilmstrip)">
+					<effect type="zoom" start="100" end="85" center="960,40" time="0" />
+				</animation>
+				<include content="ModernGlow">
+					<param name="left">520</param>
+					<param name="top">-60</param>
+					<param name="width">880</param>
+					<param name="height">1180</param>
+					<param name="color">FF000000</param>
+					<param name="opacity">80</param>
+				</include>
+				<include content="ModernGlow">
+					<param name="visible">Skin.HasSetting(GalleryGlow)</param>
+					<param name="left">460</param>
+					<param name="top">-120</param>
+					<param name="width">1000</param>
+					<param name="height">1300</param>
+					<param name="color">$VAR[ModernAccentVar]</param>
+					<param name="opacity">55</param>
+				</include>
+				<control type="image">
+					<left>658</left>
+					<top>58</top>
+					<width>604</width>
+					<height>904</height>
+					<texture diffuse="diffuse/rounded24-604x904.png" colordiffuse="38FFFFFF">colors/white.png</texture>
+				</control>
+				<control type="image">
+					<left>660</left>
+					<top>60</top>
+					<width>600</width>
+					<height>900</height>
+					<aspectratio scalediffuse="false">scale</aspectratio>
+					<fadetime>200</fadetime>
+					<texture diffuse="diffuse/rounded22-600x900.png">$INFO[Container(20055).ListItem.Icon]</texture>
+				</control>
+			</control>
+			<control type="image">
+				<visible>!Skin.HasSetting(InfoDialogModern)</visible>
+				<animation type="Conditional" condition="Skin.HasSetting(InfoDialogModern) + !Skin.HasSetting(GalleryNoFilmstrip)">
+					<effect type="zoom" start="100" end="85" center="960,40" time="0" />
+				</animation>
 				<width>1920</width>
 				<height>1080</height>
 				<aspectratio>keep</aspectratio>
 				<texture>$INFO[Container(20054).ListItem.Icon]</texture>
 				<fadetime>200</fadetime>
 			</control>
+			<control type="image">
+				<visible>Skin.HasSetting(InfoDialogModern) + Skin.HasSetting(GalleryNoFrame)</visible>
+				<animation type="Conditional" condition="Skin.HasSetting(InfoDialogModern) + !Skin.HasSetting(GalleryNoFilmstrip)">
+					<effect type="zoom" start="100" end="85" center="960,40" time="0" />
+				</animation>
+				<width>1920</width>
+				<height>1080</height>
+				<aspectratio>keep</aspectratio>
+				<texture>$INFO[Container(20055).ListItem.Icon]</texture>
+				<fadetime>200</fadetime>
+			</control>
+			<!-- Modern: one glass capsule, bottom centre: Previous / Image n of N / Next -->
 			<control type="group">
-				<visible>Control.HasFocus(99) | Control.HasFocus(999)</visible>
+				<visible>!String.IsEmpty(Window(movieinformation).Property(fullscreen_actor)) + Skin.HasSetting(InfoDialogModern)</visible>
+				<animation type="Conditional" condition="!Skin.HasSetting(GalleryNoFilmstrip)">
+					<effect type="slide" start="0,0" end="0,-128" time="0" />
+				</animation>
+				<left>640</left>
+				<top>990</top>
+				<width>640</width>
+				<height>60</height>
+				<control type="image">
+					<texture border="30" colordiffuse="B3000000">buttons/modern-pill.png</texture>
+				</control>
+				<control type="button" id="9901">
+					<visible>Integer.IsGreater(Container(20055).CurrentItem, 1)</visible>
+					<left>34</left>
+					<width>190</width>
+					<height>60</height>
+					<font>Font28_Reg</font>
+					<align>left</align>
+					<aligny>center</aligny>
+					<textoffsetx>0</textoffsetx>
+					<textcolor>FFFFFFFF</textcolor>
+					<focusedcolor>$VAR[ModernAccentVar]</focusedcolor>
+					<texturefocus />
+					<texturenofocus />
+					<label>‹  $LOCALIZE[210]</label>
+					<onclick>Control.Move(20055,-1)</onclick>
+					<onclick>SetFocus(99)</onclick>
+					<onleft condition="!String.IsEmpty(Container(20055).ListItemNoWrap(-1).Label)">Control.Move(20055,-1)</onleft>
+					<onright condition="!String.IsEmpty(Container(20055).ListItemNoWrap(1).Label)">Control.Move(20055,1)</onright>
+					<onup condition="!String.IsEmpty(Container(20055).ListItemNoWrap(-1).Label)">Control.Move(20055,-1)</onup>
+					<ondown condition="!String.IsEmpty(Container(20055).ListItemNoWrap(1).Label)">Control.Move(20055,1)</ondown>
+					<onback>9921</onback>
+				</control>
+				<control type="label">
+					<left>200</left>
+					<width>240</width>
+					<align>center</align>
+					<aligny>center</aligny>
+					<font>Font28_Reg</font>
+					<textcolor>$VAR[ModernAccentVar]</textcolor>
+					<label>$LOCALIZE[31434] $INFO[Container(20055).CurrentItem] / $INFO[Container(20055).NumItems]</label>
+				</control>
+				<control type="button" id="9902">
+					<visible>Integer.IsLess(Container(20055).CurrentItem, Container(20055).NumItems)</visible>
+					<right>34</right>
+					<width>190</width>
+					<height>60</height>
+					<font>Font28_Reg</font>
+					<align>right</align>
+					<aligny>center</aligny>
+					<textoffsetx>0</textoffsetx>
+					<textcolor>FFFFFFFF</textcolor>
+					<focusedcolor>$VAR[ModernAccentVar]</focusedcolor>
+					<texturefocus />
+					<texturenofocus />
+					<label>$LOCALIZE[209]  ›</label>
+					<onclick>Control.Move(20055,1)</onclick>
+					<onclick>SetFocus(99)</onclick>
+					<onleft condition="!String.IsEmpty(Container(20055).ListItemNoWrap(-1).Label)">Control.Move(20055,-1)</onleft>
+					<onright condition="!String.IsEmpty(Container(20055).ListItemNoWrap(1).Label)">Control.Move(20055,1)</onright>
+					<onup condition="!String.IsEmpty(Container(20055).ListItemNoWrap(-1).Label)">Control.Move(20055,-1)</onup>
+					<ondown condition="!String.IsEmpty(Container(20055).ListItemNoWrap(1).Label)">Control.Move(20055,1)</ondown>
+					<onback>9921</onback>
+				</control>
+				<!-- Grid view pill (right of the capsule) -->
+				<control type="button" id="9903">
+					<visible>!Skin.HasSetting(GalleryNoGrid)</visible>
+					<left>664</left>
+					<width>210</width>
+					<height>60</height>
+					<font>Font28_Reg</font>
+					<align>center</align>
+					<aligny>center</aligny>
+					<textcolor>FFFFFFFF</textcolor>
+					<focusedcolor>$VAR[ModernAccentVar]</focusedcolor>
+					<texturenofocus border="30" colordiffuse="B3000000">buttons/modern-pill.png</texturenofocus>
+					<texturefocus border="30" colordiffuse="CC000000">buttons/modern-pill.png</texturefocus>
+					<label>$LOCALIZE[31768]</label>
+					<onfocus>noop</onfocus>
+					<onclick>SetProperty(gallery_grid,1,movieinformation)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20055).CurrentItem,1)">SetFocus(20056,0,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20055).CurrentItem,2)">SetFocus(20056,1,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20055).CurrentItem,3)">SetFocus(20056,2,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20055).CurrentItem,4)">SetFocus(20056,3,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20055).CurrentItem,5)">SetFocus(20056,4,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20055).CurrentItem,6)">SetFocus(20056,5,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20055).CurrentItem,7)">SetFocus(20056,6,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20055).CurrentItem,8)">SetFocus(20056,7,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20055).CurrentItem,9)">SetFocus(20056,8,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20055).CurrentItem,10)">SetFocus(20056,9,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20055).CurrentItem,11)">SetFocus(20056,10,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20055).CurrentItem,12)">SetFocus(20056,11,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20055).CurrentItem,13)">SetFocus(20056,12,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20055).CurrentItem,14)">SetFocus(20056,13,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20055).CurrentItem,15)">SetFocus(20056,14,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20055).CurrentItem,16)">SetFocus(20056,15,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20055).CurrentItem,17)">SetFocus(20056,16,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20055).CurrentItem,18)">SetFocus(20056,17,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20055).CurrentItem,19)">SetFocus(20056,18,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20055).CurrentItem,20)">SetFocus(20056,19,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20055).CurrentItem,21)">SetFocus(20056,20,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20055).CurrentItem,22)">SetFocus(20056,21,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20055).CurrentItem,23)">SetFocus(20056,22,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20055).CurrentItem,24)">SetFocus(20056,23,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20055).CurrentItem,25)">SetFocus(20056,24,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20055).CurrentItem,26)">SetFocus(20056,25,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20055).CurrentItem,27)">SetFocus(20056,26,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20055).CurrentItem,28)">SetFocus(20056,27,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20055).CurrentItem,29)">SetFocus(20056,28,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20055).CurrentItem,30)">SetFocus(20056,29,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20055).CurrentItem,31)">SetFocus(20056,30,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20055).CurrentItem,32)">SetFocus(20056,31,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20055).CurrentItem,33)">SetFocus(20056,32,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20055).CurrentItem,34)">SetFocus(20056,33,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20055).CurrentItem,35)">SetFocus(20056,34,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20055).CurrentItem,36)">SetFocus(20056,35,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20055).CurrentItem,37)">SetFocus(20056,36,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20055).CurrentItem,38)">SetFocus(20056,37,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20055).CurrentItem,39)">SetFocus(20056,38,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20055).CurrentItem,40)">SetFocus(20056,39,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20055).CurrentItem,41)">SetFocus(20056,40,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20055).CurrentItem,42)">SetFocus(20056,41,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20055).CurrentItem,43)">SetFocus(20056,42,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20055).CurrentItem,44)">SetFocus(20056,43,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20055).CurrentItem,45)">SetFocus(20056,44,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20055).CurrentItem,46)">SetFocus(20056,45,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20055).CurrentItem,47)">SetFocus(20056,46,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20055).CurrentItem,48)">SetFocus(20056,47,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20055).CurrentItem,49)">SetFocus(20056,48,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20055).CurrentItem,50)">SetFocus(20056,49,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20055).CurrentItem,51)">SetFocus(20056,50,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20055).CurrentItem,52)">SetFocus(20056,51,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20055).CurrentItem,53)">SetFocus(20056,52,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20055).CurrentItem,54)">SetFocus(20056,53,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20055).CurrentItem,55)">SetFocus(20056,54,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20055).CurrentItem,56)">SetFocus(20056,55,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20055).CurrentItem,57)">SetFocus(20056,56,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20055).CurrentItem,58)">SetFocus(20056,57,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20055).CurrentItem,59)">SetFocus(20056,58,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20055).CurrentItem,60)">SetFocus(20056,59,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20055).CurrentItem,61)">SetFocus(20056,60,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20055).CurrentItem,62)">SetFocus(20056,61,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20055).CurrentItem,63)">SetFocus(20056,62,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20055).CurrentItem,64)">SetFocus(20056,63,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20055).CurrentItem,65)">SetFocus(20056,64,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20055).CurrentItem,66)">SetFocus(20056,65,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20055).CurrentItem,67)">SetFocus(20056,66,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20055).CurrentItem,68)">SetFocus(20056,67,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20055).CurrentItem,69)">SetFocus(20056,68,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20055).CurrentItem,70)">SetFocus(20056,69,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20055).CurrentItem,71)">SetFocus(20056,70,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20055).CurrentItem,72)">SetFocus(20056,71,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20055).CurrentItem,73)">SetFocus(20056,72,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20055).CurrentItem,74)">SetFocus(20056,73,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20055).CurrentItem,75)">SetFocus(20056,74,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20055).CurrentItem,76)">SetFocus(20056,75,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20055).CurrentItem,77)">SetFocus(20056,76,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20055).CurrentItem,78)">SetFocus(20056,77,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20055).CurrentItem,79)">SetFocus(20056,78,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20055).CurrentItem,80)">SetFocus(20056,79,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20055).CurrentItem,81)">SetFocus(20056,80,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20055).CurrentItem,82)">SetFocus(20056,81,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20055).CurrentItem,83)">SetFocus(20056,82,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20055).CurrentItem,84)">SetFocus(20056,83,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20055).CurrentItem,85)">SetFocus(20056,84,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20055).CurrentItem,86)">SetFocus(20056,85,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20055).CurrentItem,87)">SetFocus(20056,86,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20055).CurrentItem,88)">SetFocus(20056,87,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20055).CurrentItem,89)">SetFocus(20056,88,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20055).CurrentItem,90)">SetFocus(20056,89,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20055).CurrentItem,91)">SetFocus(20056,90,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20055).CurrentItem,92)">SetFocus(20056,91,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20055).CurrentItem,93)">SetFocus(20056,92,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20055).CurrentItem,94)">SetFocus(20056,93,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20055).CurrentItem,95)">SetFocus(20056,94,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20055).CurrentItem,96)">SetFocus(20056,95,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20055).CurrentItem,97)">SetFocus(20056,96,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20055).CurrentItem,98)">SetFocus(20056,97,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20055).CurrentItem,99)">SetFocus(20056,98,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20055).CurrentItem,100)">SetFocus(20056,99,absolute)</onclick>
+					<onup>20055</onup>
+					<onleft>20055</onleft>
+					<onright>20055</onright>
+					<ondown>noop</ondown>
+					<onback>20055</onback>
+				</control>
+			</control>
+			<!-- Modern filmstrip: 9 slots around the current image (offsets -4..+4 of the viewer list 20055); click jumps by that offset -->
+			<control type="group">
+				<visible>!String.IsEmpty(Window(movieinformation).Property(fullscreen_actor)) + Skin.HasSetting(InfoDialogModern) + !Skin.HasSetting(GalleryNoFilmstrip)</visible>
+				<top>948</top>
+				<control type="image">
+					<visible>!String.IsEmpty(Container(20055).ListItemNoWrap(-4).Icon)</visible>
+					<left>589</left>
+					<width>70</width>
+					<height>105</height>
+					<aspectratio scalediffuse="false">scale</aspectratio>
+					<texture diffuse="diffuse/rounded8-70x105.png" colordiffuse="99FFFFFF">$INFO[Container(20055).ListItemNoWrap(-4).Icon]</texture>
+				</control>
+				<control type="image">
+					<visible>Control.HasFocus(9910)</visible>
+					<left>589</left>
+					<width>70</width>
+					<height>105</height>
+					<aspectratio scalediffuse="false">scale</aspectratio>
+					<texture diffuse="diffuse/rounded8-70x105.png">$INFO[Container(20055).ListItemNoWrap(-4).Icon]</texture>
+				</control>
+				<control type="button" id="9910">
+					<visible>!String.IsEmpty(Container(20055).ListItemNoWrap(-4).Icon)</visible>
+					<left>589</left>
+					<width>70</width>
+					<height>105</height>
+					<texturefocus />
+					<texturenofocus />
+					<label />
+					<onclick>Control.Move(20055,-4)</onclick>
+					<onleft condition="!String.IsEmpty(Container(20055).ListItemNoWrap(-1).Label)">Control.Move(20055,-1)</onleft>
+					<onright condition="!String.IsEmpty(Container(20055).ListItemNoWrap(1).Label)">Control.Move(20055,1)</onright>
+					<onup condition="!String.IsEmpty(Container(20055).ListItemNoWrap(-1).Label)">Control.Move(20055,-1)</onup>
+					<ondown condition="!String.IsEmpty(Container(20055).ListItemNoWrap(1).Label)">Control.Move(20055,1)</ondown>
+					<onback>9921</onback>
+				</control>
+				<control type="image">
+					<visible>!String.IsEmpty(Container(20055).ListItemNoWrap(-3).Icon)</visible>
+					<left>673</left>
+					<width>70</width>
+					<height>105</height>
+					<aspectratio scalediffuse="false">scale</aspectratio>
+					<texture diffuse="diffuse/rounded8-70x105.png" colordiffuse="99FFFFFF">$INFO[Container(20055).ListItemNoWrap(-3).Icon]</texture>
+				</control>
+				<control type="image">
+					<visible>Control.HasFocus(9911)</visible>
+					<left>673</left>
+					<width>70</width>
+					<height>105</height>
+					<aspectratio scalediffuse="false">scale</aspectratio>
+					<texture diffuse="diffuse/rounded8-70x105.png">$INFO[Container(20055).ListItemNoWrap(-3).Icon]</texture>
+				</control>
+				<control type="button" id="9911">
+					<visible>!String.IsEmpty(Container(20055).ListItemNoWrap(-3).Icon)</visible>
+					<left>673</left>
+					<width>70</width>
+					<height>105</height>
+					<texturefocus />
+					<texturenofocus />
+					<label />
+					<onclick>Control.Move(20055,-3)</onclick>
+					<onleft condition="!String.IsEmpty(Container(20055).ListItemNoWrap(-1).Label)">Control.Move(20055,-1)</onleft>
+					<onright condition="!String.IsEmpty(Container(20055).ListItemNoWrap(1).Label)">Control.Move(20055,1)</onright>
+					<onup condition="!String.IsEmpty(Container(20055).ListItemNoWrap(-1).Label)">Control.Move(20055,-1)</onup>
+					<ondown condition="!String.IsEmpty(Container(20055).ListItemNoWrap(1).Label)">Control.Move(20055,1)</ondown>
+					<onback>9921</onback>
+				</control>
+				<control type="image">
+					<visible>!String.IsEmpty(Container(20055).ListItemNoWrap(-2).Icon)</visible>
+					<left>757</left>
+					<width>70</width>
+					<height>105</height>
+					<aspectratio scalediffuse="false">scale</aspectratio>
+					<texture diffuse="diffuse/rounded8-70x105.png" colordiffuse="99FFFFFF">$INFO[Container(20055).ListItemNoWrap(-2).Icon]</texture>
+				</control>
+				<control type="image">
+					<visible>Control.HasFocus(9912)</visible>
+					<left>757</left>
+					<width>70</width>
+					<height>105</height>
+					<aspectratio scalediffuse="false">scale</aspectratio>
+					<texture diffuse="diffuse/rounded8-70x105.png">$INFO[Container(20055).ListItemNoWrap(-2).Icon]</texture>
+				</control>
+				<control type="button" id="9912">
+					<visible>!String.IsEmpty(Container(20055).ListItemNoWrap(-2).Icon)</visible>
+					<left>757</left>
+					<width>70</width>
+					<height>105</height>
+					<texturefocus />
+					<texturenofocus />
+					<label />
+					<onclick>Control.Move(20055,-2)</onclick>
+					<onleft condition="!String.IsEmpty(Container(20055).ListItemNoWrap(-1).Label)">Control.Move(20055,-1)</onleft>
+					<onright condition="!String.IsEmpty(Container(20055).ListItemNoWrap(1).Label)">Control.Move(20055,1)</onright>
+					<onup condition="!String.IsEmpty(Container(20055).ListItemNoWrap(-1).Label)">Control.Move(20055,-1)</onup>
+					<ondown condition="!String.IsEmpty(Container(20055).ListItemNoWrap(1).Label)">Control.Move(20055,1)</ondown>
+					<onback>9921</onback>
+				</control>
+				<control type="image">
+					<visible>!String.IsEmpty(Container(20055).ListItemNoWrap(-1).Icon)</visible>
+					<left>841</left>
+					<width>70</width>
+					<height>105</height>
+					<aspectratio scalediffuse="false">scale</aspectratio>
+					<texture diffuse="diffuse/rounded8-70x105.png" colordiffuse="99FFFFFF">$INFO[Container(20055).ListItemNoWrap(-1).Icon]</texture>
+				</control>
+				<control type="image">
+					<visible>Control.HasFocus(9913)</visible>
+					<left>841</left>
+					<width>70</width>
+					<height>105</height>
+					<aspectratio scalediffuse="false">scale</aspectratio>
+					<texture diffuse="diffuse/rounded8-70x105.png">$INFO[Container(20055).ListItemNoWrap(-1).Icon]</texture>
+				</control>
+				<control type="button" id="9913">
+					<visible>!String.IsEmpty(Container(20055).ListItemNoWrap(-1).Icon)</visible>
+					<left>841</left>
+					<width>70</width>
+					<height>105</height>
+					<texturefocus />
+					<texturenofocus />
+					<label />
+					<onclick>Control.Move(20055,-1)</onclick>
+					<onleft condition="!String.IsEmpty(Container(20055).ListItemNoWrap(-1).Label)">Control.Move(20055,-1)</onleft>
+					<onright condition="!String.IsEmpty(Container(20055).ListItemNoWrap(1).Label)">Control.Move(20055,1)</onright>
+					<onup condition="!String.IsEmpty(Container(20055).ListItemNoWrap(-1).Label)">Control.Move(20055,-1)</onup>
+					<ondown condition="!String.IsEmpty(Container(20055).ListItemNoWrap(1).Label)">Control.Move(20055,1)</ondown>
+					<onback>9921</onback>
+				</control>
+				<control type="image">
+					<left>920</left>
+					<top>-5</top>
+					<width>80</width>
+					<height>115</height>
+					<texture diffuse="diffuse/rounded11-80x115.png" colordiffuse="$VAR[ModernAccentVar]">colors/white.png</texture>
+				</control>
+				<control type="image">
+					<visible>true</visible>
+					<left>925</left>
+					<width>70</width>
+					<height>105</height>
+					<aspectratio scalediffuse="false">scale</aspectratio>
+					<texture diffuse="diffuse/rounded8-70x105.png">$INFO[Container(20055).ListItemNoWrap(0).Icon]</texture>
+				</control>
+				<control type="image">
+					<visible>!String.IsEmpty(Container(20055).ListItemNoWrap(1).Icon)</visible>
+					<left>1009</left>
+					<width>70</width>
+					<height>105</height>
+					<aspectratio scalediffuse="false">scale</aspectratio>
+					<texture diffuse="diffuse/rounded8-70x105.png" colordiffuse="99FFFFFF">$INFO[Container(20055).ListItemNoWrap(1).Icon]</texture>
+				</control>
+				<control type="image">
+					<visible>Control.HasFocus(9915)</visible>
+					<left>1009</left>
+					<width>70</width>
+					<height>105</height>
+					<aspectratio scalediffuse="false">scale</aspectratio>
+					<texture diffuse="diffuse/rounded8-70x105.png">$INFO[Container(20055).ListItemNoWrap(1).Icon]</texture>
+				</control>
+				<control type="button" id="9915">
+					<visible>!String.IsEmpty(Container(20055).ListItemNoWrap(1).Icon)</visible>
+					<left>1009</left>
+					<width>70</width>
+					<height>105</height>
+					<texturefocus />
+					<texturenofocus />
+					<label />
+					<onclick>Control.Move(20055,1)</onclick>
+					<onleft condition="!String.IsEmpty(Container(20055).ListItemNoWrap(-1).Label)">Control.Move(20055,-1)</onleft>
+					<onright condition="!String.IsEmpty(Container(20055).ListItemNoWrap(1).Label)">Control.Move(20055,1)</onright>
+					<onup condition="!String.IsEmpty(Container(20055).ListItemNoWrap(-1).Label)">Control.Move(20055,-1)</onup>
+					<ondown condition="!String.IsEmpty(Container(20055).ListItemNoWrap(1).Label)">Control.Move(20055,1)</ondown>
+					<onback>9921</onback>
+				</control>
+				<control type="image">
+					<visible>!String.IsEmpty(Container(20055).ListItemNoWrap(2).Icon)</visible>
+					<left>1093</left>
+					<width>70</width>
+					<height>105</height>
+					<aspectratio scalediffuse="false">scale</aspectratio>
+					<texture diffuse="diffuse/rounded8-70x105.png" colordiffuse="99FFFFFF">$INFO[Container(20055).ListItemNoWrap(2).Icon]</texture>
+				</control>
+				<control type="image">
+					<visible>Control.HasFocus(9916)</visible>
+					<left>1093</left>
+					<width>70</width>
+					<height>105</height>
+					<aspectratio scalediffuse="false">scale</aspectratio>
+					<texture diffuse="diffuse/rounded8-70x105.png">$INFO[Container(20055).ListItemNoWrap(2).Icon]</texture>
+				</control>
+				<control type="button" id="9916">
+					<visible>!String.IsEmpty(Container(20055).ListItemNoWrap(2).Icon)</visible>
+					<left>1093</left>
+					<width>70</width>
+					<height>105</height>
+					<texturefocus />
+					<texturenofocus />
+					<label />
+					<onclick>Control.Move(20055,2)</onclick>
+					<onleft condition="!String.IsEmpty(Container(20055).ListItemNoWrap(-1).Label)">Control.Move(20055,-1)</onleft>
+					<onright condition="!String.IsEmpty(Container(20055).ListItemNoWrap(1).Label)">Control.Move(20055,1)</onright>
+					<onup condition="!String.IsEmpty(Container(20055).ListItemNoWrap(-1).Label)">Control.Move(20055,-1)</onup>
+					<ondown condition="!String.IsEmpty(Container(20055).ListItemNoWrap(1).Label)">Control.Move(20055,1)</ondown>
+					<onback>9921</onback>
+				</control>
+				<control type="image">
+					<visible>!String.IsEmpty(Container(20055).ListItemNoWrap(3).Icon)</visible>
+					<left>1177</left>
+					<width>70</width>
+					<height>105</height>
+					<aspectratio scalediffuse="false">scale</aspectratio>
+					<texture diffuse="diffuse/rounded8-70x105.png" colordiffuse="99FFFFFF">$INFO[Container(20055).ListItemNoWrap(3).Icon]</texture>
+				</control>
+				<control type="image">
+					<visible>Control.HasFocus(9917)</visible>
+					<left>1177</left>
+					<width>70</width>
+					<height>105</height>
+					<aspectratio scalediffuse="false">scale</aspectratio>
+					<texture diffuse="diffuse/rounded8-70x105.png">$INFO[Container(20055).ListItemNoWrap(3).Icon]</texture>
+				</control>
+				<control type="button" id="9917">
+					<visible>!String.IsEmpty(Container(20055).ListItemNoWrap(3).Icon)</visible>
+					<left>1177</left>
+					<width>70</width>
+					<height>105</height>
+					<texturefocus />
+					<texturenofocus />
+					<label />
+					<onclick>Control.Move(20055,3)</onclick>
+					<onleft condition="!String.IsEmpty(Container(20055).ListItemNoWrap(-1).Label)">Control.Move(20055,-1)</onleft>
+					<onright condition="!String.IsEmpty(Container(20055).ListItemNoWrap(1).Label)">Control.Move(20055,1)</onright>
+					<onup condition="!String.IsEmpty(Container(20055).ListItemNoWrap(-1).Label)">Control.Move(20055,-1)</onup>
+					<ondown condition="!String.IsEmpty(Container(20055).ListItemNoWrap(1).Label)">Control.Move(20055,1)</ondown>
+					<onback>9921</onback>
+				</control>
+				<control type="image">
+					<visible>!String.IsEmpty(Container(20055).ListItemNoWrap(4).Icon)</visible>
+					<left>1261</left>
+					<width>70</width>
+					<height>105</height>
+					<aspectratio scalediffuse="false">scale</aspectratio>
+					<texture diffuse="diffuse/rounded8-70x105.png" colordiffuse="99FFFFFF">$INFO[Container(20055).ListItemNoWrap(4).Icon]</texture>
+				</control>
+				<control type="image">
+					<visible>Control.HasFocus(9918)</visible>
+					<left>1261</left>
+					<width>70</width>
+					<height>105</height>
+					<aspectratio scalediffuse="false">scale</aspectratio>
+					<texture diffuse="diffuse/rounded8-70x105.png">$INFO[Container(20055).ListItemNoWrap(4).Icon]</texture>
+				</control>
+				<control type="button" id="9918">
+					<visible>!String.IsEmpty(Container(20055).ListItemNoWrap(4).Icon)</visible>
+					<left>1261</left>
+					<width>70</width>
+					<height>105</height>
+					<texturefocus />
+					<texturenofocus />
+					<label />
+					<onclick>Control.Move(20055,4)</onclick>
+					<onleft condition="!String.IsEmpty(Container(20055).ListItemNoWrap(-1).Label)">Control.Move(20055,-1)</onleft>
+					<onright condition="!String.IsEmpty(Container(20055).ListItemNoWrap(1).Label)">Control.Move(20055,1)</onright>
+					<onup condition="!String.IsEmpty(Container(20055).ListItemNoWrap(-1).Label)">Control.Move(20055,-1)</onup>
+					<ondown condition="!String.IsEmpty(Container(20055).ListItemNoWrap(1).Label)">Control.Move(20055,1)</ondown>
+					<onback>9921</onback>
+				</control>
+			</control>
+			<control type="group">
+				<visible>!String.IsEmpty(Window(movieinformation).Property(fullscreen_actor)) + !Skin.HasSetting(InfoDialogModern)</visible>
 				<!-- Left Arrow -->
 				<control type="label">
 					<posx>1398</posx>
@@ -979,7 +1904,7 @@
 						<posy>950</posy>
 						<width>50</width>
 						<height>50</height>
-						<texture>special://skin/media/buttons/arrow-left-focus-blue.png</texture>
+						<texture>buttons/arrow-left-focus-white.png</texture>
 					</control>
 					<control type="label">
 						<posx>1540</posx>
@@ -1000,7 +1925,7 @@
 						<posy>950</posy>
 						<width>50</width>
 						<height>50</height>
-						<texture>special://skin/media/buttons/arrow-right-focus-blue.png</texture>
+						<texture>buttons/arrow-right-focus-white.png</texture>
 					</control>
 					<control type="label">
 						<posx>1670</posx>
@@ -1012,6 +1937,166 @@
 						<label>$LOCALIZE[209]</label>
 						<align>left</align>
 					</control>
+				</control>
+			</control>
+			<!-- Modern grid view ("contact sheet"): always loaded, faded out + disabled unless gallery_grid is set -->
+			<control type="group">
+				<visible>Skin.HasSetting(InfoDialogModern) + !Skin.HasSetting(GalleryNoGrid)</visible>
+				<animation effect="fade" start="100" end="0" time="0" condition="String.IsEmpty(Window(movieinformation).Property(gallery_grid))">Conditional</animation>
+				<animation effect="fade" start="0" end="100" time="200" condition="[!String.IsEmpty(Window(movieinformation).Property(gallery_grid))] + $EXP[MotionNotStill]">Conditional</animation>
+				<animation type="Conditional" condition="[!String.IsEmpty(Window(movieinformation).Property(gallery_grid))] + $EXP[MotionStill]"><effect type="fade" start="0" end="100" time="1" /></animation>
+				<control type="image">
+					<texture colordiffuse="EB06080C">colors/white.png</texture>
+				</control>
+				<control type="label">
+					<left>115</left>
+					<top>28</top>
+					<width>1690</width>
+					<height>50</height>
+					<font>Font36_Reg</font>
+					<textcolor>FFFFFFFF</textcolor>
+					<label>[B]$INFO[ListItem.Title][/B][COLOR 99FFFFFF]  ·  $LOCALIZE[31434]: $INFO[Container(20056).NumItems][/COLOR]</label>
+				</control>
+				<control type="panel" id="20056">
+					<!-- RC1 SetFocus race (see 20055): always enabled, slid off-screen while the grid is closed so it never takes the mouse -->
+					<animation effect="slide" start="0,0" end="0,3000" time="0" condition="String.IsEmpty(Window(movieinformation).Property(fullscreen_actor)) | String.IsEmpty(Window(movieinformation).Property(gallery_grid))">Conditional</animation>
+					<left>115</left>
+					<top>100</top>
+					<width>1690</width>
+					<height>930</height>
+					<orientation>vertical</orientation>
+					<scrolltime tween="cubic" easing="out">250</scrolltime>
+					<content>$VAR[PersonImagesContentVar]</content>
+					<itemlayout width="281" height="310">
+						<control type="image">
+							<left>45</left>
+							<top>12</top>
+							<width>190</width>
+							<height>285</height>
+							<aspectratio scalediffuse="false">scale</aspectratio>
+							<texture diffuse="diffuse/rounded12-190x285.png" colordiffuse="BFFFFFFF">$INFO[ListItem.Icon]</texture>
+						</control>
+					</itemlayout>
+					<focusedlayout width="281" height="310">
+						<control type="image">
+							<left>39</left>
+							<top>6</top>
+							<width>202</width>
+							<height>297</height>
+							<texture diffuse="diffuse/rounded15-202x297.png" colordiffuse="$VAR[ModernAccentVar]">colors/white.png</texture>
+						</control>
+						<control type="image">
+							<left>45</left>
+							<top>12</top>
+							<width>190</width>
+							<height>285</height>
+							<aspectratio scalediffuse="false">scale</aspectratio>
+							<texture diffuse="diffuse/rounded12-190x285.png">$INFO[ListItem.Icon]</texture>
+						</control>
+					</focusedlayout>
+					<onclick>ClearProperty(gallery_grid,movieinformation)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20056).CurrentItem,1)">SetFocus(20055,0,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20056).CurrentItem,2)">SetFocus(20055,1,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20056).CurrentItem,3)">SetFocus(20055,2,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20056).CurrentItem,4)">SetFocus(20055,3,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20056).CurrentItem,5)">SetFocus(20055,4,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20056).CurrentItem,6)">SetFocus(20055,5,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20056).CurrentItem,7)">SetFocus(20055,6,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20056).CurrentItem,8)">SetFocus(20055,7,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20056).CurrentItem,9)">SetFocus(20055,8,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20056).CurrentItem,10)">SetFocus(20055,9,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20056).CurrentItem,11)">SetFocus(20055,10,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20056).CurrentItem,12)">SetFocus(20055,11,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20056).CurrentItem,13)">SetFocus(20055,12,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20056).CurrentItem,14)">SetFocus(20055,13,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20056).CurrentItem,15)">SetFocus(20055,14,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20056).CurrentItem,16)">SetFocus(20055,15,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20056).CurrentItem,17)">SetFocus(20055,16,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20056).CurrentItem,18)">SetFocus(20055,17,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20056).CurrentItem,19)">SetFocus(20055,18,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20056).CurrentItem,20)">SetFocus(20055,19,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20056).CurrentItem,21)">SetFocus(20055,20,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20056).CurrentItem,22)">SetFocus(20055,21,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20056).CurrentItem,23)">SetFocus(20055,22,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20056).CurrentItem,24)">SetFocus(20055,23,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20056).CurrentItem,25)">SetFocus(20055,24,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20056).CurrentItem,26)">SetFocus(20055,25,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20056).CurrentItem,27)">SetFocus(20055,26,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20056).CurrentItem,28)">SetFocus(20055,27,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20056).CurrentItem,29)">SetFocus(20055,28,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20056).CurrentItem,30)">SetFocus(20055,29,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20056).CurrentItem,31)">SetFocus(20055,30,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20056).CurrentItem,32)">SetFocus(20055,31,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20056).CurrentItem,33)">SetFocus(20055,32,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20056).CurrentItem,34)">SetFocus(20055,33,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20056).CurrentItem,35)">SetFocus(20055,34,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20056).CurrentItem,36)">SetFocus(20055,35,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20056).CurrentItem,37)">SetFocus(20055,36,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20056).CurrentItem,38)">SetFocus(20055,37,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20056).CurrentItem,39)">SetFocus(20055,38,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20056).CurrentItem,40)">SetFocus(20055,39,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20056).CurrentItem,41)">SetFocus(20055,40,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20056).CurrentItem,42)">SetFocus(20055,41,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20056).CurrentItem,43)">SetFocus(20055,42,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20056).CurrentItem,44)">SetFocus(20055,43,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20056).CurrentItem,45)">SetFocus(20055,44,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20056).CurrentItem,46)">SetFocus(20055,45,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20056).CurrentItem,47)">SetFocus(20055,46,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20056).CurrentItem,48)">SetFocus(20055,47,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20056).CurrentItem,49)">SetFocus(20055,48,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20056).CurrentItem,50)">SetFocus(20055,49,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20056).CurrentItem,51)">SetFocus(20055,50,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20056).CurrentItem,52)">SetFocus(20055,51,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20056).CurrentItem,53)">SetFocus(20055,52,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20056).CurrentItem,54)">SetFocus(20055,53,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20056).CurrentItem,55)">SetFocus(20055,54,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20056).CurrentItem,56)">SetFocus(20055,55,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20056).CurrentItem,57)">SetFocus(20055,56,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20056).CurrentItem,58)">SetFocus(20055,57,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20056).CurrentItem,59)">SetFocus(20055,58,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20056).CurrentItem,60)">SetFocus(20055,59,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20056).CurrentItem,61)">SetFocus(20055,60,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20056).CurrentItem,62)">SetFocus(20055,61,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20056).CurrentItem,63)">SetFocus(20055,62,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20056).CurrentItem,64)">SetFocus(20055,63,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20056).CurrentItem,65)">SetFocus(20055,64,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20056).CurrentItem,66)">SetFocus(20055,65,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20056).CurrentItem,67)">SetFocus(20055,66,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20056).CurrentItem,68)">SetFocus(20055,67,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20056).CurrentItem,69)">SetFocus(20055,68,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20056).CurrentItem,70)">SetFocus(20055,69,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20056).CurrentItem,71)">SetFocus(20055,70,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20056).CurrentItem,72)">SetFocus(20055,71,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20056).CurrentItem,73)">SetFocus(20055,72,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20056).CurrentItem,74)">SetFocus(20055,73,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20056).CurrentItem,75)">SetFocus(20055,74,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20056).CurrentItem,76)">SetFocus(20055,75,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20056).CurrentItem,77)">SetFocus(20055,76,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20056).CurrentItem,78)">SetFocus(20055,77,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20056).CurrentItem,79)">SetFocus(20055,78,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20056).CurrentItem,80)">SetFocus(20055,79,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20056).CurrentItem,81)">SetFocus(20055,80,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20056).CurrentItem,82)">SetFocus(20055,81,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20056).CurrentItem,83)">SetFocus(20055,82,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20056).CurrentItem,84)">SetFocus(20055,83,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20056).CurrentItem,85)">SetFocus(20055,84,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20056).CurrentItem,86)">SetFocus(20055,85,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20056).CurrentItem,87)">SetFocus(20055,86,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20056).CurrentItem,88)">SetFocus(20055,87,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20056).CurrentItem,89)">SetFocus(20055,88,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20056).CurrentItem,90)">SetFocus(20055,89,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20056).CurrentItem,91)">SetFocus(20055,90,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20056).CurrentItem,92)">SetFocus(20055,91,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20056).CurrentItem,93)">SetFocus(20055,92,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20056).CurrentItem,94)">SetFocus(20055,93,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20056).CurrentItem,95)">SetFocus(20055,94,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20056).CurrentItem,96)">SetFocus(20055,95,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20056).CurrentItem,97)">SetFocus(20055,96,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20056).CurrentItem,98)">SetFocus(20055,97,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20056).CurrentItem,99)">SetFocus(20055,98,absolute)</onclick>
+					<onclick condition="Integer.IsEqual(Container(20056).CurrentItem,100)">SetFocus(20055,99,absolute)</onclick>
+					<onback>ClearProperty(gallery_grid,movieinformation)</onback>
+					<onback>SetFocus(20055)</onback>
 				</control>
 			</control>
 		</control>
@@ -1154,6 +2239,7 @@
 		<!-- Artwork -->
 		<control type="image">
 			<visible>String.IsEqual(ListItem.DBType,artist) + ![Control.HasFocus(1010) | Container(9000).HasFocus(101) | Control.HasFocus(1090) | Container(9000).HasFocus(109) | Control.HasFocus(1060) | Container(9000).HasFocus(106)]</visible>
+			<visible>!Skin.HasSetting(InfoDialogModern)</visible>
 			<top>25</top>
 			<left>25</left>
 			<width>686</width>
@@ -1162,7 +2248,7 @@
 			<texture background="true">$VAR[ClearLogoVar]</texture>
 		</control>
 		<control type="group">
-			<visible>!Skin.HasSetting(VideoInfoMusicCase)</visible>
+			<visible>!Skin.HasSetting(VideoInfoMusicCase) + !Skin.HasSetting(InfoDialogModern)</visible>
 			<include>AnimationVisibleFade</include>
 			<control type="image">
 				<visible>!String.IsEqual(ListItem.DBType,artist) | Control.HasFocus(1010) | Container(9000).HasFocus(101) | Control.HasFocus(1090) | Container(9000).HasFocus(109) | Control.HasFocus(1060) | Container(9000).HasFocus(106)</visible>
@@ -1186,7 +2272,7 @@
 			</control>
 		</control>
 		<control type="group">
-			<visible>Skin.HasSetting(VideoInfoMusicCase)</visible>
+			<visible>Skin.HasSetting(VideoInfoMusicCase) + !Skin.HasSetting(InfoDialogModern)</visible>
 			<include>AnimationVisibleFade</include>
 			<control type="image">
 				<visible>!String.IsEqual(ListItem.DBType,artist) | Control.HasFocus(1010) | Container(9000).HasFocus(101) | Control.HasFocus(1090) | Container(9000).HasFocus(109) | Control.HasFocus(1060) | Container(9000).HasFocus(106)</visible>
@@ -1209,6 +2295,8 @@
 				</include>
 			</control>
 		</control>
+		<!-- Modern art panel (InfoDialogModern) -->
+		<include>DialogInfo_Music_ModernArt</include>
 		<control type="group">
 			<top>16</top>
 			<left>736</left>
@@ -1222,8 +2310,17 @@
 				<align>right</align>
 				<label>$VAR[CountDownTimerColorMovieLabelVar]</label>
 			</control> -->
-			<!-- Title -->
+			<!-- Title (Modern: mixed-case bold) -->
 			<control type="label">
+				<visible>Skin.HasSetting(InfoDialogModern)</visible>
+				<height>50</height>
+				<font>Font44_Bold</font>
+				<label>$VAR[MusicDialogTitleVar]</label>
+				<textcolor>$VAR[PanelTextColorVar]</textcolor>
+				<scroll>true</scroll>
+			</control>
+			<control type="label">
+				<visible>!Skin.HasSetting(InfoDialogModern)</visible>
 				<height>50</height>
 				<font>Font49_Bold_Caps</font>
 				<label>$VAR[MusicDialogTitleVar]</label>
@@ -1302,8 +2399,8 @@
 					</item>
 					<item id="102">
 						<description>View Tracks</description>
-						<visible>String.IsEqual(ListItem.DBType,album) and !Control.HasFocus(9050)</visible>
-						<label>:</label>
+						<visible>String.IsEqual(ListItem.DBType,album) + !Control.HasFocus(9050)</visible>
+						<label></label>
 						<label2>$LOCALIZE[21483] [LOWERCASE]$LOCALIZE[182][/LOWERCASE]</label2>
 						<onclick>SetFocus(9050)</onclick>
 					</item>
@@ -1410,10 +2507,8 @@
 						<param name="containerheight">305</param>
 						<param name="label2">$INFO[ListItem.Year]</param>
 					</include>
-					<!-- Query when viewing an Artist -->
-					<content target="music" sortby="year" sortorder="descending" condition="String.IsEqual(ListItem.DBTYPE,artist)">musicdb://artists/$INFO[ListItem.DBID]/-1/</content>
-					<!-- Query when viewing an Album: Finds other albums by this artist, excluding the current one -->
-					<content target="music" sortby="year" sortorder="descending" condition="String.IsEqual(ListItem.DBTYPE,album)">musicdb://albums/?xsp=%7B%22rules%22%3A%7B%22and%22%3A%5B%7B%22field%22%3A%22artist%22%2C%22operator%22%3A%22is%22%2C%22value%22%3A%5B%22$INFO[ListItem.Artist]%22%5D%7D%2C%7B%22field%22%3A%22album%22%2C%22operator%22%3A%22isnot%22%2C%22value%22%3A%5B%22$INFO[ListItem.Album]%22%5D%7D%5D%7D%2C%22type%22%3A%22albums%22%7D</content>
+					<!-- Artist: the artist's albums; Album: other albums by this artist (one content tag, path picked by the variable) -->
+					<content target="music" sortby="year" sortorder="descending">$VAR[MusicInfoAlbumsPanelContentVar]</content>
 				</control>
 				<!-- Music Videos -->
 				<control type="panel" id="1090">
@@ -1629,9 +2724,9 @@
 			<!-- Plot Area (Plot Text + Background Logo) -->
 			<control type="group">
 				<visible>![Container(9000).HasFocus(102) | Control.HasFocus(9050) | Container(9000).HasFocus(107) | Control.HasFocus(50)]</visible>
-				<animation effect="fade" time="250">VisibleChange</animation>
+				<animation effect="fade" time="250" condition="$EXP[MotionNotStill]">VisibleChange</animation>
 				<control type="image">
-					<visible>!Skin.HasSetting(MusicInfoDisableLogo) + !String.IsEqual(ListItem.DBType,artist) + !Skin.HasSetting(MusicBlurEnabled)</visible>
+					<visible>!Skin.HasSetting(MusicInfoDisableLogo) + !String.IsEqual(ListItem.DBType,artist) + !Skin.HasSetting(MusicBlurEnabled) + !Skin.HasSetting(InfoDialogModern)</visible>
 					<top>549</top>
 					<height>389</height>
 					<aspectratio>keep</aspectratio>
@@ -1654,7 +2749,14 @@
 					<label>$VAR[MusicVideoInfoPlotVar]</label>
 				</control>
 			</control>
-			<!-- Media Flags-->
+			<!-- Media Flags (Modern: glass dock under the row; flag colours still follow MediaFlagsColored) -->
+			<control type="image">
+				<visible>Skin.HasSetting(InfoDialogModern)</visible>
+				<left>-15</left>
+				<bottom>15</bottom>
+				<height>100</height>
+				<texture colordiffuse="1AFFFFFF" border="20">buttons/modern-chip.png</texture>
+			</control>
 			<include>MediaFlagsMusicInfo</include>
 		</control>
 	</include>
@@ -1667,7 +2769,7 @@
 			<include>AnimationInfoDialog</include>
 			<!-- Main Poster Image -->
 			<control type="group">
-				<visible>!String.IsEmpty(Window.Property(poster))</visible>
+				<visible>!String.IsEmpty(Window.Property(poster)) + !Skin.HasSetting(InfoDialogModern)</visible>
 				<include>AnimationVisibleFade</include>
 				<top>15</top>
 				<left>15</left>
@@ -1679,8 +2781,24 @@
 					<param name="diffuse">diffuse/rounded5-686x1030.png</param>
 				</include>
 			</control>
+			<!-- Modern art panel (InfoDialogModern) -->
+			<include>DialogInfo_TMDb_ModernArt</include>
+			<!-- Title (Modern: mixed-case bold) -->
+			<control type="label">
+				<visible>Skin.HasSetting(InfoDialogModern)</visible>
+				<top>16</top>
+				<left>736</left>
+				<height>50</height>
+				<width>1000</width>
+				<font>Font44_Bold</font>
+				<!-- Display the pre-formatted episode title we passed, otherwise fall back to the movie/show title -->
+				<label fallback="$INFO[Container(10051).ListItem.Title] ($INFO[Container(10051).ListItem.Year])">$INFO[Window.Property(formatted_episode_title)]</label>
+				<textcolor>$VAR[PanelTextColorVar]</textcolor>
+				<scroll>true</scroll>
+			</control>
 			<!-- Title -->
 			<control type="label">
+				<visible>!Skin.HasSetting(InfoDialogModern)</visible>
 				<top>16</top>
 				<left>736</left>
 				<height>50</height>
@@ -1713,10 +2831,14 @@
 				<height>68</height>
 				<aspectratio>keep</aspectratio>
 				<texture>icons/addons/tmdbinfo.png</texture>
+				<animation type="Conditional" condition="Skin.HasSetting(InfoDialogModern)">
+					<effect type="fade" start="100" end="60" time="0" />
+				</animation>
 			</control>
 			<!-- Info line Title-->
 			<control type="label">
 				<description>Title for item lists</description>
+				<visible>!Skin.HasSetting(InfoDialogModern)</visible>
 				<top>123</top>
 				<left>736</left>
 				<height>40</height>
@@ -1727,6 +2849,7 @@
 			</control>
 			<!-- Info Line -->
 			<control type="group">
+				<visible>!Skin.HasSetting(InfoDialogModern)</visible>
 				<left>1018</left>
 				<top>124</top>
 				<!-- REPLACE WITH THIS BLOCK -->
@@ -1761,65 +2884,70 @@
 						<label>$VAR[ViewTMDBHelperInfoTimeVar]</label>
 					</control>
 					<control type="image">
-						<visible>!String.IsEmpty(Control.GetLabel(5304))</visible>
+						<visible>!String.IsEmpty(Container(10051).ListItem.Rating)</visible>
 						<width>50</width>
 						<height>35</height>
 						<aspectratio>keep</aspectratio>
 						<texture>flags/ratings/tmdb.png</texture>
 					</control>
 					<control type="label" id="5304">
+						<visible>!String.IsEmpty(Container(10051).ListItem.Rating)</visible>
 						<width>auto</width>
 						<font>Font30_Reg</font>
 						<textcolor>$VAR[PanelTextColorVar]</textcolor>
 						<label>$INFO[Container(10051).ListItem.Rating]$VAR[RatingSuffix, , ]</label>
 					</control>
 					<control type="image">
-						<visible>!String.IsEmpty(Control.GetLabel(5305))</visible>
+						<visible>!String.IsEmpty(Container(10051).ListItem.Property(rating.imdb))</visible>
 						<width>50</width>
 						<height>35</height>
 						<aspectratio>keep</aspectratio>
 						<texture>flags/ratings/imdb.png</texture>
 					</control>
 					<control type="label" id="5305">
+						<visible>!String.IsEmpty(Container(10051).ListItem.Property(rating.imdb))</visible>
 						<width>auto</width>
 						<font>Font30_Reg</font>
 						<textcolor>$VAR[PanelTextColorVar]</textcolor>
 						<label>$INFO[Container(10051).ListItem.Property(rating.imdb)]$VAR[RatingSuffix, , ]</label>
 					</control>
 					<control type="image">
-						<visible>!String.IsEmpty(Control.GetLabel(5306))</visible>
+						<visible>!String.IsEmpty(Container(10051).ListItem.Property(Rating.Rotten))</visible>
 						<top>3</top>
 						<width>30</width>
 						<aspectratio>keep</aspectratio>
 						<texture>$VAR[ViewTMDBHelperInfoRTAllCriticsIconVar]</texture>
 					</control>
 					<control type="label" id="5306">
+						<visible>!String.IsEmpty(Container(10051).ListItem.Property(Rating.Rotten))</visible>
 						<width>auto</width>
 						<font>Font30_Reg</font>
 						<textcolor>$VAR[PanelTextColorVar]</textcolor>
 						<label>$INFO[Container(10051).ListItem.Property(Rating.Rotten), , ]$VAR[RatingSuffix, , ]</label>
 					</control>
 					<control type="image">
-						<visible>!String.IsEmpty(Control.GetLabel(5307))</visible>
+						<visible>!String.IsEmpty(Container(10051).ListItem.Property(Rating.Rotten_User))</visible>
 						<top>3</top>
 						<width>30</width>
 						<aspectratio>keep</aspectratio>
 						<texture>$VAR[ViewTMDBHelperInfoRTAllAudienceIconVar]</texture>
 					</control>
 					<control type="label" id="5307">
+						<visible>!String.IsEmpty(Container(10051).ListItem.Property(Rating.Rotten_User))</visible>
 						<width>auto</width>
 						<font>Font30_Reg</font>
 						<textcolor>$VAR[PanelTextColorVar]</textcolor>
 						<label>$INFO[Container(10051).ListItem.Property(Rating.Rotten_User), , ]$VAR[RatingSuffix, , ]</label>
 					</control>
 					<control type="image">
-						<visible>!String.IsEmpty(Control.GetLabel(5308))</visible>
+						<visible>!String.IsEmpty(Container(10051).ListItem.Property(Rating.Metacritic))</visible>
 						<top>3</top>
 						<width>30</width>
 						<aspectratio>keep</aspectratio>
 						<texture>flags/ratings/metacritic.png</texture>
 					</control>
 					<control type="label" id="5308">
+						<visible>!String.IsEmpty(Container(10051).ListItem.Property(Rating.Metacritic))</visible>
 						<width>auto</width>
 						<font>Font30_Reg</font>
 						<textcolor>$VAR[PanelTextColorVar]</textcolor>
@@ -1827,6 +2955,8 @@
 					</control>
 				</control>
 			</control>
+			<!-- Modern info row: TMDb score + chips (InfoDialogModern) -->
+			<include>DialogInfo_TMDb_ModernInfoLine</include>
 			<!-- Horizontal Separator -->
 			<control type="image">
 				<top>168</top>
@@ -1853,6 +2983,7 @@
 				<left>736</left>
 				<right>25</right>
 				<include content="InfoDialogDetails">
+					<param name="visible">[Container(9000).HasFocus(107) | Container(9000).HasFocus(112)]</param>
 					<param name="label">$INFO[ListItem.Label]</param>
 					<param name="label2">$INFO[ListItem.Label2]</param>
 					<param name="icon">$INFO[ListItem.Property(icon)]</param>
@@ -1985,22 +3116,22 @@
 				<top>178</top>
 				<height>40</height>
 				<left>736</left>
-			    <onleft>SetFocus(9000)</onleft>
-	    		<onright>SetFocus(9000)</onright>
+				<onleft>SetFocus(9000)</onleft>
+				<onright>SetFocus(9000)</onright>
 				<usecontrolcoords>true</usecontrolcoords>
 				<orientation>horizontal</orientation>
 				<control type="image">
-				<top>3</top>
-				<width>30</width>
-				<aspectratio>keep</aspectratio>
-				<texture>$VAR[TMDBVideoInfoVideoContainerIcon]</texture>
-			</control>
+					<top>3</top>
+					<width>30</width>
+					<aspectratio>keep</aspectratio>
+					<texture>$VAR[TMDBVideoInfoVideoContainerIcon]</texture>
+				</control>
 				<control type="label">
-				<width>auto</width>
-				<font>Font30_Reg</font>
-				<label>$VAR[TMDBVideoInfoVideoContainerLabel, ]</label>
-				<textcolor>$VAR[PanelSubTextColorVar]</textcolor>
-			</control>
+					<width>auto</width>
+					<font>Font30_Reg</font>
+					<label>$VAR[TMDBVideoInfoVideoContainerLabel, ]</label>
+					<textcolor>$VAR[PanelSubTextColorVar]</textcolor>
+				</control>
 			</control>
 			<!-- Buttons -->
 			<control type="list" id="9000">
@@ -2178,9 +3309,8 @@
 						<top>10</top>
 						<width>30</width>
 						<aspectratio>keep</aspectratio>
-						<texture colordiffuse="$VAR[PanelSubTextColorVar]">$VAR[IconPathVar]star.png</texture>
-						<!-- Animates to bright blue ONLY when the user drops down to the panel -->
-						<animation effect="colorize" time="200" end="$VAR[PanelHighlightColorVar]" condition="Control.HasFocus(10060)">Conditional</animation>
+						<texture colordiffuse="$VAR[TMDbRecommendedStarVar]">$VAR[IconPathVar]star.png</texture>
+						<!-- Lights up while the Recommended row has focus (TMDbRecommendedHeaderVar) -->
 					</control>
 
 					<!-- Sleek Label -->
@@ -2190,10 +3320,9 @@
 						<height>40</height>
 						<font>Font30_Reg</font>
 						<label>$LOCALIZE[31205]</label>
-						<textcolor>$VAR[PanelSubTextColorVar]</textcolor>
+						<textcolor>$VAR[TMDbRecommendedHeaderVar]</textcolor>
 						<!-- Rests in a subtle grey -->
-						<!-- Animates to bright blue ONLY when the user drops down to the panel -->
-						<animation effect="colorize" time="200" end="$VAR[PanelHighlightColorVar]" condition="Control.HasFocus(10060)">Conditional</animation>
+						<!-- Lights up while the Recommended row has focus (TMDbRecommendedHeaderVar) -->
 					</control>
 				</control>
 
@@ -2389,10 +3518,11 @@
 				</control>
 				<!-- Plot Art (Discart) -->
 				<control type="image" id="200">
-					<animation type="WindowOpen" reversible="false">
+					<animation type="WindowOpen" reversible="false" condition="$EXP[MotionFull]">
 						<effect type="slide" start="620" end="0" delay="200" time="1000" tween="quadratic" easing="out" />
 						<effect type="rotate" start="-360" center="auto" end="0" delay="200" time="1000" tween="quadratic" easing="out" />
 					</animation>
+					<animation type="WindowOpen" reversible="false" condition="$EXP[MotionReduced]"><effect type="fade" start="0" end="100" time="150" /></animation>
 					<fadetime>TextureFadeTime</fadetime>
 					<top>660</top>
 					<right>25</right>
@@ -2528,32 +3658,40 @@
 			<centerleft>50%</centerleft>
 			<width>1346</width>
 			<height>753</height>
-			<control type="image">
-				<texture colordiffuse="$VAR[PanelShadowColorVar]" border="50">$VAR[DialogShadowVar]</texture>
+			<control type="group">
+				<visible>!$EXP[AddonInfoModern]</visible>
+				<control type="image">
+					<texture colordiffuse="$VAR[PanelShadowColorVar]" border="50">$VAR[DialogShadowVar]</texture>
+				</control>
+				<control type="image">
+					<texture colordiffuse="$VAR[PanelStyleColorVar]" border="40">$VAR[DialogStyleVar]</texture>
+				</control>
+				<control type="image">
+					<visible>!Skin.HasSetting(DialogSquare.texture)</visible>
+					<top>20</top>
+					<left>20</left>
+					<right>20</right>
+					<bottom>20</bottom>
+					<aspectratio scalediffuse="false">scale</aspectratio>
+					<texture diffuse="$PARAM[diffusetexture]" colordiffuse="$VAR[PanelTextureColorVar]">$INFO[Skin.String(PanelTexture.texture)]</texture>
+				</control>
+				<control type="image">
+					<visible>Skin.HasSetting(DialogSquare.texture)</visible>
+					<top>20</top>
+					<left>20</left>
+					<right>20</right>
+					<bottom>20</bottom>
+					<aspectratio scalediffuse="false">scale</aspectratio>
+					<texture colordiffuse="$VAR[PanelTextureColorVar]">$INFO[Skin.String(PanelTexture.texture)]</texture>
+				</control>
+				<control type="image">
+					<texture colordiffuse="$VAR[PanelEmbossColorVar]" border="40">$VAR[DialogEmbossVar]</texture>
+				</control>
 			</control>
+			<!-- Modern (2026-10-07, audit): one glass card instead of the Classic panel -->
 			<control type="image">
-				<texture colordiffuse="$VAR[PanelStyleColorVar]" border="40">$VAR[DialogStyleVar]</texture>
-			</control>
-			<control type="image">
-				<visible>!Skin.HasSetting(DialogSquare.texture)</visible>
-				<top>20</top>
-				<left>20</left>
-				<right>20</right>
-				<bottom>20</bottom>
-				<aspectratio scalediffuse="false">scale</aspectratio>
-				<texture diffuse="$PARAM[diffusetexture]" colordiffuse="$VAR[PanelTextureColorVar]">$INFO[Skin.String(PanelTexture.texture)]</texture>
-			</control>
-			<control type="image">
-				<visible>Skin.HasSetting(DialogSquare.texture)</visible>
-				<top>20</top>
-				<left>20</left>
-				<right>20</right>
-				<bottom>20</bottom>
-				<aspectratio scalediffuse="false">scale</aspectratio>
-				<texture colordiffuse="$VAR[PanelTextureColorVar]">$INFO[Skin.String(PanelTexture.texture)]</texture>
-			</control>
-			<control type="image">
-				<texture colordiffuse="$VAR[PanelEmbossColorVar]" border="40">$VAR[DialogEmbossVar]</texture>
+				<visible>$EXP[AddonInfoModern]</visible>
+				<texture border="20" colordiffuse="$VAR[ModernGlassFAVar]">buttons/modern-panel.png</texture>
 			</control>
 			<control type="label">
 				<top>27</top>
@@ -2670,6 +3808,7 @@
 		<param name="visible" />
 		<param name="labelvisible">false</param>
 		<param name="overlayiconvisible">false</param>
+		<param name="libraryflags">false</param>
 		<param name="art">$INFO[ListItem.icon]</param>
 		<param name="aspect">stretch</param>
 		<param name="diffuse">diffuse/rounded5-230x345.png</param>
@@ -2680,14 +3819,18 @@
 		<param name="label">$INFO[ListItem.Label]</param>
 		<param name="label2">$INFO[ListItem.Label2]</param>
 		<definition>
-			<animation type="Conditional" condition="$PARAM[visible]">
+			<animation type="Conditional" condition="[$PARAM[visible]] + $EXP[MotionFull]">
 				<effect type="fade" start="50" end="100" time="400" />
 				<effect type="slide" start="1920" end="0" time="0" />
 			</animation>
-			<animation type="Conditional" condition="![$PARAM[visible]]">
+			<animation type="Conditional" condition="[$PARAM[visible]] + $EXP[MotionReduced]"><effect type="fade" start="50" end="100" time="400" /><effect type="slide" start="1920" end="0" time="1" /></animation>
+			<animation type="Conditional" condition="[$PARAM[visible]] + $EXP[MotionStill]"><effect type="fade" start="50" end="100" time="1" /><effect type="slide" start="1920" end="0" time="1" /></animation>
+			<animation type="Conditional" condition="[![$PARAM[visible]]] + $EXP[MotionFull]">
 				<effect type="fade" start="100" end="0" time="400" />
 				<effect type="slide" start="0" end="1920" time="0" />
 			</animation>
+			<animation type="Conditional" condition="[![$PARAM[visible]]] + $EXP[MotionReduced]"><effect type="fade" start="100" end="0" time="400" /><effect type="slide" start="0" end="1920" time="1" /></animation>
+			<animation type="Conditional" condition="[![$PARAM[visible]]] + $EXP[MotionStill]"><effect type="fade" start="100" end="0" time="1" /><effect type="slide" start="0" end="1920" time="1" /></animation>
 			<left>-10</left>
 			<width>$PARAM[containerwidth]</width>
 			<height>$PARAM[containerheight]</height>
@@ -2750,10 +3893,58 @@
 					<label>$INFO[Container.ListItem.Property(unwatchedepisodes)]</label>
 					<textcolor>$VAR[PanelHighlightColorVar]</textcolor>
 				</control>
+				<!-- item 7a: TMDb library status (actor filmography): dim titles not in the library, chip on owned ones -->
+				<control type="image">
+					<visible>$PARAM[libraryflags] + !Skin.HasSetting(InfoFilmNoDim) + $EXP[TMDbNotInLibraryAny]</visible>
+					<left>0</left>
+					<top>0</top>
+					<width>$PARAM[width]</width>
+					<height>$PARAM[height]</height>
+					<bordersize>10</bordersize>
+					<texture colordiffuse="99000000">$PARAM[diffuse]</texture>
+				</control>
+				<control type="group">
+					<visible>$PARAM[libraryflags] + !Skin.HasSetting(InfoFilmNoLibraryChip) + $EXP[TMDbInLibrary]</visible>
+					<left>16</left>
+					<top>16</top>
+					<control type="image">
+						<width>140</width>
+						<height>36</height>
+						<texture colordiffuse="$VAR[PanelHighlightColorVar]" border="16">buttons/modern-chip.png</texture>
+					</control>
+					<control type="label">
+						<width>140</width>
+						<height>36</height>
+						<align>center</align>
+						<aligny>center</aligny>
+						<font>Font20_Cond_Bold</font>
+						<textcolor>FFFFFFFF</textcolor>
+						<label>$LOCALIZE[31820]</label>
+					</control>
+				</control>
+				<!-- item 7a: TMDb Helper next-page item drawn as a "More..." tile -->
+				<control type="group">
+					<visible>$PARAM[libraryflags] + String.Contains(ListItem.FolderPath,&amp;page=)</visible>
+					<control type="image">
+						<width>$PARAM[width]</width>
+						<height>$PARAM[height]</height>
+						<bordersize>10</bordersize>
+						<texture colordiffuse="E6101010">$PARAM[diffuse]</texture>
+					</control>
+					<control type="label">
+						<top>150</top>
+						<width>$PARAM[width]</width>
+						<height>40</height>
+						<align>center</align>
+						<font>Font28_Bold</font>
+						<textcolor>FFFFFFFF</textcolor>
+						<label>$LOCALIZE[22082]</label>
+					</control>
+				</control>
 			</itemlayout>
 			<focusedlayout width="$PARAM[width]" height="$PARAM[height]">
 				<control type="image">
-					<texture border="10" colordiffuse="$VAR[PanelHighlightColorVar]">buttons/panel-select-focus.png</texture>
+					<texture border="10" colordiffuse="$VAR[InfoPanelFocusVar]">buttons/panel-select-focus.png</texture>
 				</control>
 				<include content="ViewArtwork">
 					<param name="art">$PARAM[art]</param>
@@ -2808,6 +3999,54 @@
 					<font>Font20_Cond_Bold</font>
 					<label>$INFO[Container.ListItem.Property(unwatchedepisodes)]</label>
 					<textcolor>$VAR[PanelHighlightColorVar]</textcolor>
+				</control>
+				<!-- item 7a: TMDb library status (actor filmography): dim titles not in the library, chip on owned ones -->
+				<control type="image">
+					<visible>$PARAM[libraryflags] + !Skin.HasSetting(InfoFilmNoDim) + $EXP[TMDbNotInLibraryAny]</visible>
+					<left>0</left>
+					<top>0</top>
+					<width>$PARAM[width]</width>
+					<height>$PARAM[height]</height>
+					<bordersize>10</bordersize>
+					<texture colordiffuse="59000000">$PARAM[diffuse]</texture>
+				</control>
+				<control type="group">
+					<visible>$PARAM[libraryflags] + !Skin.HasSetting(InfoFilmNoLibraryChip) + $EXP[TMDbInLibrary]</visible>
+					<left>16</left>
+					<top>16</top>
+					<control type="image">
+						<width>140</width>
+						<height>36</height>
+						<texture colordiffuse="$VAR[PanelHighlightColorVar]" border="16">buttons/modern-chip.png</texture>
+					</control>
+					<control type="label">
+						<width>140</width>
+						<height>36</height>
+						<align>center</align>
+						<aligny>center</aligny>
+						<font>Font20_Cond_Bold</font>
+						<textcolor>FFFFFFFF</textcolor>
+						<label>$LOCALIZE[31820]</label>
+					</control>
+				</control>
+				<!-- item 7a: TMDb Helper next-page item drawn as a "More..." tile -->
+				<control type="group">
+					<visible>$PARAM[libraryflags] + String.Contains(ListItem.FolderPath,&amp;page=)</visible>
+					<control type="image">
+						<width>$PARAM[width]</width>
+						<height>$PARAM[height]</height>
+						<bordersize>10</bordersize>
+						<texture colordiffuse="E6101010">$PARAM[diffuse]</texture>
+					</control>
+					<control type="label">
+						<top>150</top>
+						<width>$PARAM[width]</width>
+						<height>40</height>
+						<align>center</align>
+						<font>Font28_Bold</font>
+						<textcolor>FFFFFFFF</textcolor>
+						<label>$LOCALIZE[22082]</label>
+					</control>
 				</control>
 			</focusedlayout>
 		</definition>
@@ -2873,19 +4112,24 @@
 		<param name="visible" />
 		<param name="label">$INFO[ListItem.Label]</param>
 		<param name="label2">$INFO[ListItem.Label2]</param>
+		<param name="top">152</param>
 		<param name="height">397</param>
 		<param name="labelwidth">180</param>
 		<param name="icon" default="" />
 		<definition>
-			<animation type="Conditional" condition="$PARAM[visible]">
+			<animation type="Conditional" condition="[$PARAM[visible]] + $EXP[MotionFull]">
 				<effect type="fade" start="50" end="100" time="400" />
 				<effect type="slide" start="1920" end="0" time="0" />
 			</animation>
-			<animation type="Conditional" condition="![$PARAM[visible]]">
+			<animation type="Conditional" condition="[$PARAM[visible]] + $EXP[MotionReduced]"><effect type="fade" start="50" end="100" time="400" /><effect type="slide" start="1920" end="0" time="1" /></animation>
+			<animation type="Conditional" condition="[$PARAM[visible]] + $EXP[MotionStill]"><effect type="fade" start="50" end="100" time="1" /><effect type="slide" start="1920" end="0" time="1" /></animation>
+			<animation type="Conditional" condition="[![$PARAM[visible]]] + $EXP[MotionFull]">
 				<effect type="fade" start="100" end="0" time="400" />
 				<effect type="slide" start="0" end="1920" time="0" />
 			</animation>
-			<top>152</top>
+			<animation type="Conditional" condition="[![$PARAM[visible]]] + $EXP[MotionReduced]"><effect type="fade" start="100" end="0" time="400" /><effect type="slide" start="0" end="1920" time="1" /></animation>
+			<animation type="Conditional" condition="[![$PARAM[visible]]] + $EXP[MotionStill]"><effect type="fade" start="100" end="0" time="1" /><effect type="slide" start="0" end="1920" time="1" /></animation>
+			<top>$PARAM[top]</top>
 			<right>25</right>
 			<height>$PARAM[height]</height>
 			<ondown>9000</ondown>
@@ -3018,7 +4262,17 @@
 		<orientation>horizontal</orientation>
 		<itemlayout width="80">
 			<control type="image">
+				<visible>!Skin.HasSetting(InfoDialogModern)</visible>
 				<texture colordiffuse="$VAR[PanelSubTextColorVar]" border="20">buttons/button.png</texture>
+			</control>
+			<!-- Modern (InfoDialogModern): rounded glass, accent fill on focus; same 60px face as the classic texture -->
+			<control type="image">
+				<visible>Skin.HasSetting(InfoDialogModern)</visible>
+				<left>10</left>
+				<top>10</top>
+				<width>60</width>
+				<height>60</height>
+				<texture colordiffuse="26FFFFFF" border="20">buttons/modern-chip.png</texture>
 			</control>
 			<control type="label">
 				<width>80</width>
@@ -3026,12 +4280,22 @@
 				<align>center</align>
 				<font>Font40_Icon</font>
 				<label>$INFO[ListItem.Label]</label>
-				<textcolor>$VAR[PanelSubTextColorVar]</textcolor>
+				<textcolor>$VAR[InfoButtonTextVar]</textcolor>
 			</control>
 		</itemlayout>
 		<focusedlayout width="280">
 			<control type="image">
+				<visible>!Skin.HasSetting(InfoDialogModern)</visible>
 				<texture colordiffuse="$VAR[PanelHighlightColorVar]" border="20">buttons/button.png</texture>
+			</control>
+			<!-- Modern (InfoDialogModern): rounded glass, accent fill on focus; same 60px face as the classic texture -->
+			<control type="image">
+				<visible>Skin.HasSetting(InfoDialogModern)</visible>
+				<left>10</left>
+				<top>10</top>
+				<width>260</width>
+				<height>60</height>
+				<texture colordiffuse="$VAR[ModernAccentVar]" border="20">buttons/modern-chip.png</texture>
 			</control>
 			<control type="label">
 				<width>80</width>
@@ -3039,14 +4303,14 @@
 				<align>center</align>
 				<font>Font40_Icon</font>
 				<label>$INFO[ListItem.Label]</label>
-				<textcolor>$VAR[PanelFocusTextColorVar]</textcolor>
+				<textcolor>$VAR[InfoButtonFocusTextVar]</textcolor>
 			</control>
 			<control type="label">
 				<left>70</left>
 				<right>20</right>
 				<font>Font28_Reg</font>
 				<label>$INFO[ListItem.Label2]</label>
-				<textcolor>$VAR[PanelFocusTextColorVar]</textcolor>
+				<textcolor>$VAR[InfoButtonFocusTextVar]</textcolor>
 			</control>
 		</focusedlayout>
 	</include>
@@ -3055,7 +4319,7 @@
 		<!-- Outer group: visibility toggled by ready flag to force grouplist layout invalidation -->
 		<control type="group">
 			<visible>String.IsEqual(Window(Home).Property(InfoDialog.Ratings.Ready),true)</visible>
-			<animation type="Visible">
+			<animation type="Visible" condition="$EXP[MotionNotStill]">
 				<effect type="fade" start="0" end="100" time="200" tween="sine" easing="out" />
 			</animation>
 			<control type="grouplist">
@@ -3095,6 +4359,7 @@
 				<!-- 5303: Star Rating Image -->
 				<control type="image">
 					<visible>!String.IsEmpty(Window(Home).Property(InfoDialog.User.Formatted))</visible>
+					<visible>!$EXP[SpoilerRating]</visible>
 					<width>140</width>
 					<aspectratio align="left">keep</aspectratio>
 					<colordiffuse>$VAR[StarRatingColorDiffuseVar]</colordiffuse>
@@ -3103,12 +4368,29 @@
 				<!-- The Text Label (e.g., 7.0) -->
 				<control type="label">
 					<visible>!String.IsEmpty(Window(Home).Property(InfoDialog.User.Formatted))</visible>
+					<visible>!$EXP[SpoilerRating]</visible>
 					<width>auto</width>
 					<height>38</height>
 					<font>Font30_Reg</font>
 					<textcolor>$VAR[PanelTextColorVar]</textcolor>
 					<label>$INFO[Window(Home).Property(InfoDialog.User.Formatted), , ]</label>
 				</control>
+			</control>
+		</control>
+	</include>
+	<!-- Second info line: rating badges (Classic = icon + label, Modern = glass pills). Split from VideoInfoLine_Video 2026-10-16 so a full set never clips -->
+	<include name="VideoInfoLine_Ratings">
+		<control type="group">
+			<visible>String.IsEqual(Window(Home).Property(InfoDialog.Ratings.Ready),true)</visible>
+			<visible>!$EXP[SpoilerRating]</visible>
+			<animation type="Visible" condition="$EXP[MotionNotStill]">
+				<effect type="fade" start="0" end="100" time="200" tween="sine" easing="out" />
+			</animation>
+			<control type="grouplist">
+				<visible>!Skin.HasSetting(InfoDialogModern)</visible>
+				<height>38</height>
+				<usecontrolcoords>true</usecontrolcoords>
+				<orientation>horizontal</orientation>
 				<!-- 5304: TVDB Rating -->
 				<control type="image">
 					<visible>Control.IsVisible(5304)</visible>
@@ -3118,7 +4400,7 @@
 					<texture>flags/ratings/tvdb.png</texture>
 				</control>
 				<control type="label" id="5304">
-					<visible>!String.IsEmpty(ListItem.Rating(tvdb)) | !String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.TVDB_Rating))</visible>
+					<visible>[$EXP[InfoListRatings] + !String.IsEmpty(Window(Home).Property(InfoDialog.List.tvdb))] | [!$EXP[InfoListRatings] + !String.IsEmpty(ListItem.Rating(tvdb))]</visible>
 					<width>auto</width>
 					<font>Font30_Reg</font>
 					<textcolor>$VAR[PanelTextColorVar]</textcolor>
@@ -3134,7 +4416,7 @@
 					<texture>flags/ratings/tmdb.png</texture>
 				</control>
 				<control type="label" id="5310">
-					<visible>!String.IsEmpty(ListItem.Rating(themoviedb)) | !String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.TMDb_Rating))</visible>
+					<visible>[$EXP[InfoListRatings] + !String.IsEmpty(Window(Home).Property(InfoDialog.TMDb.Percent))] | [!$EXP[InfoListRatings] + [!String.IsEmpty(ListItem.Rating(themoviedb)) | !String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.TMDb_Rating))]]</visible>
 					<width>auto</width>
 					<font>Font30_Reg</font>
 					<textcolor>$VAR[PanelTextColorVar]</textcolor>
@@ -3151,7 +4433,7 @@
 					<texture>flags/ratings/imdb.png</texture>
 				</control>
 				<control type="label" id="5305">
-					<visible>!String.IsEmpty(ListItem.Rating(imdb)) | !String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.IMDb_Rating))</visible>
+					<visible>[$EXP[InfoListRatings] + !String.IsEmpty(Window(Home).Property(InfoDialog.IMDb.Percent))] | [!$EXP[InfoListRatings] + [!String.IsEmpty(ListItem.Rating(imdb)) | !String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.IMDb_Rating))]]</visible>
 					<width>auto</width>
 					<font>Font30_Reg</font>
 					<textcolor>$VAR[PanelTextColorVar]</textcolor>
@@ -3166,7 +4448,7 @@
 					<texture>$VAR[ViewInfoRTAllCriticsIconVar]</texture>
 				</control>
 				<control type="label" id="5306">
-					<visible>!String.IsEmpty(ListItem.Rating(tomatometerallcritics)) | !String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.RottenTomatoes_Rating))</visible>
+					<visible>[$EXP[InfoListRatings] + !String.IsEmpty(Window(Home).Property(InfoDialog.List.tomatometerallcritics))] | [!$EXP[InfoListRatings] + [!String.IsEmpty(ListItem.Rating(tomatometerallcritics)) | !String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.RottenTomatoes_Rating))]]</visible>
 					<width>auto</width>
 					<font>Font30_Reg</font>
 					<textcolor>$VAR[PanelTextColorVar]</textcolor>
@@ -3181,7 +4463,7 @@
 					<texture>$VAR[ViewInfoRTAllAudienceIconVar]</texture>
 				</control>
 				<control type="label" id="5307">
-					<visible>!String.IsEmpty(ListItem.Rating(tomatometerallaudience)) | !String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.RottenTomatoes_UserMeter))</visible>
+					<visible>[$EXP[InfoListRatings] + !String.IsEmpty(Window(Home).Property(InfoDialog.List.tomatometerallaudience))] | [!$EXP[InfoListRatings] + [!String.IsEmpty(ListItem.Rating(tomatometerallaudience)) | !String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.RottenTomatoes_UserMeter))]]</visible>
 					<width>auto</width>
 					<font>Font30_Reg</font>
 					<textcolor>$VAR[PanelTextColorVar]</textcolor>
@@ -3196,7 +4478,7 @@
 					<texture>flags/ratings/metacritic.png</texture>
 				</control>
 				<control type="label" id="5308">
-					<visible>!String.IsEmpty(ListItem.Rating(metacritic)) | !String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Metacritic_Rating))</visible>
+					<visible>[$EXP[InfoListRatings] + !String.IsEmpty(Window(Home).Property(InfoDialog.List.metacritic))] | [!$EXP[InfoListRatings] + [!String.IsEmpty(ListItem.Rating(metacritic)) | !String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Metacritic_Rating))]]</visible>
 					<width>auto</width>
 					<font>Font30_Reg</font>
 					<textcolor>$VAR[PanelTextColorVar]</textcolor>
@@ -3211,11 +4493,366 @@
 					<texture>flags/ratings/imdbtop250.png</texture>
 				</control>
 				<control type="label" id="5309">
-					<visible>!String.IsEmpty(ListItem.Top250) | !String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Top250))</visible>
+					<visible>[$EXP[InfoListRatings] + !String.IsEmpty(Window(Home).Property(InfoDialog.List.top250))] | [!$EXP[InfoListRatings] + [!String.IsEmpty(ListItem.Top250) | !String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Top250))]]</visible>
 					<width>auto</width>
 					<font>Font30_Reg</font>
 					<textcolor>$VAR[PanelTextColorVar]</textcolor>
-					<label>$VAR[ViewInfoTop250Var]</label>
+					<label> $VAR[ViewInfoTop250Var] </label>
+				</control>
+				<!-- 5311: Trakt (TMDb Helper) -->
+				<control type="image">
+					<visible>Control.IsVisible(5311)</visible>
+					<top>3</top>
+					<width>30</width>
+					<aspectratio>keep</aspectratio>
+					<texture>flags/ratings/trakt.png</texture>
+				</control>
+				<control type="label" id="5311">
+					<visible>[$EXP[InfoListRatings] + !String.IsEmpty(Window(Home).Property(InfoDialog.List.trakt))] | [!$EXP[InfoListRatings] + [!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Trakt_Rating))]]</visible>
+					<width>auto</width>
+					<font>Font30_Reg</font>
+					<textcolor>$VAR[PanelTextColorVar]</textcolor>
+					<label> $VAR[InfoTraktRatingVar] </label>
+				</control>
+				<!-- 5312: Letterboxd (TMDb Helper via MDbList) -->
+				<control type="image">
+					<visible>Control.IsVisible(5312)</visible>
+					<top>3</top>
+					<width>30</width>
+					<aspectratio>keep</aspectratio>
+					<texture>flags/ratings/letterboxd.png</texture>
+				</control>
+				<control type="label" id="5312">
+					<visible>[$EXP[InfoListRatings] + !String.IsEmpty(Window(Home).Property(InfoDialog.List.letterboxd))] | [!$EXP[InfoListRatings] + [!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Letterboxd_Rating))]]</visible>
+					<width>auto</width>
+					<font>Font30_Reg</font>
+					<textcolor>$VAR[PanelTextColorVar]</textcolor>
+					<label> $VAR[InfoLetterboxdRatingVar] </label>
+				</control>
+			</control>
+			<control type="grouplist">
+				<!-- Modern pills: [fixed group: 8px gap + rounded left cap + icon] + [auto-width button: number + trailing space on a rounded-end texture, so the text sits inside the curve].
+				     No x offsets inside the grouplist (Kodi ignores them there) and itemgap 0 so the two halves join. -->
+				<visible>Skin.HasSetting(InfoDialogModern)</visible>
+				<left>-8</left>
+				<height>38</height>
+				<itemgap>0</itemgap>
+				<usecontrolcoords>true</usecontrolcoords>
+				<orientation>horizontal</orientation>
+				<control type="group">
+					<visible>[$EXP[InfoListRatings] + !String.IsEmpty(Window(Home).Property(InfoDialog.List.tvdb))] | [!$EXP[InfoListRatings] + !String.IsEmpty(ListItem.Rating(tvdb))]</visible>
+					<width>50</width>
+					<height>38</height>
+					<control type="image">
+						<left>8</left>
+						<top>1</top>
+						<width>42</width>
+						<height>36</height>
+						<texture colordiffuse="33FFFFFF">buttons/modern-chip-l.png</texture>
+					</control>
+					<control type="image">
+						<left>18</left>
+						<top>6</top>
+						<width>26</width>
+						<height>26</height>
+						<aspectratio>keep</aspectratio>
+						<texture>flags/ratings/tvdb.png</texture>
+					</control>
+				</control>
+				<control type="button">
+					<visible>[$EXP[InfoListRatings] + !String.IsEmpty(Window(Home).Property(InfoDialog.List.tvdb))] | [!$EXP[InfoListRatings] + !String.IsEmpty(ListItem.Rating(tvdb))]</visible>
+					<top>1</top>
+					<width>auto</width>
+					<height>36</height>
+					<font>Font26_Cond_07</font>
+					<textoffsetx>3</textoffsetx>
+					<aligny>center</aligny>
+					<label>$VAR[ViewInfoTVDBRatingVar] </label>
+					<disabledcolor>$VAR[PanelTextColorVar]</disabledcolor>
+					<textcolor>$VAR[PanelTextColorVar]</textcolor>
+					<texturenofocus border="0,0,18,0" colordiffuse="33FFFFFF">buttons/modern-chip-r.png</texturenofocus>
+					<texturefocus border="0,0,18,0" colordiffuse="33FFFFFF">buttons/modern-chip-r.png</texturefocus>
+					<enable>false</enable>
+				</control>
+				<control type="group">
+					<visible>[$EXP[InfoListRatings] + !String.IsEmpty(Window(Home).Property(InfoDialog.TMDb.Percent))] | [!$EXP[InfoListRatings] + [!String.IsEmpty(ListItem.Rating(themoviedb)) | !String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.TMDb_Rating))]]</visible>
+					<width>50</width>
+					<height>38</height>
+					<control type="image">
+						<left>8</left>
+						<top>1</top>
+						<width>42</width>
+						<height>36</height>
+						<texture colordiffuse="33FFFFFF">buttons/modern-chip-l.png</texture>
+					</control>
+					<control type="image">
+						<left>18</left>
+						<top>6</top>
+						<width>26</width>
+						<height>26</height>
+						<aspectratio>keep</aspectratio>
+						<texture>flags/ratings/tmdb.png</texture>
+					</control>
+				</control>
+				<control type="button">
+					<visible>[$EXP[InfoListRatings] + !String.IsEmpty(Window(Home).Property(InfoDialog.TMDb.Percent))] | [!$EXP[InfoListRatings] + [!String.IsEmpty(ListItem.Rating(themoviedb)) | !String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.TMDb_Rating))]]</visible>
+					<top>1</top>
+					<width>auto</width>
+					<height>36</height>
+					<font>Font26_Cond_07</font>
+					<textoffsetx>3</textoffsetx>
+					<aligny>center</aligny>
+					<label>$VAR[TMDbRatingLogicVar] </label>
+					<disabledcolor>$VAR[PanelTextColorVar]</disabledcolor>
+					<textcolor>$VAR[PanelTextColorVar]</textcolor>
+					<texturenofocus border="0,0,18,0" colordiffuse="33FFFFFF">buttons/modern-chip-r.png</texturenofocus>
+					<texturefocus border="0,0,18,0" colordiffuse="33FFFFFF">buttons/modern-chip-r.png</texturefocus>
+					<enable>false</enable>
+				</control>
+				<control type="group">
+					<visible>[$EXP[InfoListRatings] + !String.IsEmpty(Window(Home).Property(InfoDialog.IMDb.Percent))] | [!$EXP[InfoListRatings] + [!String.IsEmpty(ListItem.Rating(imdb)) | !String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.IMDb_Rating))]]</visible>
+					<width>50</width>
+					<height>38</height>
+					<control type="image">
+						<left>8</left>
+						<top>1</top>
+						<width>42</width>
+						<height>36</height>
+						<texture colordiffuse="33FFFFFF">buttons/modern-chip-l.png</texture>
+					</control>
+					<control type="image">
+						<left>18</left>
+						<top>6</top>
+						<width>26</width>
+						<height>26</height>
+						<aspectratio>keep</aspectratio>
+						<texture>flags/ratings/imdb.png</texture>
+					</control>
+				</control>
+				<control type="button">
+					<visible>[$EXP[InfoListRatings] + !String.IsEmpty(Window(Home).Property(InfoDialog.IMDb.Percent))] | [!$EXP[InfoListRatings] + [!String.IsEmpty(ListItem.Rating(imdb)) | !String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.IMDb_Rating))]]</visible>
+					<top>1</top>
+					<width>auto</width>
+					<height>36</height>
+					<font>Font26_Cond_07</font>
+					<textoffsetx>3</textoffsetx>
+					<aligny>center</aligny>
+					<label>$VAR[IMDbRatingLogicVar] </label>
+					<disabledcolor>$VAR[PanelTextColorVar]</disabledcolor>
+					<textcolor>$VAR[PanelTextColorVar]</textcolor>
+					<texturenofocus border="0,0,18,0" colordiffuse="33FFFFFF">buttons/modern-chip-r.png</texturenofocus>
+					<texturefocus border="0,0,18,0" colordiffuse="33FFFFFF">buttons/modern-chip-r.png</texturefocus>
+					<enable>false</enable>
+				</control>
+				<control type="group">
+					<visible>[$EXP[InfoListRatings] + !String.IsEmpty(Window(Home).Property(InfoDialog.List.tomatometerallcritics))] | [!$EXP[InfoListRatings] + [!String.IsEmpty(ListItem.Rating(tomatometerallcritics)) | !String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.RottenTomatoes_Rating))]]</visible>
+					<width>50</width>
+					<height>38</height>
+					<control type="image">
+						<left>8</left>
+						<top>1</top>
+						<width>42</width>
+						<height>36</height>
+						<texture colordiffuse="33FFFFFF">buttons/modern-chip-l.png</texture>
+					</control>
+					<control type="image">
+						<left>18</left>
+						<top>6</top>
+						<width>26</width>
+						<height>26</height>
+						<aspectratio>keep</aspectratio>
+						<texture>$VAR[ViewInfoRTAllCriticsIconVar]</texture>
+					</control>
+				</control>
+				<control type="button">
+					<visible>[$EXP[InfoListRatings] + !String.IsEmpty(Window(Home).Property(InfoDialog.List.tomatometerallcritics))] | [!$EXP[InfoListRatings] + [!String.IsEmpty(ListItem.Rating(tomatometerallcritics)) | !String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.RottenTomatoes_Rating))]]</visible>
+					<top>1</top>
+					<width>auto</width>
+					<height>36</height>
+					<font>Font26_Cond_07</font>
+					<textoffsetx>3</textoffsetx>
+					<aligny>center</aligny>
+					<label>$VAR[ViewInfoRTAllCriticsLabelVar] </label>
+					<disabledcolor>$VAR[PanelTextColorVar]</disabledcolor>
+					<textcolor>$VAR[PanelTextColorVar]</textcolor>
+					<texturenofocus border="0,0,18,0" colordiffuse="33FFFFFF">buttons/modern-chip-r.png</texturenofocus>
+					<texturefocus border="0,0,18,0" colordiffuse="33FFFFFF">buttons/modern-chip-r.png</texturefocus>
+					<enable>false</enable>
+				</control>
+				<control type="group">
+					<visible>[$EXP[InfoListRatings] + !String.IsEmpty(Window(Home).Property(InfoDialog.List.tomatometerallaudience))] | [!$EXP[InfoListRatings] + [!String.IsEmpty(ListItem.Rating(tomatometerallaudience)) | !String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.RottenTomatoes_UserMeter))]]</visible>
+					<width>50</width>
+					<height>38</height>
+					<control type="image">
+						<left>8</left>
+						<top>1</top>
+						<width>42</width>
+						<height>36</height>
+						<texture colordiffuse="33FFFFFF">buttons/modern-chip-l.png</texture>
+					</control>
+					<control type="image">
+						<left>18</left>
+						<top>6</top>
+						<width>26</width>
+						<height>26</height>
+						<aspectratio>keep</aspectratio>
+						<texture>$VAR[ViewInfoRTAllAudienceIconVar]</texture>
+					</control>
+				</control>
+				<control type="button">
+					<visible>[$EXP[InfoListRatings] + !String.IsEmpty(Window(Home).Property(InfoDialog.List.tomatometerallaudience))] | [!$EXP[InfoListRatings] + [!String.IsEmpty(ListItem.Rating(tomatometerallaudience)) | !String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.RottenTomatoes_UserMeter))]]</visible>
+					<top>1</top>
+					<width>auto</width>
+					<height>36</height>
+					<font>Font26_Cond_07</font>
+					<textoffsetx>3</textoffsetx>
+					<aligny>center</aligny>
+					<label>$VAR[ViewInfoRTAllAudienceLabelVar] </label>
+					<disabledcolor>$VAR[PanelTextColorVar]</disabledcolor>
+					<textcolor>$VAR[PanelTextColorVar]</textcolor>
+					<texturenofocus border="0,0,18,0" colordiffuse="33FFFFFF">buttons/modern-chip-r.png</texturenofocus>
+					<texturefocus border="0,0,18,0" colordiffuse="33FFFFFF">buttons/modern-chip-r.png</texturefocus>
+					<enable>false</enable>
+				</control>
+				<control type="group">
+					<visible>[$EXP[InfoListRatings] + !String.IsEmpty(Window(Home).Property(InfoDialog.List.metacritic))] | [!$EXP[InfoListRatings] + [!String.IsEmpty(ListItem.Rating(metacritic)) | !String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Metacritic_Rating))]]</visible>
+					<width>50</width>
+					<height>38</height>
+					<control type="image">
+						<left>8</left>
+						<top>1</top>
+						<width>42</width>
+						<height>36</height>
+						<texture colordiffuse="33FFFFFF">buttons/modern-chip-l.png</texture>
+					</control>
+					<control type="image">
+						<left>18</left>
+						<top>6</top>
+						<width>26</width>
+						<height>26</height>
+						<aspectratio>keep</aspectratio>
+						<texture>flags/ratings/metacritic.png</texture>
+					</control>
+				</control>
+				<control type="button">
+					<visible>[$EXP[InfoListRatings] + !String.IsEmpty(Window(Home).Property(InfoDialog.List.metacritic))] | [!$EXP[InfoListRatings] + [!String.IsEmpty(ListItem.Rating(metacritic)) | !String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Metacritic_Rating))]]</visible>
+					<top>1</top>
+					<width>auto</width>
+					<height>36</height>
+					<font>Font26_Cond_07</font>
+					<textoffsetx>3</textoffsetx>
+					<aligny>center</aligny>
+					<label>$VAR[ViewInfoMetacriticLabelVar] </label>
+					<disabledcolor>$VAR[PanelTextColorVar]</disabledcolor>
+					<textcolor>$VAR[PanelTextColorVar]</textcolor>
+					<texturenofocus border="0,0,18,0" colordiffuse="33FFFFFF">buttons/modern-chip-r.png</texturenofocus>
+					<texturefocus border="0,0,18,0" colordiffuse="33FFFFFF">buttons/modern-chip-r.png</texturefocus>
+					<enable>false</enable>
+				</control>
+				<control type="group">
+					<visible>[$EXP[InfoListRatings] + !String.IsEmpty(Window(Home).Property(InfoDialog.List.top250))] | [!$EXP[InfoListRatings] + [!String.IsEmpty(ListItem.Top250) | !String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Top250))]]</visible>
+					<width>50</width>
+					<height>38</height>
+					<control type="image">
+						<left>8</left>
+						<top>1</top>
+						<width>42</width>
+						<height>36</height>
+						<texture colordiffuse="33FFFFFF">buttons/modern-chip-l.png</texture>
+					</control>
+					<control type="image">
+						<left>18</left>
+						<top>6</top>
+						<width>26</width>
+						<height>26</height>
+						<aspectratio>keep</aspectratio>
+						<texture>flags/ratings/imdbtop250.png</texture>
+					</control>
+				</control>
+				<control type="button">
+					<visible>[$EXP[InfoListRatings] + !String.IsEmpty(Window(Home).Property(InfoDialog.List.top250))] | [!$EXP[InfoListRatings] + [!String.IsEmpty(ListItem.Top250) | !String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Top250))]]</visible>
+					<top>1</top>
+					<width>auto</width>
+					<height>36</height>
+					<font>Font26_Cond_07</font>
+					<textoffsetx>3</textoffsetx>
+					<aligny>center</aligny>
+					<label>$VAR[ViewInfoTop250Var] </label>
+					<disabledcolor>$VAR[PanelTextColorVar]</disabledcolor>
+					<textcolor>$VAR[PanelTextColorVar]</textcolor>
+					<texturenofocus border="0,0,18,0" colordiffuse="33FFFFFF">buttons/modern-chip-r.png</texturenofocus>
+					<texturefocus border="0,0,18,0" colordiffuse="33FFFFFF">buttons/modern-chip-r.png</texturefocus>
+					<enable>false</enable>
+				</control>
+				<control type="group">
+					<visible>[$EXP[InfoListRatings] + !String.IsEmpty(Window(Home).Property(InfoDialog.List.trakt))] | [!$EXP[InfoListRatings] + [!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Trakt_Rating))]]</visible>
+					<width>50</width>
+					<height>38</height>
+					<control type="image">
+						<left>8</left>
+						<top>1</top>
+						<width>42</width>
+						<height>36</height>
+						<texture colordiffuse="33FFFFFF">buttons/modern-chip-l.png</texture>
+					</control>
+					<control type="image">
+						<left>18</left>
+						<top>6</top>
+						<width>26</width>
+						<height>26</height>
+						<aspectratio>keep</aspectratio>
+						<texture>flags/ratings/trakt.png</texture>
+					</control>
+				</control>
+				<control type="button">
+					<visible>[$EXP[InfoListRatings] + !String.IsEmpty(Window(Home).Property(InfoDialog.List.trakt))] | [!$EXP[InfoListRatings] + [!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Trakt_Rating))]]</visible>
+					<top>1</top>
+					<width>auto</width>
+					<height>36</height>
+					<font>Font26_Cond_07</font>
+					<textoffsetx>3</textoffsetx>
+					<aligny>center</aligny>
+					<label>$VAR[InfoTraktRatingVar] </label>
+					<disabledcolor>$VAR[PanelTextColorVar]</disabledcolor>
+					<textcolor>$VAR[PanelTextColorVar]</textcolor>
+					<texturenofocus border="0,0,18,0" colordiffuse="33FFFFFF">buttons/modern-chip-r.png</texturenofocus>
+					<texturefocus border="0,0,18,0" colordiffuse="33FFFFFF">buttons/modern-chip-r.png</texturefocus>
+					<enable>false</enable>
+				</control>
+				<control type="group">
+					<visible>[$EXP[InfoListRatings] + !String.IsEmpty(Window(Home).Property(InfoDialog.List.letterboxd))] | [!$EXP[InfoListRatings] + [!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Letterboxd_Rating))]]</visible>
+					<width>50</width>
+					<height>38</height>
+					<control type="image">
+						<left>8</left>
+						<top>1</top>
+						<width>42</width>
+						<height>36</height>
+						<texture colordiffuse="33FFFFFF">buttons/modern-chip-l.png</texture>
+					</control>
+					<control type="image">
+						<left>18</left>
+						<top>6</top>
+						<width>26</width>
+						<height>26</height>
+						<aspectratio>keep</aspectratio>
+						<texture>flags/ratings/letterboxd.png</texture>
+					</control>
+				</control>
+				<control type="button">
+					<visible>[$EXP[InfoListRatings] + !String.IsEmpty(Window(Home).Property(InfoDialog.List.letterboxd))] | [!$EXP[InfoListRatings] + [!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Letterboxd_Rating))]]</visible>
+					<top>1</top>
+					<width>auto</width>
+					<height>36</height>
+					<font>Font26_Cond_07</font>
+					<textoffsetx>3</textoffsetx>
+					<aligny>center</aligny>
+					<label>$VAR[InfoLetterboxdRatingVar] </label>
+					<disabledcolor>$VAR[PanelTextColorVar]</disabledcolor>
+					<textcolor>$VAR[PanelTextColorVar]</textcolor>
+					<texturenofocus border="0,0,18,0" colordiffuse="33FFFFFF">buttons/modern-chip-r.png</texturenofocus>
+					<texturefocus border="0,0,18,0" colordiffuse="33FFFFFF">buttons/modern-chip-r.png</texturefocus>
+					<enable>false</enable>
 				</control>
 			</control>
 		</control>
@@ -3225,6 +4862,7 @@
 	<!-- Isolated Info Line for Actors/Directors -->
 	<include name="VideoInfoLine_Person">
 		<control type="grouplist">
+			<visible>!Skin.HasSetting(InfoDialogModern)</visible>
 			<height>38</height>
 			<usecontrolcoords>true</usecontrolcoords>
 			<orientation>horizontal</orientation>
@@ -3291,6 +4929,155 @@
 				<scroll>true</scroll>
 			</control>
 		</control>
+		<!-- Modern: glass pills (same build as VideoInfoLine_Ratings: fixed cap group + auto-width rounded-end button) -->
+		<control type="grouplist">
+			<visible>Skin.HasSetting(InfoDialogModern)</visible>
+			<left>-8</left>
+			<height>38</height>
+			<itemgap>0</itemgap>
+			<usecontrolcoords>true</usecontrolcoords>
+			<orientation>horizontal</orientation>
+			<control type="group">
+				<visible>!String.IsEmpty(ListItem.Property(Deathday))</visible>
+				<width>50</width>
+				<height>38</height>
+				<control type="image">
+					<left>8</left>
+					<top>1</top>
+					<width>42</width>
+					<height>36</height>
+					<texture colordiffuse="33FFFFFF">buttons/modern-chip-l.png</texture>
+				</control>
+				<control type="image">
+					<left>18</left>
+					<top>6</top>
+					<width>26</width>
+					<height>26</height>
+					<aspectratio>keep</aspectratio>
+					<texture>$VAR[IconPathVar]gravestone.png</texture>
+				</control>
+			</control>
+			<control type="button">
+				<visible>!String.IsEmpty(ListItem.Property(Deathday))</visible>
+				<top>1</top>
+				<width>auto</width>
+				<height>36</height>
+				<font>Font26_Cond_07</font>
+				<textoffsetx>3</textoffsetx>
+				<aligny>center</aligny>
+				<label>$INFO[ListItem.Property(Deathday)] </label>
+				<disabledcolor>$VAR[PanelTextColorVar]</disabledcolor>
+				<textcolor>$VAR[PanelTextColorVar]</textcolor>
+				<texturenofocus border="0,0,18,0" colordiffuse="33FFFFFF">buttons/modern-chip-r.png</texturenofocus>
+				<texturefocus border="0,0,18,0" colordiffuse="33FFFFFF">buttons/modern-chip-r.png</texturefocus>
+				<enable>false</enable>
+			</control>
+			<control type="group">
+				<visible>!String.IsEmpty(ListItem.Property(Age))</visible>
+				<width>50</width>
+				<height>38</height>
+				<control type="image">
+					<left>8</left>
+					<top>1</top>
+					<width>42</width>
+					<height>36</height>
+					<texture colordiffuse="33FFFFFF">buttons/modern-chip-l.png</texture>
+				</control>
+				<control type="image">
+					<left>18</left>
+					<top>6</top>
+					<width>26</width>
+					<height>26</height>
+					<aspectratio>keep</aspectratio>
+					<texture>$VAR[IconPathVar]birthday-cake.png</texture>
+				</control>
+			</control>
+			<control type="button">
+				<visible>!String.IsEmpty(ListItem.Property(Age))</visible>
+				<top>1</top>
+				<width>auto</width>
+				<height>36</height>
+				<font>Font26_Cond_07</font>
+				<textoffsetx>3</textoffsetx>
+				<aligny>center</aligny>
+				<label>$INFO[ListItem.Property(Age),, $LOCALIZE[31392]] </label>
+				<disabledcolor>$VAR[PanelTextColorVar]</disabledcolor>
+				<textcolor>$VAR[PanelTextColorVar]</textcolor>
+				<texturenofocus border="0,0,18,0" colordiffuse="33FFFFFF">buttons/modern-chip-r.png</texturenofocus>
+				<texturefocus border="0,0,18,0" colordiffuse="33FFFFFF">buttons/modern-chip-r.png</texturefocus>
+				<enable>false</enable>
+			</control>
+			<control type="group">
+				<visible>!String.IsEmpty(ListItem.Property(Birthday))</visible>
+				<width>50</width>
+				<height>38</height>
+				<control type="image">
+					<left>8</left>
+					<top>1</top>
+					<width>42</width>
+					<height>36</height>
+					<texture colordiffuse="33FFFFFF">buttons/modern-chip-l.png</texture>
+				</control>
+				<control type="image">
+					<left>18</left>
+					<top>6</top>
+					<width>26</width>
+					<height>26</height>
+					<aspectratio>keep</aspectratio>
+					<texture>$VAR[IconPathVar]calendar.png</texture>
+				</control>
+			</control>
+			<control type="button">
+				<visible>!String.IsEmpty(ListItem.Property(Birthday))</visible>
+				<top>1</top>
+				<width>auto</width>
+				<height>36</height>
+				<font>Font26_Cond_07</font>
+				<textoffsetx>3</textoffsetx>
+				<aligny>center</aligny>
+				<label>$INFO[ListItem.Property(Birthday)] </label>
+				<disabledcolor>$VAR[PanelTextColorVar]</disabledcolor>
+				<textcolor>$VAR[PanelTextColorVar]</textcolor>
+				<texturenofocus border="0,0,18,0" colordiffuse="33FFFFFF">buttons/modern-chip-r.png</texturenofocus>
+				<texturefocus border="0,0,18,0" colordiffuse="33FFFFFF">buttons/modern-chip-r.png</texturefocus>
+				<enable>false</enable>
+			</control>
+			<control type="group">
+				<visible>!String.IsEmpty(ListItem.Property(Born))</visible>
+				<width>50</width>
+				<height>38</height>
+				<control type="image">
+					<left>8</left>
+					<top>1</top>
+					<width>42</width>
+					<height>36</height>
+					<texture colordiffuse="33FFFFFF">buttons/modern-chip-l.png</texture>
+				</control>
+				<control type="image">
+					<left>18</left>
+					<top>6</top>
+					<width>26</width>
+					<height>26</height>
+					<aspectratio>keep</aspectratio>
+					<texture>$VAR[IconPathVar]hospital.png</texture>
+				</control>
+			</control>
+			<control type="button">
+				<visible>!String.IsEmpty(ListItem.Property(Born))</visible>
+				<top>1</top>
+				<width max="560">auto</width>
+				<height>36</height>
+				<font>Font26_Cond_07</font>
+				<textoffsetx>3</textoffsetx>
+				<aligny>center</aligny>
+				<label>$INFO[ListItem.Property(Born)] </label>
+				<disabledcolor>$VAR[PanelTextColorVar]</disabledcolor>
+				<textcolor>$VAR[PanelTextColorVar]</textcolor>
+				<texturenofocus border="0,0,18,0" colordiffuse="33FFFFFF">buttons/modern-chip-r.png</texturenofocus>
+				<texturefocus border="0,0,18,0" colordiffuse="33FFFFFF">buttons/modern-chip-r.png</texturefocus>
+				<enable>false</enable>
+			</control>
+		</control>
 	</include>
 
 	<include name="MusicInfoLine">
@@ -3354,11 +5141,12 @@
 	<variable name="VideoInfoTitleVar">
 		<!-- Priority 1: Handle Episode context inside the TMDb window -->
 		<value condition="Window.IsVisible(script-tmdbhelper-recommendations.xml) + !String.IsEmpty(Window.Property(episode))">$INFO[Window.Property(title)]</value>
+		<value condition="$EXP[SpoilerTitle]">$INFO[ListItem.Season,,[LOWERCASE]x[/LOWERCASE]]$INFO[ListItem.Episode,,: ]$LOCALIZE[20359] $INFO[ListItem.Episode]</value>
 		<!-- Original Logic (Untouched) -->
 		<value condition="String.IsEqual(Container.ListItem.DBTYPE,episode)">$INFO[Container.ListItem.Season,:,[LOWERCASE]x[/LOWERCASE]]$INFO[Container.ListItem.Episode,,: ]$INFO[Container.ListItem.Title]</value>
 		<value condition="ControlGroup(9001).HasFocus + !Control.HasFocus(50)">$INFO[Container.ListItem.Title]</value>
 		<value condition="String.IsEqual(ListItem.DBTYPE,episode)">$INFO[ListItem.Season,,[LOWERCASE]x[/LOWERCASE]]$INFO[ListItem.Episode,,: ]$INFO[ListItem.Title]</value>
-		<value condition="!Container(9002) + String.IsEqual(ListItem.DBTYPE,video)">$INFO[ListItem.Title]</value>
+		<value condition="String.IsEqual(ListItem.DBTYPE,video)">$INFO[ListItem.Title]</value>
 		<value condition="Window.IsVisible(script-tmdbhelper-recommendations.xml)">$INFO[Container(10051).ListItem.Title] ($INFO[Container(10051).ListItem.Year])</value>
 		<value>$INFO[ListItem.Title] ($INFO[ListItem.Year])</value>
 	</variable>
@@ -3367,27 +5155,10 @@
 		<value condition="String.IsEqual(Container.ListItem.DBTYPE,episode)">$INFO[Container.ListItem.Season,:,[LOWERCASE]x[/LOWERCASE]]$INFO[Container.ListItem.Episode,,: ]$INFO[Container.ListItem.Title]</value>
 		<value condition="ControlGroup(9001).HasFocus + !Control.HasFocus(50)">$INFO[Container.ListItem.Title]</value>
 		<value condition="String.IsEqual(ListItem.DBTYPE,episode)">$INFO[ListItem.Season,,[LOWERCASE]x[/LOWERCASE]]$INFO[ListItem.Episode,,: ]$INFO[ListItem.Title]</value>
-		<value condition="!Container(9002) + String.IsEqual(ListItem.DBTYPE,video)">$INFO[ListItem.Title]</value>
+		<value condition="String.IsEqual(ListItem.DBTYPE,video)">$INFO[ListItem.Title]</value>
 		<value condition="Window.IsVisible(script-tmdbhelper-recommendations.xml)">$INFO[Container(10051).ListItem.Title] ($INFO[Container(10051).ListItem.Year])</value>
 		<value>$INFO[ListItem.Title] ($INFO[ListItem.Year])</value>
 	</variable> -->
-
-	<variable name="VideoInfoTitleVarVisible">
-		<value condition="String.IsEqual(Container.ListItem.DBTYPE,episode)">true</value>
-		<value condition="ControlGroup(9001).HasFocus + !Control.HasFocus(50)">true</value>
-		<value condition="String.IsEqual(ListItem.DBTYPE,episode)">true</value>
-		<value condition="!Container(9002) + String.IsEqual(ListItem.DBTYPE,video)">true</value>
-		<value condition="Window.IsVisible(script-tmdbhelper-recommendations.xml)">true</value>
-		<value condition="!String.IsEmpty(ListItem.Title)">true</value>
-	</variable>
-
-	<variable name="ViewInfoSocials">
-		<value condition="!IsEmpty(Window(Home).Property(Facebook_ID))">Facebook: $INFO[Window(Home).Property(Facebook_ID)]</value>
-		<value condition="!IsEmpty(Window(Home).Property(Instagram_ID))">Instagram: $INFO[Window(Home).Property(Instagram_ID)]</value>
-		<value condition="!IsEmpty(Window(Home).Property(Twitter_ID))">Twitter: $INFO[Window(Home).Property(Twitter_ID)]</value>
-		<value condition="!IsEmpty(Window(Home).Property(TikTok_ID))">TikTok: $INFO[Window(Home).Property(TikTok_ID)]</value>
-		<value condition="!IsEmpty(Window(Home).Property(YouTube_ID))">YouTube: $INFO[Window(Home).Property(YouTube_ID)]</value>
-	</variable>
 
 	<variable name="ViewInfoDateVar">
 		<value condition="!String.IsEmpty(Container.ListItem.Premiered) + !String.IsEqual(Container.ListItem.DBTYPE,movie)">$INFO[Container.ListItem.Premiered, , ]</value>
@@ -3422,19 +5193,6 @@
 		<value condition="!String.IsEmpty(Container(10051).ListItem.Duration)">$INFO[Container(10051).ListItem.Duration(hh), ,h]$INFO[Container(10051).ListItem.Duration(mm),,m ]</value>
 	</variable>
 
-	<variable name="ViewInfoRatingVar">
-		<!-- Highest Priority: TMDb Helper User Rating (Memory Property for 'Back' button) -->
-		<value condition="!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.UserRating)) + !String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.UserRating),0)">$INFO[Window(Home).Property(TMDbHelper.ListItem.UserRating), ,.0 ]</value>
-		<!-- Priority: Kodi Library User Rating -->
-		<value condition="!String.IsEmpty(ListItem.UserRating) + !String.IsEqual(ListItem.UserRating,0)">$INFO[ListItem.UserRating, ,.0 ]</value>
-		<!-- Priority: Community Rating from Container 7005 (Original logic) -->
-		<value condition="String.IsEmpty(Container(7005).ListItem.Rating(imdb)) + String.IsEmpty(Container(7005).ListItem.Rating(tomatometerallcritics)) + String.IsEmpty(Container(7005).ListItem.Rating(tomatometerallaudience)) + String.IsEmpty(Container(7005).ListItem.Rating(metacritic)) + String.IsEmpty(Container(7005).ListItem.Rating(tvdb)) + !String.IsEmpty(Container(7005).ListItem.Rating)">$INFO[Container(7005).ListItem.Rating, ]</value>
-		<!-- Fallback: Main Community Rating (TMDb) from Home Property -->
-		<value condition="!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Rating))">$INFO[Window(Home).Property(TMDbHelper.ListItem.Rating), , ]</value>
-		<!-- Final Fallback: Standard ListItem Community Rating -->
-		<value condition="!String.IsEmpty(ListItem.Rating)">$INFO[ListItem.Rating, , ]</value>
-	</variable>
-
 	<variable name="ViewInfoMusicRatingVar">
 		<value condition="!String.IsEmpty(Container.ListItem.UserRating)">$INFO[Container.ListItem.UserRating, ,.0 ]</value>
 		<value condition="!String.IsEmpty(Container.ListItem.Rating)">$INFO[Container.ListItem.Rating, , ]</value>
@@ -3443,24 +5201,31 @@
 		<value condition="!String.IsEmpty(ListItem.Rating)">$INFO[ListItem.Rating, , ]</value>
 	</variable>
 
+	<!-- Video info: a related list (Next Up, Sets, Director, Writer, Similar) has focus, so the header shows the FOCUSED item
+	     (Container.ListItem.*). Its ratings must follow; Seasons (1050) and the cast panel (50) keep the main item. Same rule in
+	     script.skin.madnox process_ratings.py (LIST_FOCUS). -->
+	<expression name="InfoListRatings">ControlGroup(9001).HasFocus + !Control.HasFocus(50) + !Control.HasFocus(1050)</expression>
+
+	<variable name="InfoTraktRatingVar">
+		<value condition="$EXP[InfoListRatings]">$INFO[Window(Home).Property(InfoDialog.List.trakt)]</value>
+		<value>$INFO[Window(Home).Property(TMDbHelper.ListItem.Trakt_Rating)]</value>
+	</variable>
+
+	<variable name="InfoLetterboxdRatingVar">
+		<value condition="$EXP[InfoListRatings]">$INFO[Window(Home).Property(InfoDialog.List.letterboxd)]</value>
+		<value>$INFO[Window(Home).Property(TMDbHelper.ListItem.Letterboxd_Rating)]</value>
+	</variable>
+
 	<variable name="ViewInfoTVDBRatingVar">
+		<value condition="$EXP[InfoListRatings]">$INFO[Window(Home).Property(InfoDialog.List.tvdb), , ]</value>
 		<value condition="!String.IsEmpty(Container(7005).ListItem.Rating(tvdb))">$INFO[Container(7005).ListItem.Rating(tvdb), , ]</value>
 		<value condition="!Control.HasFocus(1050) + ControlGroup(9001).HasFocus + !Control.HasFocus(50)" />
 		<value condition="!String.IsEmpty(ListItem.Rating(tvdb))">$INFO[ListItem.Rating(tvdb), , ]</value>
 	</variable>
 
-	<variable name="ViewInfoTMDBRatingVar">
-		<!-- Priority: Check if the item itself has the TMDb Rating property (Common in Widgets/Plugin Lists) -->
-		<value condition="!String.IsEmpty(ListItem.Property(TMDb_Rating))">$INFO[ListItem.Property(TMDb_Rating), ,%]</value>
-		<!-- Priority: Check the Home Window Property (If the Helper script ran and cached the data) -->
-		<value condition="!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.TMDb_Rating))">$INFO[Window(Home).Property(TMDbHelper.ListItem.TMDb_Rating), ,%]</value>
-		<!-- Fallback: Use the Internal Database value (Scraped metadata), formatted with % -->
-		<value condition="!String.IsEmpty(ListItem.Rating(themoviedb))">$INFO[ListItem.Rating(themoviedb), ,%]</value>
-		<!-- Ultimate Fallback: Any available rating -->
-		<value condition="!String.IsEmpty(ListItem.Rating)">$INFO[ListItem.Rating, ,%]</value>
-	</variable>
-
 	<variable name="ViewInfoRTAllCriticsIconVar">
+		<!-- Focused related-list item: icon picked by process_ratings.py (library scores can be out of 10) -->
+		<value condition="$EXP[InfoListRatings]">$INFO[Window(Home).Property(InfoDialog.List.rtcritics.icon)]</value>
 		<!-- Check memory properties first -->
 		<value condition="Integer.IsGreater(Window(Home).Property(TMDbHelper.ListItem.RottenTomatoes_Rating),74)">flags/ratings/certified.png</value>
 		<value condition="Integer.IsGreater(Window(Home).Property(TMDbHelper.ListItem.RottenTomatoes_Rating),59)">flags/ratings/fresh.png</value>
@@ -3479,6 +5244,7 @@
 	</variable>
 
 	<variable name="ViewInfoRTAllCriticsLabelVar">
+		<value condition="$EXP[InfoListRatings]">$INFO[Window(Home).Property(InfoDialog.List.tomatometerallcritics),, ]</value>
 		<!-- Check Tmdb Helper Memory (Fixes The 'Back' Button Issue) -->
 		<value condition="!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.RottenTomatoes_Rating))">$INFO[Window(Home).Property(TMDbHelper.ListItem.RottenTomatoes_Rating),,% ]</value>
 		<!-- Check Ratings Container (7005) -->
@@ -3488,6 +5254,8 @@
 	</variable>
 
 	<variable name="ViewInfoRTAllAudienceIconVar">
+		<!-- Focused related-list item: icon picked by process_ratings.py (library scores can be out of 10) -->
+		<value condition="$EXP[InfoListRatings]">$INFO[Window(Home).Property(InfoDialog.List.rtaudience.icon)]</value>
 		<!-- Check Memory First -->
 		<value condition="!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.RottenTomatoes_UserMeter)) + Integer.IsLess(Window(Home).Property(TMDbHelper.ListItem.RottenTomatoes_UserMeter),60)">flags/ratings/popcorn2.png</value>
 		<value condition="!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.RottenTomatoes_UserMeter))">flags/ratings/popcorn.png</value>
@@ -3502,6 +5270,7 @@
 	</variable>
 
 	<variable name="ViewInfoRTAllAudienceLabelVar">
+		<value condition="$EXP[InfoListRatings]">$INFO[Window(Home).Property(InfoDialog.List.tomatometerallaudience), ,% ]</value>
 		<!-- Memory Property (Back button fix) -->
 		<value condition="!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.RottenTomatoes_UserMeter))">$INFO[Window(Home).Property(TMDbHelper.ListItem.RottenTomatoes_UserMeter), ,% ]</value>
 		<!-- UI Fallbacks -->
@@ -3509,24 +5278,27 @@
 		<value condition="!String.IsEmpty(Container(7005).ListItem.Rating(tomatometerallaudience))">$INFO[Container(7005).ListItem.Rating(tomatometerallaudience), ,% ]</value>
 	</variable>
 
-	<variable name="ViewInfoRTAllAudienceLabel2Var">
-		<value condition="!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.RottenTomatoes_UserMeter))">% </value>
-		<value condition="!String.IsEmpty(ListItem.Rating(tomatometerallaudience))">% </value>
-		<value condition="!String.IsEmpty(Container(7005).ListItem.Rating(tomatometerallaudience))">% </value>
-	</variable>
-
 	<variable name="ViewInfoMetacriticLabelVar">
+		<value condition="$EXP[InfoListRatings]">$INFO[Window(Home).Property(InfoDialog.List.metacritic), , ]</value>
 		<value condition="!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Metacritic_Rating))">$INFO[Window(Home).Property(TMDbHelper.ListItem.Metacritic_Rating), ,% ]</value>
 		<value condition="!String.IsEmpty(ListItem.Rating(metacritic))">$INFO[ListItem.Rating(metacritic), , ]</value>
 		<value condition="!String.IsEmpty(Container(7005).ListItem.Rating(metacritic))">$INFO[Container(7005).ListItem.Rating(metacritic), , ]</value>
 	</variable>
 
 	<variable name="ViewInfoTop250Var">
+		<value condition="$EXP[InfoListRatings]">$INFO[Window(Home).Property(InfoDialog.List.top250), #,]</value>
 		<value condition="!String.IsEmpty(Container.ListItem.Top250)">$INFO[Container.ListItem.Top250, #,]</value>
 		<value condition="!Control.HasFocus(1050) + ControlGroup(9001).HasFocus + !Control.HasFocus(50)" />
 		<value condition="!String.IsEmpty(ListItem.Top250)">$INFO[ListItem.Top250, #,]</value>
+		<value condition="!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Top250))">$INFO[Window(Home).Property(TMDbHelper.ListItem.Top250), #,]</value>
 	</variable>
 
+	<!-- Person card photo: TMDb Helper 6 sets art 'thumb', 5.4 sets 'profile' + 'poster' (2026-12-09) -->
+	<variable name="PersonPhotoVar">
+		<value condition="!String.IsEmpty(ListItem.Art(thumb))">$INFO[ListItem.Art(thumb)]</value>
+		<value condition="!String.IsEmpty(ListItem.Art(profile))">$INFO[ListItem.Art(profile)]</value>
+		<value>$INFO[ListItem.Art(poster)]</value>
+	</variable>
 	<variable name="VideoInfoPosterVar">
 		<value condition="!String.IsEmpty(ListItem.Art(season.poster))">$INFO[ListItem.Art(season.poster)]</value>
 		<value condition="!String.IsEmpty(ListItem.Art(poster))">$INFO[ListItem.Art(poster)]</value>
@@ -3545,13 +5317,13 @@
 		<value condition="Container.ListItem.IsCollection">thumbs/case/portrait/set.png</value>
 		<value condition="Container.ListItem.IsStereoscopic | String.Contains(Container.ListItem.Filename,3D)">thumbs/case/portrait/3d.png</value>
 		<value condition="String.Contains(Container.ListItem.Filename,webdl) | String.Contains(Container.ListItem.Filename,web-dl)">thumbs/case/portrait/webdl.png</value>
-		<value condition="String.Contains(Container.ListItem.Filename,4K)">thumbs/case/portrait/4Kp.png</value>
+		<value condition="String.Contains(Container.ListItem.Filename,4K)">thumbs/case/portrait/4kp.png</value>
 		<value condition="!String.IsEmpty(Container.ListItem.VideoResolution)">thumbs/case/portrait/$INFO[ListItem.VideoResolution]p.png</value>
 		<value condition="ControlGroup(9001).HasFocus + !Control.HasFocus(50)">thumbs/case/portrait/tvshow.png</value>
 		<value condition="ListItem.IsCollection">thumbs/case/portrait/set.png</value>
 		<value condition="ListItem.IsStereoscopic | String.Contains(ListItem.Filename,3D)">thumbs/case/portrait/3d.png</value>
 		<value condition="String.Contains(ListItem.Filename,webdl) | String.Contains(ListItem.Filename,web-dl)">thumbs/case/portrait/webdl.png</value>
-		<value condition="String.Contains(ListItem.Filename,4K)">thumbs/case/portrait/4Kp.png</value>
+		<value condition="String.Contains(ListItem.Filename,4K)">thumbs/case/portrait/4kp.png</value>
 		<value condition="!String.IsEmpty(ListItem.VideoResolution)">thumbs/case/portrait/$INFO[ListItem.VideoResolution]p.png</value>
 		<value>thumbs/case/portrait/tvshow.png</value>
 	</variable>
@@ -3576,32 +5348,10 @@
 		<value>$INFO[ListItem.Genre]</value>
 	</variable>
 
-	<variable name="TMDBBirthdayVar">
-		<value condition="String.IsEqual(ListItem.Property(item.type),person) + !String.IsEmpty(ListItem.Property(Birthday))">Born: $INFO[ListItem.Property(Birthday)]</value>
-		<value condition="String.IsEqual(ListItem.Property(item.type),person) + String.IsEmpty(ListItem.Property(Birthday))" />
-	</variable>
-
-	<variable name="TMDBDeathdayVar">
-		<value condition="String.IsEqual(ListItem.Property(item.type),person) + !String.IsEmpty(ListItem.Property(Deathday))">Death: $INFO[ListItem.Property(Deathday)]</value>
-		<value condition="String.IsEqual(ListItem.Property(item.type),person) + String.IsEmpty(ListItem.Property(Deathday))" />
-	</variable>
-
 	<variable name="TMDbExternal_Subtitle_Var">
 		<!-- If we passed a formatted episode title, the subtitle is the Parent Show's name -->
 		<value condition="!String.IsEmpty(Window.Property(formatted_episode_title))">$INFO[Container(10051).ListItem.Title]</value>
 		<!-- Otherwise, for movies/shows, it's the tagline -->
-		<value>$INFO[Container(10051).ListItem.Tagline]</value>
-	</variable>
-
-	<variable name="TMDbExternal_Title_Var">
-		<!-- Episode Format: "3x5: FLAW IN THE DEATH STAR" -->
-		<value condition="!String.IsEmpty(Container(10051).ListItem.Property(episode))">$INFO[Container(10051).ListItem.Property(season),,x]$INFO[Container(10051).ListItem.Property(episode),,: ]$INFO[Container(10051).ListItem.Property(title)]</value>
-	</variable>
-
-	<variable name="TMDbExternal_Subtitle_Var">
-		<!-- If it's an episode, the subtitle should be the TV Show's name -->
-		<value condition="!String.IsEmpty(Container(10051).ListItem.Property(episode))">$INFO[Container(10051).ListItem.Title]</value>
-		<!-- Otherwise, for movies or TV shows, use the tagline -->
 		<value>$INFO[Container(10051).ListItem.Tagline]</value>
 	</variable>
 
@@ -3656,15 +5406,6 @@
 		<value condition="Container(9000).HasFocus(103) | Control.HasFocus(10054)">$LOCALIZE[31405] $INFO[ListItem.Title]</value>
 	</variable>
 
-	<variable name="TMDbPersonPlotVar">
-		<!-- If focused on Movies/TV panels and it has a plot, show it -->
-		<value condition="ControlGroup(9001).HasFocus + !String.IsEmpty(Container.ListItem.Plot)">$INFO[Container.ListItem.Plot]</value>
-		<!-- If focused on Movies/TV panels but no plot exists -->
-		<value condition="ControlGroup(9001).HasFocus + String.IsEmpty(Container.ListItem.Plot)">$LOCALIZE[31348]</value>
-		<!-- Default: Show Actor Biography -->
-		<value>$INFO[Container(10051).ListItem.Property(Biography)]</value>
-	</variable>
-
 	<variable name="TMDbOriginTypeVar">
 		<value condition="String.IsEqual(ListItem.DBTYPE,movie)">movie</value>
 		<value condition="String.IsEqual(ListItem.DBTYPE,tvshow)">tv</value>
@@ -3717,6 +5458,7 @@
 
 	<!-- REPLACE WITH THIS NEW VARIABLE DEFINITION -->
 	<variable name="VideoInfoPlotVar">
+		<value condition="$EXP[SpoilerPlot]">[I]$ADDON[script.madnox.strings 32388][/I]</value>
 		<value condition="Skin.HasSetting(VideoInfoPlotOutline) + !String.IsEmpty(Container.ListItem.PlotOutline)">$INFO[Container.ListItem.PlotOutline]</value>
 		<value condition="!String.IsEmpty(Container.ListItem.Plot)">$INFO[Container.ListItem.Plot]</value>
 		<!-- This line is important: it handles showing actor bios/plots when focus is on the cast list. Do not change it. -->
@@ -3758,21 +5500,21 @@
 	</variable>
 
 	<variable name="VideoInfoSimilarContent">
-		<value condition="String.IsEqual(ListItem.DBType,movie)">videodb://movies/titles/?xsp=%7B%22rules%22%3A%7B%22and%22%3A%5B%7B%22field%22%3A%22genre%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22$INFO[Window(Home).Property(TMDbHelper.ListItem.Genre.1.Name)]%22%5D%7D%2C%7B%22field%22%3A%22genre%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22$INFO[Window(Home).Property(TMDbHelper.ListItem.Genre.2.Name)]%22%5D%7D%5D%7D%2C%22type%22%3A%22movie%22%7D</value>
-		<value condition="String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season)">videodb://tvshows/titles/?xsp=%7B%22rules%22%3A%7B%22and%22%3A%5B%7B%22field%22%3A%22genre%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22$INFO[Window(Home).Property(TMDbHelper.ListItem.Genre.1.Name)]%22%5D%7D%2C%7B%22field%22%3A%22genre%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22$INFO[Window(Home).Property(TMDbHelper.ListItem.Genre.2.Name)]%22%5D%7D%5D%7D%2C%22type%22%3A%22tvshow%22%7D</value>
+		<value condition="String.IsEqual(ListItem.DBType,movie)">videodb://movies/titles/?xsp=%7B%22rules%22%3A%7B%22and%22%3A%5B%7B%22field%22%3A%22genre%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22$INFO[Window(Home).Property(TMDbHelper.ListItem.Genre.1.Name)]%22%5D%7D%2C%7B%22field%22%3A%22genre%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22$INFO[Window(Home).Property(TMDbHelper.ListItem.Genre.2.Name)]%22%5D%7D%5D%7D%2C%22type%22%3A%22movies%22%7D</value>
+		<value condition="String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season)">videodb://tvshows/titles/?xsp=%7B%22rules%22%3A%7B%22and%22%3A%5B%7B%22field%22%3A%22genre%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22$INFO[Window(Home).Property(TMDbHelper.ListItem.Genre.1.Name)]%22%5D%7D%2C%7B%22field%22%3A%22genre%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22$INFO[Window(Home).Property(TMDbHelper.ListItem.Genre.2.Name)]%22%5D%7D%5D%7D%2C%22type%22%3A%22tvshows%22%7D</value>
 	</variable>
 
 	<variable name="VideoInfoOverlayVar">
-		<value condition="ListItem.IsResumable | Container.ListItem.IsResumable">overlays/list/OverlayResume.png</value>
-		<value condition="Integer.IsGreater(ListItem.PlayCount,0) | Integer.IsGreater(Container.ListItem.PlayCount,0)">overlays/list/OverlayWatched.png</value>
-		<value condition="Integer.IsGreater(ListItem.Property(unwatchedepisodes),0) | Integer.IsGreater(Container.ListItem.Property(unwatchedepisodes),0)">overlays/list/OverlayUnWatched.png</value>
-		<value condition="String.IsEqual(ListItem.DBTYPE,tvshow) + !String.IsEmpty(Container.ListItem.Property(unwatchedepisodes))">overlays/list/OverlayWatched.png</value>
-		<value condition="Window.IsVisible(script-embuary-person.xml) + !String.IsEmpty(Container.ListItem.DBID)">overlays/list/OverlayLocal.png</value>
+		<value condition="ListItem.IsResumable | Container.ListItem.IsResumable">$VAR[OverlayDirVar]OverlayResume.png</value>
+		<value condition="Integer.IsGreater(ListItem.PlayCount,0) | Integer.IsGreater(Container.ListItem.PlayCount,0)">$VAR[OverlayDirVar]OverlayWatched.png</value>
+		<value condition="Integer.IsGreater(ListItem.Property(unwatchedepisodes),0) | Integer.IsGreater(Container.ListItem.Property(unwatchedepisodes),0)">$VAR[OverlayDirVar]OverlayUnWatched.png</value>
+		<value condition="String.IsEqual(ListItem.DBTYPE,tvshow) + !String.IsEmpty(Container.ListItem.Property(unwatchedepisodes))">$VAR[OverlayDirVar]OverlayWatched.png</value>
+		<value condition="Window.IsVisible(script-embuary-person.xml) + !String.IsEmpty(Container.ListItem.DBID)">$VAR[OverlayDirVar]OverlayLocal.png</value>
 	</variable>
 
 	<variable name="MusicInfoPosterVar">
-		<value condition="[Container(9000).HasFocus(101) | Control.HasFocus(1010)] + !String.IsEmpty(Container(1010).ListItem.Art(poster))">$INFO[Container(1010).ListItem.Art(poster)]</value>
-		<value condition="[Container(9000).HasFocus(101) | Control.HasFocus(1010)] + !String.IsEmpty(Container(1010).ListItem.Thumb)">$INFO[Container(1010).ListItem.Thumb]</value>
+		<value condition="[Control.HasFocus(1010) | [Container(9000).HasFocus(101) + !String.IsEqual(ListItem.DBTYPE,album) + Integer.IsGreater(Container(1010).NumItems,0)]] + !String.IsEmpty(Container(1010).ListItem.Art(poster))">$INFO[Container(1010).ListItem.Art(poster)]</value>
+		<value condition="[Control.HasFocus(1010) | [Container(9000).HasFocus(101) + !String.IsEqual(ListItem.DBTYPE,album) + Integer.IsGreater(Container(1010).NumItems,0)]] + !String.IsEmpty(Container(1010).ListItem.Thumb)">$INFO[Container(1010).ListItem.Thumb]</value>
 		<value condition="[Container(9000).HasFocus(106) | Control.HasFocus(1060)] + !String.IsEmpty(Container(1060).ListItem.Art(poster))">$INFO[Container(1060).ListItem.Art(poster)]</value>
 		<value condition="[Container(9000).HasFocus(109) | Control.HasFocus(1090)] + !String.IsEmpty(Container(1090).ListItem.Icon)">$INFO[Container(1090).ListItem.Icon]</value>
 		<value condition="!String.IsEmpty(Container.ListItem.Art(poster))">$INFO[Container.ListItem.Art(poster)]</value>
@@ -3785,8 +5527,8 @@
 
 	<variable name="MusicInfoDiscArtVar">
 		<!-- Match button focus with corresponding container items -->
-		<value condition="[Container(9000).HasFocus(101) | Control.HasFocus(1010)] + !String.IsEmpty(Container(1010).ListItem.Art(discart))">$INFO[Container(1010).ListItem.Art(discart)]</value>
-		<value condition="[Container(9000).HasFocus(101) | Control.HasFocus(1010)] + !String.IsEmpty(Container(1010).ListItem.Art(album.discart))">$INFO[Container(1010).ListItem.Art(album.discart)]</value>
+		<value condition="[Control.HasFocus(1010) | [Container(9000).HasFocus(101) + !String.IsEqual(ListItem.DBTYPE,album) + Integer.IsGreater(Container(1010).NumItems,0)]] + !String.IsEmpty(Container(1010).ListItem.Art(discart))">$INFO[Container(1010).ListItem.Art(discart)]</value>
+		<value condition="[Control.HasFocus(1010) | [Container(9000).HasFocus(101) + !String.IsEqual(ListItem.DBTYPE,album) + Integer.IsGreater(Container(1010).NumItems,0)]] + !String.IsEmpty(Container(1010).ListItem.Art(album.discart))">$INFO[Container(1010).ListItem.Art(album.discart)]</value>
 		<value condition="[Container(9000).HasFocus(106) | Control.HasFocus(1060)] + !String.IsEmpty(Container(1060).ListItem.Art(discart))">$INFO[Container(1060).ListItem.Art(discart)]</value>
 		<value condition="[Container(9000).HasFocus(106) | Control.HasFocus(1060)] + !String.IsEmpty(Container(1060).ListItem.Art(album.discart))">$INFO[Container(1060).ListItem.Art(album.discart)]</value>
 		<value condition="[Container(9000).HasFocus(109) | Control.HasFocus(1090)] + !String.IsEmpty(Container(1090).ListItem.Art(discart))">$INFO[Container(1090).ListItem.Art(discart)]</value>
@@ -3812,7 +5554,7 @@
 	</variable>
 
 	<variable name="MusicDialogTitleVar">
-		<value condition="[Container(9000).HasFocus(101) | Control.HasFocus(1010)] + !String.IsEmpty(Container(1010).ListItem.Title)">$INFO[Container(1010).ListItem.Title]</value>
+		<value condition="[Control.HasFocus(1010) | [Container(9000).HasFocus(101) + !String.IsEqual(ListItem.DBTYPE,album) + Integer.IsGreater(Container(1010).NumItems,0)]] + !String.IsEmpty(Container(1010).ListItem.Title)">$INFO[Container(1010).ListItem.Title]</value>
 		<value condition="[Container(9000).HasFocus(106) | Control.HasFocus(1060)] + !String.IsEmpty(Container(1060).ListItem.Title)">$INFO[Container(1060).ListItem.Title]</value>
 		<value condition="[Container(9000).HasFocus(109) | Control.HasFocus(1090)] + !String.IsEmpty(Container(1090).ListItem.Title)">$INFO[Container(1090).ListItem.Title]</value>
 		<value condition="String.IsEqual(Container.ListItem.DBTYPE,artist) + !String.IsEmpty(Container.ListItem.Artist)">$INFO[Container.ListItem.Artist]</value>
@@ -3824,7 +5566,7 @@
 	</variable>
 
 	<variable name="MusicDialogSubtitleVar">
-		<value condition="[Container(9000).HasFocus(101) | Control.HasFocus(1010)] + !String.IsEmpty(Container(1010).ListItem.Artist)">$INFO[Container(1010).ListItem.Artist]</value>
+		<value condition="[Control.HasFocus(1010) | [Container(9000).HasFocus(101) + !String.IsEqual(ListItem.DBTYPE,album) + Integer.IsGreater(Container(1010).NumItems,0)]] + !String.IsEmpty(Container(1010).ListItem.Artist)">$INFO[Container(1010).ListItem.Artist]</value>
 		<value condition="[Container(9000).HasFocus(106) | Control.HasFocus(1060)] + !String.IsEmpty(Container(1060).ListItem.Artist)">$INFO[Container(1060).ListItem.Artist]</value>
 		<value condition="[Container(9000).HasFocus(109) | Control.HasFocus(1090)] + !String.IsEmpty(Container(1090).ListItem.Artist)">$INFO[Container(1090).ListItem.Artist]</value>
 		<value condition="String.IsEqual(Container.ListItem.DBTYPE,artist) + !String.IsEmpty(Container.ListItem.Genre)">$INFO[Container.Listitem.Genre]</value>
@@ -3838,7 +5580,8 @@
 		<value condition="Control.HasFocus(1010) | Control.HasFocus(1060) | Control.HasFocus(9050)">$VAR[IconPathVar]arrowup.png</value>
 
 		<!-- Active Button Focus States -->
-		<value condition="Container(9000).HasFocus(101) | Container(9000).HasFocus(106)">$VAR[IconPathVar]disc.png</value>
+		<value condition="[Container(9000).HasFocus(101) + Integer.IsGreater(Container(1010).NumItems,0)] | Container(9000).HasFocus(106)">$VAR[IconPathVar]disc.png</value>
+		<value condition="Container(9000).HasFocus(101) + String.IsEqual(ListItem.DBTYPE,album)">$VAR[IconPathVar]music.png</value>
 		<value condition="Container(9000).HasFocus(102)">$VAR[IconPathVar]music.png</value>
 		<value condition="Container(9000).HasFocus(109) | Control.HasFocus(1090) | Container(9000).HasFocus(104) | Container(9000).HasFocus(105)">$VAR[IconPathVar]musicvideos.png</value>
 	</variable>
@@ -3849,7 +5592,8 @@
 		<value condition="Control.HasFocus(9050)">$INFO[Container(9050).NumItems] Tracks</value>
 
 		<!-- Active Button Focus States -->
-		<value condition="Container(9000).HasFocus(101) | Container(9000).HasFocus(106)">Albums featuring $INFO[ListItem.Artist]</value>
+		<value condition="[Container(9000).HasFocus(101) + Integer.IsGreater(Container(1010).NumItems,0)] | Container(9000).HasFocus(106)">Albums featuring $INFO[ListItem.Artist]</value>
+		<value condition="Container(9000).HasFocus(101) + String.IsEqual(ListItem.DBTYPE,album)">$INFO[Container(9050).NumItems] $LOCALIZE[182]</value>
 		<value condition="Container(9000).HasFocus(102)">$INFO[Container(9050).NumItems] Tracks</value>
 		<value condition="Container(9000).HasFocus(109) | Control.HasFocus(1090)">Music Videos</value>
 		<value condition="Container(9000).HasFocus(104) | Container(9000).HasFocus(105)">More music videos by $INFO[ListItem.Artist]</value>
@@ -3865,9 +5609,9 @@
 
 	<variable name="MusicInfoPlotVar">
 		<!-- Albums Panel -->
-		<value condition="[Container(9000).HasFocus(101) | Control.HasFocus(1010)] + !String.IsEmpty(Container(1010).ListItem.Property(Album_Description))">$INFO[Container(1010).ListItem.Property(Album_Description)]</value>
-		<value condition="[Container(9000).HasFocus(101) | Control.HasFocus(1010)] + !String.IsEmpty(Container(1010).ListItem.Plot)">$INFO[Container(1010).ListItem.Plot]</value>
-		<value condition="[Container(9000).HasFocus(101) | Control.HasFocus(1010)] + !String.IsEmpty(Container(1010).ListItem.Property(Artist_Description))">$INFO[Container(1010).ListItem.Property(Artist_Description)]</value>
+		<value condition="[Control.HasFocus(1010) | [Container(9000).HasFocus(101) + !String.IsEqual(ListItem.DBTYPE,album) + Integer.IsGreater(Container(1010).NumItems,0)]] + !String.IsEmpty(Container(1010).ListItem.Property(Album_Description))">$INFO[Container(1010).ListItem.Property(Album_Description)]</value>
+		<value condition="[Control.HasFocus(1010) | [Container(9000).HasFocus(101) + !String.IsEqual(ListItem.DBTYPE,album) + Integer.IsGreater(Container(1010).NumItems,0)]] + !String.IsEmpty(Container(1010).ListItem.Plot)">$INFO[Container(1010).ListItem.Plot]</value>
+		<value condition="[Control.HasFocus(1010) | [Container(9000).HasFocus(101) + !String.IsEqual(ListItem.DBTYPE,album) + Integer.IsGreater(Container(1010).NumItems,0)]] + !String.IsEmpty(Container(1010).ListItem.Property(Artist_Description))">$INFO[Container(1010).ListItem.Property(Artist_Description)]</value>
 
 		<!-- Music Video Albums Panel -->
 		<value condition="[Container(9000).HasFocus(106) | Control.HasFocus(1060)] + !String.IsEmpty(Container(1060).ListItem.Property(Album_Description))">$INFO[Container(1060).ListItem.Property(Album_Description)]</value>
@@ -3893,18 +5637,23 @@
 		<value condition="!String.IsEmpty(Container(7005).ListItem.Property(Artist_Description))">$INFO[Container(7005).ListItem.Property(Artist_Description)]</value>
 	</variable>
 
+	<variable name="MusicInfoAlbumsPanelContentVar">
+		<value condition="String.IsEqual(ListItem.DBTYPE,artist)">musicdb://albums/?xsp=%7B%22rules%22%3A%7B%22and%22%3A%5B%7B%22field%22%3A%22artist%22%2C%22operator%22%3A%22is%22%2C%22value%22%3A%5B%22$INFO[ListItem.Artist]%22%5D%7D%5D%7D%2C%22type%22%3A%22albums%22%7D</value>
+		<value condition="String.IsEqual(ListItem.DBTYPE,album)">musicdb://albums/?xsp=%7B%22rules%22%3A%7B%22and%22%3A%5B%7B%22field%22%3A%22artist%22%2C%22operator%22%3A%22is%22%2C%22value%22%3A%5B%22$INFO[ListItem.Artist]%22%5D%7D%2C%7B%22field%22%3A%22album%22%2C%22operator%22%3A%22isnot%22%2C%22value%22%3A%5B%22$INFO[ListItem.Album]%22%5D%7D%5D%7D%2C%22type%22%3A%22albums%22%7D</value>
+	</variable>
+
 	<variable name="MusicInfoAlbumContentVar">
-		<value condition="Container(9000).HasFocus(101) | Control.HasFocus(1010) | Container(9000).HasFocus(106) | Control.HasFocus(1060) | Container(9000).HasFocus(109) | Control.HasFocus(1090)">musicdb://albums/?xsp=%7B%22rules%22%3A%7B%22and%22%3A%5B%7B%22field%22%3A%22artist%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22$INFO[Container.ListItem.Artist]%22%5D%7D%2C%7B%22field%22%3A%22album%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22$INFO[Container.ListItem.Album]%22%5D%7D%5D%7D%2C%22type%22%3A%22albums%22%7D%0A</value>
+		<value condition="Control.HasFocus(1010) | Control.HasFocus(1060) | Control.HasFocus(1090)">musicdb://albums/?xsp=%7B%22rules%22%3A%7B%22and%22%3A%5B%7B%22field%22%3A%22artist%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22$INFO[Container.ListItem.Artist]%22%5D%7D%2C%7B%22field%22%3A%22album%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22$INFO[Container.ListItem.Album]%22%5D%7D%5D%7D%2C%22type%22%3A%22albums%22%7D%0A</value>
 		<value>musicdb://albums/?xsp=%7B%22rules%22%3A%7B%22and%22%3A%5B%7B%22field%22%3A%22artist%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22$INFO[ListItem.Artist]%22%5D%7D%2C%7B%22field%22%3A%22album%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22$INFO[ListItem.Album]%22%5D%7D%5D%7D%2C%22type%22%3A%22albums%22%7D%0A</value>
 	</variable>
 
 	<variable name="MusicInfoArtistContentVar">
-		<value condition="Container(9000).HasFocus(101) | Control.HasFocus(1010) | Container(9000).HasFocus(106) | Control.HasFocus(1060) | Container(9000).HasFocus(109) | Control.HasFocus(1090)">musicdb://artists/?xsp=%7B%22rules%22%3A%7B%22and%22%3A%5B%7B%22field%22%3A%22artist%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22$INFO[Container.ListItem.Artist]%22%5D%7D%5D%7D%2C%22type%22%3A%22artists%22%7D</value>
+		<value condition="Control.HasFocus(1010) | Control.HasFocus(1060) | Control.HasFocus(1090)">musicdb://artists/?xsp=%7B%22rules%22%3A%7B%22and%22%3A%5B%7B%22field%22%3A%22artist%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22$INFO[Container.ListItem.Artist]%22%5D%7D%5D%7D%2C%22type%22%3A%22artists%22%7D</value>
 		<value>musicdb://artists/?xsp=%7B%22rules%22%3A%7B%22and%22%3A%5B%7B%22field%22%3A%22artist%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22$INFO[ListItem.Artist]%22%5D%7D%5D%7D%2C%22type%22%3A%22artists%22%7D</value>
 	</variable>
 
 	<variable name="MusicInfoTrackContentVar">
-		<value condition="Container(9000).HasFocus(101) | Control.HasFocus(1010)">musicdb://albums/$INFO[Container(1010).ListItem.DBID]/-1/?albumid=$INFO[Container(1010).ListItem.DBID]</value>
+		<value condition="Control.HasFocus(1010) | [Container(9000).HasFocus(101) + !String.IsEqual(ListItem.DBTYPE,album) + Integer.IsGreater(Container(1010).NumItems,0)]">musicdb://albums/$INFO[Container(1010).ListItem.DBID]/-1/?albumid=$INFO[Container(1010).ListItem.DBID]</value>
 		<value condition="Container(9000).HasFocus(106) | Control.HasFocus(1060)">musicdb://albums/$INFO[Container(1060).ListItem.DBID]/-1/?albumid=$INFO[Container(1060).ListItem.DBID]</value>
 	</variable>
 
@@ -3923,16 +5672,6 @@
 		<value condition="!ListItem.IsParentFolder + Container.Content(albums) + !String.IsEmpty(ListItem.DiscNumber)">$INFO[ListItem.FolderPath]</value>
 		</variable>
 	-->
-
-	<variable name="VideoInfoPersonPosters">
-		<value condition="String.IsEqual(ListItem.Property(item.type),person) + Container(9000).HasFocus(102)">$INFO[Container(10056).ListItem.Art(icon)]</value>
-		<value condition="String.IsEqual(ListItem.Property(item.type),person) + Container(9000).HasFocus(101)">$INFO[Container(10052).ListItem.Art(icon)]</value>
-		<value>$INFO[Container(10051).ListItem.Art(poster)]</value>
-	</variable>
-
-	<variable name="GalleryImages">
-		<value>plugin://plugin.video.themoviedb.helper?info=images&amp;type=person&amp;tmdb_id=$INFO[ListItem.Property(tmdb_id)]&amp;nextpage=false</value>
-	</variable>
 
 	<variable name="FacebookBio">
 		<value condition="!String.IsEmpty(ListItem.Property(facebook_id))">$INFO[ListItem.Property(facebook_id)]</value>
@@ -3965,6 +5704,8 @@
 		<!-- Use the main ListItem's fanart, ignore any focused container items. -->
 		<value condition="!String.IsEmpty(ListItem.Art(fanart))">$INFO[ListItem.Art(fanart)]</value>
 		<value condition="!String.IsEmpty(ListItem.Art(tvshow.fanart))">$INFO[ListItem.Art(tvshow.fanart)]</value>
+		<!-- Kodi built-in Default*.png icons: no backdrop (the glyph blew up full screen) -->
+		<value condition="String.StartsWith(ListItem.Icon,Default)" />
 		<value>$INFO[ListItem.Icon]</value>
 	</variable>
 
@@ -3998,16 +5739,15 @@
 		<value>[I]$LOCALIZE[21887]: $LOCALIZE[31348][/I]</value>
 	</variable>
 
-	<variable name="TMDbHelper_EpisodeParams_Var">
-		<!-- Use the correct XML-encoded ampersand (&amp;) -->
-		<value condition="String.IsEqual(ListItem.DBTYPE,episode)">&amp;season=$INFO[ListItem.Season]&amp;episode=$INFO[ListItem.Episode]</value>
-		<value />
-	</variable>
-
 	<variable name="RatingSuffix">
 		<value condition="Skin.HasSetting(RatingsAsNumbers)" />
 		<!-- Returns nothing for numbers -->
 		<value>%</value>
 		<!-- Returns % by default (for percentages) -->
+	</variable>
+	<!-- TMDb Helper cast list for the video info dialog. Empty for movie sets: TMDb Helper crashes on
+	     info=cast&tmdb_type=collection ("castmember has no attribute Series" -> "TMDb Helper error" toast). -->
+	<variable name="TMDbCastContentVar">
+		<value condition="!String.IsEqual(ListItem.DBType,set)">plugin://plugin.video.themoviedb.helper/?info=cast&amp;$VAR[TMDbHelperTypeVar]&amp;$VAR[TMDbHelperIDVar]$VAR[TMDbHelper_SeasonParams_Var]</value>
 	</variable>
 </includes>

@@ -20,8 +20,11 @@
 			<include>AnimationZoomWindow</include>
 			<include content="PanelSide">
 				<param name="reflect">!Skin.HasSetting(SettingsHideReflect)</param>
+				<param name="visible">$EXP[SettingsClassicPanel]</param>
 			</include>
+			<include>SettingsModernPanel</include>
 			<control type="image">
+				<visible>!$EXP[SettingsModern]</visible>
 				<left>425</left>
 				<width>1395</width>
 				<bottom>210</bottom>
@@ -33,8 +36,13 @@
 			<include>AnimationZoomWindow</include>
 			<!-- Left Menu -->
 			<control type="label" id="2">
+				<visible>!$EXP[SettingsModern]</visible>
 				<include>SettingsLeftLabel</include>
 			</control>
+			<include content="SettingsModernHeader">
+				<param name="kicker">$LOCALIZE[5]</param>
+				<param name="title">$INFO[Control.GetLabel(2)]</param>
+			</include>
 			<control type="grouplist" id="3">
 				<top>200</top>
 				<left>100</left>
@@ -45,13 +53,16 @@
 				<include>ContainerScrollTime</include>
 			</control>
 			<control type="button" id="10">
+				<include condition="Skin.HasSetting(SettingsModern)">SettingsModernLeft</include>
 				<include>SettingsLeftButton</include>
 			</control>
 			<!-- Right Menu -->
 			<control type="label">
+				<visible>!$EXP[SettingsModern]</visible>
 				<label>$LOCALIZE[33063]</label>
 				<include>SettingsRightLabel</include>
 			</control>
+			<include>SettingsModernLevelChip</include>
 			<control type="grouplist" id="5">
 				<top>200</top>
 				<left>425</left>
@@ -62,7 +73,9 @@
 				<pagecontrol>60</pagecontrol>
 				<include>ContainerScrollTime</include>
 			</control>
+			<include>SettingsModernHelp</include>
 			<control type="textbox" id="6">
+				<include condition="Skin.HasSetting(SettingsModern)">SettingsModernDescription</include>
 				<description>description area</description>
 				<left>460</left>
 				<bottom>115</bottom>
@@ -72,6 +85,7 @@
 				<textcolor>$VAR[PanelTextColorVar]</textcolor>
 			</control>
 			<control type="label" id="14">
+				<include condition="Skin.HasSetting(SettingsModern)">SettingsModernHeading</include>
 				<description>Default Label</description>
 				<font>Font28_Bold</font>
 				<textcolor>$VAR[PanelHighlightColorVar]</textcolor>
@@ -86,9 +100,11 @@
 			</control>
 		</control>
 		<control type="button" id="7">
+			<include condition="Skin.HasSetting(SettingsModern)">SettingsModernButton</include>
 			<include>SettingsButton</include>
 		</control>
 		<control type="colorbutton" id="15">
+			<include condition="Skin.HasSetting(SettingsModern)">SettingsModernColor</include>
 			<include>TestSettingsButton</include>
 			<texturefocus border="10" colordiffuse="$VAR[PanelHighlightColorVar]">buttons/list-select-focus.png</texturefocus>
 			<texturenofocus border="30" colordiffuse="$VAR[PanelListSeparatorColorVar]">buttons/list-select-nofocus.png</texturenofocus>
@@ -104,12 +120,15 @@
 			<texturecolordisabledmask colordiffuse="40FFFFFF">colors/white.png</texturecolordisabledmask>
 		</control>
 		<control type="radiobutton" id="8">
+			<include condition="Skin.HasSetting(SettingsModern)">SettingsModernRadio</include>
 			<include>SettingsRadioButton</include>
 		</control>
 		<control type="spincontrolex" id="9">
+			<include condition="Skin.HasSetting(SettingsModern)">SettingsModernSpin</include>
 			<include>SettingsButton</include>
 		</control>
 		<control type="sliderex" id="13">
+			<include condition="Skin.HasSetting(SettingsModern)">SettingsModernSlider</include>
 			<include>SettingsButton</include>
 		</control>
 		<!-- Topbar -->

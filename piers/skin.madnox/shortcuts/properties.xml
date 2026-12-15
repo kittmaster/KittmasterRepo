@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="UTF-8" ?>
+﻿<?xml version="1.0" encoding="utf-8" ?>
 <!-- properties.xml - Madnox v3 property schemas and dialog button mappings -->
 <properties>
 	<!-- REUSABLE ARTWORK OPTION SETS -->
@@ -17,6 +17,9 @@
 			</option>
 			<option value="landscape" label="$LOCALIZE[31201]">
 				<condition>[widget=library | widget=playlist] + [widgetType=movies | widgetType=episodes | widgetType=tvshows | widgetType=musicvideos | widgetType=artists]</condition>
+			</option>
+			<option value="banner" label="$LOCALIZE[31831]">
+				<condition>[widget=library | widget=playlist] + [widgetType=movies | widgetType=tvshows | widgetType=seasons | widgetType=episodes | widgetType=artists]</condition>
 			</option>
 			<option value="clearart" label="$LOCALIZE[31165]">
 				<condition>[widget=library | widget=playlist] + [widgetType=movies | widgetType=episodes | widgetType=tvshows | widgetType=musicvideos | widgetType=artists]</condition>
@@ -72,6 +75,25 @@
 		</options>
 	</property>
 
+	<!-- item 12: widget row layout (Default = the size/artwork rows). More layouts follow in 12b+ -->
+	<property name="widgetLayout" type="options">
+		<options>
+			<option value="card" label="$LOCALIZE[31828]" />
+			<option value="placard" label="$LOCALIZE[31829]" />
+			<option value="circle" label="$LOCALIZE[31830]" />
+			<option value="banner" label="$LOCALIZE[31831]" />
+			<option value="flyer" label="$LOCALIZE[31832]" />
+		</options>
+	</property>
+
+	<!-- item 13: per menu item hub mode (None = use the global Skin settings switch) -->
+	<property name="hubMode" type="options">
+		<options>
+			<option value="always" label="$LOCALIZE[31836]" />
+			<option value="never" label="$LOCALIZE[31837]" />
+		</options>
+	</property>
+
 	<property name="widgetLimit" type="options">
 		<options>
 			<include content="limit_options" />
@@ -123,6 +145,15 @@
 			<option value="weather" label="$LOCALIZE[8]" />
 			<option value="disc" label="$LOCALIZE[427]" />
 			<option value="systeminfo" label="$LOCALIZE[130]" />
+			<option value="surpriseme" label="$LOCALIZE[31320]" />
+		</options>
+	</property>
+
+	<property name="pvrWidget" type="options">
+		<options>
+			<option value="pvr" label="PVR" />
+			<option value="tv" label="$LOCALIZE[19020]" />
+			<option value="radio" label="$LOCALIZE[19021]" />
 		</options>
 	</property>
 
@@ -130,17 +161,25 @@
 	<buttons suffix="true">
 		<group suffix="false">
 			<button id="310" property="background" />
-			<button id="500" property="InfoLine" title="$LOCALIZE[31050]" showNone="false" />
+			<!-- Omega parity: "None" row first (clears the property) + v2 heading "Choose property" (addon 32101, bare = script string) -->
+			<button id="500" property="InfoLine" title="32101" />
+			<!-- PVR widget (home PVRWidget include): values pvr/tv/radio as read by PVRWidgetLabelVar; None clears -->
+			<button id="532" property="pvrWidget" title="32101" />
+			<!-- item 13: Open as hub (None row = Use global setting) -->
+			<button id="545" property="hubMode" title="$LOCALIZE[31834]" />
 			<button id="8092" property="covercase" />
-			<button id="8093" property="coverSortBy" title="$LOCALIZE[33068]" showNone="false" />
-			<button id="8095" property="coverSortOrder" title="$LOCALIZE[581]" showNone="false" />
-			<button id="8993" property="coverBackground" title="$LOCALIZE[571]" showNone="false" />
+			<!-- Cover panel: ids match the window (8093 Background / 8094 Sort method / 8095 Sort direction).
+			     v2 mapped 8993/8994/8995, which never existed in the window (dead in Omega too). -->
+			<button id="8093" property="coverBackground" title="$LOCALIZE[33068]" showNone="false" />
+			<button id="8094" property="coverSortBy" title="$LOCALIZE[581]" showNone="false" />
+			<button id="8095" property="coverSortOrder" title="$LOCALIZE[580]" showNone="false" />
 		</group>
 
 		<!-- Widget slot 1 -->
 		<button id="8121" property="widget" />
-		<button id="8131" property="widgetStyle" title="$LOCALIZE[29902]" showNone="false" />
-		<button id="8141" property="widgetArtwork" title="$LOCALIZE[39123]" showNone="false" />
+		<button id="8131" property="widgetStyle" title="$LOCALIZE[29902]" showNone="false" requires="widget" />
+		<button id="8141" property="widgetArtwork" title="$LOCALIZE[39123]" showNone="false" requires="widget" />
+		<button id="8231" property="widgetLayout" title="$LOCALIZE[31827]" showNone="true" requires="widget" />
 		<button id="8151" property="widgetLimit" title="$LOCALIZE[31385]" showNone="false" />
 		<button id="8161" property="widgetShowLabel" />
 		<button id="8171" property="widgetCaseVideo" />
@@ -149,8 +188,9 @@
 
 		<!-- Widget slot 2 -->
 		<button id="8122" property="widget" />
-		<button id="8132" property="widgetStyle" title="$LOCALIZE[29902]" showNone="false" />
-		<button id="8142" property="widgetArtwork" title="$LOCALIZE[39123]" showNone="false" />
+		<button id="8132" property="widgetStyle" title="$LOCALIZE[29902]" showNone="false" requires="widget" />
+		<button id="8142" property="widgetArtwork" title="$LOCALIZE[39123]" showNone="false" requires="widget" />
+		<button id="8232" property="widgetLayout" title="$LOCALIZE[31827]" showNone="true" requires="widget" />
 		<button id="8152" property="widgetLimit" title="$LOCALIZE[31385]" showNone="false" />
 		<button id="8162" property="widgetShowLabel" />
 		<button id="8172" property="widgetCaseVideo" />
@@ -159,8 +199,9 @@
 
 		<!-- Widget slot 3 -->
 		<button id="8123" property="widget" />
-		<button id="8133" property="widgetStyle" title="$LOCALIZE[29902]" showNone="false" />
-		<button id="8143" property="widgetArtwork" title="$LOCALIZE[39123]" showNone="false" />
+		<button id="8133" property="widgetStyle" title="$LOCALIZE[29902]" showNone="false" requires="widget" />
+		<button id="8143" property="widgetArtwork" title="$LOCALIZE[39123]" showNone="false" requires="widget" />
+		<button id="8233" property="widgetLayout" title="$LOCALIZE[31827]" showNone="true" requires="widget" />
 		<button id="8153" property="widgetLimit" title="$LOCALIZE[31385]" showNone="false" />
 		<button id="8163" property="widgetShowLabel" />
 		<button id="8173" property="widgetCaseVideo" />
@@ -169,8 +210,9 @@
 
 		<!-- Widget slot 4 -->
 		<button id="8124" property="widget" />
-		<button id="8134" property="widgetStyle" title="$LOCALIZE[29902]" showNone="false" />
-		<button id="8144" property="widgetArtwork" title="$LOCALIZE[39123]" showNone="false" />
+		<button id="8134" property="widgetStyle" title="$LOCALIZE[29902]" showNone="false" requires="widget" />
+		<button id="8144" property="widgetArtwork" title="$LOCALIZE[39123]" showNone="false" requires="widget" />
+		<button id="8234" property="widgetLayout" title="$LOCALIZE[31827]" showNone="true" requires="widget" />
 		<button id="8154" property="widgetLimit" title="$LOCALIZE[31385]" showNone="false" />
 		<button id="8164" property="widgetShowLabel" />
 		<button id="8174" property="widgetCaseVideo" />
@@ -179,8 +221,9 @@
 
 		<!-- Widget slot 5 -->
 		<button id="8125" property="widget" />
-		<button id="8135" property="widgetStyle" title="$LOCALIZE[29902]" showNone="false" />
-		<button id="8145" property="widgetArtwork" title="$LOCALIZE[39123]" showNone="false" />
+		<button id="8135" property="widgetStyle" title="$LOCALIZE[29902]" showNone="false" requires="widget" />
+		<button id="8145" property="widgetArtwork" title="$LOCALIZE[39123]" showNone="false" requires="widget" />
+		<button id="8235" property="widgetLayout" title="$LOCALIZE[31827]" showNone="true" requires="widget" />
 		<button id="8155" property="widgetLimit" title="$LOCALIZE[31385]" showNone="false" />
 		<button id="8165" property="widgetShowLabel" />
 		<button id="8175" property="widgetCaseVideo" />
@@ -189,8 +232,9 @@
 
 		<!-- Widget slot 6 -->
 		<button id="8126" property="widget" />
-		<button id="8136" property="widgetStyle" title="$LOCALIZE[29902]" showNone="false" />
-		<button id="8146" property="widgetArtwork" title="$LOCALIZE[39123]" showNone="false" />
+		<button id="8136" property="widgetStyle" title="$LOCALIZE[29902]" showNone="false" requires="widget" />
+		<button id="8146" property="widgetArtwork" title="$LOCALIZE[39123]" showNone="false" requires="widget" />
+		<button id="8236" property="widgetLayout" title="$LOCALIZE[31827]" showNone="true" requires="widget" />
 		<button id="8156" property="widgetLimit" title="$LOCALIZE[31385]" showNone="false" />
 		<button id="8166" property="widgetShowLabel" />
 		<button id="8176" property="widgetCaseVideo" />
@@ -199,8 +243,9 @@
 
 		<!-- Widget slot 7 -->
 		<button id="8127" property="widget" />
-		<button id="8137" property="widgetStyle" title="$LOCALIZE[29902]" showNone="false" />
-		<button id="8147" property="widgetArtwork" title="$LOCALIZE[39123]" showNone="false" />
+		<button id="8137" property="widgetStyle" title="$LOCALIZE[29902]" showNone="false" requires="widget" />
+		<button id="8147" property="widgetArtwork" title="$LOCALIZE[39123]" showNone="false" requires="widget" />
+		<button id="8237" property="widgetLayout" title="$LOCALIZE[31827]" showNone="true" requires="widget" />
 		<button id="8157" property="widgetLimit" title="$LOCALIZE[31385]" showNone="false" />
 		<button id="8167" property="widgetShowLabel" />
 		<button id="8177" property="widgetCaseVideo" />
@@ -209,8 +254,9 @@
 
 		<!-- Widget slot 8 -->
 		<button id="8128" property="widget" />
-		<button id="8138" property="widgetStyle" title="$LOCALIZE[29902]" showNone="false" />
-		<button id="8148" property="widgetArtwork" title="$LOCALIZE[39123]" showNone="false" />
+		<button id="8138" property="widgetStyle" title="$LOCALIZE[29902]" showNone="false" requires="widget" />
+		<button id="8148" property="widgetArtwork" title="$LOCALIZE[39123]" showNone="false" requires="widget" />
+		<button id="8238" property="widgetLayout" title="$LOCALIZE[31827]" showNone="true" requires="widget" />
 		<button id="8158" property="widgetLimit" title="$LOCALIZE[31385]" showNone="false" />
 		<button id="8168" property="widgetShowLabel" />
 		<button id="8178" property="widgetCaseVideo" />
@@ -219,8 +265,9 @@
 
 		<!-- Widget slot 9 -->
 		<button id="8129" property="widget" />
-		<button id="8139" property="widgetStyle" title="$LOCALIZE[29902]" showNone="false" />
-		<button id="8149" property="widgetArtwork" title="$LOCALIZE[39123]" showNone="false" />
+		<button id="8139" property="widgetStyle" title="$LOCALIZE[29902]" showNone="false" requires="widget" />
+		<button id="8149" property="widgetArtwork" title="$LOCALIZE[39123]" showNone="false" requires="widget" />
+		<button id="8239" property="widgetLayout" title="$LOCALIZE[31827]" showNone="true" requires="widget" />
 		<button id="8159" property="widgetLimit" title="$LOCALIZE[31385]" showNone="false" />
 		<button id="8169" property="widgetShowLabel" />
 		<button id="8179" property="widgetCaseVideo" />
@@ -229,8 +276,8 @@
 
 		<!-- Widget slot 10 -->
 		<button id="81210" property="widget" />
-		<button id="81310" property="widgetStyle" title="$LOCALIZE[29902]" showNone="false" />
-		<button id="81410" property="widgetArtwork" title="$LOCALIZE[39123]" showNone="false" />
+		<button id="81310" property="widgetStyle" title="$LOCALIZE[29902]" showNone="false" requires="widget" />
+		<button id="81410" property="widgetArtwork" title="$LOCALIZE[39123]" showNone="false" requires="widget" />
 		<button id="81510" property="widgetLimit" title="$LOCALIZE[31385]" showNone="false" />
 		<button id="81610" property="widgetShowLabel" />
 		<button id="81710" property="widgetCaseVideo" />
@@ -239,8 +286,8 @@
 
 		<!-- Widget slot 11 -->
 		<button id="81211" property="widget" />
-		<button id="81311" property="widgetStyle" title="$LOCALIZE[29902]" showNone="false" />
-		<button id="81411" property="widgetArtwork" title="$LOCALIZE[39123]" showNone="false" />
+		<button id="81311" property="widgetStyle" title="$LOCALIZE[29902]" showNone="false" requires="widget" />
+		<button id="81411" property="widgetArtwork" title="$LOCALIZE[39123]" showNone="false" requires="widget" />
 		<button id="81511" property="widgetLimit" title="$LOCALIZE[31385]" showNone="false" />
 		<button id="81611" property="widgetShowLabel" />
 		<button id="81711" property="widgetCaseVideo" />
@@ -249,8 +296,8 @@
 
 		<!-- Widget slot 12 -->
 		<button id="81212" property="widget" />
-		<button id="81312" property="widgetStyle" title="$LOCALIZE[29902]" showNone="false" />
-		<button id="81412" property="widgetArtwork" title="$LOCALIZE[39123]" showNone="false" />
+		<button id="81312" property="widgetStyle" title="$LOCALIZE[29902]" showNone="false" requires="widget" />
+		<button id="81412" property="widgetArtwork" title="$LOCALIZE[39123]" showNone="false" requires="widget" />
 		<button id="81512" property="widgetLimit" title="$LOCALIZE[31385]" showNone="false" />
 		<button id="81612" property="widgetShowLabel" />
 		<button id="81712" property="widgetCaseVideo" />
@@ -259,8 +306,8 @@
 
 		<!-- Widget slot 13 -->
 		<button id="81213" property="widget" />
-		<button id="81313" property="widgetStyle" title="$LOCALIZE[29902]" showNone="false" />
-		<button id="81413" property="widgetArtwork" title="$LOCALIZE[39123]" showNone="false" />
+		<button id="81313" property="widgetStyle" title="$LOCALIZE[29902]" showNone="false" requires="widget" />
+		<button id="81413" property="widgetArtwork" title="$LOCALIZE[39123]" showNone="false" requires="widget" />
 		<button id="81513" property="widgetLimit" title="$LOCALIZE[31385]" showNone="false" />
 		<button id="81613" property="widgetShowLabel" />
 		<button id="81713" property="widgetCaseVideo" />
@@ -269,8 +316,8 @@
 
 		<!-- Widget slot 14 -->
 		<button id="81214" property="widget" />
-		<button id="81314" property="widgetStyle" title="$LOCALIZE[29902]" showNone="false" />
-		<button id="81414" property="widgetArtwork" title="$LOCALIZE[39123]" showNone="false" />
+		<button id="81314" property="widgetStyle" title="$LOCALIZE[29902]" showNone="false" requires="widget" />
+		<button id="81414" property="widgetArtwork" title="$LOCALIZE[39123]" showNone="false" requires="widget" />
 		<button id="81514" property="widgetLimit" title="$LOCALIZE[31385]" showNone="false" />
 		<button id="81614" property="widgetShowLabel" />
 		<button id="81714" property="widgetCaseVideo" />
@@ -279,8 +326,8 @@
 
 		<!-- Widget slot 15 -->
 		<button id="81215" property="widget" />
-		<button id="81315" property="widgetStyle" title="$LOCALIZE[29902]" showNone="false" />
-		<button id="81415" property="widgetArtwork" title="$LOCALIZE[39123]" showNone="false" />
+		<button id="81315" property="widgetStyle" title="$LOCALIZE[29902]" showNone="false" requires="widget" />
+		<button id="81415" property="widgetArtwork" title="$LOCALIZE[39123]" showNone="false" requires="widget" />
 		<button id="81515" property="widgetLimit" title="$LOCALIZE[31385]" showNone="false" />
 		<button id="81615" property="widgetShowLabel" />
 		<button id="81715" property="widgetCaseVideo" />
@@ -289,8 +336,8 @@
 
 		<!-- Widget slot 16 -->
 		<button id="81216" property="widget" />
-		<button id="81316" property="widgetStyle" title="$LOCALIZE[29902]" showNone="false" />
-		<button id="81416" property="widgetArtwork" title="$LOCALIZE[39123]" showNone="false" />
+		<button id="81316" property="widgetStyle" title="$LOCALIZE[29902]" showNone="false" requires="widget" />
+		<button id="81416" property="widgetArtwork" title="$LOCALIZE[39123]" showNone="false" requires="widget" />
 		<button id="81516" property="widgetLimit" title="$LOCALIZE[31385]" showNone="false" />
 		<button id="81616" property="widgetShowLabel" />
 		<button id="81716" property="widgetCaseVideo" />
@@ -299,8 +346,8 @@
 
 		<!-- Widget slot 17 -->
 		<button id="81217" property="widget" />
-		<button id="81317" property="widgetStyle" title="$LOCALIZE[29902]" showNone="false" />
-		<button id="81417" property="widgetArtwork" title="$LOCALIZE[39123]" showNone="false" />
+		<button id="81317" property="widgetStyle" title="$LOCALIZE[29902]" showNone="false" requires="widget" />
+		<button id="81417" property="widgetArtwork" title="$LOCALIZE[39123]" showNone="false" requires="widget" />
 		<button id="81517" property="widgetLimit" title="$LOCALIZE[31385]" showNone="false" />
 		<button id="81617" property="widgetShowLabel" />
 		<button id="81717" property="widgetCaseVideo" />
@@ -309,8 +356,8 @@
 
 		<!-- Widget slot 18 -->
 		<button id="81218" property="widget" />
-		<button id="81318" property="widgetStyle" title="$LOCALIZE[29902]" showNone="false" />
-		<button id="81418" property="widgetArtwork" title="$LOCALIZE[39123]" showNone="false" />
+		<button id="81318" property="widgetStyle" title="$LOCALIZE[29902]" showNone="false" requires="widget" />
+		<button id="81418" property="widgetArtwork" title="$LOCALIZE[39123]" showNone="false" requires="widget" />
 		<button id="81518" property="widgetLimit" title="$LOCALIZE[31385]" showNone="false" />
 		<button id="81618" property="widgetShowLabel" />
 		<button id="81718" property="widgetCaseVideo" />
@@ -319,8 +366,8 @@
 
 		<!-- Widget slot 19 -->
 		<button id="81219" property="widget" />
-		<button id="81319" property="widgetStyle" title="$LOCALIZE[29902]" showNone="false" />
-		<button id="81419" property="widgetArtwork" title="$LOCALIZE[39123]" showNone="false" />
+		<button id="81319" property="widgetStyle" title="$LOCALIZE[29902]" showNone="false" requires="widget" />
+		<button id="81419" property="widgetArtwork" title="$LOCALIZE[39123]" showNone="false" requires="widget" />
 		<button id="81519" property="widgetLimit" title="$LOCALIZE[31385]" showNone="false" />
 		<button id="81619" property="widgetShowLabel" />
 		<button id="81719" property="widgetCaseVideo" />
@@ -329,8 +376,8 @@
 
 		<!-- Widget slot 20 -->
 		<button id="81220" property="widget" />
-		<button id="81320" property="widgetStyle" title="$LOCALIZE[29902]" showNone="false" />
-		<button id="81420" property="widgetArtwork" title="$LOCALIZE[39123]" showNone="false" />
+		<button id="81320" property="widgetStyle" title="$LOCALIZE[29902]" showNone="false" requires="widget" />
+		<button id="81420" property="widgetArtwork" title="$LOCALIZE[39123]" showNone="false" requires="widget" />
 		<button id="81520" property="widgetLimit" title="$LOCALIZE[31385]" showNone="false" />
 		<button id="81620" property="widgetShowLabel" />
 		<button id="81720" property="widgetCaseVideo" />

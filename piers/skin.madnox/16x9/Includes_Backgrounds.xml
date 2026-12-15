@@ -571,9 +571,9 @@
 						<height>35</height>
 						<texture>effects/$PARAM[effect]/3.png</texture>
 						<aspectratio scalediffuse="false">keep</aspectratio>
-						<animation effect="slide" start="0,-50" end="0,1180" time="19000" delay="0" reversible="false" loop="true" condition="true">Conditional</animation>
-						<animation effect="rotate" end="-360" time="12000" loop="true" center="auto" condition="true">Conditional</animation>
-						<animation effect="rotatey" end="-360" time="8000" loop="true" center="auto" condition="true">Conditional</animation>
+						<animation effect="slide" start="0,-50" end="0,1180" time="19000" delay="0" reversible="false" loop="true" condition="[true] + $EXP[MotionFull]">Conditional</animation>
+						<animation effect="rotate" end="-360" time="12000" loop="true" center="auto" condition="[true] + $EXP[MotionFull]">Conditional</animation>
+						<animation effect="rotatey" end="-360" time="8000" loop="true" center="auto" condition="[true] + $EXP[MotionFull]">Conditional</animation>
 					</control>
 					<control type="image">
 						<left>260</left>
@@ -581,9 +581,9 @@
 						<height>35</height>
 						<texture>effects/$PARAM[effect]/5.png</texture>
 						<aspectratio scalediffuse="false">keep</aspectratio>
-						<animation effect="slide" start="0,-600" end="0,1180" time="28000" delay="0" reversible="false" loop="true" condition="true">Conditional</animation>
-						<animation effect="rotate" end="-360" time="12000" loop="true" center="auto" condition="true">Conditional</animation>
-						<animation effect="rotatey" end="-360" time="14000" loop="true" center="auto" condition="true">Conditional</animation>
+						<animation effect="slide" start="0,-600" end="0,1180" time="28000" delay="0" reversible="false" loop="true" condition="[true] + $EXP[MotionFull]">Conditional</animation>
+						<animation effect="rotate" end="-360" time="12000" loop="true" center="auto" condition="[true] + $EXP[MotionFull]">Conditional</animation>
+						<animation effect="rotatey" end="-360" time="14000" loop="true" center="auto" condition="[true] + $EXP[MotionFull]">Conditional</animation>
 					</control>
 					<control type="image">
 						<left>380</left>
@@ -591,9 +591,9 @@
 						<height>35</height>
 						<texture>effects/$PARAM[effect]/2.png</texture>
 						<aspectratio scalediffuse="false">keep</aspectratio>
-						<animation effect="slide" start="0,-960" end="0,1180" time="34000" delay="0" reversible="false" loop="true" condition="true">Conditional</animation>
-						<animation effect="rotate" end="-360" time="10000" loop="true" center="auto" condition="true">Conditional</animation>
-						<animation effect="rotatey" end="-360" time="17000" loop="true" center="auto" condition="true">Conditional</animation>
+						<animation effect="slide" start="0,-960" end="0,1180" time="34000" delay="0" reversible="false" loop="true" condition="[true] + $EXP[MotionFull]">Conditional</animation>
+						<animation effect="rotate" end="-360" time="10000" loop="true" center="auto" condition="[true] + $EXP[MotionFull]">Conditional</animation>
+						<animation effect="rotatey" end="-360" time="17000" loop="true" center="auto" condition="[true] + $EXP[MotionFull]">Conditional</animation>
 					</control>
 					<control type="image">
 						<left>622</left>
@@ -601,9 +601,9 @@
 						<height>35</height>
 						<texture>effects/$PARAM[effect]/4.png</texture>
 						<aspectratio scalediffuse="false">keep</aspectratio>
-						<animation effect="slide" start="0,-100" end="0,1180" time="20000" delay="0" reversible="false" loop="true" condition="true">Conditional</animation>
-						<animation effect="rotate" end="-360" time="8000" loop="true" center="auto" condition="true">Conditional</animation>
-						<animation effect="rotatey" end="-360" time="10000" loop="true" center="auto" condition="true">Conditional</animation>
+						<animation effect="slide" start="0,-100" end="0,1180" time="20000" delay="0" reversible="false" loop="true" condition="[true] + $EXP[MotionFull]">Conditional</animation>
+						<animation effect="rotate" end="-360" time="8000" loop="true" center="auto" condition="[true] + $EXP[MotionFull]">Conditional</animation>
+						<animation effect="rotatey" end="-360" time="10000" loop="true" center="auto" condition="[true] + $EXP[MotionFull]">Conditional</animation>
 					</control>
 					<control type="image">
 						<left>960</left>
@@ -611,9 +611,9 @@
 						<height>35</height>
 						<texture>effects/$PARAM[effect]/2.png</texture>
 						<aspectratio scalediffuse="false">keep</aspectratio>
-						<animation effect="slide" start="0,-500" end="0,1180" time="24000" delay="0" reversible="false" loop="true" condition="true">Conditional</animation>
-						<animation effect="rotate" end="-360" time="12000" loop="true" center="auto" condition="true">Conditional</animation>
-						<animation effect="rotatey" end="-360" time="12000" loop="true" center="auto" condition="true">Conditional</animation>
+						<animation effect="slide" start="0,-500" end="0,1180" time="24000" delay="0" reversible="false" loop="true" condition="[true] + $EXP[MotionFull]">Conditional</animation>
+						<animation effect="rotate" end="-360" time="12000" loop="true" center="auto" condition="[true] + $EXP[MotionFull]">Conditional</animation>
+						<animation effect="rotatey" end="-360" time="12000" loop="true" center="auto" condition="[true] + $EXP[MotionFull]">Conditional</animation>
 					</control>
 					<control type="image">
 						<left>1200</left>
@@ -621,9 +621,9 @@
 						<height>35</height>
 						<texture>effects/$PARAM[effect]/3.png</texture>
 						<aspectratio scalediffuse="false">keep</aspectratio>
-						<animation effect="slide" start="0,-260" end="0,1180" time="18000" delay="0" reversible="false" loop="true" condition="true">Conditional</animation>
-						<animation effect="rotate" end="-360" time="12000" loop="true" center="auto" condition="true">Conditional</animation>
-						<animation effect="rotatey" end="-360" time="9000" loop="true" center="auto" condition="true">Conditional</animation>
+						<animation effect="slide" start="0,-260" end="0,1180" time="18000" delay="0" reversible="false" loop="true" condition="[true] + $EXP[MotionFull]">Conditional</animation>
+						<animation effect="rotate" end="-360" time="12000" loop="true" center="auto" condition="[true] + $EXP[MotionFull]">Conditional</animation>
+						<animation effect="rotatey" end="-360" time="9000" loop="true" center="auto" condition="[true] + $EXP[MotionFull]">Conditional</animation>
 					</control>
 					<control type="image">
 						<left>1426</left>
@@ -631,9 +631,9 @@
 						<height>35</height>
 						<texture>effects/$PARAM[effect]/5.png</texture>
 						<aspectratio scalediffuse="false">keep</aspectratio>
-						<animation effect="slide" start="0,-850" end="0,1180" time="24000" delay="0" reversible="false" loop="true" condition="true">Conditional</animation>
-						<animation effect="rotate" end="-360" time="12000" loop="true" center="auto" condition="true">Conditional</animation>
-						<animation effect="rotatey" end="-360" time="12000" loop="true" center="auto" condition="true">Conditional</animation>
+						<animation effect="slide" start="0,-850" end="0,1180" time="24000" delay="0" reversible="false" loop="true" condition="[true] + $EXP[MotionFull]">Conditional</animation>
+						<animation effect="rotate" end="-360" time="12000" loop="true" center="auto" condition="[true] + $EXP[MotionFull]">Conditional</animation>
+						<animation effect="rotatey" end="-360" time="12000" loop="true" center="auto" condition="[true] + $EXP[MotionFull]">Conditional</animation>
 					</control>
 					<control type="image">
 						<left>1587</left>
@@ -641,9 +641,9 @@
 						<height>35</height>
 						<texture>effects/$PARAM[effect]/4.png</texture>
 						<aspectratio scalediffuse="false">keep</aspectratio>
-						<animation effect="slide" start="0,-1080" end="0,1180" time="35000" delay="0" reversible="false" loop="true" condition="true">Conditional</animation>
-						<animation effect="rotate" end="-360" time="12000" loop="true" center="auto" condition="true">Conditional</animation>
-						<animation effect="rotatey" end="-360" time="17500" loop="true" center="auto" condition="true">Conditional</animation>
+						<animation effect="slide" start="0,-1080" end="0,1180" time="35000" delay="0" reversible="false" loop="true" condition="[true] + $EXP[MotionFull]">Conditional</animation>
+						<animation effect="rotate" end="-360" time="12000" loop="true" center="auto" condition="[true] + $EXP[MotionFull]">Conditional</animation>
+						<animation effect="rotatey" end="-360" time="17500" loop="true" center="auto" condition="[true] + $EXP[MotionFull]">Conditional</animation>
 					</control>
 				</control>
 				<control type="group">
@@ -653,9 +653,9 @@
 						<height>35</height>
 						<texture>effects/$PARAM[effect]/1.png</texture>
 						<aspectratio scalediffuse="false">keep</aspectratio>
-						<animation effect="slide" start="0,-450" end="0,1180" time="24000" delay="0" reversible="false" loop="true" condition="true">Conditional</animation>
-						<animation effect="rotate" end="-360" time="12000" loop="true" center="auto" condition="true">Conditional</animation>
-						<animation effect="rotatey" end="-360" time="12000" loop="true" center="auto" condition="true">Conditional</animation>
+						<animation effect="slide" start="0,-450" end="0,1180" time="24000" delay="0" reversible="false" loop="true" condition="[true] + $EXP[MotionFull]">Conditional</animation>
+						<animation effect="rotate" end="-360" time="12000" loop="true" center="auto" condition="[true] + $EXP[MotionFull]">Conditional</animation>
+						<animation effect="rotatey" end="-360" time="12000" loop="true" center="auto" condition="[true] + $EXP[MotionFull]">Conditional</animation>
 					</control>
 					<control type="image">
 						<left>260</left>
@@ -663,9 +663,9 @@
 						<height>35</height>
 						<texture>effects/$PARAM[effect]/1.png</texture>
 						<aspectratio scalediffuse="false">keep</aspectratio>
-						<animation effect="slide" start="0,-200" end="0,1180" time="18000" delay="0" reversible="false" loop="true" condition="true">Conditional</animation>
-						<animation effect="rotate" end="-360" time="12000" loop="true" center="auto" condition="true">Conditional</animation>
-						<animation effect="rotatey" end="-360" time="9000" loop="true" center="auto" condition="true">Conditional</animation>
+						<animation effect="slide" start="0,-200" end="0,1180" time="18000" delay="0" reversible="false" loop="true" condition="[true] + $EXP[MotionFull]">Conditional</animation>
+						<animation effect="rotate" end="-360" time="12000" loop="true" center="auto" condition="[true] + $EXP[MotionFull]">Conditional</animation>
+						<animation effect="rotatey" end="-360" time="9000" loop="true" center="auto" condition="[true] + $EXP[MotionFull]">Conditional</animation>
 					</control>
 					<control type="image">
 						<left>380</left>
@@ -673,9 +673,9 @@
 						<height>35</height>
 						<texture>effects/$PARAM[effect]/1.png</texture>
 						<aspectratio scalediffuse="false">keep</aspectratio>
-						<animation effect="slide" start="0,-500" end="0,1180" time="25000" delay="0" reversible="false" loop="true" condition="true">Conditional</animation>
-						<animation effect="rotate" end="-360" time="10000" loop="true" center="auto" condition="true">Conditional</animation>
-						<animation effect="rotatey" end="-360" time="13500" loop="true" center="auto" condition="true">Conditional</animation>
+						<animation effect="slide" start="0,-500" end="0,1180" time="25000" delay="0" reversible="false" loop="true" condition="[true] + $EXP[MotionFull]">Conditional</animation>
+						<animation effect="rotate" end="-360" time="10000" loop="true" center="auto" condition="[true] + $EXP[MotionFull]">Conditional</animation>
+						<animation effect="rotatey" end="-360" time="13500" loop="true" center="auto" condition="[true] + $EXP[MotionFull]">Conditional</animation>
 					</control>
 					<control type="image">
 						<left>622</left>
@@ -683,9 +683,9 @@
 						<height>35</height>
 						<texture>effects/$PARAM[effect]/1.png</texture>
 						<aspectratio scalediffuse="false">keep</aspectratio>
-						<animation effect="slide" start="0,-800" end="0,1180" time="32000" delay="0" reversible="false" loop="true" condition="true">Conditional</animation>
-						<animation effect="rotate" end="-360" time="8000" loop="true" center="auto" condition="true">Conditional</animation>
-						<animation effect="rotatey" end="-360" time="16000" loop="true" center="auto" condition="true">Conditional</animation>
+						<animation effect="slide" start="0,-800" end="0,1180" time="32000" delay="0" reversible="false" loop="true" condition="[true] + $EXP[MotionFull]">Conditional</animation>
+						<animation effect="rotate" end="-360" time="8000" loop="true" center="auto" condition="[true] + $EXP[MotionFull]">Conditional</animation>
+						<animation effect="rotatey" end="-360" time="16000" loop="true" center="auto" condition="[true] + $EXP[MotionFull]">Conditional</animation>
 					</control>
 					<control type="image">
 						<left>960</left>
@@ -693,9 +693,9 @@
 						<height>35</height>
 						<texture>effects/$PARAM[effect]/1.png</texture>
 						<aspectratio scalediffuse="false">keep</aspectratio>
-						<animation effect="slide" start="0,-50" end="0,1180" time="18000" delay="0" reversible="false" loop="true" condition="true">Conditional</animation>
-						<animation effect="rotate" end="-360" time="12000" loop="true" center="auto" condition="true">Conditional</animation>
-						<animation effect="rotatey" end="-360" time="9000" loop="true" center="auto" condition="true">Conditional</animation>
+						<animation effect="slide" start="0,-50" end="0,1180" time="18000" delay="0" reversible="false" loop="true" condition="[true] + $EXP[MotionFull]">Conditional</animation>
+						<animation effect="rotate" end="-360" time="12000" loop="true" center="auto" condition="[true] + $EXP[MotionFull]">Conditional</animation>
+						<animation effect="rotatey" end="-360" time="9000" loop="true" center="auto" condition="[true] + $EXP[MotionFull]">Conditional</animation>
 					</control>
 					<control type="image">
 						<left>1200</left>
@@ -703,9 +703,9 @@
 						<height>35</height>
 						<texture>effects/$PARAM[effect]/1.png</texture>
 						<aspectratio scalediffuse="false">keep</aspectratio>
-						<animation effect="slide" start="0,-960" end="0,1180" time="30000" delay="0" reversible="false" loop="true" condition="true">Conditional</animation>
-						<animation effect="rotate" end="-360" time="12000" loop="true" center="auto" condition="true">Conditional</animation>
-						<animation effect="rotatey" end="-360" time="15000" loop="true" center="auto" condition="true">Conditional</animation>
+						<animation effect="slide" start="0,-960" end="0,1180" time="30000" delay="0" reversible="false" loop="true" condition="[true] + $EXP[MotionFull]">Conditional</animation>
+						<animation effect="rotate" end="-360" time="12000" loop="true" center="auto" condition="[true] + $EXP[MotionFull]">Conditional</animation>
+						<animation effect="rotatey" end="-360" time="15000" loop="true" center="auto" condition="[true] + $EXP[MotionFull]">Conditional</animation>
 					</control>
 					<control type="image">
 						<left>1426</left>
@@ -713,9 +713,9 @@
 						<height>35</height>
 						<texture>effects/$PARAM[effect]/1.png</texture>
 						<aspectratio scalediffuse="false">keep</aspectratio>
-						<animation effect="slide" start="0,-160" end="0,1180" time="20000" delay="0" reversible="false" loop="true" condition="true">Conditional</animation>
-						<animation effect="rotate" end="-360" time="12000" loop="true" center="auto" condition="true">Conditional</animation>
-						<animation effect="rotatey" end="-360" time="10000" loop="true" center="auto" condition="true">Conditional</animation>
+						<animation effect="slide" start="0,-160" end="0,1180" time="20000" delay="0" reversible="false" loop="true" condition="[true] + $EXP[MotionFull]">Conditional</animation>
+						<animation effect="rotate" end="-360" time="12000" loop="true" center="auto" condition="[true] + $EXP[MotionFull]">Conditional</animation>
+						<animation effect="rotatey" end="-360" time="10000" loop="true" center="auto" condition="[true] + $EXP[MotionFull]">Conditional</animation>
 					</control>
 					<control type="image">
 						<left>1587</left>
@@ -723,9 +723,9 @@
 						<height>35</height>
 						<texture>effects/$PARAM[effect]/1.png</texture>
 						<aspectratio scalediffuse="false">keep</aspectratio>
-						<animation effect="slide" start="0,-300" end="0,1180" time="20000" delay="0" reversible="false" loop="true" condition="true">Conditional</animation>
-						<animation effect="rotate" end="-360" time="12000" loop="true" center="auto" condition="true">Conditional</animation>
-						<animation effect="rotatey" end="-360" time="10000" loop="true" center="auto" condition="true">Conditional</animation>
+						<animation effect="slide" start="0,-300" end="0,1180" time="20000" delay="0" reversible="false" loop="true" condition="[true] + $EXP[MotionFull]">Conditional</animation>
+						<animation effect="rotate" end="-360" time="12000" loop="true" center="auto" condition="[true] + $EXP[MotionFull]">Conditional</animation>
+						<animation effect="rotatey" end="-360" time="10000" loop="true" center="auto" condition="[true] + $EXP[MotionFull]">Conditional</animation>
 					</control>
 				</control>
 				<control type="group">
@@ -735,9 +735,9 @@
 						<height>55</height>
 						<texture>effects/$PARAM[effect]/3.png</texture>
 						<aspectratio scalediffuse="false">keep</aspectratio>
-						<animation effect="slide" start="0,-200" end="0,1180" time="22000" delay="0" reversible="false" loop="true" condition="true">Conditional</animation>
-						<animation effect="rotate" end="-360" time="12000" loop="true" center="auto" condition="true">Conditional</animation>
-						<animation effect="rotatey" end="-360" time="11000" loop="true" center="auto" condition="true">Conditional</animation>
+						<animation effect="slide" start="0,-200" end="0,1180" time="22000" delay="0" reversible="false" loop="true" condition="[true] + $EXP[MotionFull]">Conditional</animation>
+						<animation effect="rotate" end="-360" time="12000" loop="true" center="auto" condition="[true] + $EXP[MotionFull]">Conditional</animation>
+						<animation effect="rotatey" end="-360" time="11000" loop="true" center="auto" condition="[true] + $EXP[MotionFull]">Conditional</animation>
 					</control>
 					<control type="image">
 						<left>730</left>
@@ -745,9 +745,9 @@
 						<height>55</height>
 						<texture>effects/$PARAM[effect]/5.png</texture>
 						<aspectratio scalediffuse="false">keep</aspectratio>
-						<animation effect="slide" start="0,-300" end="0,1180" time="25000" delay="0" reversible="false" loop="true" condition="true">Conditional</animation>
-						<animation effect="rotate" end="-360" time="12000" loop="true" center="auto" condition="true">Conditional</animation>
-						<animation effect="rotatey" end="-360" time="12500" loop="true" center="auto" condition="true">Conditional</animation>
+						<animation effect="slide" start="0,-300" end="0,1180" time="25000" delay="0" reversible="false" loop="true" condition="[true] + $EXP[MotionFull]">Conditional</animation>
+						<animation effect="rotate" end="-360" time="12000" loop="true" center="auto" condition="[true] + $EXP[MotionFull]">Conditional</animation>
+						<animation effect="rotatey" end="-360" time="12500" loop="true" center="auto" condition="[true] + $EXP[MotionFull]">Conditional</animation>
 					</control>
 					<control type="image">
 						<left>980</left>
@@ -755,9 +755,9 @@
 						<height>55</height>
 						<texture>effects/$PARAM[effect]/2.png</texture>
 						<aspectratio scalediffuse="false">keep</aspectratio>
-						<animation effect="slide" start="0,-560" end="0,1180" time="30000" delay="0" reversible="false" loop="true" condition="true">Conditional</animation>
-						<animation effect="rotate" end="-360" time="10000" loop="true" center="auto" condition="true">Conditional</animation>
-						<animation effect="rotatey" end="-360" time="15000" loop="true" center="auto" condition="true">Conditional</animation>
+						<animation effect="slide" start="0,-560" end="0,1180" time="30000" delay="0" reversible="false" loop="true" condition="[true] + $EXP[MotionFull]">Conditional</animation>
+						<animation effect="rotate" end="-360" time="10000" loop="true" center="auto" condition="[true] + $EXP[MotionFull]">Conditional</animation>
+						<animation effect="rotatey" end="-360" time="15000" loop="true" center="auto" condition="[true] + $EXP[MotionFull]">Conditional</animation>
 					</control>
 					<control type="image">
 						<left>1100</left>
@@ -765,9 +765,9 @@
 						<height>55</height>
 						<texture>effects/$PARAM[effect]/4.png</texture>
 						<aspectratio scalediffuse="false">keep</aspectratio>
-						<animation effect="slide" start="0,-700" end="0,1180" time="24000" delay="0" reversible="false" loop="true" condition="true">Conditional</animation>
-						<animation effect="rotate" end="-360" time="8000" loop="true" center="auto" condition="true">Conditional</animation>
-						<animation effect="rotatey" end="-360" time="12000" loop="true" center="auto" condition="true">Conditional</animation>
+						<animation effect="slide" start="0,-700" end="0,1180" time="24000" delay="0" reversible="false" loop="true" condition="[true] + $EXP[MotionFull]">Conditional</animation>
+						<animation effect="rotate" end="-360" time="8000" loop="true" center="auto" condition="[true] + $EXP[MotionFull]">Conditional</animation>
+						<animation effect="rotatey" end="-360" time="12000" loop="true" center="auto" condition="[true] + $EXP[MotionFull]">Conditional</animation>
 					</control>
 					<control type="image">
 						<left>1375</left>
@@ -775,9 +775,9 @@
 						<height>55</height>
 						<texture>effects/$PARAM[effect]/2.png</texture>
 						<aspectratio scalediffuse="false">keep</aspectratio>
-						<animation effect="slide" start="0,-1000" end="0,1180" time="35000" delay="0" reversible="false" loop="true" condition="true">Conditional</animation>
-						<animation effect="rotate" end="-360" time="12000" loop="true" center="auto" condition="true">Conditional</animation>
-						<animation effect="rotatey" end="-360" time="17500" loop="true" center="auto" condition="true">Conditional</animation>
+						<animation effect="slide" start="0,-1000" end="0,1180" time="35000" delay="0" reversible="false" loop="true" condition="[true] + $EXP[MotionFull]">Conditional</animation>
+						<animation effect="rotate" end="-360" time="12000" loop="true" center="auto" condition="[true] + $EXP[MotionFull]">Conditional</animation>
+						<animation effect="rotatey" end="-360" time="17500" loop="true" center="auto" condition="[true] + $EXP[MotionFull]">Conditional</animation>
 					</control>
 					<control type="image">
 						<left>1615</left>
@@ -785,9 +785,9 @@
 						<height>55</height>
 						<texture>effects/$PARAM[effect]/3.png</texture>
 						<aspectratio scalediffuse="false">keep</aspectratio>
-						<animation effect="slide" start="0,-460" end="0,1180" time="23000" delay="0" reversible="false" loop="true" condition="true">Conditional</animation>
-						<animation effect="rotate" end="-360" time="12000" loop="true" center="auto" condition="true">Conditional</animation>
-						<animation effect="rotatey" end="-360" time="11500" loop="true" center="auto" condition="true">Conditional</animation>
+						<animation effect="slide" start="0,-460" end="0,1180" time="23000" delay="0" reversible="false" loop="true" condition="[true] + $EXP[MotionFull]">Conditional</animation>
+						<animation effect="rotate" end="-360" time="12000" loop="true" center="auto" condition="[true] + $EXP[MotionFull]">Conditional</animation>
+						<animation effect="rotatey" end="-360" time="11500" loop="true" center="auto" condition="[true] + $EXP[MotionFull]">Conditional</animation>
 					</control>
 					<control type="image">
 						<left>1826</left>
@@ -795,9 +795,9 @@
 						<height>55</height>
 						<texture>effects/$PARAM[effect]/5.png</texture>
 						<aspectratio scalediffuse="false">keep</aspectratio>
-						<animation effect="slide" start="0,-450" end="0,1180" time="24000" delay="0" reversible="false" loop="true" condition="true">Conditional</animation>
-						<animation effect="rotate" end="-360" time="12000" loop="true" center="auto" condition="true">Conditional</animation>
-						<animation effect="rotatey" end="-360" time="12000" loop="true" center="auto" condition="true">Conditional</animation>
+						<animation effect="slide" start="0,-450" end="0,1180" time="24000" delay="0" reversible="false" loop="true" condition="[true] + $EXP[MotionFull]">Conditional</animation>
+						<animation effect="rotate" end="-360" time="12000" loop="true" center="auto" condition="[true] + $EXP[MotionFull]">Conditional</animation>
+						<animation effect="rotatey" end="-360" time="12000" loop="true" center="auto" condition="[true] + $EXP[MotionFull]">Conditional</animation>
 					</control>
 				</control>
 			</control>
@@ -818,8 +818,8 @@
 						<height>35</height>
 						<texture>effects/$PARAM[effect]/3.png</texture>
 						<aspectratio scalediffuse="false">keep</aspectratio>
-						<animation effect="slide" start="0,-50" end="0,1180" time="19000" delay="0" reversible="false" loop="true" condition="true">Conditional</animation>
-						<animation effect="rotate" end="-360" time="12000" loop="true" center="auto" condition="true">Conditional</animation>
+						<animation effect="slide" start="0,-50" end="0,1180" time="19000" delay="0" reversible="false" loop="true" condition="[true] + $EXP[MotionFull]">Conditional</animation>
+						<animation effect="rotate" end="-360" time="12000" loop="true" center="auto" condition="[true] + $EXP[MotionFull]">Conditional</animation>
 					</control>
 					<control type="image">
 						<left>260</left>
@@ -827,8 +827,8 @@
 						<height>35</height>
 						<texture>effects/$PARAM[effect]/5.png</texture>
 						<aspectratio scalediffuse="false">keep</aspectratio>
-						<animation effect="slide" start="0,-600" end="0,1180" time="28000" delay="0" reversible="false" loop="true" condition="true">Conditional</animation>
-						<animation effect="rotate" end="-360" time="12000" loop="true" center="auto" condition="true">Conditional</animation>
+						<animation effect="slide" start="0,-600" end="0,1180" time="28000" delay="0" reversible="false" loop="true" condition="[true] + $EXP[MotionFull]">Conditional</animation>
+						<animation effect="rotate" end="-360" time="12000" loop="true" center="auto" condition="[true] + $EXP[MotionFull]">Conditional</animation>
 					</control>
 					<control type="image">
 						<left>380</left>
@@ -836,8 +836,8 @@
 						<height>35</height>
 						<texture>effects/$PARAM[effect]/2.png</texture>
 						<aspectratio scalediffuse="false">keep</aspectratio>
-						<animation effect="slide" start="0,-960" end="0,1180" time="34000" delay="0" reversible="false" loop="true" condition="true">Conditional</animation>
-						<animation effect="rotate" end="-360" time="10000" loop="true" center="auto" condition="true">Conditional</animation>
+						<animation effect="slide" start="0,-960" end="0,1180" time="34000" delay="0" reversible="false" loop="true" condition="[true] + $EXP[MotionFull]">Conditional</animation>
+						<animation effect="rotate" end="-360" time="10000" loop="true" center="auto" condition="[true] + $EXP[MotionFull]">Conditional</animation>
 					</control>
 					<control type="image">
 						<left>622</left>
@@ -845,8 +845,8 @@
 						<height>35</height>
 						<texture>effects/$PARAM[effect]/4.png</texture>
 						<aspectratio scalediffuse="false">keep</aspectratio>
-						<animation effect="slide" start="0,-100" end="0,1180" time="20000" delay="0" reversible="false" loop="true" condition="true">Conditional</animation>
-						<animation effect="rotate" end="-360" time="8000" loop="true" center="auto" condition="true">Conditional</animation>
+						<animation effect="slide" start="0,-100" end="0,1180" time="20000" delay="0" reversible="false" loop="true" condition="[true] + $EXP[MotionFull]">Conditional</animation>
+						<animation effect="rotate" end="-360" time="8000" loop="true" center="auto" condition="[true] + $EXP[MotionFull]">Conditional</animation>
 					</control>
 					<control type="image">
 						<left>960</left>
@@ -854,8 +854,8 @@
 						<height>35</height>
 						<texture>effects/$PARAM[effect]/2.png</texture>
 						<aspectratio scalediffuse="false">keep</aspectratio>
-						<animation effect="slide" start="0,-500" end="0,1180" time="24000" delay="0" reversible="false" loop="true" condition="true">Conditional</animation>
-						<animation effect="rotate" end="-360" time="12000" loop="true" center="auto" condition="true">Conditional</animation>
+						<animation effect="slide" start="0,-500" end="0,1180" time="24000" delay="0" reversible="false" loop="true" condition="[true] + $EXP[MotionFull]">Conditional</animation>
+						<animation effect="rotate" end="-360" time="12000" loop="true" center="auto" condition="[true] + $EXP[MotionFull]">Conditional</animation>
 					</control>
 					<control type="image">
 						<left>1200</left>
@@ -863,8 +863,8 @@
 						<height>35</height>
 						<texture>effects/$PARAM[effect]/3.png</texture>
 						<aspectratio scalediffuse="false">keep</aspectratio>
-						<animation effect="slide" start="0,-260" end="0,1180" time="18000" delay="0" reversible="false" loop="true" condition="true">Conditional</animation>
-						<animation effect="rotate" end="-360" time="12000" loop="true" center="auto" condition="true">Conditional</animation>
+						<animation effect="slide" start="0,-260" end="0,1180" time="18000" delay="0" reversible="false" loop="true" condition="[true] + $EXP[MotionFull]">Conditional</animation>
+						<animation effect="rotate" end="-360" time="12000" loop="true" center="auto" condition="[true] + $EXP[MotionFull]">Conditional</animation>
 					</control>
 					<control type="image">
 						<left>1426</left>
@@ -872,8 +872,8 @@
 						<height>35</height>
 						<texture>effects/$PARAM[effect]/5.png</texture>
 						<aspectratio scalediffuse="false">keep</aspectratio>
-						<animation effect="slide" start="0,-850" end="0,1180" time="24000" delay="0" reversible="false" loop="true" condition="true">Conditional</animation>
-						<animation effect="rotate" end="-360" time="12000" loop="true" center="auto" condition="true">Conditional</animation>
+						<animation effect="slide" start="0,-850" end="0,1180" time="24000" delay="0" reversible="false" loop="true" condition="[true] + $EXP[MotionFull]">Conditional</animation>
+						<animation effect="rotate" end="-360" time="12000" loop="true" center="auto" condition="[true] + $EXP[MotionFull]">Conditional</animation>
 					</control>
 					<control type="image">
 						<left>1587</left>
@@ -881,8 +881,8 @@
 						<height>35</height>
 						<texture>effects/$PARAM[effect]/4.png</texture>
 						<aspectratio scalediffuse="false">keep</aspectratio>
-						<animation effect="slide" start="0,-1080" end="0,1180" time="35000" delay="0" reversible="false" loop="true" condition="true">Conditional</animation>
-						<animation effect="rotate" end="-360" time="12000" loop="true" center="auto" condition="true">Conditional</animation>
+						<animation effect="slide" start="0,-1080" end="0,1180" time="35000" delay="0" reversible="false" loop="true" condition="[true] + $EXP[MotionFull]">Conditional</animation>
+						<animation effect="rotate" end="-360" time="12000" loop="true" center="auto" condition="[true] + $EXP[MotionFull]">Conditional</animation>
 					</control>
 				</control>
 				<control type="group">
@@ -892,8 +892,8 @@
 						<height>35</height>
 						<texture>effects/$PARAM[effect]/1.png</texture>
 						<aspectratio scalediffuse="false">keep</aspectratio>
-						<animation effect="slide" start="0,-450" end="0,1180" time="24000" delay="0" reversible="false" loop="true" condition="true">Conditional</animation>
-						<animation effect="rotate" end="-360" time="12000" loop="true" center="auto" condition="true">Conditional</animation>
+						<animation effect="slide" start="0,-450" end="0,1180" time="24000" delay="0" reversible="false" loop="true" condition="[true] + $EXP[MotionFull]">Conditional</animation>
+						<animation effect="rotate" end="-360" time="12000" loop="true" center="auto" condition="[true] + $EXP[MotionFull]">Conditional</animation>
 					</control>
 					<control type="image">
 						<left>260</left>
@@ -901,8 +901,8 @@
 						<height>35</height>
 						<texture>effects/$PARAM[effect]/1.png</texture>
 						<aspectratio scalediffuse="false">keep</aspectratio>
-						<animation effect="slide" start="0,-200" end="0,1180" time="18000" delay="0" reversible="false" loop="true" condition="true">Conditional</animation>
-						<animation effect="rotate" end="-360" time="12000" loop="true" center="auto" condition="true">Conditional</animation>
+						<animation effect="slide" start="0,-200" end="0,1180" time="18000" delay="0" reversible="false" loop="true" condition="[true] + $EXP[MotionFull]">Conditional</animation>
+						<animation effect="rotate" end="-360" time="12000" loop="true" center="auto" condition="[true] + $EXP[MotionFull]">Conditional</animation>
 					</control>
 					<control type="image">
 						<left>380</left>
@@ -910,8 +910,8 @@
 						<height>35</height>
 						<texture>effects/$PARAM[effect]/1.png</texture>
 						<aspectratio scalediffuse="false">keep</aspectratio>
-						<animation effect="slide" start="0,-500" end="0,1180" time="25000" delay="0" reversible="false" loop="true" condition="true">Conditional</animation>
-						<animation effect="rotate" end="-360" time="10000" loop="true" center="auto" condition="true">Conditional</animation>
+						<animation effect="slide" start="0,-500" end="0,1180" time="25000" delay="0" reversible="false" loop="true" condition="[true] + $EXP[MotionFull]">Conditional</animation>
+						<animation effect="rotate" end="-360" time="10000" loop="true" center="auto" condition="[true] + $EXP[MotionFull]">Conditional</animation>
 					</control>
 					<control type="image">
 						<left>622</left>
@@ -919,8 +919,8 @@
 						<height>35</height>
 						<texture>effects/$PARAM[effect]/1.png</texture>
 						<aspectratio scalediffuse="false">keep</aspectratio>
-						<animation effect="slide" start="0,-800" end="0,1180" time="32000" delay="0" reversible="false" loop="true" condition="true">Conditional</animation>
-						<animation effect="rotate" end="-360" time="8000" loop="true" center="auto" condition="true">Conditional</animation>
+						<animation effect="slide" start="0,-800" end="0,1180" time="32000" delay="0" reversible="false" loop="true" condition="[true] + $EXP[MotionFull]">Conditional</animation>
+						<animation effect="rotate" end="-360" time="8000" loop="true" center="auto" condition="[true] + $EXP[MotionFull]">Conditional</animation>
 					</control>
 					<control type="image">
 						<left>960</left>
@@ -928,8 +928,8 @@
 						<height>35</height>
 						<texture>effects/$PARAM[effect]/1.png</texture>
 						<aspectratio scalediffuse="false">keep</aspectratio>
-						<animation effect="slide" start="0,-50" end="0,1180" time="18000" delay="0" reversible="false" loop="true" condition="true">Conditional</animation>
-						<animation effect="rotate" end="-360" time="12000" loop="true" center="auto" condition="true">Conditional</animation>
+						<animation effect="slide" start="0,-50" end="0,1180" time="18000" delay="0" reversible="false" loop="true" condition="[true] + $EXP[MotionFull]">Conditional</animation>
+						<animation effect="rotate" end="-360" time="12000" loop="true" center="auto" condition="[true] + $EXP[MotionFull]">Conditional</animation>
 					</control>
 					<control type="image">
 						<left>1200</left>
@@ -937,8 +937,8 @@
 						<height>35</height>
 						<texture>effects/$PARAM[effect]/1.png</texture>
 						<aspectratio scalediffuse="false">keep</aspectratio>
-						<animation effect="slide" start="0,-960" end="0,1180" time="30000" delay="0" reversible="false" loop="true" condition="true">Conditional</animation>
-						<animation effect="rotate" end="-360" time="12000" loop="true" center="auto" condition="true">Conditional</animation>
+						<animation effect="slide" start="0,-960" end="0,1180" time="30000" delay="0" reversible="false" loop="true" condition="[true] + $EXP[MotionFull]">Conditional</animation>
+						<animation effect="rotate" end="-360" time="12000" loop="true" center="auto" condition="[true] + $EXP[MotionFull]">Conditional</animation>
 					</control>
 					<control type="image">
 						<left>1426</left>
@@ -946,8 +946,8 @@
 						<height>35</height>
 						<texture>effects/$PARAM[effect]/1.png</texture>
 						<aspectratio scalediffuse="false">keep</aspectratio>
-						<animation effect="slide" start="0,-160" end="0,1180" time="20000" delay="0" reversible="false" loop="true" condition="true">Conditional</animation>
-						<animation effect="rotate" end="-360" time="12000" loop="true" center="auto" condition="true">Conditional</animation>
+						<animation effect="slide" start="0,-160" end="0,1180" time="20000" delay="0" reversible="false" loop="true" condition="[true] + $EXP[MotionFull]">Conditional</animation>
+						<animation effect="rotate" end="-360" time="12000" loop="true" center="auto" condition="[true] + $EXP[MotionFull]">Conditional</animation>
 					</control>
 					<control type="image">
 						<left>1587</left>
@@ -955,8 +955,8 @@
 						<height>35</height>
 						<texture>effects/$PARAM[effect]/1.png</texture>
 						<aspectratio scalediffuse="false">keep</aspectratio>
-						<animation effect="slide" start="0,-300" end="0,1180" time="20000" delay="0" reversible="false" loop="true" condition="true">Conditional</animation>
-						<animation effect="rotate" end="-360" time="12000" loop="true" center="auto" condition="true">Conditional</animation>
+						<animation effect="slide" start="0,-300" end="0,1180" time="20000" delay="0" reversible="false" loop="true" condition="[true] + $EXP[MotionFull]">Conditional</animation>
+						<animation effect="rotate" end="-360" time="12000" loop="true" center="auto" condition="[true] + $EXP[MotionFull]">Conditional</animation>
 					</control>
 				</control>
 				<control type="group">
@@ -966,8 +966,8 @@
 						<height>55</height>
 						<texture>effects/$PARAM[effect]/3.png</texture>
 						<aspectratio scalediffuse="false">keep</aspectratio>
-						<animation effect="slide" start="0,-200" end="0,1180" time="22000" delay="0" reversible="false" loop="true" condition="true">Conditional</animation>
-						<animation effect="rotate" end="-360" time="12000" loop="true" center="auto" condition="true">Conditional</animation>
+						<animation effect="slide" start="0,-200" end="0,1180" time="22000" delay="0" reversible="false" loop="true" condition="[true] + $EXP[MotionFull]">Conditional</animation>
+						<animation effect="rotate" end="-360" time="12000" loop="true" center="auto" condition="[true] + $EXP[MotionFull]">Conditional</animation>
 					</control>
 					<control type="image">
 						<left>730</left>
@@ -975,8 +975,8 @@
 						<height>55</height>
 						<texture>effects/$PARAM[effect]/5.png</texture>
 						<aspectratio scalediffuse="false">keep</aspectratio>
-						<animation effect="slide" start="0,-300" end="0,1180" time="25000" delay="0" reversible="false" loop="true" condition="true">Conditional</animation>
-						<animation effect="rotate" end="-360" time="12000" loop="true" center="auto" condition="true">Conditional</animation>
+						<animation effect="slide" start="0,-300" end="0,1180" time="25000" delay="0" reversible="false" loop="true" condition="[true] + $EXP[MotionFull]">Conditional</animation>
+						<animation effect="rotate" end="-360" time="12000" loop="true" center="auto" condition="[true] + $EXP[MotionFull]">Conditional</animation>
 					</control>
 					<control type="image">
 						<left>980</left>
@@ -984,8 +984,8 @@
 						<height>55</height>
 						<texture>effects/$PARAM[effect]/2.png</texture>
 						<aspectratio scalediffuse="false">keep</aspectratio>
-						<animation effect="slide" start="0,-560" end="0,1180" time="30000" delay="0" reversible="false" loop="true" condition="true">Conditional</animation>
-						<animation effect="rotate" end="-360" time="10000" loop="true" center="auto" condition="true">Conditional</animation>
+						<animation effect="slide" start="0,-560" end="0,1180" time="30000" delay="0" reversible="false" loop="true" condition="[true] + $EXP[MotionFull]">Conditional</animation>
+						<animation effect="rotate" end="-360" time="10000" loop="true" center="auto" condition="[true] + $EXP[MotionFull]">Conditional</animation>
 					</control>
 					<control type="image">
 						<left>1100</left>
@@ -993,8 +993,8 @@
 						<height>55</height>
 						<texture>effects/$PARAM[effect]/4.png</texture>
 						<aspectratio scalediffuse="false">keep</aspectratio>
-						<animation effect="slide" start="0,-700" end="0,1180" time="24000" delay="0" reversible="false" loop="true" condition="true">Conditional</animation>
-						<animation effect="rotate" end="-360" time="8000" loop="true" center="auto" condition="true">Conditional</animation>
+						<animation effect="slide" start="0,-700" end="0,1180" time="24000" delay="0" reversible="false" loop="true" condition="[true] + $EXP[MotionFull]">Conditional</animation>
+						<animation effect="rotate" end="-360" time="8000" loop="true" center="auto" condition="[true] + $EXP[MotionFull]">Conditional</animation>
 					</control>
 					<control type="image">
 						<left>1375</left>
@@ -1002,8 +1002,8 @@
 						<height>55</height>
 						<texture>effects/$PARAM[effect]/2.png</texture>
 						<aspectratio scalediffuse="false">keep</aspectratio>
-						<animation effect="slide" start="0,-1000" end="0,1180" time="35000" delay="0" reversible="false" loop="true" condition="true">Conditional</animation>
-						<animation effect="rotate" end="-360" time="12000" loop="true" center="auto" condition="true">Conditional</animation>
+						<animation effect="slide" start="0,-1000" end="0,1180" time="35000" delay="0" reversible="false" loop="true" condition="[true] + $EXP[MotionFull]">Conditional</animation>
+						<animation effect="rotate" end="-360" time="12000" loop="true" center="auto" condition="[true] + $EXP[MotionFull]">Conditional</animation>
 					</control>
 					<control type="image">
 						<left>1615</left>
@@ -1011,8 +1011,8 @@
 						<height>55</height>
 						<texture>effects/$PARAM[effect]/3.png</texture>
 						<aspectratio scalediffuse="false">keep</aspectratio>
-						<animation effect="slide" start="0,-460" end="0,1180" time="23000" delay="0" reversible="false" loop="true" condition="true">Conditional</animation>
-						<animation effect="rotate" end="-360" time="12000" loop="true" center="auto" condition="true">Conditional</animation>
+						<animation effect="slide" start="0,-460" end="0,1180" time="23000" delay="0" reversible="false" loop="true" condition="[true] + $EXP[MotionFull]">Conditional</animation>
+						<animation effect="rotate" end="-360" time="12000" loop="true" center="auto" condition="[true] + $EXP[MotionFull]">Conditional</animation>
 					</control>
 					<control type="image">
 						<left>1826</left>
@@ -1020,8 +1020,8 @@
 						<height>55</height>
 						<texture>effects/$PARAM[effect]/5.png</texture>
 						<aspectratio scalediffuse="false">keep</aspectratio>
-						<animation effect="slide" start="0,-450" end="0,1180" time="24000" delay="0" reversible="false" loop="true" condition="true">Conditional</animation>
-						<animation effect="rotate" end="-360" time="12000" loop="true" center="auto" condition="true">Conditional</animation>
+						<animation effect="slide" start="0,-450" end="0,1180" time="24000" delay="0" reversible="false" loop="true" condition="[true] + $EXP[MotionFull]">Conditional</animation>
+						<animation effect="rotate" end="-360" time="12000" loop="true" center="auto" condition="[true] + $EXP[MotionFull]">Conditional</animation>
 					</control>
 				</control>
 			</control>
@@ -1043,7 +1043,7 @@
 
 	<include name="BackgroundFanartImageScale">
 		<!-- Scale -->
-		<animation type="Conditional" pulse="true" condition="$PARAM[animatedfanart]">
+		<animation type="Conditional" pulse="true" condition="[$PARAM[animatedfanart]] + $EXP[MotionFull]">
 			<effect type="zoom" start="110" end="120" center="auto" time="12000" tween="sine" easing="inout" />
 			<effect type="slide" start="-20,-20" end="20,20" time="6000" tween="sine" easing="inout" />
 		</animation>
@@ -1055,7 +1055,7 @@
 
 	<include name="BackgroundFanartImageKeep">
 		<!-- Keep -->
-		<animation type="Conditional" pulse="true" condition="$PARAM[animatedfanart]">
+		<animation type="Conditional" pulse="true" condition="[$PARAM[animatedfanart]] + $EXP[MotionFull]">
 			<effect type="zoom" start="110" end="120" center="auto" time="12000" tween="sine" easing="inout" />
 			<effect type="slide" start="-20,-20" end="20,20" time="6000" tween="sine" easing="inout" />
 		</animation>
@@ -1067,7 +1067,7 @@
 
 	<include name="BackgroundFanartImageStretch">
 		<!-- Stretch -->
-		<animation type="Conditional" pulse="true" condition="$PARAM[animatedfanart]">
+		<animation type="Conditional" pulse="true" condition="[$PARAM[animatedfanart]] + $EXP[MotionFull]">
 			<effect type="zoom" start="110" end="120" center="auto" time="12000" tween="sine" easing="inout" />
 			<effect type="slide" start="-20,-20" end="20,20" time="6000" tween="sine" easing="inout" />
 		</animation>
@@ -1079,7 +1079,7 @@
 
 	<include name="BackgroundFanartImageCenter">
 		<!-- Center -->
-		<animation type="Conditional" pulse="true" condition="$PARAM[animatedfanart]">
+		<animation type="Conditional" pulse="true" condition="[$PARAM[animatedfanart]] + $EXP[MotionFull]">
 			<effect type="zoom" start="110" end="120" center="auto" time="12000" tween="sine" easing="inout" />
 			<effect type="slide" start="-20,-20" end="20,20" time="6000" tween="sine" easing="inout" />
 		</animation>
@@ -1219,11 +1219,14 @@
 	<variable name="HomeFanartVar">
 		<value condition="!Skin.HasSetting(DisableWidgetFanart) + ControlGroup(90010).HasFocus + !String.IsEmpty(ListItem.Art(fanart))">$INFO[ListItem.Art(fanart)]</value>
 		<value condition="Control.HasFocus(9001) + [String.IsEqual(Container(9001).ListItem.Property(background),playlist) | String.IsEqual(Container(9001).ListItem.Property(coverBackground),fanart)]">$INFO[Control.GetLabel(7004)]</value>
-		<value condition="Control.HasFocus(9001) + String.IsEqual(Container(9001).ListItem.Property(background),cover) + !String.IsEmpty(Container(9001).ListItem.Property(coverBackground))">$INFO[Container(9001).ListItem.Property(coverBackground)]</value>
+		<value condition="Control.HasFocus(9001) + String.IsEqual(Container(9001).ListItem.Property(background),cover) + !String.IsEmpty(Container(9001).ListItem.Property(coverBackground)) + !String.IsEqual(Container(9001).ListItem.Property(coverBackground),default)">$INFO[Container(9001).ListItem.Property(coverBackground)]</value>
 		<value condition="Control.HasFocus(9001) + String.IsEqual(Container(9001).ListItem.Property(background),cover)">thumbs/coverbackground.jpg</value>
 		<value condition="Control.HasFocus(9001) + !String.IsEmpty(Container(9001).ListItem.Property(background))">$INFO[Container(9001).ListItem.Property(backgroundPath)]</value>
 		<value condition="String.IsEqual(Container(9000).ListItem.Property(background),playlist) | String.IsEqual(Container(9000).ListItem.Property(coverBackground),fanart)">$INFO[Control.GetLabel(7002)]</value>
-		<value condition="String.IsEqual(Container(9000).ListItem.Property(background),cover) + !String.IsEmpty(Container(9000).ListItem.Property(coverBackground))">$INFO[Container(9000).ListItem.Property(coverBackground)]</value>
+		<value condition="String.IsEqual(Container(9000).ListItem.Property(background),cover) + !String.IsEmpty(Container(9000).ListItem.Property(coverBackground)) + !String.IsEqual(Container(9000).ListItem.Property(coverBackground),default)">$INFO[Container(9000).ListItem.Property(coverBackground)]</value>
+		<!-- empty library = no covers to show: the plain picture instead -->
+		<value condition="String.IsEqual(Container(9000).ListItem.Property(background),cover) + String.IsEqual(Container(9000).ListItem.Property(backgroundPlaylistType),movies) + !Library.HasContent(Movies)">special://home/addons/resource.images.skin.madnox/resources/backgrounds/movies.jpg</value>
+		<value condition="String.IsEqual(Container(9000).ListItem.Property(background),cover) + String.IsEqual(Container(9000).ListItem.Property(backgroundPlaylistType),tvshows) + !Library.HasContent(TVShows)">special://home/addons/resource.images.skin.madnox/resources/backgrounds/tvshows.jpg</value>
 		<value condition="String.IsEqual(Container(9000).ListItem.Property(background),cover)">thumbs/coverbackground.jpg</value>
 		<value condition="!String.IsEmpty(Container(9000).ListItem.Property(background))">$INFO[Container(9000).ListItem.Property(backgroundPath)]</value>
 	</variable>
@@ -1310,10 +1313,6 @@
 		<value>special://home/addons/resource.images.skin.madnox/resources/backgrounds/videos.jpg</value>
 	</variable>
 
-	<variable name="MusicFanartBackgroundVar">
-		<value condition="!String.IsEmpty(Skin.String(MusicFanartBackgroundGroupVarValue))">$INFO[Skin.String(MusicFanartBackgroundGroupVarValue)]</value>
-	</variable>
-
 	<variable name="MusicFanartBackgroundGroupVar">
 		<value condition="Skin.String(MusicFanartBackgroundGroupVarValue,scale)">Scale</value>
 		<value condition="Skin.String(MusicFanartBackgroundGroupVarValue,keep)">Keep</value>
@@ -1321,6 +1320,4 @@
 		<value condition="Skin.String(MusicFanartBackgroundGroupVarValue,center)">Center</value>
 		<value>Scale (Default)</value>
 	</variable>
-	<!-- Dummy To Surpress Log Errors Until Actual Submenu Is Created -->
-	<include name="skinshortcuts-template-coverBackgroundSubmenu" />
 </includes>

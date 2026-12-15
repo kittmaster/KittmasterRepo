@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8" ?>
+<?xml version="1.0" encoding="utf-8" ?>
 <overrides>
 	<!-- Override actions -->
 	<override action="ActivateWindow(Favourites)">
@@ -79,9 +79,9 @@
 		<!-- Streaming Studios -->
 		<node label="$ADDON[plugin.video.themoviedb.helper 32174]">
 			<!-- Movie Studios (Disney, WB, etc) -->
-			<shortcut label="$ADDON[plugin.video.themoviedb.helper 32190]" icon="icons/addons/tmdb.png" widget="tmdb" widgetType="movies" widgetTarget="videos" condition="System.HasAddon(plugin.video.themoviedb.helper)">plugin://plugin.video.themoviedb.helper/?info=all_studios&amp;type=movie&amp;widget=True</shortcut>
+			<shortcut label="$ADDON[plugin.video.themoviedb.helper 32190]" icon="icons/addons/tmdb.png" widget="tmdb" widgetType="movies" widgetTarget="videos" condition="System.HasAddon(plugin.video.themoviedb.helper) + !String.StartsWith(System.AddonVersion(plugin.video.themoviedb.helper),5.)">plugin://plugin.video.themoviedb.helper/?info=all_studios&amp;type=movie&amp;widget=True</shortcut>
 			<!-- TV Networks (HBO, Netflix, etc) -->
-			<shortcut label="$ADDON[plugin.video.themoviedb.helper 32189]" icon="icons/addons/tmdb.png" widget="tmdb" widgetType="tvshows" widgetTarget="videos" condition="System.HasAddon(plugin.video.themoviedb.helper)">plugin://plugin.video.themoviedb.helper/?info=all_networks&amp;type=tvshow&amp;widget=True</shortcut>
+			<shortcut label="$ADDON[plugin.video.themoviedb.helper 32189]" icon="icons/addons/tmdb.png" widget="tmdb" widgetType="tvshows" widgetTarget="videos" condition="System.HasAddon(plugin.video.themoviedb.helper) + !String.StartsWith(System.AddonVersion(plugin.video.themoviedb.helper),5.)">plugin://plugin.video.themoviedb.helper/?info=all_networks&amp;tmdb_type=tv&amp;widget=True</shortcut>
 			<!-- Movie Genres -->
 			<shortcut label="$LOCALIZE[135]" icon="icons/addons/tmdb.png" widget="tmdb" widgetType="movies" widgetTarget="videos" condition="System.HasAddon(plugin.video.themoviedb.helper)">plugin://plugin.video.themoviedb.helper/?info=genres&amp;type=movie&amp;widget=True</shortcut>
 			<!-- Watch Providers (Netflix, Hulu, etc) -->
@@ -109,7 +109,7 @@
 			<!-- Most Voted Movies -->
 			<shortcut label="$ADDON[plugin.video.themoviedb.helper 32185]" icon="icons/addons/tmdb.png" widget="tmdb" widgetType="movies" widgetTarget="videos" condition="System.HasAddon(plugin.video.themoviedb.helper)">plugin://plugin.video.themoviedb.helper/?info=most_voted&amp;type=movie&amp;widget=True</shortcut>
 			<!-- Movie Collections (Displays folders of sets) -->
-			<shortcut label="$ADDON[plugin.video.themoviedb.helper 32187]" icon="icons/addons/tmdb.png" widget="tmdb" widgetType="movies" widgetTarget="videos" condition="System.HasAddon(plugin.video.themoviedb.helper)">plugin://plugin.video.themoviedb.helper/?info=all_collections&amp;type=movie&amp;widget=True</shortcut>
+			<shortcut label="$ADDON[plugin.video.themoviedb.helper 32187]" icon="icons/addons/tmdb.png" widget="tmdb" widgetType="movies" widgetTarget="videos" condition="System.HasAddon(plugin.video.themoviedb.helper) + !String.StartsWith(System.AddonVersion(plugin.video.themoviedb.helper),5.)">plugin://plugin.video.themoviedb.helper/?info=all_collections&amp;type=movie&amp;widget=True</shortcut>
 			<shortcut label="13409" icon="icons/addons/kodi-pl.png" widget="library" widgetType="movies" widgetTarget="videos" condition="Library.HasContent(movies)">special://home/addons/resource.images.skin.madnox/resources/playlists/01movies/top250.xsp</shortcut>
 			<shortcut label="20434" icon="icons/addons/kodi.png" widget="library" widgetType="movies" widgetTarget="videos" condition="Library.HasContent(movies)">library://video/01movies/sets.xml/</shortcut>
 		</node>
@@ -120,30 +120,30 @@
 			<shortcut label="31204" icon="icons/addons/kodi-pl.png" widget="library" widgetType="episodes" widgetTarget="videos" condition="Library.HasContent(tvshows)">special://home/addons/resource.images.skin.madnox/resources/playlists/02episodes/recentlyreleased.xsp</shortcut>
 			<shortcut label="31387" icon="icons/addons/kodi-pl.png" widget="library" widgetType="episodes" widgetTarget="videos" condition="Library.HasContent(tvshows)">special://home/addons/resource.images.skin.madnox/resources/playlists/02episodes/recentlyreleased(includewatched).xsp</shortcut>
 			<!-- In Progress Episodes (Your In-Progress) -->
-			<shortcut label="$ADDON[plugin.video.themoviedb.helper 32196]" icon="icons/addons/tmdb.png" widget="library" widgetType="episodes" widgetTarget="videos" condition="Library.HasContent(tvshows)">plugin://plugin.video.themoviedb.helper/?info=inprogress&amp;type=episode&amp;widget=True</shortcut>
+			<shortcut label="$ADDON[plugin.video.themoviedb.helper 32406]" icon="icons/addons/tmdb.png" widget="library" widgetType="episodes" widgetTarget="videos" condition="Library.HasContent(tvshows)">plugin://plugin.video.themoviedb.helper/?info=trakt_ondeck&amp;tmdb_type=tv&amp;widget=True</shortcut>
 			<!-- Next Up (Your Next Episodes) -->
-			<shortcut label="$ADDON[plugin.video.themoviedb.helper 32197]" icon="icons/addons/tmdb.png" widget="library" widgetType="episodes" widgetTarget="videos" condition="Library.HasContent(tvshows)">plugin://plugin.video.themoviedb.helper/?info=library_nextup&amp;widget=True</shortcut>
+			<shortcut label="$ADDON[plugin.video.themoviedb.helper 32197]" icon="icons/addons/tmdb.png" widget="library" widgetType="episodes" widgetTarget="videos" condition="Library.HasContent(tvshows)">plugin://plugin.video.themoviedb.helper/?info=trakt_nextepisodes&amp;tmdb_type=tv&amp;widget=True</shortcut>
 		</node>
 		<!-- TV Shows -->
 		<node label="20343">
 			<shortcut label="20382" icon="icons/addons/kodi-pl.png" widget="library" widgetType="tvshows" widgetTarget="videos" condition="Library.HasContent(tvshows)">special://home/addons/resource.images.skin.madnox/resources/playlists/03tvshows/recentlyadded.xsp</shortcut>
 			<shortcut label="575" icon="icons/addons/kodi.png" widget="library" widgetType="tvshows" widgetTarget="videos" condition="Library.HasContent(tvshows)">videodb://inprogresstvshows/</shortcut>
 			<!-- Trending TV (Day) -->
-			<shortcut label="$ADDON[plugin.video.themoviedb.helper 32178]" icon="icons/addons/tmdb.png" widget="tmdb" widgetType="tvshows" widgetTarget="videos" condition="System.HasAddon(plugin.video.themoviedb.helper)">plugin://plugin.video.themoviedb.helper/?info=trending_day&amp;type=tvshow&amp;widget=True</shortcut>
+			<shortcut label="$ADDON[plugin.video.themoviedb.helper 32178]" icon="icons/addons/tmdb.png" widget="tmdb" widgetType="tvshows" widgetTarget="videos" condition="System.HasAddon(plugin.video.themoviedb.helper)">plugin://plugin.video.themoviedb.helper/?info=trending_day&amp;tmdb_type=tv&amp;widget=True</shortcut>
 			<!-- Trending TV (Week) -->
-			<shortcut label="$ADDON[plugin.video.themoviedb.helper 32179]" icon="icons/addons/tmdb.png" widget="tmdb" widgetType="tvshows" widgetTarget="videos" condition="System.HasAddon(plugin.video.themoviedb.helper)">plugin://plugin.video.themoviedb.helper/?info=trending_week&amp;type=tvshow&amp;widget=True</shortcut>
+			<shortcut label="$ADDON[plugin.video.themoviedb.helper 32179]" icon="icons/addons/tmdb.png" widget="tmdb" widgetType="tvshows" widgetTarget="videos" condition="System.HasAddon(plugin.video.themoviedb.helper)">plugin://plugin.video.themoviedb.helper/?info=trending_week&amp;tmdb_type=tv&amp;widget=True</shortcut>
 			<!-- Popular TV -->
-			<shortcut label="$ADDON[plugin.video.themoviedb.helper 32175]" icon="icons/addons/tmdb.png" widget="tmdb" widgetType="tvshows" widgetTarget="videos" condition="System.HasAddon(plugin.video.themoviedb.helper)">plugin://plugin.video.themoviedb.helper/?info=popular&amp;type=tvshow&amp;widget=True</shortcut>
+			<shortcut label="$ADDON[plugin.video.themoviedb.helper 32175]" icon="icons/addons/tmdb.png" widget="tmdb" widgetType="tvshows" widgetTarget="videos" condition="System.HasAddon(plugin.video.themoviedb.helper)">plugin://plugin.video.themoviedb.helper/?info=popular&amp;tmdb_type=tv&amp;widget=True</shortcut>
 			<!-- Top Rated TV -->
-			<shortcut label="$ADDON[plugin.video.themoviedb.helper 32176]" icon="icons/addons/tmdb.png" widget="tmdb" widgetType="tvshows" widgetTarget="videos" condition="System.HasAddon(plugin.video.themoviedb.helper)">plugin://plugin.video.themoviedb.helper/?info=top_rated&amp;type=tvshow&amp;widget=True</shortcut>
+			<shortcut label="$ADDON[plugin.video.themoviedb.helper 32176]" icon="icons/addons/tmdb.png" widget="tmdb" widgetType="tvshows" widgetTarget="videos" condition="System.HasAddon(plugin.video.themoviedb.helper)">plugin://plugin.video.themoviedb.helper/?info=top_rated&amp;tmdb_type=tv&amp;widget=True</shortcut>
 			<!-- Airing Today -->
-			<shortcut label="$ADDON[plugin.video.themoviedb.helper 32181]" icon="icons/addons/tmdb.png" widget="tmdb" widgetType="tvshows" widgetTarget="videos" condition="System.HasAddon(plugin.video.themoviedb.helper)">plugin://plugin.video.themoviedb.helper/?info=airing_today&amp;type=tvshow&amp;widget=True</shortcut>
+			<shortcut label="$ADDON[plugin.video.themoviedb.helper 32181]" icon="icons/addons/tmdb.png" widget="tmdb" widgetType="tvshows" widgetTarget="videos" condition="System.HasAddon(plugin.video.themoviedb.helper)">plugin://plugin.video.themoviedb.helper/?info=airing_today&amp;tmdb_type=tv&amp;widget=True</shortcut>
 			<!-- On The Air (Currently Airing) -->
-			<shortcut label="$ADDON[plugin.video.themoviedb.helper 32182]" icon="icons/addons/tmdb.png" widget="tmdb" widgetType="tvshows" widgetTarget="videos" condition="System.HasAddon(plugin.video.themoviedb.helper)">plugin://plugin.video.themoviedb.helper/?info=on_the_air&amp;type=tvshow&amp;widget=True</shortcut>
+			<shortcut label="$ADDON[plugin.video.themoviedb.helper 32182]" icon="icons/addons/tmdb.png" widget="tmdb" widgetType="tvshows" widgetTarget="videos" condition="System.HasAddon(plugin.video.themoviedb.helper)">plugin://plugin.video.themoviedb.helper/?info=on_the_air&amp;tmdb_type=tv&amp;widget=True</shortcut>
 			<!-- Most Voted TV -->
-			<shortcut label="$ADDON[plugin.video.themoviedb.helper 32185]" icon="icons/addons/tmdb.png" widget="tmdb" widgetType="tvshows" widgetTarget="videos" condition="System.HasAddon(plugin.video.themoviedb.helper)">plugin://plugin.video.themoviedb.helper/?info=most_voted&amp;type=tvshow&amp;widget=True</shortcut>
+			<shortcut label="$ADDON[plugin.video.themoviedb.helper 32185]" icon="icons/addons/tmdb.png" widget="tmdb" widgetType="tvshows" widgetTarget="videos" condition="System.HasAddon(plugin.video.themoviedb.helper)">plugin://plugin.video.themoviedb.helper/?info=most_voted&amp;tmdb_type=tv&amp;widget=True</shortcut>
 			<!-- Airing Next (Based on your library) -->
-			<shortcut label="$ADDON[plugin.video.themoviedb.helper 32458]" icon="icons/addons/tmdb.png" widget="tmdb" widgetType="tvshows" widgetTarget="videos" condition="System.HasAddon(plugin.video.themoviedb.helper)">plugin://plugin.video.themoviedb.helper/?info=library_airingnext&amp;type=tvshow&amp;widget=True</shortcut>
+			<shortcut label="$ADDON[plugin.video.themoviedb.helper 32458]" icon="icons/addons/tmdb.png" widget="tmdb" widgetType="tvshows" widgetTarget="videos" condition="System.HasAddon(plugin.video.themoviedb.helper)">plugin://plugin.video.themoviedb.helper/?info=library_airingnext&amp;tmdb_type=tv&amp;widget=True</shortcut>
 		</node>
 		<!-- Live TV -->
 		<node label="31173">

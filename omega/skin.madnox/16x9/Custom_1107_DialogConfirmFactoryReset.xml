@@ -60,6 +60,7 @@
 
 				<!-- Yes Button -->
 				<control type="button" id="9500">
+					<include condition="Skin.HasSetting(SettingsModern)">SettingsModernActionButton</include>
 					<onright>9501</onright>
 					<width>400</width>
 					<include>DialogButton</include>
@@ -72,6 +73,7 @@
 
 				<!-- No Button -->
 				<control type="button" id="9501">
+					<include condition="Skin.HasSetting(SettingsModern)">SettingsModernActionButton</include>
 					<onleft>9500</onleft>
 					<width>400</width>
 					<include>DialogButton</include>

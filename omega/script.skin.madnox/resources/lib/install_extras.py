@@ -1,223 +1,217 @@
-import xbmc
-import xbmcgui
-import xbmcaddon
-import xbmcvfs
+"""Optional extras (2026-12-14, for the official Kodi repo): the user ticks what they want and Kodi asks its own question
+for each add-on. Nothing is installed or confirmed on the user's behalf.
+
+  run()                 tick list -> InstallAddon -> offer the two outside sources
+  run({'cmd': 'repos'}) guided step after the restart (Home.xml, Skin bool Madnox.RepoSetup): Kodi's settings, then the two zips
+
+A link in the file manager only lets Kodi reach the zip. Updates of TMDb Helper and the studio icons come from the installed
+repository add-on, and only when "Update official add-ons from" is set to "Any repositories".
+"""
 import json
 import xml.etree.ElementTree as ET
 
-ADDON = xbmcaddon.Addon('script.skin.madnox')
+import xbmc
+import xbmcgui
+import xbmcvfs
 
+from resources.lib.texts import S, T, toast
+
+REPO_FLAG = 'Madnox.RepoSetup'
+
+# source name in the file manager, address, the repository add-on its zip installs
 REPO_SOURCES = [
-    ('lynxstrike.repo',         'https://lynxstrike.github.io/lynxstrike.repo/'),
-    ('repository.jurialmunkey', 'https://jurialmunkey.github.io/repository.jurialmunkey/'),
+    ('jurialmunkey.repo', 'https://jurialmunkey.github.io/repository.jurialmunkey/', 'repository.jurialmunkey'),
+    ('lynxstrike.repo', 'https://lynxstrike.github.io/lynxstrike.repo/', 'repository.lynxstrike'),
 ]
 
+# add-on, name shown until Kodi knows better, ticked at first
 OPTIONAL_EXTRAS = [
-    ('script.cu.lrclyrics',                              'LRC Lyrics'),
-    ('service.upnext',                                   'Up Next'),
-    ('script.artistslideshow',                           'Artist Slideshow'),
-    ('script.rss.editor',                                'RSS Editor'),
-    ('plugin.library.node.editor',                       'Library Node Editor'),
-    ('resource.images.weathericons.3d-coloured',         'Weather Icons (3D)'),
-    ('resource.images.weatherfanart.multi',              'Weather Fanart'),
-    ('resource.images.studios.white',                    'Studio Icons (White)'),
-    ('resource.images.studios.coloured',                 'Studio Icons (Colour)'),
-    ('resource.images.recordlabels.white',               'Record Labels'),
-    ('resource.images.languageflags.rounded',            'Language Flags'),
-    ('resource.images.musicgenreicons.text',             'Music Genre Icons'),
-    ('resource.images.moviecountryicons.flags',          'Country Icons'),
-    ('script.artwork.dump',                              'Artwork Dump'),
-    ('service.tvtunes',                                  'TV Tunes'),
-    ('script.wikipedia',                                 'Wikipedia'),
-    ('script.preshowexperience',                         'Preshow Experience'),
-    ('resource.images.moviegenreicons.filmstrip-hd.bw',      'Movie Genre Icons (B&W)'),
-    ('resource.images.moviegenreicons.filmstrip-hd.colour',  'Movie Genre Icons (Colour)'),
-    ('script.trakt',                                     'Trakt'),
+    ('resource.images.studios.white', 'Studio Icons (White)', True),
+    ('resource.images.studios.coloured', 'Studio Icons (Colour)', True),
+    ('resource.images.languageflags.rounded', 'Language Flags', True),
+    ('resource.images.moviecountryicons.flags', 'Country Icons', True),
+    ('resource.images.weathericons.3d-coloured', 'Weather Icons (3D)', True),
+    ('resource.images.weatherfanart.multi', 'Weather Fanart', True),
+    ('resource.images.moviegenreicons.filmstrip-hd.colour', 'Movie Genre Icons (Colour)', False),
+    ('resource.images.moviegenreicons.filmstrip-hd.bw', 'Movie Genre Icons (B&W)', False),
+    ('resource.images.musicgenreicons.text', 'Music Genre Icons', False),
+    ('resource.images.recordlabels.white', 'Record Labels', False),
+    ('script.cu.lrclyrics', 'LRC Lyrics', False),
+    ('script.artistslideshow', 'Artist Slideshow', False),
+    ('service.upnext', 'Up Next', False),
+    ('script.trakt', 'Trakt', False),
+    ('script.wikipedia', 'Wikipedia', False),
+    ('script.rss.editor', 'RSS Editor', False),
+    ('plugin.library.node.editor', 'Library Node Editor', False),
+    ('script.artwork.dump', 'Artwork Dump', False),
+    ('service.tvtunes', 'TV Tunes', False),
+    ('script.preshowexperience', 'PreShow Experience', False),
 ]
 
-
-def _set_addon_enabled(addon_id, enabled):
-    xbmc.executeJSONRPC(json.dumps({
-        "jsonrpc": "2.0",
-        "method": "Addons.SetAddonEnabled",
-        "params": {"addonid": addon_id, "enabled": enabled},
-        "id": 1
-    }))
+# Kodi's own repository does not have these, so InstallAddon could do nothing with them there
+NOT_IN_KODI_REPO = ('script.artwork.dump', 'service.tvtunes', 'script.preshowexperience')
 
 
-def _indent_xml(elem, level=0):
-    """Fallback XML indentation for Python versions older than 3.9"""
-    i = "\n" + level * "    "
-    if len(elem):
-        if not elem.text or not elem.text.strip():
-            elem.text = i + "    "
-        if not elem.tail or not elem.tail.strip():
-            elem.tail = i
-        for child in elem:
-            _indent_xml(child, level + 1)
-        
-        last_child = elem[-1]
-        if not last_child.tail or not last_child.tail.strip():
-            last_child.tail = i
-    else:
-        if level and (not elem.tail or not elem.tail.strip()):
-            elem.tail = i
+def _log(msg, level=xbmc.LOGINFO):
+    xbmc.log(f'[Madnox extras] {msg}', level)
 
 
-def _inject_repo_sources():
-    """Returns the number of sources successfully injected."""
-    sources_path = 'special://userdata/sources.xml'
-    raw = ""
-
+def _rpc(method, params):
     try:
-        if xbmcvfs.exists(sources_path):
-            with xbmcvfs.File(sources_path, 'r') as fh:
-                raw = fh.read()
-    except Exception as exc:
-        xbmc.log(f'[Madnox] Could not read sources.xml: {exc}', xbmc.LOGERROR)
-        return 0
-
-    if not raw or not raw.strip():
-        root = ET.Element('sources')
-    else:
-        try:
-            root = ET.fromstring(raw)
-            if root is None:
-                return 0
-        except ET.ParseError as exc:
-            xbmc.log(f'[Madnox] sources.xml parse error: {exc}', xbmc.LOGERROR)
-            return 0
-
-    files_node = root.find('files')
-    if files_node is None:
-        files_node = ET.SubElement(root, 'files')
-        default_el = ET.SubElement(files_node, 'default')
-        default_el.set('pathversion', '1')
-
-    existing_paths = {
-        src.findtext('path', '').rstrip('/')
-        for src in files_node.findall('source')
-    }
-
-    injected = 0
-    for name, url in REPO_SOURCES:
-        if url.rstrip('/') in existing_paths:
-            xbmc.log(f'[Madnox] Repo already present, skipping: {name}', xbmc.LOGDEBUG)
-            continue
-
-        source_el = ET.SubElement(files_node, 'source')
-        ET.SubElement(source_el, 'name').text          = name
-        path_el = ET.SubElement(source_el, 'path')
-        path_el.text                                   = url
-        path_el.set('pathversion', '1')
-        ET.SubElement(source_el, 'allowsharing').text  = 'true'
-
-        xbmc.log(f'[Madnox] Injected repo source: {name}', xbmc.LOGINFO)
-        injected += 1
-
-    if injected == 0:
-        return 0
-
-    if hasattr(ET, 'indent'):
-        ET.indent(root, space='    ')
-    else:
-        _indent_xml(root)
-
-    xml_str = ET.tostring(root, encoding='unicode')
-    xml_out = '<?xml version="1.0" encoding="utf-8" standalone="yes"?>\n' + xml_str
-
-    try:
-        with xbmcvfs.File(sources_path, 'w') as fh:
-            fh.write(xml_out)
-        xbmc.log(f'[Madnox] sources.xml updated with {injected} new repo(s)', xbmc.LOGINFO)
-        return injected
-    except Exception as exc:
-        xbmc.log(f'[Madnox] Could not write sources.xml: {exc}', xbmc.LOGERROR)
-        return 0
+        return json.loads(xbmc.executeJSONRPC(json.dumps(
+            {'jsonrpc': '2.0', 'id': 1, 'method': method, 'params': params}))).get('result', {})
+    except ValueError:
+        return {}
 
 
-def run():
-    xbmc.sleep(2000)
+def _installed(addon_id):
+    return xbmc.getCondVisibility(f'System.HasAddon({addon_id})')
 
-    dialog = xbmcgui.Dialog()
 
-    if not dialog.yesno(
-        'Madnox — Optional Extras',
-        'Download optional extras in the background?\n\n'
-        '[B]Flags, studio icons, genre art, lyrics, TV tunes[/B] and more.\n\n'
-        'Everything installs [B]disabled[/B] — enable only what you want\n'
-        'in [I]Settings › Addons › My Addons[/I].'
-    ):
-        xbmc.executebuiltin('Skin.SetBool(madnox.extrasinstalled)')
+# ---------------------------------------------------------------- tick list
+
+def _pick_and_install():
+    # Not Addons.GetAddons(installed=false): asking Kodi for the whole repository list froze it (2026-12-14)
+    other_repo = xbmc.getCondVisibility('System.HasAddon(repository.kittmaster)')
+    todo = [x for x in OPTIONAL_EXTRAS if not _installed(x[0]) and (other_repo or x[0] not in NOT_IN_KODI_REPO)]
+    if not todo:
+        toast(S(31067), T(32553))
         return
-
-    # Inject repos and capture how many were added
-    injected_count = _inject_repo_sources()
-
-    progress = xbmcgui.DialogProgress()
-    progress.create('Madnox Setup', 'Preparing optional extras...')
-
-    total = len(OPTIONAL_EXTRAS)
-    for i, (addon_id, label) in enumerate(OPTIONAL_EXTRAS):
-        if progress.iscanceled():
-            break
-
-        pct = int((i / total) * 100)
-        current_num = i + 1
-        
-        # Display multiline text on the progress bar
-        status_text = f'Installing {current_num} of {total}\n[B]{label}[/B]'
-        progress.update(pct, status_text)
-
-        if xbmc.getCondVisibility(f'System.HasAddon({addon_id})'):
-            continue
-
-        xbmc.executebuiltin(f'InstallAddon({addon_id})', False)
-
-        elapsed = 0
-        timeout_ms = 45000
-
-        while elapsed < timeout_ms:
-            if progress.iscanceled():
-                break
-
-            if xbmc.getCondVisibility(f'System.HasAddon({addon_id})'):
-                break
-
-            if xbmc.getCondVisibility('Window.IsActive(dialogconfirm)'):
-                xbmc.executebuiltin('SendClick(1301, 11)')
-
-            if xbmc.getCondVisibility('Window.IsActive(yesnodialog)'):
-                xbmc.executebuiltin('SendClick(1300, 11)')
-
-            xbmc.sleep(250)
-            elapsed += 250
-
-        xbmc.sleep(1000)
-
-        if xbmc.getCondVisibility(f'System.HasAddon({addon_id})'):
-            _set_addon_enabled(addon_id, False)
-
-    progress.update(100, 'Done!')
-    xbmc.sleep(800)
-    progress.close()
-
-    xbmc.executebuiltin('Skin.SetBool(madnox.extrasinstalled)')
-
-    # Check if we need to offer a full application close
-    if injected_count > 0:
-        do_close = dialog.yesno(
-            'Madnox Setup',
-            'Optional extras installed and [B]disabled[/B].\n'
-            'Enable what you want in [I]Settings › Addons › My Addons[/I].\n\n'
-            '[COLOR yellow]Kodi must be restarted to show the new Repos in the File Manager.[/COLOR]\n\n'
-            'Close Kodi now?'
-        )
-        if do_close:
-            xbmc.executebuiltin('Quit')
+    picks = xbmcgui.Dialog().multiselect(T(32552), [x[1] for x in todo], preselect=[i for i, x in enumerate(todo) if x[2]])
+    if not picks:
+        return
+    done, missed = [], []
+    for i in picks:
+        addon_id, label, _tick = todo[i]
+        # True = wait: Kodi asks its question, shows its own progress and comes back when the add-on is in or refused
+        if not _installed(addon_id):
+            xbmc.executebuiltin(f'InstallAddon({addon_id})', True)
+        (done if _installed(addon_id) else missed).append(label)
+    _log(f'installed: {done} not installed: {missed}')
+    if missed:
+        text = f"{T(32554, ', '.join(done))}[CR]" if done else ''
+        xbmcgui.Dialog().ok(S(31067), f"{text}{T(32555, ', '.join(missed))}")
     else:
-        dialog.ok(
-            'Madnox Setup',
-            'Optional extras installed and [B]disabled[/B].\n\n'
-            'Enable what you want in [I]Settings › Addons › My Addons[/I].'
-        )
+        toast(S(31067), T(32554, len(done)))
+
+
+# ---------------------------------------------------------------- outside sources
+
+def _read_sources():
+    """(root or None when unreadable, addresses already in the file manager)"""
+    path = 'special://userdata/sources.xml'
+    raw = ''
+    if xbmcvfs.exists(path):
+        with xbmcvfs.File(path, 'r') as fh:
+            raw = fh.read()
+    try:
+        root = ET.fromstring(raw) if raw.strip() else ET.Element('sources')
+    except ET.ParseError as e:
+        _log(f'sources.xml cannot be read, left alone: {e}', xbmc.LOGERROR)
+        return None, set()
+    files = root.find('files')
+    have = {s.findtext('path', '').rstrip('/') for s in files.findall('source')} if files is not None else set()
+    return root, have
+
+
+def _add_sources(root, wanted):
+    files = root.find('files')
+    if files is None:
+        files = ET.SubElement(root, 'files')
+        ET.SubElement(files, 'default').set('pathversion', '1')
+    for name, url, _addon in wanted:
+        src = ET.SubElement(files, 'source')
+        ET.SubElement(src, 'name').text = name
+        path = ET.SubElement(src, 'path')
+        path.text = url
+        path.set('pathversion', '1')
+        ET.SubElement(src, 'allowsharing').text = 'true'
+    ET.indent(root, space='    ')
+    with xbmcvfs.File('special://userdata/sources.xml', 'w') as fh:
+        return bool(fh.write('<?xml version="1.0" encoding="utf-8" standalone="yes"?>\n' + ET.tostring(root, encoding='unicode')))
+
+
+def _offer_sources():
+    need = [s for s in REPO_SOURCES if not _installed(s[2])]
+    if not need:
+        return
+    root, have = _read_sources()
+    if root is None:
+        return
+    missing = [s for s in need if s[1].rstrip('/') not in have]
+    if not missing:
+        _repos()   # the links are there, only the repositories are not
+        return
+    dialog = xbmcgui.Dialog()
+    if not dialog.yesno(S(31067), T(32556, ', '.join(s[0] for s in missing)), defaultbutton=xbmcgui.DLG_YESNO_YES_BTN):
+        return
+    if not _add_sources(root, missing):
+        _log('sources.xml could not be written', xbmc.LOGERROR)
+        return
+    _log(f'sources added: {[s[0] for s in missing]}')
+    xbmc.executebuiltin(f'Skin.SetBool({REPO_FLAG})')
+    if dialog.yesno(S(31067), T(32557), defaultbutton=xbmcgui.DLG_YESNO_YES_BTN):
+        xbmc.sleep(500)
+        xbmc.executebuiltin('Quit')
+
+
+# ---------------------------------------------------------------- repositories, after the restart
+
+def _setting(key):
+    return _rpc('Settings.GetSettingValue', {'setting': key}).get('value')
+
+
+def _kodi_allows():
+    return _setting('addons.unknownsources') is True and _setting('addons.updatemode') == 1
+
+
+def _repos():
+    xbmc.executebuiltin(f'Skin.Reset({REPO_FLAG})')
+    need = [s for s in REPO_SOURCES if not _installed(s[2])]
+    if not need:
+        return
+    dialog = xbmcgui.Dialog()
+    if not dialog.yesno(S(31067), T(32558), defaultbutton=xbmcgui.DLG_YESNO_YES_BTN):
+        return
+    monitor = xbmc.Monitor()
+    if not _kodi_allows():
+        # The user changes Kodi's security settings, never this script
+        dialog.ok(S(31067), T(32559, S(36615), S(36422), S(36438)))
+        xbmc.executebuiltin('ActivateWindow(systemsettings,addons.unknownsources)', True)
+        monitor.waitForAbort(1)
+        while xbmc.getCondVisibility('Window.IsActive(systemsettings) | System.HasActiveModalDialog'):
+            if monitor.waitForAbort(0.5):
+                return
+        if _setting('addons.unknownsources') is not True:
+            dialog.ok(S(31067), T(32562))
+            return
+    for name, _url, addon_id in need:
+        dialog.ok(S(31067), T(32560, name, f'{addon_id}-….zip'))
+        xbmc.executebuiltin('InstallFromZip', True)
+        for _ in range(20):
+            if _installed(addon_id) or monitor.waitForAbort(0.5):
+                break
+    missing = [s for s in need if not _installed(s[2])]
+    _log(f'repositories missing after the guided step: {[s[2] for s in missing]}')
+    dialog.ok(S(31067), T(32562) if missing else T(32561))
+    if len(missing) < len(need):
+        xbmc.executebuiltin('UpdateAddonRepos')
+
+
+def run(params=None):
+    params = params or {}
+    if params.get('cmd') == 'repos':
+        _repos()
+        # Closing Kodi for the new sources came before the setup wizard's First steps: do them now
+        from resources.lib import wizard_more
+        wizard_more.first_steps()
+        return
+    # Setup wizard / Advanced > Re-run: confirmed=1 means the user already said yes there
+    if params.get('confirmed') != '1':
+        xbmc.sleep(2000)
+        if not xbmcgui.Dialog().yesno(S(31067), f'{T(32563)}[CR]{T(32460)}'):
+            xbmc.executebuiltin('Skin.SetBool(madnox.extrasinstalled)')
+            return
+    _pick_and_install()
+    xbmc.executebuiltin('Skin.SetBool(madnox.extrasinstalled)')
+    _offer_sources()

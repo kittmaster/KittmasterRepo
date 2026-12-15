@@ -10,6 +10,9 @@
 	<include file="Includes_Backgrounds.xml" />
 	<include file="Includes_VideoLyrics.xml" />
 	<include file="Includes_Home.xml" />
+	<include file="Includes_HomeModern.xml" />
+	<include file="Includes_HomeRowFit.xml" />
+	<include file="Includes_HomeHub.xml" />
 	<include file="Includes_NowPlaying.xml" />
 	<include file="Includes_Home_Dashboards.xml" />
 	<include file="script-skinshortcuts-includes.xml" />
@@ -17,14 +20,21 @@
 	<include file="Includes_MediaMenu.xml" />
 	<include file="Includes_Views.xml" />
 	<include file="Includes_ViewsVariables.xml" />
+	<include file="Includes_ViewsModern.xml" />
+	<include file="Includes_InfoDialogsModern.xml" />
+	<include file="Includes_ColorPickerModern.xml" />
+	<include file="Includes_PlayerModern.xml" />
+	<include file="Includes_SettingsModern.xml" />
 	<include file="Includes_PVR.xml" />
 	<include file="Includes_Settings.xml" />
 	<include file="Includes_Topbar.xml" />
+	<include file="Includes_ModernColors.xml" />
 	<include file="View_050_CoverList.xml" />
 	<include file="View_051_SimpleList.xml" />
 	<include file="View_052_ShowcaseHero.xml" />
 	<include file="View_053_InfoList1.xml" />
 	<include file="View_054_InfoList2.xml" />
+	<include file="Includes_UpNext.xml" />
 	<include file="View_055_LowList.xml" />
 	<include file="View_056_3Panel.xml" />
 	<include file="View_057_3PanelSquare.xml" />
@@ -34,6 +44,15 @@
 	<include file="View_061_Editorial.xml" />
 	<include file="View_062_Immersive.xml" />
 	<include file="View_063_Stage.xml" />
+	<include file="View_064_Bloom.xml" />
+	<include file="View_065_Ledger.xml" />
+	<include file="View_066_Horizon.xml" />
+	<include file="View_067_Ambient.xml" />
+	<include file="View_068_LeanBack.xml" />
+	<include file="View_069_Index.xml" />
+	<include file="View_513_EpisodeGuide.xml" />
+	<include file="View_514_Turntable.xml" />
+	<include file="View_515_Bento.xml" />
 	<include file="View_500_Portrait.xml" />
 	<include file="View_501_Square.xml" />
 	<include file="View_502_Banner.xml" />
@@ -60,6 +79,11 @@
 	<include file="View_541_SquareWall.xml" />
 	<include file="View_542_BannerWall.xml" />
 	<include file="View_543_LandscapeWall.xml" />
+	<include file="Includes_WidgetStyles.xml" />
+	<include file="Includes_Hub.xml" />
+	<include file="Includes_Kids.xml" />
+	<include file="Includes_KidsRows.xml" />
+	<include file="Includes_Help.xml" />
 
 	<constant name="TextureFadeTime">480</constant>
 	<expression name="AreaVisibleVideos">Window.IsVisible(videos) | Window.IsVisible(videoplaylist) | Window.IsVisible(1102)</expression>
@@ -104,22 +128,6 @@
 		<focusedlayout />
 	</include>
 
-	<include name="Hidden_PlayAll_Container_Music_Videos">
-		<!-- Play All Button Content List For Music Videos -->
-		<control type="panel" id="2090">
-			<visible>false</visible>
-			<content>$VAR[MusicInfoMusicVideoContent]</content>
-		</control>
-	</include>
-
-	<include name="Hidden_PlayAll_Container_Albums">
-		<!-- Play All Button Content List For Music Videos -->
-		<control type="panel" id="2091">
-			<visible>false</visible>
-			<content>$VAR[MusicInfoAlbumContentVar]</content>
-		</control>
-	</include>
-
 	<include name="AutoScrollPlot">
 		<autoscroll time="3000" delay="4000" repeat="5000">!Skin.HasSetting(DisableAutoScroll)</autoscroll>
 	</include>
@@ -135,7 +143,7 @@
 		<!-- Set flag BEFORE close so the guard is active throughout the entire replace cycle -->
 		<onclick condition="Window.IsVisible(MyFavourites.xml)">SetProperty(FavsReloading,1,Home)</onclick>
 		<onclick condition="Window.IsVisible(MyFavourites.xml)">Dialog.Close(1115)</onclick>
-		<onclick condition="Window.IsVisible(MyFavourites.xml)">ReplaceWindow(favourites)</onclick>
+		<onclick condition="Window.IsVisible(MyFavourites.xml)">ReplaceWindow(favouritesbrowser)</onclick>
 
 		<!-- All other windows: unchanged -->
 		<onclick condition="!Window.IsVisible(MyFavourites.xml)">SetProperty(ContainerPath,$ESCINFO[Container.FolderPath],home)</onclick>
@@ -158,6 +166,9 @@
 		<param name="top">880</param>
 		<definition>
 			<control type="group">
+				<!-- Modern views: no floor and no fallback gradient (2026-10-07) -->
+				<visible>!$EXP[ModernViewFloorHidden]</visible>
+				<visible>!$EXP[ModernSystemFloorHidden]</visible>
 				<include content="AnimationSlideBottomWindow">
 					<param name="slide">$PARAM[slide]</param>
 					<param name="opencondition">$PARAM[animationopen]</param>
@@ -277,25 +288,60 @@
 		<param name="height">220</param>
 		<param name="heighttexture">200</param>
 		<param name="flipy">false</param>
+		<!-- modern: glass + hairline + soft shadow instead of the Classic panel (player info panels pass $EXP[OSDModern], 2026-10-07) -->
+		<param name="modern">false</param>
 		<definition>
-			<control type="image">
-				<top>$PARAM[topshadow]</top>
-				<width>1920</width>
-				<height>20</height>
-				<texture flipy="$PARAM[flipy]" colordiffuse="$VAR[PanelShadowColorVar]" border="1">panels/floor/shadow.png</texture>
+			<control type="group">
+				<visible>!$PARAM[modern]</visible>
+				<control type="image">
+					<top>$PARAM[topshadow]</top>
+					<width>1920</width>
+					<height>20</height>
+					<texture flipy="$PARAM[flipy]" colordiffuse="$VAR[PanelShadowColorVar]" border="1">panels/floor/shadow.png</texture>
+				</control>
+				<control type="image">
+					<top>$PARAM[top]</top>
+					<width>1920</width>
+					<height>$PARAM[height]</height>
+					<texture flipy="$PARAM[flipy]" colordiffuse="$VAR[PanelStyleColorVar]" border="1,20,1,20">$VAR[PanelStyleFloorVar]</texture>
+				</control>
+				<control type="image">
+					<top>$PARAM[toptexture]</top>
+					<width>1920</width>
+					<height>$PARAM[heighttexture]</height>
+					<aspectratio align="right" scalediffuse="false">scale</aspectratio>
+					<texture flipy="$PARAM[flipy]" colordiffuse="$VAR[PanelTextureColorVar]" border="1">$INFO[Skin.String(PanelTexture.texture)]</texture>
+				</control>
 			</control>
-			<control type="image">
-				<top>$PARAM[top]</top>
-				<width>1920</width>
-				<height>$PARAM[height]</height>
-				<texture flipy="$PARAM[flipy]" colordiffuse="$VAR[PanelStyleColorVar]" border="1,20,1,20">$VAR[PanelStyleFloorVar]</texture>
-			</control>
-			<control type="image">
-				<top>$PARAM[toptexture]</top>
-				<width>1920</width>
-				<height>$PARAM[heighttexture]</height>
-				<aspectratio align="right" scalediffuse="false">scale</aspectratio>
-				<texture flipy="$PARAM[flipy]" colordiffuse="$VAR[PanelTextureColorVar]" border="1">$INFO[Skin.String(PanelTexture.texture)]</texture>
+			<control type="group">
+				<visible>$PARAM[modern]</visible>
+				<control type="image">
+					<top>$PARAM[topshadow]</top>
+					<width>1920</width>
+					<height>20</height>
+					<texture flipy="$PARAM[flipy]" colordiffuse="66000000" border="1">panels/floor/shadow.png</texture>
+				</control>
+				<control type="image">
+					<top>$PARAM[toptexture]</top>
+					<width>1920</width>
+					<height>$PARAM[heighttexture]</height>
+					<texture colordiffuse="$VAR[ModernGlassFAVar]">colors/white.png</texture>
+				</control>
+				<!-- hairline on the edge that faces the picture: bottom edge when flipped (drop-down), top edge otherwise -->
+				<control type="image">
+					<visible>$PARAM[flipy]</visible>
+					<top>$PARAM[topshadow]</top>
+					<width>1920</width>
+					<height>1</height>
+					<texture colordiffuse="1AFFFFFF">colors/white.png</texture>
+				</control>
+				<control type="image">
+					<visible>!$PARAM[flipy]</visible>
+					<top>$PARAM[toptexture]</top>
+					<width>1920</width>
+					<height>1</height>
+					<texture colordiffuse="1AFFFFFF">colors/white.png</texture>
+				</control>
 			</control>
 		</definition>
 	</include>
@@ -313,55 +359,71 @@
 		<param name="reflect">true</param>
 		<param name="reflecttop">965</param>
 		<param name="visible">true</param>
+		<!-- modern: glass over the panel face instead of the Classic panel (2026-10-07, audit A6 / A9) -->
+		<param name="modern">false</param>
 		<definition>
 			<control type="group">
+				<visible>!$PARAM[modern]</visible>
+				<control type="group">
+					<visible>$PARAM[visible]</visible>
+					<control type="image">
+						<left>$PARAM[left]</left>
+						<right>$PARAM[right]</right>
+						<top>$PARAM[reflecttop]</top>
+						<height>$PARAM[height]</height>
+						<texture flipy="true" diffuse="panels/windows/reflect.png" colordiffuse="$VAR[PanelStyleColorVar]" border="40">$VAR[PanelStyleVar]</texture>
+						<visible>$PARAM[reflect]</visible>
+					</control>
+					<control type="image">
+						<left>$PARAM[left]</left>
+						<right>$PARAM[right]</right>
+						<top>$PARAM[top]</top>
+						<height>$PARAM[height]</height>
+						<texture colordiffuse="$VAR[PanelShadowColorVar]" border="50">$VAR[PanelShadowVar]</texture>
+					</control>
+					<control type="image">
+						<left>$PARAM[left]</left>
+						<right>$PARAM[right]</right>
+						<top>$PARAM[top]</top>
+						<height>$PARAM[height]</height>
+						<texture colordiffuse="$VAR[PanelStyleColorVar]" border="60">$VAR[PanelStyleVar]</texture>
+					</control>
+					<control type="image">
+						<left>$PARAM[lefttexture]</left>
+						<right>$PARAM[righttexture]</right>
+						<top>$PARAM[toptexture]</top>
+						<height>$PARAM[heighttexture]</height>
+						<aspectratio align="right" scalediffuse="false">scale</aspectratio>
+						<texture diffuse="$PARAM[diffusetexture]" colordiffuse="$VAR[PanelTextureColorVar]">$INFO[Skin.String(PanelTexture.texture)]</texture>
+						<visible>!Skin.HasSetting(PanelSquare.texture)</visible>
+					</control>
+					<control type="image">
+						<left>$PARAM[lefttexture]</left>
+						<right>$PARAM[righttexture]</right>
+						<top>$PARAM[toptexture]</top>
+						<height>$PARAM[heighttexture]</height>
+						<aspectratio align="right" scalediffuse="false">scale</aspectratio>
+						<texture colordiffuse="$VAR[PanelTextureColorVar]">$INFO[Skin.String(PanelTexture.texture)]</texture>
+						<visible>Skin.HasSetting(PanelSquare.texture)</visible>
+					</control>
+					<control type="image">
+						<left>$PARAM[left]</left>
+						<right>$PARAM[right]</right>
+						<top>$PARAM[top]</top>
+						<height>$PARAM[height]</height>
+						<texture colordiffuse="$VAR[PanelEmbossColorVar]" border="40">$VAR[PanelEmbossVar]</texture>
+					</control>
+				</control>
+			</control>
+			<control type="group">
+				<visible>$PARAM[modern]</visible>
 				<visible>$PARAM[visible]</visible>
 				<control type="image">
-					<left>$PARAM[left]</left>
-					<right>$PARAM[right]</right>
-					<top>$PARAM[reflecttop]</top>
-					<height>$PARAM[height]</height>
-					<texture flipy="true" diffuse="panels/windows/reflect.png" colordiffuse="$VAR[PanelStyleColorVar]" border="40">$VAR[PanelStyleVar]</texture>
-					<visible>$PARAM[reflect]</visible>
-				</control>
-				<control type="image">
-					<left>$PARAM[left]</left>
-					<right>$PARAM[right]</right>
-					<top>$PARAM[top]</top>
-					<height>$PARAM[height]</height>
-					<texture colordiffuse="$VAR[PanelShadowColorVar]" border="50">$VAR[PanelShadowVar]</texture>
-				</control>
-				<control type="image">
-					<left>$PARAM[left]</left>
-					<right>$PARAM[right]</right>
-					<top>$PARAM[top]</top>
-					<height>$PARAM[height]</height>
-					<texture colordiffuse="$VAR[PanelStyleColorVar]" border="60">$VAR[PanelStyleVar]</texture>
-				</control>
-				<control type="image">
 					<left>$PARAM[lefttexture]</left>
 					<right>$PARAM[righttexture]</right>
 					<top>$PARAM[toptexture]</top>
 					<height>$PARAM[heighttexture]</height>
-					<aspectratio align="right" scalediffuse="false">scale</aspectratio>
-					<texture diffuse="$PARAM[diffusetexture]" colordiffuse="$VAR[PanelTextureColorVar]">$INFO[Skin.String(PanelTexture.texture)]</texture>
-					<visible>!Skin.HasSetting(PanelSquare.texture)</visible>
-				</control>
-				<control type="image">
-					<left>$PARAM[lefttexture]</left>
-					<right>$PARAM[righttexture]</right>
-					<top>$PARAM[toptexture]</top>
-					<height>$PARAM[heighttexture]</height>
-					<aspectratio align="right" scalediffuse="false">scale</aspectratio>
-					<texture colordiffuse="$VAR[PanelTextureColorVar]">$INFO[Skin.String(PanelTexture.texture)]</texture>
-					<visible>Skin.HasSetting(PanelSquare.texture)</visible>
-				</control>
-				<control type="image">
-					<left>$PARAM[left]</left>
-					<right>$PARAM[right]</right>
-					<top>$PARAM[top]</top>
-					<height>$PARAM[height]</height>
-					<texture colordiffuse="$VAR[PanelEmbossColorVar]" border="40">$VAR[PanelEmbossVar]</texture>
+					<texture border="20" colordiffuse="$VAR[ModernGlassD9Var]">buttons/modern-chip.png</texture>
 				</control>
 			</control>
 		</definition>
@@ -380,53 +442,68 @@
 		<param name="flipx">false</param>
 		<param name="reflect">true</param>
 		<param name="reflecttop">935</param>
+		<!-- modern: glass over the panel face instead of the Classic panel (2026-10-07, audit A6 / A9) -->
+		<param name="modern">false</param>
 		<definition>
-			<control type="image">
-				<left>$PARAM[left]</left>
-				<top>$PARAM[reflecttop]</top>
-				<width>$PARAM[width]</width>
-				<height>$PARAM[height]</height>
-				<texture flipx="$PARAM[flipx]" flipy="true" diffuse="panels/windows/reflect.png" colordiffuse="$VAR[PanelStyleColorVar]" border="40">$VAR[HalfPanelStyleVar]</texture>
-				<visible>$PARAM[reflect]</visible>
+			<control type="group">
+				<visible>!$PARAM[modern]</visible>
+				<control type="image">
+					<left>$PARAM[left]</left>
+					<top>$PARAM[reflecttop]</top>
+					<width>$PARAM[width]</width>
+					<height>$PARAM[height]</height>
+					<texture flipx="$PARAM[flipx]" flipy="true" diffuse="panels/windows/reflect.png" colordiffuse="$VAR[PanelStyleColorVar]" border="40">$VAR[HalfPanelStyleVar]</texture>
+					<visible>$PARAM[reflect]</visible>
+				</control>
+				<control type="image">
+					<left>$PARAM[left]</left>
+					<top>$PARAM[top]</top>
+					<width>$PARAM[width]</width>
+					<height>$PARAM[height]</height>
+					<texture flipx="$PARAM[flipx]" colordiffuse="$VAR[PanelShadowColorVar]" border="50">$VAR[HalfPanelShadowVar]</texture>
+				</control>
+				<control type="image">
+					<left>$PARAM[left]</left>
+					<top>$PARAM[top]</top>
+					<width>$PARAM[width]</width>
+					<height>$PARAM[height]</height>
+					<texture flipx="$PARAM[flipx]" colordiffuse="$VAR[PanelStyleColorVar]" border="60">$VAR[HalfPanelStyleVar]</texture>
+				</control>
+				<control type="image">
+					<left>$PARAM[lefttexture]</left>
+					<top>$PARAM[toptexture]</top>
+					<width>$PARAM[widthtexture]</width>
+					<height>$PARAM[heighttexture]</height>
+					<aspectratio align="right" scalediffuse="false">scale</aspectratio>
+					<texture flipx="$PARAM[flipx]" diffuse="$PARAM[diffusetexture]" colordiffuse="$VAR[PanelTextureColorVar]">$INFO[Skin.String(PanelTexture.texture)]</texture>
+					<visible>!Skin.HasSetting(PanelSquare.texture)</visible>
+				</control>
+				<control type="image">
+					<left>$PARAM[lefttexture]</left>
+					<top>$PARAM[toptexture]</top>
+					<width>$PARAM[widthtexture]</width>
+					<height>$PARAM[heighttexture]</height>
+					<aspectratio align="right" scalediffuse="false">scale</aspectratio>
+					<texture flipx="$PARAM[flipx]" colordiffuse="$VAR[PanelTextureColorVar]">$INFO[Skin.String(PanelTexture.texture)]</texture>
+					<visible>Skin.HasSetting(PanelSquare.texture)</visible>
+				</control>
+				<control type="image">
+					<left>$PARAM[left]</left>
+					<top>$PARAM[top]</top>
+					<width>$PARAM[width]</width>
+					<height>$PARAM[height]</height>
+					<texture flipx="$PARAM[flipx]" colordiffuse="$VAR[PanelEmbossColorVar]" border="40">$VAR[HalfPanelEmbossVar]</texture>
+				</control>
 			</control>
-			<control type="image">
-				<left>$PARAM[left]</left>
-				<top>$PARAM[top]</top>
-				<width>$PARAM[width]</width>
-				<height>$PARAM[height]</height>
-				<texture flipx="$PARAM[flipx]" colordiffuse="$VAR[PanelShadowColorVar]" border="50">$VAR[HalfPanelShadowVar]</texture>
-			</control>
-			<control type="image">
-				<left>$PARAM[left]</left>
-				<top>$PARAM[top]</top>
-				<width>$PARAM[width]</width>
-				<height>$PARAM[height]</height>
-				<texture flipx="$PARAM[flipx]" colordiffuse="$VAR[PanelStyleColorVar]" border="60">$VAR[HalfPanelStyleVar]</texture>
-			</control>
-			<control type="image">
-				<left>$PARAM[lefttexture]</left>
-				<top>$PARAM[toptexture]</top>
-				<width>$PARAM[widthtexture]</width>
-				<height>$PARAM[heighttexture]</height>
-				<aspectratio align="right" scalediffuse="false">scale</aspectratio>
-				<texture flipx="$PARAM[flipx]" diffuse="$PARAM[diffusetexture]" colordiffuse="$VAR[PanelTextureColorVar]">$INFO[Skin.String(PanelTexture.texture)]</texture>
-				<visible>!Skin.HasSetting(PanelSquare.texture)</visible>
-			</control>
-			<control type="image">
-				<left>$PARAM[lefttexture]</left>
-				<top>$PARAM[toptexture]</top>
-				<width>$PARAM[widthtexture]</width>
-				<height>$PARAM[heighttexture]</height>
-				<aspectratio align="right" scalediffuse="false">scale</aspectratio>
-				<texture flipx="$PARAM[flipx]" colordiffuse="$VAR[PanelTextureColorVar]">$INFO[Skin.String(PanelTexture.texture)]</texture>
-				<visible>Skin.HasSetting(PanelSquare.texture)</visible>
-			</control>
-			<control type="image">
-				<left>$PARAM[left]</left>
-				<top>$PARAM[top]</top>
-				<width>$PARAM[width]</width>
-				<height>$PARAM[height]</height>
-				<texture flipx="$PARAM[flipx]" colordiffuse="$VAR[PanelEmbossColorVar]" border="40">$VAR[HalfPanelEmbossVar]</texture>
+			<control type="group">
+				<visible>$PARAM[modern]</visible>
+				<control type="image">
+					<left>$PARAM[lefttexture]</left>
+					<width>$PARAM[widthtexture]</width>
+					<top>$PARAM[toptexture]</top>
+					<height>$PARAM[heighttexture]</height>
+					<texture border="20" colordiffuse="$VAR[ModernGlassD9Var]">buttons/modern-chip.png</texture>
+				</control>
 			</control>
 		</definition>
 	</include>
@@ -519,85 +596,6 @@
 		<aspectratio align="center" aligny="center">keep</aspectratio>
 	</include>
 
-	<include name="WeatherVerticalList">
-		<include>AnimationVisibleFade</include>
-		<left>460</left>
-		<top>135</top>
-		<width>1325</width>
-		<height>810</height>
-		<onleft>8000</onleft>
-		<itemlayout height="202.5">
-			<control type="image">
-				<bordersize>15</bordersize>
-				<texture colordiffuse="FF000000" border="10">buttons/panel-select-focus.png</texture>
-			</control>
-			<control type="multiimage">
-				<left>35</left>
-				<width>132</width>
-				<include>WeatherIconAnimation</include>
-				<imagepath background="true">$INFO[ListItem.Icon]</imagepath>
-			</control>
-			<control type="label">
-				<top>34</top>
-				<left>188</left>
-				<height>50</height>
-				<font>Font33_Bold_Caps</font>
-				<textcolor>$VAR[PanelTextColorVar]</textcolor>
-				<label>$INFO[ListItem.Label]</label>
-			</control>
-			<control type="label">
-				<top>71</top>
-				<left>188</left>
-				<height>100</height>
-				<textcolor>$VAR[PanelSubTextColorVar]</textcolor>
-				<label>$INFO[ListItem.Label2]</label>
-			</control>
-			<control type="label">
-				<top>14</top>
-				<right>50</right>
-				<height>172.5</height>
-				<align>right</align>
-				<textcolor>$VAR[PanelSubTextColorVar]</textcolor>
-				<label>$INFO[ListItem.Property(label3)]</label>
-			</control>
-		</itemlayout>
-		<focusedlayout height="202.50">
-			<control type="image">
-				<bordersize>15</bordersize>
-				<texture colordiffuse="$VAR[PanelHighlightColorVar]" border="10">buttons/panel-select-focus.png</texture>
-			</control>
-			<control type="multiimage">
-				<left>35</left>
-				<width>132</width>
-				<include>WeatherIconAnimation</include>
-				<imagepath background="true">$INFO[ListItem.Icon]</imagepath>
-			</control>
-			<control type="label">
-				<top>34</top>
-				<left>188</left>
-				<height>50</height>
-				<font>Font33_Bold_Caps</font>
-				<textcolor>$VAR[PanelTextColorVar]</textcolor>
-				<label>$INFO[ListItem.Label]</label>
-			</control>
-			<control type="label">
-				<top>71</top>
-				<left>188</left>
-				<height>100</height>
-				<textcolor>$VAR[PanelSubTextColorVar]</textcolor>
-				<label>$INFO[ListItem.Label2]</label>
-			</control>
-			<control type="label">
-				<top>14</top>
-				<right>50</right>
-				<height>172.5</height>
-				<align>right</align>
-				<textcolor>$VAR[PanelSubTextColorVar]</textcolor>
-				<label>$INFO[ListItem.Property(label3)]</label>
-			</control>
-		</focusedlayout>
-	</include>
-
 	<include name="WeatherHorizontalList">
 		<param name="width">439</param>
 		<definition>
@@ -608,74 +606,103 @@
 			<height>810</height>
 			<orientation>horizontal</orientation>
 			<itemlayout width="$PARAM[width]">
-				<control type="image">
-					<bordersize>15</bordersize>
-					<texture colordiffuse="FF000000" border="10">buttons/panel-select-focus.png</texture>
-				</control>
-				<control type="multiimage">
-					<top>128</top>
-					<height>350</height>
-					<include>WeatherIconAnimation</include>
-					<imagepath background="true">$INFO[ListItem.Icon]</imagepath>
-				</control>
-				<control type="label">
-					<top>30</top>
-					<height>60</height>
-					<align>center</align>
-					<font>Font33_Bold_Caps</font>
-					<textoffsetx>60</textoffsetx>
-					<textcolor>$VAR[PanelTextColorVar]</textcolor>
-					<label>$INFO[ListItem.Label]</label>
-				</control>
-				<control type="label">
-					<top>495</top>
-					<height>300</height>
-					<align>center</align>
-					<textoffsetx>60</textoffsetx>
-					<textcolor>$VAR[PanelSubTextColorVar]</textcolor>
-					<label>$INFO[ListItem.Label2]</label>
+				<control type="group">
+					<!-- TMDb not-in-library dim -->
+					<include>TMDbNotInLibraryDim</include>
+					<control type="image">
+						<bordersize>15</bordersize>
+						<texture colordiffuse="FF000000" border="10">buttons/panel-select-focus.png</texture>
+					</control>
+					<control type="multiimage">
+						<top>128</top>
+						<height>350</height>
+						<include>WeatherIconAnimation</include>
+						<imagepath background="true">$INFO[ListItem.Icon]</imagepath>
+					</control>
+					<control type="label">
+						<top>30</top>
+						<height>60</height>
+						<align>center</align>
+						<font>Font33_Bold_Caps</font>
+						<textoffsetx>60</textoffsetx>
+						<textcolor>$VAR[PanelTextColorVar]</textcolor>
+						<label>$INFO[ListItem.Label]</label>
+					</control>
+					<control type="label">
+						<top>495</top>
+						<height>300</height>
+						<align>center</align>
+						<textoffsetx>60</textoffsetx>
+						<textcolor>$VAR[PanelSubTextColorVar]</textcolor>
+						<label>$INFO[ListItem.Label2]</label>
+					</control>
 				</control>
 			</itemlayout>
 			<focusedlayout width="$PARAM[width]">
-				<control type="image">
-					<bordersize>15</bordersize>
-					<texture colordiffuse="$VAR[PanelHighlightColorVar]" border="10">buttons/panel-select-focus.png</texture>
-				</control>
-				<control type="multiimage">
-					<top>128</top>
-					<height>350</height>
-					<include>WeatherIconAnimation</include>
-					<imagepath background="true">$INFO[ListItem.Icon]</imagepath>
-				</control>
-				<control type="label">
-					<top>30</top>
-					<height>60</height>
-					<align>center</align>
-					<font>Font33_Bold_Caps</font>
-					<textoffsetx>60</textoffsetx>
-					<textcolor>$VAR[PanelTextColorVar]</textcolor>
-					<label>$INFO[ListItem.Label]</label>
-				</control>
-				<control type="label">
-					<top>495</top>
-					<height>300</height>
-					<align>center</align>
-					<textoffsetx>60</textoffsetx>
-					<textcolor>$VAR[PanelSubTextColorVar]</textcolor>
-					<label>$INFO[ListItem.Label2]</label>
+				<control type="group">
+					<!-- TMDb not-in-library dim -->
+					<include>TMDbNotInLibraryDimFocused</include>
+					<control type="image">
+						<bordersize>15</bordersize>
+						<texture colordiffuse="$VAR[PanelHighlightColorVar]" border="10">buttons/panel-select-focus.png</texture>
+					</control>
+					<control type="multiimage">
+						<top>128</top>
+						<height>350</height>
+						<include>WeatherIconAnimation</include>
+						<imagepath background="true">$INFO[ListItem.Icon]</imagepath>
+					</control>
+					<control type="label">
+						<top>30</top>
+						<height>60</height>
+						<align>center</align>
+						<font>Font33_Bold_Caps</font>
+						<textoffsetx>60</textoffsetx>
+						<textcolor>$VAR[PanelTextColorVar]</textcolor>
+						<label>$INFO[ListItem.Label]</label>
+					</control>
+					<control type="label">
+						<top>495</top>
+						<height>300</height>
+						<align>center</align>
+						<textoffsetx>60</textoffsetx>
+						<textcolor>$VAR[PanelSubTextColorVar]</textcolor>
+						<label>$INFO[ListItem.Label2]</label>
+					</control>
 				</control>
 			</focusedlayout>
 		</definition>
 	</include>
 
+	<variable name="WeatherDayLabel1">
+		<value>$LOCALIZE[33006]</value>
+	</variable>
+	<variable name="WeatherDayLabel2">
+		<value>$INFO[Window(weather).Property(Daily.2.LongDay)]</value>
+	</variable>
+	<variable name="WeatherDayLabel3">
+		<value>$INFO[Window(weather).Property(Daily.3.LongDay)]</value>
+	</variable>
+	<variable name="WeatherDayLabel4">
+		<value>$INFO[Window(weather).Property(Daily.4.LongDay)]</value>
+	</variable>
+	<variable name="WeatherDayLabel5">
+		<value>$INFO[Window(weather).Property(Daily.5.LongDay)]</value>
+	</variable>
+	<variable name="WeatherDayLabel6">
+		<value>$INFO[Window(weather).Property(Daily.6.LongDay)]</value>
+	</variable>
+	<variable name="WeatherDayLabel7">
+		<value>$INFO[Window(weather).Property(Daily.7.LongDay)]</value>
+	</variable>
 	<include name="WeatherDayItem">
 		<param name="item" />
 		<definition>
 			<item>
-				<label>$INFO[Window(weather).Property(Daily.$PARAM[item].LongDay)]</label>
+				<label>$VAR[WeatherDayLabel$PARAM[item]]</label>
 				<label2>$INFO[Window(weather).Property(Daily.$PARAM[item].Outlook)]</label2>
 				<icon>$INFO[Skin.String(WeatherIcons.path)]$INFO[Window(weather).Property(Daily.$PARAM[item].FanartCode)]$INFO[Skin.String(WeatherIcons.ext)]</icon>
-				<property name="label3">[COLOR $VAR[PanelHighlightColorVar]]$INFO[Window(weather).Property(Daily.$PARAM[item].HighTemperature)][/COLOR]$INFO[Window(weather).Property(Daily.$PARAM[item].LowTemperature), ]</property>
+				<property name="label3">[COLOR $VAR[PanelHighlightColorVar]]$INFO[Window(weather).Property(Daily.$PARAM[item].HighTemperature)][/COLOR]$INFO[Window(weather).Property(Daily.$PARAM[item].LowTemperature), ]$INFO[Window(weather).Property(Daily.$PARAM[item].Precipitation),[CR][COLOR grey]Precip. ,[/COLOR]]</property>
 				<visible>!String.IsEmpty(Window(Weather).Property(Daily.$PARAM[item].LongDay))</visible>
 			</item>
 		</definition>
@@ -731,7 +758,7 @@
 		</definition>
 	</include>
 
-	<include name="WeatherMapItem">
+	<include name="WeatherMapItemClassic">
 		<param name="item" />
 		<param name="visible">false</param>
 		<definition>
@@ -781,46 +808,163 @@
 		</definition>
 	</include>
 
+	<!-- Modern map layout. Escape hatch: Skin.ToggleSetting(WeatherMapsClassic) + ReloadSkin() -->
+	<include name="WeatherMapItem">
+		<param name="item" />
+		<param name="visible">false</param>
+		<definition>
+			<include content="WeatherMapItemClassic" condition="Skin.HasSetting(WeatherMapsClassic)">
+				<param name="item">$PARAM[item]</param>
+				<param name="visible">$PARAM[visible]</param>
+			</include>
+			<include content="WeatherMapFrame" condition="!Skin.HasSetting(WeatherMapsClassic)">
+				<param name="item">$PARAM[item]</param>
+				<param name="visible">$PARAM[visible] + !ControlGroup(8010).HasFocus()</param>
+				<param name="left">475</param>
+				<param name="width">1295</param>
+			</include>
+			<include content="WeatherMapFrame" condition="!Skin.HasSetting(WeatherMapsClassic)">
+				<param name="item">$PARAM[item]</param>
+				<param name="visible">$PARAM[visible] + ControlGroup(8010).HasFocus()</param>
+				<param name="left">137</param>
+				<param name="width">1645</param>
+			</include>
+		</definition>
+	</include>
+
+	<include name="WeatherMapFrame">
+		<param name="item" />
+		<param name="visible" />
+		<param name="left" />
+		<param name="width" />
+		<definition>
+			<control type="group">
+				<visible>$PARAM[visible]</visible>
+				<include>AnimationVisibleFade</include>
+				<left>$PARAM[left]</left>
+				<top>150</top>
+				<width>$PARAM[width]</width>
+				<height>780</height>
+
+				<!-- Map (rounded via diffuse mask) -->
+				<control type="image">
+					<aspectratio>scale</aspectratio>
+					<texture diffuse="diffuse/rounded14-$PARAM[width]x780.png">$INFO[Window(weather).Property(Map.$PARAM[item].Area)]</texture>
+				</control>
+				<control type="multiimage">
+					<visible>Container(8000).HasFocus(7)</visible>
+					<aspectratio>scale</aspectratio>
+					<imagepath diffuse="diffuse/rounded14-$PARAM[width]x780.png">$INFO[Window(weather).Property(Map.$PARAM[item].Layer)]</imagepath>
+					<timeperimage>300</timeperimage>
+					<fadetime>0</fadetime>
+					<pauseatend>1500</pauseatend>
+					<randomize>false</randomize>
+					<loop>true</loop>
+				</control>
+				<control type="image">
+					<visible>!Container(8000).HasFocus(7)</visible>
+					<aspectratio>scale</aspectratio>
+					<texture diffuse="diffuse/rounded14-$PARAM[width]x780.png">$INFO[Window(weather).Property(Map.$PARAM[item].Layer)]</texture>
+				</control>
+				<!-- Thin rim -->
+				<control type="image">
+					<texture colordiffuse="30FFFFFF" border="16">weather/card-rim.png</texture>
+				</control>
+
+				<!-- Conditions + caption card (bottom-left) -->
+				<control type="group">
+					<left>20</left>
+					<top>630</top>
+					<width>440</width>
+					<height>130</height>
+					<control type="image">
+						<texture colordiffuse="D80E1014" border="16">weather/card.png</texture>
+					</control>
+					<control type="image">
+						<texture colordiffuse="30FFFFFF" border="16">weather/card-rim.png</texture>
+					</control>
+					<control type="multiimage">
+						<left>12</left>
+						<top>10</top>
+						<width>80</width>
+						<height>80</height>
+						<imagepath>$INFO[Skin.String(WeatherIcons.path)]$INFO[Window(weather).Property(Current.FanartCode)]$INFO[Skin.String(WeatherIcons.ext)]</imagepath>
+						<include>WeatherIconAnimation</include>
+					</control>
+					<control type="label">
+						<left>105</left>
+						<top>10</top>
+						<width>320</width>
+						<height>46</height>
+						<font>Font36_Reg</font>
+						<textcolor>$VAR[PanelTextColorVar]</textcolor>
+						<label>$INFO[Window(weather).Property(Current.Temperature)]$INFO[System.TemperatureUnits]</label>
+					</control>
+					<control type="label">
+						<left>105</left>
+						<top>54</top>
+						<width>320</width>
+						<height>34</height>
+						<font>Font25_Reg</font>
+						<textcolor>$VAR[PanelHighlightColorVar]</textcolor>
+						<label>$INFO[Window(weather).Property(Current.Condition)]</label>
+					</control>
+					<control type="label">
+						<left>20</left>
+						<top>92</top>
+						<width>405</width>
+						<height>30</height>
+						<font>Font22_Reg</font>
+						<textcolor>grey</textcolor>
+						<label>$INFO[Window(weather).Property(Map.$PARAM[item].Heading)]$INFO[Window(weather).Property(Updated),  ·  ]</label>
+					</control>
+				</control>
+
+				<!-- Legend card (bottom-right) -->
+				<control type="group">
+					<right>20</right>
+					<top>676</top>
+					<width>396</width>
+					<height>84</height>
+					<control type="image">
+						<texture colordiffuse="D80E1014" border="16">weather/card.png</texture>
+					</control>
+					<control type="image">
+						<texture colordiffuse="30FFFFFF" border="16">weather/card-rim.png</texture>
+					</control>
+					<control type="image">
+						<left>20</left>
+						<top>12</top>
+						<width>356</width>
+						<height>60</height>
+						<aspectratio align="center" aligny="center">keep</aspectratio>
+						<texture>$INFO[Window(weather).Property(Map.$PARAM[item].Legend)]</texture>
+					</control>
+				</control>
+			</control>
+		</definition>
+	</include>
+
 	<!-- Search -->
 	<include name="Custom1112PortraitSearchContainer">
 		<param name="id" />
 		<param name="case">false</param>
 		<param name="content" />
+		<param name="infoclick">false</param>
 		<definition>
 			<control type="list" id="$PARAM[id]">
 				<visible>Integer.IsGreater(Container($PARAM[id]).NumItems,0) | Container($PARAM[id]).IsUpdating</visible>
-				<top>180</top>
+				<top>10</top>
 				<left>30</left>
 				<right>30</right>
-				<height>575</height>
+				<height>420</height>
 				<onleft>9050</onleft>
 				<orientation>horizontal</orientation>
 				<include>ContainerScrollTime</include>
-				<itemlayout height="339" width="232.5">
+				<itemlayout height="339" width="232.5" condition="!Skin.HasSetting(View1112Modern)">
 					<control type="group">
-						<visible>!Skin.HasSetting(View540VideoCase)</visible>
-						<include content="ViewArtwork">
-							<param name="texturefadetime">0</param>
-							<param name="watchedstatusvisible">!Skin.HasSetting(View540DisableWatchedStatus)</param>
-							<param name="diffuse">diffuse/rounded5-243x364.png</param>
-						</include>
-					</control>
-					<control type="group">
-						<visible>Skin.HasSetting(View540VideoCase)</visible>
-						<include content="ViewArtworkVideoCase">
-							<param name="logoheight">27</param>
-							<param name="texturefadetime">0</param>
-							<param name="bordersize">16,35,16,18</param>
-							<param name="watchedstatustop">39</param>
-							<param name="watchedstatusvisible">!Skin.HasSetting(View540DisableWatchedStatus)</param>
-						</include>
-					</control>
-				</itemlayout>
-				<focusedlayout height="339" width="232.5">
-					<control type="group">
-						<control type="image">
-							<texture colordiffuse="$VAR[PanelHighlightColorVar]" border="10">buttons/thumb-select-focus.png</texture>
-						</control>
+						<!-- TMDb not-in-library dim -->
+						<include>TMDbNotInLibraryDim</include>
 						<control type="group">
 							<visible>!Skin.HasSetting(View540VideoCase)</visible>
 							<include content="ViewArtwork">
@@ -834,17 +978,137 @@
 							<include content="ViewArtworkVideoCase">
 								<param name="logoheight">27</param>
 								<param name="texturefadetime">0</param>
-								<param name="bordersize">16,36,16,18</param>
+								<param name="bordersize">16,35,16,18</param>
 								<param name="watchedstatustop">39</param>
 								<param name="watchedstatusvisible">!Skin.HasSetting(View540DisableWatchedStatus)</param>
 							</include>
 						</control>
 					</control>
+				</itemlayout>
+				<focusedlayout height="339" width="232.5" condition="!Skin.HasSetting(View1112Modern)">
+					<control type="group">
+						<!-- TMDb not-in-library dim -->
+						<include>TMDbNotInLibraryDimFocused</include>
+						<control type="group">
+							<control type="image">
+								<texture colordiffuse="$VAR[PanelHighlightColorVar]" border="10">buttons/thumb-select-focus.png</texture>
+							</control>
+							<control type="group">
+								<visible>!Skin.HasSetting(View540VideoCase)</visible>
+								<include content="ViewArtwork">
+									<param name="texturefadetime">0</param>
+									<param name="watchedstatusvisible">!Skin.HasSetting(View540DisableWatchedStatus)</param>
+									<param name="diffuse">diffuse/rounded5-243x364.png</param>
+								</include>
+							</control>
+							<control type="group">
+								<visible>Skin.HasSetting(View540VideoCase)</visible>
+								<include content="ViewArtworkVideoCase">
+									<param name="logoheight">27</param>
+									<param name="texturefadetime">0</param>
+									<param name="bordersize">16,36,16,18</param>
+									<param name="watchedstatustop">39</param>
+									<param name="watchedstatusvisible">!Skin.HasSetting(View540DisableWatchedStatus)</param>
+								</include>
+							</control>
+						</control>
+					</control>
 				</focusedlayout>
+				<!-- Modern (View1112Modern, item 4c): rounded, ring + glow on focus like the Modern views -->
+				<itemlayout height="339" width="232.5" condition="Skin.HasSetting(View1112Modern)">
+					<control type="group">
+						<include>TMDbNotInLibraryDim</include>
+						<include content="ModernCoverItem">
+							<param name="edge">01000000</param>
+							<param name="diffuse">diffuse/rounded10-210x315.png</param>
+							<param name="watchedstatusvisible">!Skin.HasSetting(View540DisableWatchedStatus)</param>
+						</include>
+					</control>
+				</itemlayout>
+				<focusedlayout height="339" width="232.5" condition="Skin.HasSetting(View1112Modern)">
+					<control type="group">
+						<include>TMDbNotInLibraryDimFocused</include>
+						<control type="group">
+							<animation effect="zoom" start="100" end="108" center="auto" time="240" condition="$EXP[MotionFull]">focus</animation>
+							<animation effect="zoom" start="108" end="100" center="auto" time="240" condition="$EXP[MotionFull]">unfocus</animation>
+							<include content="ModernHalo">
+								<param name="id">1112</param>
+								<param name="left">-46</param>
+								<param name="top">-68</param>
+								<param name="width">325</param>
+								<param name="height">475</param>
+								<param name="opacity">70</param>
+							</include>
+							<include content="ModernCoverItem">
+								<param name="diffuse">diffuse/rounded10-210x315.png</param>
+								<param name="watchedstatusvisible">!Skin.HasSetting(View540DisableWatchedStatus)</param>
+								<param name="edge">$VAR[ModernAccentVar]</param>
+								<param name="color">FFFFFFFF</param>
+							</include>
+						</control>
+					</control>
+				</focusedlayout>
+				<!-- infoclick (TMDb rows, item 4a): open the info dialog instead of TMDb Helper's player chooser.
+				     With the condition false no action runs, so the item's own click applies. -->
+				<onclick condition="$PARAM[infoclick]">Action(Info)</onclick>
 				<content>$PARAM[content]</content>
 				<content>$PARAM[content2]</content>
 			</control>
 		</definition>
+	</include>
+	<!-- Search (1112) Add-ons row (roadmap item 4b, 2026-10-17): Kodi's own add-on search -->
+	<include name="Custom1112AddonRows">
+		<include content="Custom1112SearchInfoContainer">
+			<param name="id">8019</param>
+			<param name="label">$LOCALIZE[31817]</param>
+		</include>
+		<include content="Custom1112SquareSearchContainer">
+			<param name="id">8019</param>
+			<param name="content">addons://search/$INFO[Skin.String(SearchTerm)]</param>
+		</include>
+	</include>
+	<!-- Search (1112) YouTube row (item 4b): only loaded when plugin.video.youtube is installed + enabled -->
+	<include name="Custom1112YouTubeRows">
+		<include content="Custom1112SearchInfoContainer">
+			<param name="id">8020</param>
+			<param name="label">$LOCALIZE[31101]</param>
+		</include>
+		<include content="Custom1112SquareSearchContainer">
+			<param name="id">8020</param>
+			<param name="content">$INFO[Window(Home).Property(Madnox.Search.youtube)]</param>
+		</include>
+	</include>
+	<!-- Search (1112) TMDb rows (roadmap item 4a, 2026-10-17): TMDb Helper search for the term; only loaded when TMDb Helper is enabled.
+	     Content = Window(Home).Property(Madnox.Search.movie|tv|person), set by script.skin.madnox action=search_prepare only
+	     when that search has results (an empty TMDb Helper search makes Kodi pop "Choose action / Play with ..."). -->
+	<include name="Custom1112TMDbRows">
+		<include content="Custom1112SearchInfoContainer">
+			<param name="id">8016</param>
+			<param name="label">$LOCALIZE[31814]</param>
+		</include>
+		<include content="Custom1112PortraitSearchContainer">
+			<param name="id">8016</param>
+			<param name="infoclick">true</param>
+			<param name="content">$INFO[Window(Home).Property(Madnox.Search.movie)]</param>
+		</include>
+		<include content="Custom1112SearchInfoContainer">
+			<param name="id">8017</param>
+			<param name="label">$LOCALIZE[31815]</param>
+		</include>
+		<include content="Custom1112PortraitSearchContainer">
+			<param name="id">8017</param>
+			<param name="infoclick">true</param>
+			<param name="content">$INFO[Window(Home).Property(Madnox.Search.tv)]</param>
+		</include>
+		<include content="Custom1112SearchInfoContainer">
+			<param name="id">8018</param>
+			<param name="label">$LOCALIZE[31816]</param>
+		</include>
+		<include content="Custom1112PortraitSearchContainer">
+			<param name="id">8018</param>
+			<param name="infoclick">true</param>
+			<param name="content">$INFO[Window(Home).Property(Madnox.Search.person)]</param>
+		</include>
 	</include>
 
 	<include name="Custom1112SquareSearchContainer">
@@ -854,38 +1118,17 @@
 		<definition>
 			<control type="panel" id="$PARAM[id]">
 				<visible>Integer.IsGreater(Container($PARAM[id]).NumItems,0) | Container($PARAM[id]).IsUpdating</visible>
-				<top>180</top>
+				<top>10</top>
 				<left>30</left>
 				<right>30</right>
-				<height>545</height>
+				<height>420</height>
 				<onleft>9050</onleft>
 				<orientation>horizontal</orientation>
 				<include>ContainerScrollTime</include>
-				<itemlayout height="310" width="310">
+				<itemlayout height="310" width="310" condition="!Skin.HasSetting(View1112Modern)">
 					<control type="group">
-						<visible>!Skin.HasSetting(View540VideoCase)</visible>
-						<include content="ViewArtwork">
-							<param name="texturefadetime">0</param>
-							<param name="watchedstatusvisible">!Skin.HasSetting(View540DisableWatchedStatus)</param>
-							<param name="diffuse">diffuse/rounded5-243x364.png</param>
-						</include>
-					</control>
-					<control type="group">
-						<visible>Skin.HasSetting(View540VideoCase)</visible>
-						<include content="ViewArtworkVideoCase">
-							<param name="logoheight">27</param>
-							<param name="texturefadetime">0</param>
-							<param name="bordersize">16,35,16,18</param>
-							<param name="watchedstatustop">39</param>
-							<param name="watchedstatusvisible">!Skin.HasSetting(View540DisableWatchedStatus)</param>
-						</include>
-					</control>
-				</itemlayout>
-				<focusedlayout height="310" width="310">
-					<control type="group">
-						<control type="image">
-							<texture colordiffuse="$VAR[PanelHighlightColorVar]" border="10">buttons/thumb-select-focus.png</texture>
-						</control>
+						<!-- TMDb not-in-library dim -->
+						<include>TMDbNotInLibraryDim</include>
 						<control type="group">
 							<visible>!Skin.HasSetting(View540VideoCase)</visible>
 							<include content="ViewArtwork">
@@ -899,9 +1142,72 @@
 							<include content="ViewArtworkVideoCase">
 								<param name="logoheight">27</param>
 								<param name="texturefadetime">0</param>
-								<param name="bordersize">16,36,16,18</param>
+								<param name="bordersize">16,35,16,18</param>
 								<param name="watchedstatustop">39</param>
 								<param name="watchedstatusvisible">!Skin.HasSetting(View540DisableWatchedStatus)</param>
+							</include>
+						</control>
+					</control>
+				</itemlayout>
+				<focusedlayout height="310" width="310" condition="!Skin.HasSetting(View1112Modern)">
+					<control type="group">
+						<!-- TMDb not-in-library dim -->
+						<include>TMDbNotInLibraryDimFocused</include>
+						<control type="group">
+							<control type="image">
+								<texture colordiffuse="$VAR[PanelHighlightColorVar]" border="10">buttons/thumb-select-focus.png</texture>
+							</control>
+							<control type="group">
+								<visible>!Skin.HasSetting(View540VideoCase)</visible>
+								<include content="ViewArtwork">
+									<param name="texturefadetime">0</param>
+									<param name="watchedstatusvisible">!Skin.HasSetting(View540DisableWatchedStatus)</param>
+									<param name="diffuse">diffuse/rounded5-243x364.png</param>
+								</include>
+							</control>
+							<control type="group">
+								<visible>Skin.HasSetting(View540VideoCase)</visible>
+								<include content="ViewArtworkVideoCase">
+									<param name="logoheight">27</param>
+									<param name="texturefadetime">0</param>
+									<param name="bordersize">16,36,16,18</param>
+									<param name="watchedstatustop">39</param>
+									<param name="watchedstatusvisible">!Skin.HasSetting(View540DisableWatchedStatus)</param>
+								</include>
+							</control>
+						</control>
+					</control>
+				</focusedlayout>
+				<!-- Modern (View1112Modern, item 4c): rounded, ring + glow on focus like the Modern views -->
+				<itemlayout height="310" width="310" condition="Skin.HasSetting(View1112Modern)">
+					<control type="group">
+						<include>TMDbNotInLibraryDim</include>
+						<include content="ModernCoverItem">
+							<param name="edge">01000000</param>
+							<param name="diffuse">diffuse/rounded10-287x287.png</param>
+							<param name="watchedstatusvisible">!Skin.HasSetting(View540DisableWatchedStatus)</param>
+						</include>
+					</control>
+				</itemlayout>
+				<focusedlayout height="310" width="310" condition="Skin.HasSetting(View1112Modern)">
+					<control type="group">
+						<include>TMDbNotInLibraryDimFocused</include>
+						<control type="group">
+							<animation effect="zoom" start="100" end="108" center="auto" time="240" condition="$EXP[MotionFull]">focus</animation>
+							<animation effect="zoom" start="108" end="100" center="auto" time="240" condition="$EXP[MotionFull]">unfocus</animation>
+							<include content="ModernHalo">
+								<param name="id">1112</param>
+								<param name="left">-60</param>
+								<param name="top">-60</param>
+								<param name="width">430</param>
+								<param name="height">430</param>
+								<param name="opacity">70</param>
+							</include>
+							<include content="ModernCoverItem">
+								<param name="diffuse">diffuse/rounded10-287x287.png</param>
+								<param name="watchedstatusvisible">!Skin.HasSetting(View540DisableWatchedStatus)</param>
+								<param name="edge">$VAR[ModernAccentVar]</param>
+								<param name="color">FFFFFFFF</param>
 							</include>
 						</control>
 					</control>
@@ -923,13 +1229,42 @@
 				<height>180</height>
 				<itemgap>10</itemgap>
 				<usecontrolcoords>true</usecontrolcoords>
+				<control type="grouplist">
+					<visible>Skin.HasSetting(View1112Modern)</visible>
+					<height>40</height>
+					<orientation>horizontal</orientation>
+					<itemgap>14</itemgap>
+					<usecontrolcoords>true</usecontrolcoords>
+					<control type="label">
+						<width>auto</width>
+						<height>40</height>
+						<font>Font30_Bold</font>
+						<textcolor>FFFFFFFF</textcolor>
+						<label>$PARAM[label]</label>
+					</control>
+					<control type="label">
+						<width>auto</width>
+						<height>40</height>
+						<font>Font28_Reg</font>
+						<textcolor>$VAR[ModernAccentVar]</textcolor>
+						<label>$INFO[Container($PARAM[id]).NumItems]</label>
+					</control>
+				</control>
+				<control type="image">
+					<visible>Skin.HasSetting(View1112Modern)</visible>
+					<width>90</width>
+					<height>4</height>
+					<texture colordiffuse="$VAR[ModernAccentVar]" border="2">colors/white.png</texture>
+				</control>
 				<control type="label" id="$PARAM[id]1">
+					<visible>!Skin.HasSetting(View1112Modern)</visible>
 					<height>32</height>
 					<font>Font30_Bold</font>
 					<textcolor>$VAR[PanelHighlightColorVar]</textcolor>
 					<label>$INFO[Container($PARAM[id]).NumItems,$PARAM[label] (,)]</label>
 				</control>
 				<control type="image" id="$PARAM[id]2">
+					<visible>!Skin.HasSetting(View1112Modern)</visible>
 					<width>388</width>
 					<height>4</height>
 					<aspectratio>scale</aspectratio>
@@ -1082,70 +1417,71 @@
 
 	<include name="3PageArrowIndicators">
 		<!-- 3 Page Indicator Max Limit 24 (Expandable) -->
+		<!-- 9004 on 110/112 (video details) shows 7 rows since the 2nd header line; person bio 9004, 9002 and 9010 still show 8 -->
 		<!-- Indicator For First Page (Right Arrow Only If There Are More Than 8 Items) -->
 		<control type="image" id="firstPageRightIndicator">
 			<visible>
-					[[Container(9000).HasFocus(110) | Container(9000).HasFocus(112) | Container(9000).HasFocus(100001)] + Integer.IsLessOrEqual(Container(9004).CurrentItem, 8) + Integer.IsGreater(Container(9004).NumItems, 8)] | [Control.IsVisible(9002) + Integer.IsLessOrEqual(Container(9002).CurrentItem, 8) + Integer.IsGreater(Container(9002).NumItems, 8)] |
+					[[Container(9000).HasFocus(110) | Container(9000).HasFocus(112)] + Integer.IsLessOrEqual(Container(9004).CurrentItem, 7) + Integer.IsGreater(Container(9004).NumItems, 7)] | [Container(9000).HasFocus(100001) + Integer.IsLessOrEqual(Container(9004).CurrentItem, 8) + Integer.IsGreater(Container(9004).NumItems, 8)] | [Control.IsVisible(9002) + Integer.IsLessOrEqual(Container(9002).CurrentItem, 8) + Integer.IsGreater(Container(9002).NumItems, 8)] |
 					[[Container(9000).HasFocus(107) | Container(9000).HasFocus(112)] + Integer.IsLessOrEqual(Container(9010).CurrentItem, 8) + Integer.IsGreater(Container(9010).NumItems, 8)]
 			</visible>
 			<posx>1086</posx>
 			<posy>48</posy>
 			<width>50</width>
 			<height>50</height>
-			<texture>special://skin/media/buttons/arrow-right-focus-blue.png</texture>
+			<texture>buttons/arrow-right-focus-white.png</texture>
 			<!-- Right Arrow-->
 		</control>
 
 		<!-- Indicator For Second Page Left Arrow In 2-Page Mode -->
 		<control type="image" id="secondPageLeftIndicator2PageMode">
-			<visible>[Integer.IsLessOrEqual(Container(9004).NumItems, 16) +[Container(9000).HasFocus(110) | Container(9000).HasFocus(112) | Container(9000).HasFocus(100001)] + Integer.IsGreater(Container(9004).CurrentItem, 8) + Integer.IsLessOrEqual(Container(9004).CurrentItem, 16)] |[Integer.IsLessOrEqual(Container(9002).NumItems, 16) + Control.IsVisible(9002) + Integer.IsGreater(Container(9002).CurrentItem, 8) + Integer.IsLessOrEqual(Container(9002).CurrentItem, 16)] |[Integer.IsLessOrEqual(Container(9010).NumItems, 16) +[Container(9000).HasFocus(107) | Container(9000).HasFocus(112)] + Integer.IsGreater(Container(9010).CurrentItem, 8) + Integer.IsLessOrEqual(Container(9010).CurrentItem, 16)]
+			<visible>[Integer.IsLessOrEqual(Container(9004).NumItems, 14) + [Container(9000).HasFocus(110) | Container(9000).HasFocus(112)] + Integer.IsGreater(Container(9004).CurrentItem, 7) + Integer.IsLessOrEqual(Container(9004).CurrentItem, 14)] | [Integer.IsLessOrEqual(Container(9004).NumItems, 16) + Container(9000).HasFocus(100001) + Integer.IsGreater(Container(9004).CurrentItem, 8) + Integer.IsLessOrEqual(Container(9004).CurrentItem, 16)] |[Integer.IsLessOrEqual(Container(9002).NumItems, 16) + Control.IsVisible(9002) + Integer.IsGreater(Container(9002).CurrentItem, 8) + Integer.IsLessOrEqual(Container(9002).CurrentItem, 16)] |[Integer.IsLessOrEqual(Container(9010).NumItems, 16) +[Container(9000).HasFocus(107) | Container(9000).HasFocus(112)] + Integer.IsGreater(Container(9010).CurrentItem, 8) + Integer.IsLessOrEqual(Container(9010).CurrentItem, 16)]
 			</visible>
-			<posx>1086</posx>
+			<posx>1031</posx>
 			<!-- Match The Position Of The Right Arrow From Page 1 -->
 			<posy>48</posy>
 			<width>50</width>
 			<height>50</height>
-			<texture>special://skin/media/buttons/arrow-left-focus-blue.png</texture>
+			<texture>buttons/arrow-left-focus-white.png</texture>
 			<!-- Left Arrow -->
 		</control>
 
 		<!-- Indicator For Second Page Right Arrow In 3-Page Mode -->
 		<control type="image" id="secondPageRightIndicator3PageMode">
-			<visible>[Integer.IsGreater(Container(9004).NumItems, 16) +[Container(9000).HasFocus(110) | Container(9000).HasFocus(112) | Container(9000).HasFocus(100001)] + Integer.IsGreater(Container(9004).CurrentItem, 8) + Integer.IsLessOrEqual(Container(9004).CurrentItem, 16)] |[Integer.IsGreater(Container(9002).NumItems, 16) + Control.IsVisible(9002) + Integer.IsGreater(Container(9002).CurrentItem, 8) + Integer.IsLessOrEqual(Container(9002).CurrentItem, 16)] |[Integer.IsGreater(Container(9010).NumItems, 16) +[Container(9000).HasFocus(107) | Container(9000).HasFocus(112)] + Integer.IsGreater(Container(9010).CurrentItem, 8) + Integer.IsLessOrEqual(Container(9010).CurrentItem, 16)]
+			<visible>[Integer.IsGreater(Container(9004).NumItems, 14) + [Container(9000).HasFocus(110) | Container(9000).HasFocus(112)] + Integer.IsGreater(Container(9004).CurrentItem, 7) + Integer.IsLessOrEqual(Container(9004).CurrentItem, 14)] | [Integer.IsGreater(Container(9004).NumItems, 16) + Container(9000).HasFocus(100001) + Integer.IsGreater(Container(9004).CurrentItem, 8) + Integer.IsLessOrEqual(Container(9004).CurrentItem, 16)] |[Integer.IsGreater(Container(9002).NumItems, 16) + Control.IsVisible(9002) + Integer.IsGreater(Container(9002).CurrentItem, 8) + Integer.IsLessOrEqual(Container(9002).CurrentItem, 16)] |[Integer.IsGreater(Container(9010).NumItems, 16) +[Container(9000).HasFocus(107) | Container(9000).HasFocus(112)] + Integer.IsGreater(Container(9010).CurrentItem, 8) + Integer.IsLessOrEqual(Container(9010).CurrentItem, 16)]
 			</visible>
 			<posx>1086</posx>
 			<!-- Right Arrow In 3-Page Mode -->
 			<posy>48</posy>
 			<width>50</width>
 			<height>50</height>
-			<texture>special://skin/media/buttons/arrow-right-focus-blue.png</texture>
+			<texture>buttons/arrow-right-focus-white.png</texture>
 			<!-- Right Arrow -->
 		</control>
 
 		<!-- Indicator For Second Page Left Arrow In 3-Page Mode -->
 		<control type="image" id="secondPageLeftIndicator3PageMode">
-			<visible>[Integer.IsGreater(Container(9004).NumItems, 16) +[Container(9000).HasFocus(110) | Container(9000).HasFocus(112) | Container(9000).HasFocus(100001)] + Integer.IsGreater(Container(9004).CurrentItem, 8) + 	Integer.IsLessOrEqual(Container(9004).CurrentItem, 16)] |[Integer.IsGreater(Container(9002).NumItems, 16) + Control.IsVisible(9002) + Integer.IsGreater(Container(9002).CurrentItem, 8) + Integer.IsLessOrEqual(Container(9002).CurrentItem, 16)] |[Integer.IsGreater(Container(9010).NumItems, 16) +[Container(9000).HasFocus(107) | Container(9000).HasFocus(112)] + Integer.IsGreater(Container(9010).CurrentItem, 8) + Integer.IsLessOrEqual(Container(9010).CurrentItem, 16)]
+			<visible>[Integer.IsGreater(Container(9004).NumItems, 14) + [Container(9000).HasFocus(110) | Container(9000).HasFocus(112)] + Integer.IsGreater(Container(9004).CurrentItem, 7) + Integer.IsLessOrEqual(Container(9004).CurrentItem, 14)] | [Integer.IsGreater(Container(9004).NumItems, 16) + Container(9000).HasFocus(100001) + Integer.IsGreater(Container(9004).CurrentItem, 8) + Integer.IsLessOrEqual(Container(9004).CurrentItem, 16)] |[Integer.IsGreater(Container(9002).NumItems, 16) + Control.IsVisible(9002) + Integer.IsGreater(Container(9002).CurrentItem, 8) + Integer.IsLessOrEqual(Container(9002).CurrentItem, 16)] |[Integer.IsGreater(Container(9010).NumItems, 16) +[Container(9000).HasFocus(107) | Container(9000).HasFocus(112)] + Integer.IsGreater(Container(9010).CurrentItem, 8) + Integer.IsLessOrEqual(Container(9010).CurrentItem, 16)]
 			</visible>
 			<posx>1031</posx>
 			<!-- Adjusted Position To Avoid Overlap -->
 			<posy>48</posy>
 			<width>50</width>
 			<height>50</height>
-			<texture>special://skin/media/buttons/arrow-left-focus-blue.png</texture>
+			<texture>buttons/arrow-left-focus-white.png</texture>
 			<!-- Left Arrow -->
 		</control>
 
 		<!-- Indicator For Third Page (Left Arrow Only If More Than 16 Items) -->
 		<control type="image" id="thirdPageLeftIndicator">
 			<visible>
-					[[Container(9000).HasFocus(110) | Container(9000).HasFocus(112) | Container(9000).HasFocus(100001)] + Integer.IsGreater(Container(9004).CurrentItem, 16)] |[Control.IsVisible(9002) + Integer.IsGreater(Container(9002).CurrentItem, 16)]	|
+					[[Container(9000).HasFocus(110) | Container(9000).HasFocus(112)] + Integer.IsGreater(Container(9004).CurrentItem, 14)] | [Container(9000).HasFocus(100001) + Integer.IsGreater(Container(9004).CurrentItem, 16)] |[Control.IsVisible(9002) + Integer.IsGreater(Container(9002).CurrentItem, 16)]	|
 					[[Container(9000).HasFocus(107) | Container(9000).HasFocus(112)] + Integer.IsGreater(Container(9010).CurrentItem, 16)]
 			</visible>
-			<posx>1086</posx>
+			<posx>1031</posx>
 			<posy>48</posy>
 			<width>50</width>
 			<height>50</height>
-			<texture>special://skin/media/buttons/arrow-left-focus-blue.png</texture>
+			<texture>buttons/arrow-left-focus-white.png</texture>
 			<!-- Left Arrow -->
 		</control>
 	</include>
@@ -1158,17 +1494,17 @@
 			<posy>48</posy>
 			<width>50</width>
 			<height>50</height>
-			<texture>special://skin/media/buttons/arrow-right-focus-blue.png</texture>
+			<texture>buttons/arrow-right-focus-white.png</texture>
 		</control>
 
 		<!-- Indicator For Second Page Left Arrow In 2-Page Mode -->
 		<control type="image" id="secondPageLeftIndicator2PageMode">
 			<visible>[Container(9000).HasFocus(103) | Container(9000).HasFocus(112) | Control.HasFocus(9002)] + Integer.IsLessOrEqual(Container(9002).NumItems, 14) + Integer.IsGreater(Container(9002).CurrentItem, 7) + Integer.IsLessOrEqual(Container(9002).CurrentItem, 14)</visible>
-			<posx>1086</posx>
+			<posx>1031</posx>
 			<posy>48</posy>
 			<width>50</width>
 			<height>50</height>
-			<texture>special://skin/media/buttons/arrow-left-focus-blue.png</texture>
+			<texture>buttons/arrow-left-focus-white.png</texture>
 		</control>
 
 		<!-- Indicator For Second Page Right Arrow In 3-Page Mode -->
@@ -1178,7 +1514,7 @@
 			<posy>48</posy>
 			<width>50</width>
 			<height>50</height>
-			<texture>special://skin/media/buttons/arrow-right-focus-blue.png</texture>
+			<texture>buttons/arrow-right-focus-white.png</texture>
 		</control>
 
 		<!-- Indicator For Second Page Left Arrow In 3-Page Mode -->
@@ -1188,17 +1524,17 @@
 			<posy>48</posy>
 			<width>50</width>
 			<height>50</height>
-			<texture>special://skin/media/buttons/arrow-left-focus-blue.png</texture>
+			<texture>buttons/arrow-left-focus-white.png</texture>
 		</control>
 
 		<!-- Indicator For Third Page (Left Arrow Only If More Than 14 Items) -->
 		<control type="image" id="thirdPageLeftIndicator">
 			<visible>[Container(9000).HasFocus(103) | Container(9000).HasFocus(112) | Control.HasFocus(9002)] + Integer.IsGreater(Container(9002).CurrentItem, 14)</visible>
-			<posx>1086</posx>
+			<posx>1031</posx>
 			<posy>48</posy>
 			<width>50</width>
 			<height>50</height>
-			<texture>special://skin/media/buttons/arrow-left-focus-blue.png</texture>
+			<texture>buttons/arrow-left-focus-white.png</texture>
 		</control>
 	</include>
 
@@ -1253,16 +1589,93 @@
 	</variable>
 
 	<variable name="PersonMoviesContentVar">
-		<value condition="!String.IsEmpty(ListItem.Property(tmdb_id))">plugin://plugin.video.themoviedb.helper?info=stars_in_movies&amp;type=person&amp;tmdb_id=$INFO[ListItem.Property(tmdb_id)]&amp;nextpage=false&amp;limit=100</value>
+		<!-- item 7: "More..." tile loads the next TMDb Helper page in place (cleared on DialogVideoInfo load) -->
+		<value condition="!String.IsEmpty(Window(Home).Property(MadnoxFilmMovies))">$INFO[Window(Home).Property(MadnoxFilmMovies)]</value>
+		<value condition="!String.IsEmpty(ListItem.Property(tmdb_id))">plugin://plugin.video.themoviedb.helper?info=stars_in_movies&amp;type=person&amp;tmdb_id=$INFO[ListItem.Property(tmdb_id)]&amp;limit=100</value>
 	</variable>
 
 	<variable name="PersonTVShowsContentVar">
-		<value condition="!String.IsEmpty(ListItem.Property(tmdb_id))">plugin://plugin.video.themoviedb.helper?info=stars_in_tvshows&amp;type=person&amp;tmdb_id=$INFO[ListItem.Property(tmdb_id)]&amp;nextpage=false&amp;limit=100</value>
+		<!-- item 7: "More..." tile loads the next TMDb Helper page in place (cleared on DialogVideoInfo load) -->
+		<value condition="!String.IsEmpty(Window(Home).Property(MadnoxFilmTV))">$INFO[Window(Home).Property(MadnoxFilmTV)]</value>
+		<value condition="!String.IsEmpty(ListItem.Property(tmdb_id))">plugin://plugin.video.themoviedb.helper?info=stars_in_tvshows&amp;type=person&amp;tmdb_id=$INFO[ListItem.Property(tmdb_id)]&amp;limit=100</value>
 	</variable>
 
 	<variable name="PersonImagesContentVar">
 		<value condition="!String.IsEmpty(ListItem.Property(tmdb_id))">plugin://plugin.video.themoviedb.helper?info=images&amp;type=person&amp;tmdb_id=$INFO[ListItem.Property(tmdb_id)]</value>
 	</variable>
+
+	<!-- Collection completion (item 13 #8): green owned bar + count pill on movie sets (Object_ProgressBar + ModernCoverItem) -->
+	<include name="CollectionCompletionBadge">
+		<param name="left" default="25" />
+		<param name="right" default="25" />
+		<param name="bottom" default="24" />
+		<param name="height" default="8" />
+		<param name="pilltop" default="20" />
+		<param name="color" default="FF0099CC" />
+		<definition>
+			<control type="group">
+				<visible>$EXP[CollectionCompletionShow]</visible>
+				<left>$PARAM[left]</left>
+				<right>$PARAM[right]</right>
+				<bottom>$PARAM[bottom]</bottom>
+				<height>$PARAM[height]</height>
+				<control type="image">
+					<texture colordiffuse="99000000">colors/white.png</texture>
+				</control>
+				<control type="image">
+					<texture colordiffuse="FF4CC26A">$INFO[ListItem.Art(mxccp),cc/bar,.png]</texture>
+				</control>
+			</control>
+			<control type="group">
+				<visible>$EXP[CollectionCompletionShow]</visible>
+				<left>$PARAM[left]</left>
+				<top>$PARAM[pilltop]</top>
+				<width>86</width>
+				<height>36</height>
+				<control type="image">
+					<texture border="18" colordiffuse="C8000000">cc/pill.png</texture>
+					<visible>String.IsEmpty(ListItem.Art(mxccd))</visible>
+				</control>
+				<control type="image">
+					<texture border="18" colordiffuse="E62E9E50">cc/pill.png</texture>
+					<visible>!String.IsEmpty(ListItem.Art(mxccd))</visible>
+				</control>
+				<control type="label">
+					<align>center</align>
+					<aligny>center</aligny>
+					<font>Font23_Cond_Bold</font>
+					<textcolor>FFFFFFFF</textcolor>
+					<label>$INFO[ListItem.Art(mxcco)]/$INFO[ListItem.Art(mxcct)]</label>
+				</control>
+			</control>
+			<!-- Lower half: watched. Kodi has no watched count for sets: full when the whole set is watched,
+			     resume % while a film is part-played, empty track otherwise. Colour = the In-Progress bar picker. -->
+			<control type="group">
+				<visible>$EXP[CollectionCompletionShow]</visible>
+				<animation effect="slide" end="0,$PARAM[height]" time="0" condition="true">Conditional</animation>
+				<left>$PARAM[left]</left>
+				<right>$PARAM[right]</right>
+				<bottom>$PARAM[bottom]</bottom>
+				<height>$PARAM[height]</height>
+				<control type="image">
+					<texture colordiffuse="99000000">colors/white.png</texture>
+				</control>
+				<control type="image">
+					<visible>Integer.IsGreater(ListItem.PlayCount,0) + !ListItem.IsResumable</visible>
+					<texture colordiffuse="$VAR[CollectionWatchedColorVar]">colors/white.png</texture>
+				</control>
+				<control type="progress">
+					<visible>ListItem.IsResumable</visible>
+					<info>ListItem.PercentPlayed</info>
+					<texturebg />
+					<lefttexture />
+					<righttexture />
+					<overlaytexture />
+					<midtexture colordiffuse="$VAR[CollectionWatchedColorVar]">colors/white.png</midtexture>
+				</control>
+			</control>
+		</definition>
+	</include>
 
 	<include name="Object_ProgressBar">
 		<!-- Default Parameters (Fallbacks) -->
@@ -1273,9 +1686,18 @@
 		<param name="color" default="FF0099CC" />
 		<!-- Default Blue -->
 
+		<param name="pilltop" default="20" />
 		<definition>
+			<include content="CollectionCompletionBadge">
+				<param name="left">$PARAM[left]</param>
+				<param name="right">$PARAM[right]</param>
+				<param name="bottom">$PARAM[bottom]</param>
+				<param name="height">$PARAM[height]</param>
+				<param name="pilltop">$PARAM[pilltop]</param>
+				<param name="color">$PARAM[color]</param>
+			</include>
 			<control type="group">
-				<visible>ListItem.IsResumable + !String.IsEqual(ListItem.DBType,tvshow)</visible>
+				<visible>ListItem.IsResumable + !String.IsEqual(ListItem.DBType,tvshow) + !$EXP[CollectionCompletionShow]</visible>
 				<left>$PARAM[left]</left>
 				<right>$PARAM[right]</right>
 				<bottom>$PARAM[bottom]</bottom>
@@ -1798,50 +2220,13 @@
 		<value>$VAR[Def_Percent_To_Hex_Alpha]$VAR[Def_Percent_To_Hex_Red]$VAR[Def_Percent_To_Hex_Green]$VAR[Def_Percent_To_Hex_Blue]</value>
 	</variable>
 
-	<variable name="AppliedColorString">
-		<value condition="!String.IsEmpty(Window(Home).Property(ActiveControlPanelNameValue))">#$INFO[Window(Home).Property(ActiveControlPanelNameValue)]</value>
-		<value>Default</value>
-	</variable>
-
 	<!-- Invisible Letter For Spacing Needs -->
 	<variable name="1BlankSpace">
 		<value>[COLOR=00ffffff]1[/COLOR]</value>
 	</variable>
 
-	<variable name="2BlankSpace">
-		<value>[COLOR=00ffffff]11[/COLOR]</value>
-	</variable>
-
 	<variable name="3BlankSpace">
 		<value>[COLOR=00ffffff]111[/COLOR]</value>
-	</variable>
-
-	<variable name="4BlankSpace">
-		<value>[COLOR=00ffffff]1111[/COLOR]</value>
-	</variable>
-
-	<variable name="5BlankSpace">
-		<value>[COLOR=00ffffff]11111[/COLOR]</value>
-	</variable>
-
-	<variable name="6BlankSpace">
-		<value>[COLOR=00ffffff]111111[/COLOR]</value>
-	</variable>
-
-	<variable name="7BlankSpace">
-		<value>[COLOR=00ffffff]1111111[/COLOR]</value>
-	</variable>
-
-	<variable name="8BlankSpace">
-		<value>[COLOR=00ffffff]11111111[/COLOR]</value>
-	</variable>
-
-	<variable name="9BlankSpace">
-		<value>[COLOR=00ffffff]111111111[/COLOR]</value>
-	</variable>
-
-	<variable name="10BlankSpace">
-		<value>[COLOR=00ffffff]1111111111[/COLOR]</value>
 	</variable>
 
 	<variable name="BlurAccentPaddingVar">
@@ -1863,361 +2248,6 @@
 	<variable name="StarCustomColorTextPaddingVar">
 		<!-- <value condition="String.IsEqual(Skin.String(StarRating.Style),custom)">[COLOR=00ffffff]111111111[/COLOR]</value> -->
 		<value>[COLOR=00ffffff]1111111111[/COLOR]</value>
-	</variable>
-
-	<variable name="CountDownSelection1">
-		<value condition="String.IsEqual(Skin.String(ItemsSliderMyTimerSetting1),3)">$VAR[ItemListCountDownTimer3]</value>
-		<value condition="String.IsEqual(Skin.String(ItemsSliderMyTimerSetting1),4)">$VAR[ItemListCountDownTimer4]</value>
-		<value condition="String.IsEqual(Skin.String(ItemsSliderMyTimerSetting1),5)">$VAR[ItemListCountDownTimer5]</value>
-		<value condition="String.IsEqual(Skin.String(ItemsSliderMyTimerSetting1),6)">$VAR[ItemListCountDownTimer6]</value>
-		<value condition="String.IsEqual(Skin.String(ItemsSliderMyTimerSetting1),7)">$VAR[ItemListCountDownTimer7]</value>
-		<value condition="String.IsEqual(Skin.String(ItemsSliderMyTimerSetting1),8)">$VAR[ItemListCountDownTimer8]</value>
-		<value condition="String.IsEqual(Skin.String(ItemsSliderMyTimerSetting1),9)">$VAR[ItemListCountDownTimer9]</value>
-		<value condition="String.IsEqual(Skin.String(ItemsSliderMyTimerSetting1),10)">$VAR[ItemListCountDownTimer10]</value>
-		<value condition="String.IsEqual(Skin.String(ItemsSliderMyTimerSetting1),15)">$VAR[ItemListCountDownTimer15]</value>
-		<value condition="String.IsEqual(Skin.String(ItemsSliderMyTimerSetting1),30)">$VAR[ItemListCountDownTimer30]</value>
-		<value condition="String.IsEqual(Skin.String(ItemsSliderMyTimerSetting1),60)">$VAR[ItemListCountDownTimer60]</value>
-		<value condition="String.IsEqual(Skin.String(ItemsSliderMyTimerSetting1),90)">$VAR[ItemListCountDownTimer90]</value>
-	</variable>
-
-	<variable name="CountDownSelection2">
-		<value condition="String.IsEqual(Skin.String(ItemsSliderMyTimerSetting2),3)">$VAR[ItemListCountDownTimer3]</value>
-		<value condition="String.IsEqual(Skin.String(ItemsSliderMyTimerSetting2),4)">$VAR[ItemListCountDownTimer4]</value>
-		<value condition="String.IsEqual(Skin.String(ItemsSliderMyTimerSetting2),5)">$VAR[ItemListCountDownTimer5]</value>
-		<value condition="String.IsEqual(Skin.String(ItemsSliderMyTimerSetting2),6)">$VAR[ItemListCountDownTimer6]</value>
-		<value condition="String.IsEqual(Skin.String(ItemsSliderMyTimerSetting2),7)">$VAR[ItemListCountDownTimer7]</value>
-		<value condition="String.IsEqual(Skin.String(ItemsSliderMyTimerSetting2),8)">$VAR[ItemListCountDownTimer8]</value>
-		<value condition="String.IsEqual(Skin.String(ItemsSliderMyTimerSetting2),9)">$VAR[ItemListCountDownTimer9]</value>
-		<value condition="String.IsEqual(Skin.String(ItemsSliderMyTimerSetting2),10)">$VAR[ItemListCountDownTimer10]</value>
-		<value condition="String.IsEqual(Skin.String(ItemsSliderMyTimerSetting2),15)">$VAR[ItemListCountDownTimer15]</value>
-		<value condition="String.IsEqual(Skin.String(ItemsSliderMyTimerSetting2),30)">$VAR[ItemListCountDownTimer30]</value>
-		<value condition="String.IsEqual(Skin.String(ItemsSliderMyTimerSetting2),60)">$VAR[ItemListCountDownTimer60]</value>
-		<value condition="String.IsEqual(Skin.String(ItemsSliderMyTimerSetting2),90)">$VAR[ItemListCountDownTimer90]</value>
-	</variable>
-
-	<variable name="ItemListCountDownTimer3">
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_3),2)">0</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_3),1)">1</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_3),0)">2</value>
-		<value>0</value>
-	</variable>
-
-	<variable name="ItemListCountDownTimer4">
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_4),3)">0</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_4),2)">1</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_4),1)">2</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_4),0)">3</value>
-		<value>0</value>
-	</variable>
-
-	<variable name="ItemListCountDownTimer5">
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_5),4)">0</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_5),3)">1</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_5),2)">2</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_5),1)">3</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_5),0)">4</value>
-		<value>0</value>
-	</variable>
-
-	<variable name="ItemListCountDownTimer6">
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_6),5)">0</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_6),4)">1</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_6),3)">2</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_6),2)">3</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_6),1)">4</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_6),0)">5</value>
-		<value>0</value>
-	</variable>
-
-	<variable name="ItemListCountDownTimer7">
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_7),6)">0</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_7),5)">1</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_7),4)">2</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_7),3)">3</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_7),2)">4</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_7),1)">5</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_7),0)">6</value>
-		<value>0</value>
-	</variable>
-
-	<variable name="ItemListCountDownTimer8">
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_8),7)">0</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_8),6)">1</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_8),5)">2</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_8),4)">3</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_8),3)">4</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_8),2)">5</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_8),1)">6</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_8),0)">7</value>
-		<value>0</value>
-	</variable>
-
-	<variable name="ItemListCountDownTimer9">
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_9),8)">0</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_9),7)">1</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_9),6)">2</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_9),5)">3</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_9),4)">4</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_9),3)">5</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_9),2)">6</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_9),1)">7</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_9),0)">8</value>
-		<value>0</value>
-	</variable>
-
-	<variable name="ItemListCountDownTimer10">
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_10),9)">0</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_10),8)">1</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_10),7)">2</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_10),6)">3</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_10),5)">4</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_10),4)">5</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_10),3)">6</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_10),2)">7</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_10),1)">8</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_10),0)">9</value>
-		<value>0</value>
-	</variable>
-
-	<variable name="ItemListCountDownTimer15">
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_15),14)">0</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_15),13)">1</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_15),12)">2</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_15),11)">3</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_15),10)">4</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_15),9)">5</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_15),8)">6</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_15),7)">7</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_15),6)">8</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_15),5)">9</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_15),4)">10</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_15),3)">11</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_15),2)">12</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_15),1)">13</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_15),0)">14</value>
-		<value>0</value>
-	</variable>
-
-	<variable name="ItemListCountDownTimer20">
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_20),19)">0</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_20),18)">1</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_20),17)">2</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_20),16)">3</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_20),15)">4</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_20),14)">5</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_20),13)">6</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_20),12)">7</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_20),11)">8</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_20),10)">9</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_20),9)">10</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_20),8)">11</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_20),7)">12</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_20),6)">13</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_20),5)">14</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_20),4)">15</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_20),3)">16</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_20),2)">17</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_20),1)">18</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_20),0)">19</value>
-		<value>0</value>
-	</variable>
-
-	<variable name="ItemListCountDownTimer30">
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_30),29)">0</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_30),28)">1</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_30),27)">2</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_30),26)">3</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_30),25)">4</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_30),24)">5</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_30),23)">6</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_30),22)">7</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_30),21)">8</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_30),20)">9</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_30),19)">10</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_30),18)">11</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_30),17)">12</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_30),16)">13</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_30),15)">14</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_30),14)">15</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_30),13)">16</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_30),12)">17</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_30),11)">18</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_30),10)">19</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_30),9)">20</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_30),8)">21</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_30),7)">22</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_30),6)">23</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_30),5)">24</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_30),4)">25</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_30),3)">26</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_30),2)">27</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_30),1)">28</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_30),0)">29</value>
-		<value>0</value>
-	</variable>
-
-	<variable name="ItemListCountDownTimer60">
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_60),59)">0</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_60),58)">1</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_60),57)">2</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_60),56)">3</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_60),55)">4</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_60),54)">5</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_60),53)">6</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_60),52)">7</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_60),51)">8</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_60),50)">9</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_60),49)">10</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_60),48)">11</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_60),47)">12</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_60),46)">13</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_60),45)">14</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_60),44)">15</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_60),43)">16</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_60),42)">17</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_60),41)">18</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_60),40)">19</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_60),39)">20</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_60),38)">21</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_60),37)">22</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_60),36)">23</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_60),35)">24</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_60),34)">25</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_60),33)">26</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_60),32)">27</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_60),31)">28</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_60),30)">29</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_60),29)">30</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_60),28)">31</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_60),27)">32</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_60),26)">33</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_60),25)">34</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_60),24)">35</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_60),23)">36</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_60),22)">37</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_60),21)">38</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_60),20)">39</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_60),19)">40</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_60),18)">41</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_60),17)">42</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_60),16)">43</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_60),15)">44</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_60),14)">45</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_60),13)">46</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_60),12)">47</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_60),11)">48</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_60),10)">49</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_60),9)">50</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_60),8)">51</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_60),7)">52</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_60),6)">53</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_60),5)">54</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_60),4)">55</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_60),3)">56</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_60),2)">57</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_60),1)">58</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_60),0)">59</value>
-		<value>0</value>
-	</variable>
-
-	<variable name="ItemListCountDownTimer90">
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_90),89)">0</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_90),88)">1</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_90),87)">2</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_90),86)">3</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_90),85)">4</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_90),84)">5</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_90),83)">6</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_90),82)">7</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_90),81)">8</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_90),80)">9</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_90),79)">10</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_90),78)">11</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_90),77)">12</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_90),76)">13</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_90),75)">14</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_90),74)">15</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_90),73)">16</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_90),72)">17</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_90),71)">18</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_90),70)">19</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_90),69)">20</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_90),68)">21</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_90),67)">22</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_90),66)">23</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_90),65)">24</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_90),64)">25</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_90),63)">26</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_90),62)">27</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_90),61)">28</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_90),60)">29</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_90),59)">30</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_90),58)">31</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_90),57)">32</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_90),56)">33</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_90),55)">34</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_90),54)">35</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_90),53)">36</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_90),52)">37</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_90),51)">38</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_90),50)">39</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_90),49)">40</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_90),48)">41</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_90),47)">42</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_90),46)">43</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_90),45)">44</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_90),44)">45</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_90),43)">46</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_90),42)">47</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_90),41)">48</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_90),40)">49</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_90),39)">50</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_90),38)">51</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_90),37)">52</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_90),36)">53</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_90),35)">54</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_90),34)">55</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_90),33)">56</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_90),32)">57</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_90),31)">58</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_90),30)">59</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_90),29)">60</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_90),28)">61</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_90),27)">62</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_90),26)">63</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_90),25)">64</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_90),24)">65</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_90),23)">66</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_90),22)">67</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_90),21)">68</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_90),20)">69</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_90),19)">70</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_90),18)">71</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_90),17)">72</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_90),16)">73</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_90),15)">74</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_90),14)">75</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_90),13)">76</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_90),12)">77</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_90),11)">78</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_90),10)">79</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_90),9)">80</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_90),8)">81</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_90),7)">82</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_90),6)">83</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_90),5)">84</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_90),4)">85</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_90),3)">86</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_90),2)">87</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_90),1)">88</value>
-		<value condition="Integer.IsGreater(Skin.TimerElapsedSecs(infoline_changer_90),0)">89</value>
-		<value>0</value>
-	</variable>
-
-	<variable name="IntroVideoStartUpTypeSelection">
-		<value condition="String.IsEqual(Skin.String(IntroVideoStartUpTypeSelectionValue),None)">None</value>
-		<value condition="String.IsEqual(Skin.String(IntroVideoStartUpTypeSelectionValue),Browse)">Browse</value>
-		<value>Default</value>
 	</variable>
 
 	<!-- Helper Variable for the Fanart Alpha Button Label -->
@@ -2273,10 +2303,6 @@
 	<!--  1105 Dialog Variables                                          -->
 	<!-- =============================================================== -->
 	<!-- Specific Path Variable: Listens Only To The Dialog Toggle, Ignores Global Settings -->
-	<variable name="MediaFlagsVideoCodecPathVar">
-		<value condition="Skin.HasSetting(MediaFlagsVideoCodecColored)">flags/colored/</value>
-		<value>flags/default/</value>
-	</variable>
 
 	<!-- Target Setting -->
 	<variable name="Var_1105_TargetVar">
@@ -2321,11 +2347,6 @@
 		<value condition="Control.IsVisible(56)">$INFO[Container(56).ListItem.Label]</value>
 	</variable>
 
-	<!-- Preview Icon: Uses The New Specific Path Variable -->
-	<variable name="Var_1105_PreviewIcon">
-		<value>$VAR[MediaFlagsVideoCodecPathVar]videocodec/$VAR[Var_1105_PreviewFile]</value>
-	</variable>
-
 	<!-- White Icons Toggle Label -->
 	<variable name="Var_1105_ColorToggleLabel">
 		<value condition="Skin.HasSetting(MediaFlagsVideoCodecColored)">Icons: Color</value>
@@ -2359,11 +2380,6 @@
 		<!-- General Fallback -->
 		<value condition="!String.IsEmpty(Skin.String(UserSel_Flag_General))">$INFO[Skin.String(UserSel_Flag_General)]</value>
 		<value>dvd.png</value>
-	</variable>
-
-	<!-- Current Icon Path: Uses The New Specific Path Variable -->
-	<variable name="Var_1105_CurrentIcon">
-		<value>$VAR[MediaFlagsVideoCodecPathVar]videocodec/$VAR[Var_1105_CurrentFile]</value>
 	</variable>
 
 	<!-- =============================================================== -->
@@ -2427,29 +2443,6 @@
 		<value>$VAR[PanelSubTextColorVar]</value>
 	</variable>
 
-	<!-- Background Colors: Accent Color when active/selected, Dark Grey when inactive -->
-	<variable name="Var_1105_Btn901_BgColor">
-		<value condition="String.IsEqual(Window(Home).Property(FlagEditMode),4K) | [Window.IsActive(1105) + String.IsEmpty(Window(Home).Property(FlagEditMode))]">$VAR[PanelHighlightColorVar]</value>
-		<value>FF161515</value>
-		<!-- Matches native Madnox dark button background -->
-	</variable>
-	<variable name="Var_1105_Btn902_BgColor">
-		<value condition="String.IsEqual(Window(Home).Property(FlagEditMode),WebDL)">$VAR[PanelHighlightColorVar]</value>
-		<value>FF161515</value>
-	</variable>
-	<variable name="Var_1105_Btn903_BgColor">
-		<value condition="String.IsEqual(Window(Home).Property(FlagEditMode),1080p)">$VAR[PanelHighlightColorVar]</value>
-		<value>FF161515</value>
-	</variable>
-	<variable name="Var_1105_Btn905_BgColor">
-		<value condition="String.IsEqual(Window(Home).Property(FlagEditMode),720p)">$VAR[PanelHighlightColorVar]</value>
-		<value>FF161515</value>
-	</variable>
-	<variable name="Var_1105_Btn904_BgColor">
-		<value condition="String.IsEqual(Window(Home).Property(FlagEditMode),DVD)">$VAR[PanelHighlightColorVar]</value>
-		<value>FF161515</value>
-	</variable>
-
 	<!-- =============================================================== -->
 	<!--  Cinema Mode Variables                                          -->
 	<!-- =============================================================== -->
@@ -2459,16 +2452,193 @@
 		<value condition="String.IsEqual(Skin.String(CinemaAssetsStatus),Valid)">[COLOR FF66BB66]OK  ✓[/COLOR]</value>
 		<!-- Invalid: Red "REPAIR" -->
 		<value condition="String.IsEqual(Skin.String(CinemaAssetsStatus),Invalid)">[COLOR FFCC4444]REPAIR  ✕[/COLOR]</value>
+		<!-- Legacy: old Madnox folder names still on disk -> repair copies them into the PreShow layout (2026-10-26) -->
+		<value condition="String.IsEqual(Skin.String(CinemaAssetsStatus),Legacy)">[COLOR FFFFA040][UPPERCASE]$LOCALIZE[31867][/UPPERCASE][/COLOR]</value>
 		<!-- Default: Empty -->
 		<value />
 	</variable>
 
+	<!-- PreShow Experience content.path (read-only, published by madnox_cinema mode=check) + whether it matches IntroPath -->
+	<!-- Button 144 label2: Not set when empty; the full path is shown by label 170 under it -->
+	<variable name="CinemaIntroPathShort">
+		<value condition="String.IsEmpty(Skin.String(IntroPath))">$LOCALIZE[31864]</value>
+	</variable>
+
+	<variable name="CinemaPreShowPathLabel">
+		<value condition="String.IsEmpty(Skin.String(CinemaPreShowPath))">$LOCALIZE[31864]</value>
+		<value condition="!String.IsEmpty(Skin.String(CinemaPathMatch))">[COLOR FF66BB66]$LOCALIZE[31862]  ✓[/COLOR]</value>
+		<value>[COLOR FFFFA040]$LOCALIZE[31863][/COLOR]  $INFO[Skin.String(CinemaPreShowPath)]</value>
+	</variable>
+
+	<variable name="CinemaThemeLabelVar">
+		<value condition="String.IsEqual(Skin.String(CinemaTheme),Rotate)">$LOCALIZE[31893]</value>
+		<value condition="!String.IsEmpty(Skin.String(CinemaThemeLabel))">$INFO[Skin.String(CinemaThemeLabel)]</value>
+		<value>$LOCALIZE[31892]</value>
+	</variable>
+	<variable name="CinemaCommercialsLabel">
+		<value condition="!String.IsEmpty(Skin.String(CinemaCommercials))">$INFO[Skin.String(CinemaCommercials)]</value>
+		<value>$LOCALIZE[1223]</value>
+	</variable>
+	<variable name="CinemaShortFilmLabel">
+		<value condition="String.IsEqual(Skin.String(CinemaShortFilm),On)">$LOCALIZE[31180]</value>
+		<value condition="String.IsEqual(Skin.String(CinemaShortFilm),Under2h)">$LOCALIZE[31903]</value>
+		<value>$LOCALIZE[1223]</value>
+	</variable>
+	<variable name="CinemaHealthLabel">
+		<value condition="String.IsEmpty(Skin.String(CinemaHealthWarnings))">$LOCALIZE[31209]</value>
+		<value condition="String.IsEqual(Skin.String(CinemaHealthWarnings),0)">[COLOR FF50C878]$LOCALIZE[31207][/COLOR]</value>
+		<value condition="String.IsEqual(Skin.String(CinemaHealthWarnings),1)">[COLOR FFFF5050]1 $LOCALIZE[31216][/COLOR]</value>
+		<value>[COLOR FFFF5050]$INFO[Skin.String(CinemaHealthWarnings)] $LOCALIZE[31208][/COLOR]</value>
+	</variable>
+	<!-- View options blade hint card (dialog 1115, 2026-10-27). Keyed on the focused option's LABEL, not its id, so one
+	     string covers every view with that option. System.CurrentControl returns the raw label: " (*)" is appended when a
+	     radiobutton is on and [LOWERCASE] tags stay in, hence StartsWith (never IsEqual). Same tests in both blocks below. -->
+	<expression name="ViewOptionsHintAny">String.StartsWith(System.CurrentControl,$LOCALIZE[31047]) | String.StartsWith(System.CurrentControl,$LOCALIZE[31214]) | String.StartsWith(System.CurrentControl,$LOCALIZE[31629]) | String.StartsWith(System.CurrentControl,$LOCALIZE[31545]) | String.StartsWith(System.CurrentControl,$LOCALIZE[31043]) | String.StartsWith(System.CurrentControl,$LOCALIZE[537]) | String.StartsWith(System.CurrentControl,$LOCALIZE[31244]) | String.StartsWith(System.CurrentControl,$LOCALIZE[31237]) | String.StartsWith(System.CurrentControl,$LOCALIZE[31236]) | [String.StartsWith(System.CurrentControl,$LOCALIZE[131]) + String.Contains(System.CurrentControl,$LOCALIZE[20445])] | String.StartsWith(System.CurrentControl,$LOCALIZE[31273]) | String.StartsWith(System.CurrentControl,$LOCALIZE[31235]) | String.StartsWith(System.CurrentControl,$LOCALIZE[31228])</expression>
+	<variable name="ViewOptionsHintVar">
+		<value condition="String.StartsWith(System.CurrentControl,$LOCALIZE[31047])">$ADDON[script.madnox.strings 32069]</value>
+		<value condition="String.StartsWith(System.CurrentControl,$LOCALIZE[31214])">$ADDON[script.madnox.strings 32070]</value>
+		<value condition="String.StartsWith(System.CurrentControl,$LOCALIZE[31629])">$ADDON[script.madnox.strings 32071]</value>
+		<value condition="String.StartsWith(System.CurrentControl,$LOCALIZE[31545])">$ADDON[script.madnox.strings 32072]</value>
+		<value condition="String.StartsWith(System.CurrentControl,$LOCALIZE[31043])">$ADDON[script.madnox.strings 32073]</value>
+		<value condition="String.StartsWith(System.CurrentControl,$LOCALIZE[537])">$ADDON[script.madnox.strings 32074]</value>
+		<value condition="String.StartsWith(System.CurrentControl,$LOCALIZE[31244])">$ADDON[script.madnox.strings 32075]</value>
+		<value condition="String.StartsWith(System.CurrentControl,$LOCALIZE[31237])">$ADDON[script.madnox.strings 32076]</value>
+		<value condition="String.StartsWith(System.CurrentControl,$LOCALIZE[31236])">$ADDON[script.madnox.strings 32077]</value>
+		<value condition="String.StartsWith(System.CurrentControl,$LOCALIZE[131]) + String.Contains(System.CurrentControl,$LOCALIZE[20445])">$ADDON[script.madnox.strings 32078]</value>
+		<value condition="String.StartsWith(System.CurrentControl,$LOCALIZE[31273])">$ADDON[script.madnox.strings 32079]</value>
+		<value condition="String.StartsWith(System.CurrentControl,$LOCALIZE[31235])">$ADDON[script.madnox.strings 32080]</value>
+		<value condition="String.StartsWith(System.CurrentControl,$LOCALIZE[31228])">$ADDON[script.madnox.strings 32081]</value>
+	</variable>
+	<variable name="CustomSelectHintVar">
+		<!-- Tier 1 hints (2026-10-27, HINT_CANDIDATES_2026-10-27.md). Button ids repeat across the 1111 pages, so every
+		     line here also checks its page (CustomSelectGroup title or CustomSelectPage) -->
+		<value condition="String.IsEqual(Window(home).Property(CustomSelectPage),maintenance) + Control.HasFocus(401)">$ADDON[script.madnox.strings 32039]</value>
+		<value condition="String.IsEqual(Window(home).Property(CustomSelectPage),maintenance) + Control.HasFocus(402)">$ADDON[script.madnox.strings 32040]</value>
+		<value condition="String.IsEqual(Window(home).Property(CustomSelectPage),maintenance) + Control.HasFocus(407)">$ADDON[script.madnox.strings 32041]</value>
+		<value condition="String.IsEqual(Window(home).Property(CustomSelectPage),maintenance) + Control.HasFocus(408)">$ADDON[script.madnox.strings 32042]</value>
+		<!-- Trailer source: Cinema mode page 150 + movie info quick tweaks 116; one hint per value (0/'' = In theaters, 1 = Upcoming, 2 = Local) -->
+		<value condition="[[String.IsEqual(Window(home).Property(CustomSelectGroup),$LOCALIZE[31295]) + Control.HasFocus(150)] | [String.IsEqual(Window(home).Property(CustomSelectGroup),$LOCALIZE[31330]) + Control.HasFocus(116)]] + String.IsEqual(Skin.String(TrailerSource),1)">$ADDON[script.madnox.strings 32044]</value>
+		<value condition="[[String.IsEqual(Window(home).Property(CustomSelectGroup),$LOCALIZE[31295]) + Control.HasFocus(150)] | [String.IsEqual(Window(home).Property(CustomSelectGroup),$LOCALIZE[31330]) + Control.HasFocus(116)]] + String.IsEqual(Skin.String(TrailerSource),2)">$ADDON[script.madnox.strings 32045]</value>
+		<value condition="[String.IsEqual(Window(home).Property(CustomSelectGroup),$LOCALIZE[31295]) + Control.HasFocus(150)] | [String.IsEqual(Window(home).Property(CustomSelectGroup),$LOCALIZE[31330]) + Control.HasFocus(116)]">$ADDON[script.madnox.strings 32043]</value>
+		<value condition="[String.IsEqual(Window(home).Property(CustomSelectGroup),$LOCALIZE[31295]) + Control.HasFocus(142)] | [String.IsEqual(Window(home).Property(CustomSelectGroup),$LOCALIZE[31330]) + Control.HasFocus(119)]">$ADDON[script.madnox.strings 32047]</value>
+		<value condition="String.IsEqual(Window(home).Property(CustomSelectGroup),$LOCALIZE[31295]) + Control.HasFocus(160)">$ADDON[script.madnox.strings 32048]</value>
+		<value condition="[String.IsEqual(Window(home).Property(CustomSelectGroup),$LOCALIZE[31295]) + Control.HasFocus(161)] | [String.IsEqual(Window(home).Property(CustomSelectGroup),$LOCALIZE[31330]) + Control.HasFocus(128)]">$ADDON[script.madnox.strings 32049]</value>
+		<value condition="String.IsEqual(Window(home).Property(CustomSelectGroup),$LOCALIZE[31295]) + Control.HasFocus(146)">$ADDON[script.madnox.strings 32050]</value>
+		<!-- Video info page: TMDb Helper extras -->
+		<value condition="String.IsEqual(Window(home).Property(CustomSelectGroup),$LOCALIZE[31330]) + Control.HasFocus(201)">$ADDON[script.madnox.strings 32066]</value>
+		<value condition="String.IsEqual(Window(home).Property(CustomSelectGroup),$LOCALIZE[31330]) + Control.HasFocus(202)">$ADDON[script.madnox.strings 32067]</value>
+		<value condition="String.IsEqual(Window(home).Property(CustomSelectGroup),$LOCALIZE[31330]) + Control.HasFocus(203)">$ADDON[script.madnox.strings 32068]</value>
+		<!-- Video OSD info page ($LOCALIZE[31338]): 112 Show information, 113 Show media flags ('' = on info / persistant / off) -->
+		<value condition="String.IsEqual(Window(home).Property(CustomSelectGroup),$LOCALIZE[31338]) + Control.HasFocus(112) + Skin.String(VideoOSDInfo,persistant)">$ADDON[script.madnox.strings 32053]</value>
+		<value condition="String.IsEqual(Window(home).Property(CustomSelectGroup),$LOCALIZE[31338]) + Control.HasFocus(112) + Skin.String(VideoOSDInfo,off)">$ADDON[script.madnox.strings 32054]</value>
+		<value condition="String.IsEqual(Window(home).Property(CustomSelectGroup),$LOCALIZE[31338]) + Control.HasFocus(112)">$ADDON[script.madnox.strings 32052]</value>
+		<value condition="String.IsEqual(Window(home).Property(CustomSelectGroup),$LOCALIZE[31338]) + Control.HasFocus(113) + Skin.String(VideoOSDMediaFlags,persistant)">$ADDON[script.madnox.strings 32053]</value>
+		<value condition="String.IsEqual(Window(home).Property(CustomSelectGroup),$LOCALIZE[31338]) + Control.HasFocus(113) + Skin.String(VideoOSDMediaFlags,off)">$ADDON[script.madnox.strings 32054]</value>
+		<value condition="String.IsEqual(Window(home).Property(CustomSelectGroup),$LOCALIZE[31338]) + Control.HasFocus(113)">$ADDON[script.madnox.strings 32052]</value>
+		<!-- 114 Movie/TV show info ('' = description / cast / none), 115 Video info ('' = description / none) -->
+		<value condition="String.IsEqual(Window(home).Property(CustomSelectGroup),$LOCALIZE[31338]) + Control.HasFocus(114) + Skin.String(VideoOSDMovieInfo,cast)">$ADDON[script.madnox.strings 32056]</value>
+		<value condition="String.IsEqual(Window(home).Property(CustomSelectGroup),$LOCALIZE[31338]) + Control.HasFocus(114) + Skin.String(VideoOSDMovieInfo,none)">$ADDON[script.madnox.strings 32057]</value>
+		<value condition="String.IsEqual(Window(home).Property(CustomSelectGroup),$LOCALIZE[31338]) + Control.HasFocus(114)">$ADDON[script.madnox.strings 32055]</value>
+		<value condition="String.IsEqual(Window(home).Property(CustomSelectGroup),$LOCALIZE[31338]) + Control.HasFocus(115) + Skin.String(VideoOSDVideoInfo,none)">$ADDON[script.madnox.strings 32057]</value>
+		<value condition="String.IsEqual(Window(home).Property(CustomSelectGroup),$LOCALIZE[31338]) + Control.HasFocus(115)">$ADDON[script.madnox.strings 32055]</value>
+		<!-- 1194 Accent ('' = theme / art / global), 1171 Skip intro -->
+		<value condition="String.IsEqual(Window(home).Property(CustomSelectGroup),$LOCALIZE[31338]) + Control.HasFocus(1194) + Skin.String(VideoOSDModernAccent,art)">$ADDON[script.madnox.strings 32059]</value>
+		<value condition="String.IsEqual(Window(home).Property(CustomSelectGroup),$LOCALIZE[31338]) + Control.HasFocus(1194) + Skin.String(VideoOSDModernAccent,global)">$ADDON[script.madnox.strings 32060]</value>
+		<value condition="String.IsEqual(Window(home).Property(CustomSelectGroup),$LOCALIZE[31338]) + Control.HasFocus(1194)">$ADDON[script.madnox.strings 32058]</value>
+		<value condition="String.IsEqual(Window(home).Property(CustomSelectGroup),$LOCALIZE[31338]) + Control.HasFocus(1171)">$ADDON[script.madnox.strings 32051]</value>
+		<!-- Music OSD info page ($LOCALIZE[31337]): 102 Show information, 103 Music info, 104 Audio info ('' = info / next / tracks / plot / none) -->
+		<value condition="String.IsEqual(Window(home).Property(CustomSelectGroup),$LOCALIZE[31337]) + Control.HasFocus(102) + Skin.String(MusicOSDInfo,persistant)">$ADDON[script.madnox.strings 32053]</value>
+		<value condition="String.IsEqual(Window(home).Property(CustomSelectGroup),$LOCALIZE[31337]) + Control.HasFocus(102) + Skin.String(MusicOSDInfo,off)">$ADDON[script.madnox.strings 32054]</value>
+		<value condition="String.IsEqual(Window(home).Property(CustomSelectGroup),$LOCALIZE[31337]) + Control.HasFocus(102)">$ADDON[script.madnox.strings 32052]</value>
+		<value condition="String.IsEqual(Window(home).Property(CustomSelectGroup),$LOCALIZE[31337]) + [[Control.HasFocus(103) + Skin.String(MusicOSDMusicInfo,next)] | [Control.HasFocus(104) + Skin.String(MusicOSDAudioInfo,next)]]">$ADDON[script.madnox.strings 32062]</value>
+		<value condition="String.IsEqual(Window(home).Property(CustomSelectGroup),$LOCALIZE[31337]) + [[Control.HasFocus(103) + Skin.String(MusicOSDMusicInfo,tracks)] | [Control.HasFocus(104) + Skin.String(MusicOSDAudioInfo,tracks)]]">$ADDON[script.madnox.strings 32063]</value>
+		<value condition="String.IsEqual(Window(home).Property(CustomSelectGroup),$LOCALIZE[31337]) + [[Control.HasFocus(103) + Skin.String(MusicOSDMusicInfo,plot)] | [Control.HasFocus(104) + Skin.String(MusicOSDAudioInfo,plot)]]">$ADDON[script.madnox.strings 32064]</value>
+		<value condition="String.IsEqual(Window(home).Property(CustomSelectGroup),$LOCALIZE[31337]) + [[Control.HasFocus(103) + Skin.String(MusicOSDMusicInfo,none)] | [Control.HasFocus(104) + Skin.String(MusicOSDAudioInfo,none)]]">$ADDON[script.madnox.strings 32065]</value>
+		<value condition="String.IsEqual(Window(home).Property(CustomSelectGroup),$LOCALIZE[31337]) + [Control.HasFocus(103) | Control.HasFocus(104)]">$ADDON[script.madnox.strings 32061]</value>
+		<!-- Tier 2 hints (2026-10-27). Background pages (title ends in "background", $LOCALIZE[31107]) number their rows
+		     differently per page, so they are keyed on the focused LABEL (System.CurrentControl, StartsWith: " (*)" is appended
+		     when a radiobutton is on). The poster-collage rows (Enable / Case / Fanart) only on the Videos + Music background pages -->
+		<value condition="String.EndsWith(Window(home).Property(CustomSelectGroup),$LOCALIZE[31107]) + String.StartsWith(System.CurrentControl,$LOCALIZE[31314])">$ADDON[script.madnox.strings 32101]</value>
+		<value condition="String.EndsWith(Window(home).Property(CustomSelectGroup),$LOCALIZE[31107]) + String.StartsWith(System.CurrentControl,$LOCALIZE[31035])">$ADDON[script.madnox.strings 32102]</value>
+		<value condition="String.EndsWith(Window(home).Property(CustomSelectGroup),$LOCALIZE[31107]) + String.StartsWith(System.CurrentControl,$LOCALIZE[31038])">$ADDON[script.madnox.strings 32103]</value>
+		<value condition="String.EndsWith(Window(home).Property(CustomSelectGroup),$LOCALIZE[31107]) + String.StartsWith(System.CurrentControl,$LOCALIZE[571])">$ADDON[script.madnox.strings 32104]</value>
+		<value condition="String.EndsWith(Window(home).Property(CustomSelectGroup),$LOCALIZE[31107]) + String.StartsWith(System.CurrentControl,$LOCALIZE[31007])">$ADDON[script.madnox.strings 32105]</value>
+		<value condition="String.EndsWith(Window(home).Property(CustomSelectGroup),$LOCALIZE[31107]) + String.StartsWith(System.CurrentControl,$LOCALIZE[31008])">$ADDON[script.madnox.strings 32106]</value>
+		<value condition="[String.IsEqual(Window(home).Property(CustomSelectGroup),$LOCALIZE[3] $LOCALIZE[31107]) | String.IsEqual(Window(home).Property(CustomSelectGroup),$LOCALIZE[2] $LOCALIZE[31107])] + String.StartsWith(System.CurrentControl,$LOCALIZE[24022])">$ADDON[script.madnox.strings 32107]</value>
+		<value condition="[String.IsEqual(Window(home).Property(CustomSelectGroup),$LOCALIZE[3] $LOCALIZE[31107]) | String.IsEqual(Window(home).Property(CustomSelectGroup),$LOCALIZE[2] $LOCALIZE[31107])] + String.StartsWith(System.CurrentControl,$LOCALIZE[31084])">$ADDON[script.madnox.strings 32108]</value>
+		<value condition="[String.IsEqual(Window(home).Property(CustomSelectGroup),$LOCALIZE[3] $LOCALIZE[31107]) | String.IsEqual(Window(home).Property(CustomSelectGroup),$LOCALIZE[2] $LOCALIZE[31107])] + String.StartsWith(System.CurrentControl,$LOCALIZE[20445])">$ADDON[script.madnox.strings 32109]</value>
+		<!-- Kiosk mode: 102 media menu, the rest share one hint -->
+		<value condition="String.IsEqual(Window(home).Property(CustomSelectGroup),$LOCALIZE[31098]) + Control.HasFocus(102)">$ADDON[script.madnox.strings 32110]</value>
+		<value condition="String.IsEqual(Window(home).Property(CustomSelectGroup),$LOCALIZE[31098]) + [Control.HasFocus(103) | Control.HasFocus(104) | Control.HasFocus(106) | Control.HasFocus(108) | Control.HasFocus(109) | Control.HasFocus(111) | Control.HasFocus(112)]">$ADDON[script.madnox.strings 32111]</value>
+		<!-- Media flags -->
+		<value condition="String.IsEqual(Window(home).Property(CustomSelectGroup),$LOCALIZE[31234]) + Control.HasFocus(102)">$ADDON[script.madnox.strings 32112]</value>
+		<value condition="String.IsEqual(Window(home).Property(CustomSelectGroup),$LOCALIZE[31234]) + Control.HasFocus(103)">$ADDON[script.madnox.strings 32113]</value>
+		<value condition="String.IsEqual(Window(home).Property(CustomSelectGroup),$LOCALIZE[31234]) + Control.HasFocus(104)">$ADDON[script.madnox.strings 32114]</value>
+		<value condition="String.IsEqual(Window(home).Property(CustomSelectGroup),$LOCALIZE[31234]) + Control.HasFocus(105)">$ADDON[script.madnox.strings 32115]</value>
+		<value condition="String.IsEqual(Window(home).Property(CustomSelectGroup),$LOCALIZE[31234]) + Control.HasFocus(106)">$ADDON[script.madnox.strings 32116]</value>
+		<!-- Info dialog pages: Video info blur 105-107 + character art 112; Music / TMDb / Person info blur 112-114 -->
+		<value condition="[String.IsEqual(Window(home).Property(CustomSelectGroup),$LOCALIZE[31330]) + Control.HasFocus(105)] | [[String.IsEqual(Window(home).Property(CustomSelectGroup),$LOCALIZE[31350]) | String.IsEqual(Window(home).Property(CustomSelectGroup),$LOCALIZE[31437]) | String.IsEqual(Window(home).Property(CustomSelectGroup),Person Info Settings)] + Control.HasFocus(112)]">$ADDON[script.madnox.strings 32117]</value>
+		<value condition="[String.IsEqual(Window(home).Property(CustomSelectGroup),$LOCALIZE[31330]) + Control.HasFocus(106)] | [[String.IsEqual(Window(home).Property(CustomSelectGroup),$LOCALIZE[31350]) | String.IsEqual(Window(home).Property(CustomSelectGroup),$LOCALIZE[31437]) | String.IsEqual(Window(home).Property(CustomSelectGroup),Person Info Settings)] + Control.HasFocus(113)]">$ADDON[script.madnox.strings 32118]</value>
+		<value condition="[String.IsEqual(Window(home).Property(CustomSelectGroup),$LOCALIZE[31330]) + Control.HasFocus(107)] | [[String.IsEqual(Window(home).Property(CustomSelectGroup),$LOCALIZE[31350]) | String.IsEqual(Window(home).Property(CustomSelectGroup),$LOCALIZE[31437]) | String.IsEqual(Window(home).Property(CustomSelectGroup),Person Info Settings)] + Control.HasFocus(114)]">$ADDON[script.madnox.strings 32119]</value>
+		<value condition="String.IsEqual(Window(home).Property(CustomSelectGroup),$LOCALIZE[31330]) + Control.HasFocus(112)">$ADDON[script.madnox.strings 32120]</value>
+		<!-- TMDb switches (Video info 131/103) + Music OSD 1040/132, wording approved 2026-10-28 -->
+		<value condition="String.IsEqual(Window(home).Property(CustomSelectGroup),$LOCALIZE[31330]) + Control.HasFocus(131)">$ADDON[script.madnox.strings 32126]</value>
+		<value condition="String.IsEqual(Window(home).Property(CustomSelectGroup),$LOCALIZE[31330]) + Control.HasFocus(103)">$ADDON[script.madnox.strings 32127]</value>
+		<value condition="String.IsEqual(Window(home).Property(CustomSelectGroup),$LOCALIZE[31337]) + Control.HasFocus(1040)">$ADDON[script.madnox.strings 32128]</value>
+		<value condition="String.IsEqual(Window(home).Property(CustomSelectGroup),$LOCALIZE[31337]) + Control.HasFocus(132)">$ADDON[script.madnox.strings 32129]</value>
+		<!-- Person info: Modern image viewer switches 131-135 -->
+		<value condition="String.IsEqual(Window(home).Property(CustomSelectGroup),Person Info Settings) + Control.HasFocus(131)">$ADDON[script.madnox.strings 32121]</value>
+		<value condition="String.IsEqual(Window(home).Property(CustomSelectGroup),Person Info Settings) + Control.HasFocus(132)">$ADDON[script.madnox.strings 32122]</value>
+		<value condition="String.IsEqual(Window(home).Property(CustomSelectGroup),Person Info Settings) + Control.HasFocus(133)">$ADDON[script.madnox.strings 32123]</value>
+		<value condition="String.IsEqual(Window(home).Property(CustomSelectGroup),Person Info Settings) + Control.HasFocus(134)">$ADDON[script.madnox.strings 32124]</value>
+		<value condition="String.IsEqual(Window(home).Property(CustomSelectGroup),Person Info Settings) + Control.HasFocus(135)">$ADDON[script.madnox.strings 32125]</value>
+		<!-- Maintenance page (item 19): 403-406, Includes_CustomSelect.xml MaintenanceSettings -->
+		<value condition="Control.HasFocus(403)">$ADDON[script.madnox.strings 32023]</value>
+		<value condition="Control.HasFocus(404)">$ADDON[script.madnox.strings 32024]</value>
+		<value condition="Control.HasFocus(405)">$ADDON[script.madnox.strings 32025]  $ADDON[script.madnox.strings 32029]: $VAR[MaintLastCleanVar]</value>
+		<value condition="Control.HasFocus(406) + String.IsEmpty(Skin.String(MaintAutoDays))">$ADDON[script.madnox.strings 32026]</value>
+		<value condition="Control.HasFocus(406)">$ADDON[script.madnox.strings 32027]</value>
+		<value condition="Control.HasFocus(169)">$LOCALIZE[31213]</value>
+		<value condition="Control.HasFocus(166) + Skin.HasSetting(CinemaTheaterIntro)">$LOCALIZE[31172]</value>
+		<value condition="Control.HasFocus(166)">$LOCALIZE[31176]</value>
+		<value condition="Control.HasFocus(167) + !String.IsEmpty(Skin.String(CinemaCommercials))">$LOCALIZE[31177]</value>
+		<value condition="Control.HasFocus(167)">$LOCALIZE[31906]</value>
+		<value condition="Control.HasFocus(168) + String.IsEqual(Skin.String(CinemaShortFilm),On)">$LOCALIZE[31909]</value>
+		<value condition="Control.HasFocus(168) + String.IsEqual(Skin.String(CinemaShortFilm),Under2h)">$LOCALIZE[31179]</value>
+		<value condition="Control.HasFocus(168)">$LOCALIZE[31178]</value>
+		<value condition="Control.HasFocus(165) + Skin.HasSetting(CinemaDisableSmart)">$LOCALIZE[31899]</value>
+		<value condition="Control.HasFocus(165)">$LOCALIZE[31898]</value>
+		<value condition="Control.HasFocus(164) + String.IsEqual(Skin.String(CinemaTheme),Rotate)">$LOCALIZE[31895]</value>
+		<value condition="Control.HasFocus(164) + !String.IsEmpty(Skin.String(CinemaTheme))">$LOCALIZE[31896]</value>
+		<value condition="Control.HasFocus(164)">$LOCALIZE[31894]</value>
+		<value condition="[Control.HasFocus(163) | Control.HasFocus(196)] + String.IsEqual(Skin.String(CinemaStyle),Quick)">$LOCALIZE[31884]</value>
+		<value condition="[Control.HasFocus(163) | Control.HasFocus(196)] + String.IsEqual(Skin.String(CinemaStyle),Retro)">$LOCALIZE[31885]</value>
+		<value condition="[Control.HasFocus(163) | Control.HasFocus(196)] + String.IsEqual(Skin.String(CinemaStyle),IMAX)">$LOCALIZE[31886]</value>
+		<value condition="[Control.HasFocus(163) | Control.HasFocus(196)] + String.IsEqual(Skin.String(CinemaStyle),Kids)">$LOCALIZE[31887]</value>
+		<value condition="Control.HasFocus(163) | Control.HasFocus(196)">$LOCALIZE[31883]</value>
+		<value condition="Control.HasFocus(162) + String.IsEqual(Skin.String(CinemaSeason),Off)">$LOCALIZE[31889]</value>
+		<value condition="Control.HasFocus(162) + !String.IsEmpty(Skin.String(CinemaSeason))">$LOCALIZE[31890]</value>
+		<value condition="Control.HasFocus(162)">$LOCALIZE[31888]</value>
+	</variable>
+	<variable name="CinemaStyleLabel">
+		<value condition="String.IsEqual(Skin.String(CinemaStyle),Quick)">$LOCALIZE[31879]</value>
+		<value condition="String.IsEqual(Skin.String(CinemaStyle),Retro)">$LOCALIZE[31880]</value>
+		<value condition="String.IsEqual(Skin.String(CinemaStyle),IMAX)">$LOCALIZE[31881]</value>
+		<value condition="String.IsEqual(Skin.String(CinemaStyle),Kids)">$LOCALIZE[31882]</value>
+		<value>$LOCALIZE[31878]</value>
+	</variable>
+	<variable name="CinemaSeasonLabel">
+		<value condition="String.IsEqual(Skin.String(CinemaSeason),Off)">$LOCALIZE[1223]</value>
+		<value condition="!String.IsEmpty(Skin.String(CinemaSeason))">$INFO[Skin.String(CinemaSeason)]</value>
+		<value condition="!String.IsEmpty(Skin.String(CinemaSeasonNow))">$LOCALIZE[31874] ($INFO[Skin.String(CinemaSeasonNow)])</value>
+		<value>$LOCALIZE[31874] ($LOCALIZE[31875])</value>
+	</variable>
 	<variable name="CinemaSourceLabel">
 		<value condition="String.IsEqual(Skin.String(TrailerSource),2)">$LOCALIZE[31478]</value>
 		<!-- Or Hardcode "Local Library" -->
 		<value condition="String.IsEqual(Skin.String(TrailerSource),1)">$LOCALIZE[31479]</value>
 		<!-- Or Hardcode "Upcoming (Tmdb)" -->
-		<value>In Theaters (TMDb)</value>
+		<value>$ADDON[script.madnox.strings 32046]</value>
 		<!-- Default $ADDON[plugin.video.themoviedb.helper 32190] -->
 	</variable>
 
@@ -2630,9 +2800,16 @@
 	<!--  Madnox moon variable                                  -->
 	<!-- =============================================================== -->
 	<variable name="MadnoxMoonPhaseIconVar">
-		<!-- Route to the resource addon folder when the property is present -->
+		<!-- Locally computed phase first (moon_phase.py): its names match the files in weather/moon exactly.
+		     Yahoo sends CamelCase (WaxingGibbous), which has no file, so it is only a last resort. -->
+		<value condition="!String.IsEmpty(Window(Home).Property(MadnoxMoon.Icon))">resource://resource.images.skin.madnox/weather/moon/$INFO[Window(Home).Property(MadnoxMoon.Icon)].png</value>
 		<value condition="!String.IsEmpty(Window(weather).Property(Today.MoonPhaseIcon))">resource://resource.images.skin.madnox/weather/moon/$INFO[Window(weather).Property(Today.MoonPhaseIcon)].png</value>
 		<!-- Fallback if the property is missing -->
 		<value>resource://resource.images.skin.madnox/weather/moon/default.png</value>
+	</variable>
+	<variable name="MadnoxMoonNameVar">
+		<!-- Same source as the icon and the percentage, so the three always agree -->
+		<value condition="!String.IsEmpty(Window(Home).Property(MadnoxMoon.Phase))">$INFO[Window(Home).Property(MadnoxMoon.Phase)]</value>
+		<value>$INFO[Window(weather).Property(Today.MoonPhase)]</value>
 	</variable>
 </includes>

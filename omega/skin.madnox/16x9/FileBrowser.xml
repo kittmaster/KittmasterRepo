@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8" ?>
+<?xml version="1.0" encoding="utf-8" ?>
 <window>
 	<defaultcontrol always="true">450</defaultcontrol>
 	<include>AnimationDialogPopupWindow</include>
@@ -93,6 +93,8 @@
 				<label>$INFO[Container(451).NumItems,, $LOCALIZE[31001]]$INFO[Container(451).CurrentPage, - ]$INFO[Container(451).NumPages,/]</label>
 			</control>
 			<control type="scrollbar" id="60">
+				<!-- on the list / buttons divider (was unpositioned: drawn at the dialog's left edge) -->
+				<left>859</left>
 				<onright>450</onright>
 				<onright>451</onright>
 				<include>DialogScrollBar</include>

@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="utf-8" ?>
 <window>
 	<defaultcontrol always="true">9</defaultcontrol>
 	<include>AnimationDialogPopupWindow</include>
@@ -130,7 +130,7 @@
 			</control>
 			<control type="label">
 				<left>60</left>
-				<width/>
+				<width />
 				<align>left</align>
 				<include>DialogItemCountLabel</include>
 				<label>$LOCALIZE[19001]</label>
@@ -146,6 +146,8 @@
 				<label>$INFO[Container(9000).NumItems,$LOCALIZE[31001] 1/]</label>
 			</control>
 			<control type="scrollbar" id="60">
+				<!-- on the list / buttons divider (was unpositioned: drawn at the dialog's left edge) -->
+				<left>862</left>
 				<onright>9000</onright>
 				<include>DialogScrollBar</include>
 			</control>

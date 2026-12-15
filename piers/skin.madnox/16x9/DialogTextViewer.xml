@@ -26,6 +26,8 @@
 				<label>$INFO[Container(5).CurrentPage,$LOCALIZE[31000] ]$INFO[Container(5).NumPages,/]</label>
 			</control>
 			<control type="scrollbar" id="60">
+				<!-- on the list / buttons divider (was unpositioned: drawn at the dialog's left edge) -->
+				<right>20</right>
 				<include>DialogScrollBar</include>
 			</control>
 		</control>

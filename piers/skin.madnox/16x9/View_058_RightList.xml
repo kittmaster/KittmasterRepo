@@ -1,6 +1,15 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <includes>
 	<include name="View58RightList">
+		<!-- Mouse catcher: stops the trailer when the mouse leaves the view (see Includes_Views.xml) -->
+		<include content="ViewTrailerMouseCatcher">
+			<param name="id">58</param>
+		</include>
+		<!-- Modern style background (View58Modern) -->
+		<include content="ModernBackdrop">
+			<param name="id">58</param>
+			<param name="fanart">88FFFFFF</param>
+		</include>
 		<!-- Background Fade -->
 		<control type="image">
 			<visible>Control.IsVisible(58)</visible>
@@ -39,15 +48,168 @@
 					<onfocus>RunScript(script.skin.madnox, action=collection_view_sync, mode=focus)</onfocus>
 					<onclick>Action(Select)</onclick>
 					<onclick condition="String.IsEqual(ListItem.DBTYPE,set) | Container.Content(sets)">RunScript(script.skin.madnox, action=collection_view_sync, mode=enter)</onclick>
+					<include content="ModernColourOnFocus">
+						<param name="id">58</param>
+					</include>
 					<onleft>9050</onleft>
-					<onunfocus>RunScript(script.skin.madnox, action=trailer_cleanup)</onunfocus>
 					<onright>6058</onright>
 					<pagecontrol>6058</pagecontrol>
 					<movement>3</movement>
 					<focusposition>3</focusposition>
 					<include>ContainerScrollTime</include>
 					<viewtype label="$LOCALIZE[31071]">list</viewtype>
-					<itemlayout height="98" condition="Container.Content(movies)">
+					<!-- ── Modern rows (View58Modern): Bebas titles, the focused one large with accent meta ── -->
+					<itemlayout height="98" condition="Skin.HasSetting(View58Modern)">
+<control type="group"><!-- TMDb not-in-library dim --><include>TMDbNotInLibraryDim</include>
+						<control type="label">
+							<right>78</right>
+							<height>98</height>
+							<align>right</align>
+							<aligny>center</aligny>
+							<font>Font_Index_List</font>
+							<textcolor>5AFFFFFF</textcolor>
+							<label>$VAR[ModernTitleVar]</label>
+						</control>
+						<control type="image">
+							<right>20</right>
+							<width>30</width>
+							<aspectratio align="right">keep</aspectratio>
+							<texture colordiffuse="$VAR[ModernAccentVar]">$VAR[ListOverlayIconVar]</texture>
+						</control>
+					</control>
+</itemlayout>
+					<focusedlayout height="250" condition="Skin.HasSetting(View58Modern)">
+<control type="group"><!-- TMDb not-in-library dim --><include>TMDbNotInLibraryDimFocused</include>
+						<!-- art on the right: poster, 16:9 still or square, with an accent ring -->
+						<control type="group">
+							<visible>!$EXP[PackMusic] + !$EXP[ModernLandscapeContent]</visible>
+							<control type="image">
+								<left>1180</left>
+								<top>-4</top>
+								<width>181</width>
+								<height>258</height>
+								<texture colordiffuse="$VAR[ModernAccentVar]" border="10">buttons/thumb-select-focus.png</texture>
+							</control>
+							<include content="ModernArt">
+								<param name="left">1184</param>
+								<param name="top">0</param>
+								<param name="width">173</param>
+								<param name="height">250</param>
+								<param name="diffuse">diffuse/rounded10-153x230.png</param>
+								<param name="aspect">keep</param>
+								<param name="scalediffuse">true</param>
+							</include>
+						</control>
+						<control type="group">
+							<visible>$EXP[ModernLandscapeContent]</visible>
+							<control type="image">
+								<left>944</left>
+								<top>6</top>
+								<width>417</width>
+								<height>238</height>
+								<texture colordiffuse="$VAR[ModernAccentVar]" border="10">buttons/thumb-select-focus.png</texture>
+							</control>
+							<include content="ModernArt">
+								<param name="left">948</param>
+								<param name="top">10</param>
+								<param name="width">409</param>
+								<param name="height">230</param>
+								<param name="art">$VAR[ThumbVar]</param>
+								<param name="diffuse">diffuse/rounded10-389x210.png</param>
+							</include>
+						</control>
+						<control type="group">
+							<visible>$EXP[PackMusic]</visible>
+							<control type="image">
+								<left>1123</left>
+								<top>6</top>
+								<width>238</width>
+								<height>238</height>
+								<texture colordiffuse="$VAR[ModernAccentVar]" border="10">buttons/thumb-select-focus.png</texture>
+							</control>
+							<include content="ModernArt">
+								<param name="left">1127</param>
+								<param name="top">10</param>
+								<param name="width">230</param>
+								<param name="height">230</param>
+								<param name="art">$VAR[PackCoverVar]</param>
+								<param name="fallback">DefaultAudio.png</param>
+								<param name="diffuse">diffuse/rounded10-210x210.png</param>
+								<param name="progress">false</param>
+							</include>
+						</control>
+						<!-- text, right-aligned against the art -->
+						<control type="group">
+							<left>0</left>
+							<width>1164</width>
+							<animation effect="slide" end="-236,0" time="0" condition="$EXP[ModernLandscapeContent]">Conditional</animation>
+							<animation effect="slide" end="-57,0" time="0" condition="$EXP[PackMusic]">Conditional</animation>
+							<control type="label">
+								<visible>ListItem.IsParentFolder</visible>
+								<top>0</top>
+								<height>250</height>
+								<align>right</align>
+								<aligny>center</aligny>
+								<font>Font_Index_List</font>
+								<textcolor>FFFFFFFF</textcolor>
+								<label>&lt; $LOCALIZE[13332] [LOWERCASE]$LOCALIZE[592] $LOCALIZE[19076][/LOWERCASE] &gt;</label>
+							</control>
+							<control type="group">
+								<visible>!ListItem.IsParentFolder</visible>
+								<control type="label">
+									<top>-4</top>
+									<height>100</height>
+									<align>right</align>
+									<aligny>center</aligny>
+									<font>Font_Modern_Focus</font>
+									<scroll>false</scroll>
+									<textcolor>FFFFFFFF</textcolor>
+									<shadowcolor>66000000</shadowcolor>
+									<label>$VAR[ModernTitleVar]</label>
+								</control>
+								<control type="label">
+									<top>96</top>
+									<height>36</height>
+									<align>right</align>
+									<aligny>center</aligny>
+									<font>Font30_Cond_Bold</font>
+									<scroll>false</scroll>
+									<textcolor>$VAR[ModernAccentVar]</textcolor>
+									<shadowcolor>ff000000</shadowcolor>
+									<label>$VAR[PackMetaVar]</label>
+								</control>
+								<control type="label">
+									<top>132</top>
+									<height>32</height>
+									<align>right</align>
+									<aligny>center</aligny>
+									<font>Font26_Cond_07</font>
+									<scroll>false</scroll>
+									<textcolor>CCFFFFFF</textcolor>
+									<label>$VAR[ModernGenreVar]</label>
+								</control>
+								<control type="textbox">
+									<top>170</top>
+									<left>404</left>
+									<width>760</width>
+									<height>71</height>
+									<align>right</align>
+									<font>Font26_Reg</font>
+									<textcolor>CCFFFFFF</textcolor>
+									<label>$VAR[ViewPlotVar]</label>
+								</control>
+							</control>
+						</control>
+						<control type="image">
+							<right>20</right>
+							<width>30</width>
+							<aspectratio align="right">keep</aspectratio>
+							<texture colordiffuse="$VAR[ModernAccentVar]">$VAR[ListOverlayIconVar]</texture>
+						</control>
+					</control>
+</focusedlayout>
+					<itemlayout height="98" condition="Container.Content(movies) + !Skin.HasSetting(View58Modern)">
+<control type="group"><!-- TMDb not-in-library dim --><include>TMDbNotInLibraryDim</include>
 						<control type="label">
 							<visible>[!String.IsEmpty(ListItem.Tagline) + String.IsEqual(Container.SortMethod,$LOCALIZE[556])] | [!String.IsEqual(Container.SortMethod,$LOCALIZE[556]) + !String.IsEmpty(ListItem.Label2)]</visible>
 							<animation effect="fade" end="70" condition="true">conditional</animation>
@@ -55,7 +217,7 @@
 							<right>78</right>
 							<height>30</height>
 							<align>right</align>
-							<label>$INFO[ListItem.Label]</label>
+							<label>$VAR[SpoilerLabelVar]</label>
 							<font>Font32_Reg</font>
 							<textcolor>$VAR[PanelTextColorVar]</textcolor>
 						</control>
@@ -64,7 +226,7 @@
 							<animation effect="fade" end="70" condition="true">conditional</animation>
 							<right>78</right>
 							<align>right</align>
-							<label>$INFO[ListItem.Label]</label>
+							<label>$VAR[SpoilerLabelVar]</label>
 							<font>Font32_Reg</font>
 							<textcolor>$VAR[PanelTextColorVar]</textcolor>
 						</control>
@@ -85,15 +247,17 @@
 							<aspectratio align="right">keep</aspectratio>
 							<texture colordiffuse="$VAR[PanelHighlightColorVar]">$VAR[ListOverlayIconVar]</texture>
 						</control>
-					</itemlayout>
-					<itemlayout height="98" condition="Container.Content(sets)">
+					</control>
+</itemlayout>
+					<itemlayout height="98" condition="Container.Content(sets) + !Skin.HasSetting(View58Modern)">
+<control type="group"><!-- TMDb not-in-library dim --><include>TMDbNotInLibraryDim</include>
 						<control type="label">
 							<animation effect="fade" end="70" condition="true">conditional</animation>
 							<top>15</top>
 							<right>78</right>
 							<height>30</height>
 							<align>right</align>
-							<label>$INFO[ListItem.Label]</label>
+							<label>$VAR[SpoilerLabelVar]</label>
 							<font>Font32_Reg</font>
 							<textcolor>$VAR[PanelTextColorVar]</textcolor>
 						</control>
@@ -113,8 +277,10 @@
 							<aspectratio align="right">keep</aspectratio>
 							<texture colordiffuse="$VAR[PanelHighlightColorVar]">$VAR[ListOverlayIconVar]</texture>
 						</control>
-					</itemlayout>
-					<itemlayout height="98" condition="Container.Content(tvshows)">
+					</control>
+</itemlayout>
+					<itemlayout height="98" condition="Container.Content(tvshows) + !Skin.HasSetting(View58Modern)">
+<control type="group"><!-- TMDb not-in-library dim --><include>TMDbNotInLibraryDim</include>
 						<control type="label">
 							<visible>!String.IsEmpty(ListItem.Label2)</visible>
 							<animation effect="fade" end="70" condition="true">conditional</animation>
@@ -122,7 +288,7 @@
 							<right>78</right>
 							<height>30</height>
 							<align>right</align>
-							<label>$INFO[ListItem.Label]</label>
+							<label>$VAR[SpoilerLabelVar]</label>
 							<font>Font32_Reg</font>
 							<textcolor>$VAR[PanelTextColorVar]</textcolor>
 						</control>
@@ -131,7 +297,7 @@
 							<animation effect="fade" end="70" condition="true">conditional</animation>
 							<right>78</right>
 							<align>right</align>
-							<label>$INFO[ListItem.Label]</label>
+							<label>$VAR[SpoilerLabelVar]</label>
 							<font>Font32_Reg</font>
 							<textcolor>$VAR[PanelTextColorVar]</textcolor>
 						</control>
@@ -151,13 +317,15 @@
 							<aspectratio align="right">keep</aspectratio>
 							<texture colordiffuse="$VAR[PanelHighlightColorVar]">$VAR[ListOverlayIconVar]</texture>
 						</control>
-					</itemlayout>
-					<itemlayout height="98" condition="Container.Content(seasons)">
+					</control>
+</itemlayout>
+					<itemlayout height="98" condition="Container.Content(seasons) + !Skin.HasSetting(View58Modern)">
+<control type="group"><!-- TMDb not-in-library dim --><include>TMDbNotInLibraryDim</include>
 						<control type="label">
 							<animation effect="fade" end="70" condition="true">conditional</animation>
 							<right>78</right>
 							<align>right</align>
-							<label>$INFO[ListItem.Label]</label>
+							<label>$VAR[SpoilerLabelVar]</label>
 							<font>Font32_Reg</font>
 							<textcolor>$VAR[PanelTextColorVar]</textcolor>
 						</control>
@@ -167,8 +335,10 @@
 							<aspectratio align="right">keep</aspectratio>
 							<texture colordiffuse="$VAR[PanelHighlightColorVar]">$VAR[ListOverlayIconVar]</texture>
 						</control>
-					</itemlayout>
-					<itemlayout height="98" condition="Container.Content(episodes)">
+					</control>
+</itemlayout>
+					<itemlayout height="98" condition="Container.Content(episodes) + !Skin.HasSetting(View58Modern)">
+<control type="group"><!-- TMDb not-in-library dim --><include>TMDbNotInLibraryDim</include>
 						<control type="label">
 							<visible>!String.IsEmpty(ListItem.Label2) | String.Contains(ListItem.FolderPath,recent) | String.IsEqual(Container.SortMethod,$LOCALIZE[20359]) | String.IsEqual(Container.SortMethod,$LOCALIZE[551])</visible>
 							<animation effect="fade" end="70" condition="true">conditional</animation>
@@ -176,7 +346,7 @@
 							<right>78</right>
 							<height>30</height>
 							<align>right</align>
-							<label>$VAR[BigListEpisodeNumberLabelVar,,. ]$INFO[ListItem.Title]</label>
+							<label>$VAR[BigListEpisodeNumberLabelVar,,. ]$VAR[SpoilerTitleVar]</label>
 							<font>Font32_Reg</font>
 							<textcolor>$VAR[PanelTextColorVar]</textcolor>
 						</control>
@@ -185,7 +355,7 @@
 							<animation effect="fade" end="70" condition="true">conditional</animation>
 							<right>78</right>
 							<align>right</align>
-							<label>$VAR[BigListEpisodeNumberLabelVar,,. ]$INFO[ListItem.Title]</label>
+							<label>$VAR[BigListEpisodeNumberLabelVar,,. ]$VAR[SpoilerTitleVar]</label>
 							<font>Font32_Reg</font>
 							<textcolor>$VAR[PanelTextColorVar]</textcolor>
 						</control>
@@ -205,8 +375,10 @@
 							<aspectratio align="right">keep</aspectratio>
 							<texture colordiffuse="$VAR[PanelHighlightColorVar]">$VAR[ListOverlayIconVar]</texture>
 						</control>
-					</itemlayout>
-					<itemlayout height="98" condition="Container.Content(artists)">
+					</control>
+</itemlayout>
+					<itemlayout height="98" condition="Container.Content(artists) + !Skin.HasSetting(View58Modern)">
+<control type="group"><!-- TMDb not-in-library dim --><include>TMDbNotInLibraryDim</include>
 						<control type="label">
 							<visible>!String.IsEmpty(ListItem.Label2) | !String.IsEmpty(ListItem.Genre) | !String.IsEmpty(Listitem.Property(Artist_Disambiguation))</visible>
 							<animation effect="fade" end="70" condition="true">conditional</animation>
@@ -214,7 +386,7 @@
 							<right>20</right>
 							<height>30</height>
 							<align>right</align>
-							<label>$INFO[ListItem.Label]</label>
+							<label>$VAR[SpoilerLabelVar]</label>
 							<font>Font32_Reg</font>
 							<textcolor>$VAR[PanelTextColorVar]</textcolor>
 						</control>
@@ -223,7 +395,7 @@
 							<animation effect="fade" end="70" condition="true">conditional</animation>
 							<right>20</right>
 							<align>right</align>
-							<label>$INFO[ListItem.Label]</label>
+							<label>$VAR[SpoilerLabelVar]</label>
 							<font>Font32_Reg</font>
 							<textcolor>$VAR[PanelTextColorVar]</textcolor>
 						</control>
@@ -237,8 +409,10 @@
 							<textcolor>$VAR[PanelSubTextColorVar]</textcolor>
 							<label>$VAR[BigListSubTitleArtistsVar]</label>
 						</control>
-					</itemlayout>
-					<itemlayout height="98" condition="Container.Content(albums)">
+					</control>
+</itemlayout>
+					<itemlayout height="98" condition="Container.Content(albums) + !Skin.HasSetting(View58Modern)">
+<control type="group"><!-- TMDb not-in-library dim --><include>TMDbNotInLibraryDim</include>
 						<control type="label">
 							<visible>!String.IsEmpty(ListItem.Label2)</visible>
 							<animation effect="fade" end="70" condition="true">conditional</animation>
@@ -246,7 +420,7 @@
 							<right>20</right>
 							<height>30</height>
 							<align>right</align>
-							<label>$INFO[ListItem.Label]</label>
+							<label>$VAR[SpoilerLabelVar]</label>
 							<font>Font32_Reg</font>
 							<textcolor>$VAR[PanelTextColorVar]</textcolor>
 						</control>
@@ -255,7 +429,7 @@
 							<animation effect="fade" end="70" condition="true">conditional</animation>
 							<right>20</right>
 							<align>right</align>
-							<label>$INFO[ListItem.Label]</label>
+							<label>$VAR[SpoilerLabelVar]</label>
 							<font>Font32_Reg</font>
 							<textcolor>$VAR[PanelTextColorVar]</textcolor>
 						</control>
@@ -269,8 +443,10 @@
 							<textcolor>$VAR[PanelSubTextColorVar]</textcolor>
 							<label>$VAR[BigListSubTitleAlbumsVar]</label>
 						</control>
-					</itemlayout>
-					<itemlayout height="98" condition="Container.Content(songs)">
+					</control>
+</itemlayout>
+					<itemlayout height="98" condition="Container.Content(songs) + !Skin.HasSetting(View58Modern)">
+<control type="group"><!-- TMDb not-in-library dim --><include>TMDbNotInLibraryDim</include>
 						<control type="label">
 							<visible>!String.IsEmpty(ListItem.Label2)</visible>
 							<animation effect="fade" end="70" condition="true">conditional</animation>
@@ -301,15 +477,17 @@
 							<textcolor>$VAR[PanelSubTextColorVar]</textcolor>
 							<label>$VAR[RightListNoFocusSongsVar]</label>
 						</control>
-					</itemlayout>
-					<itemlayout height="98" condition="Container.Content(musicvideos)">
+					</control>
+</itemlayout>
+					<itemlayout height="98" condition="Container.Content(musicvideos) + !Skin.HasSetting(View58Modern)">
+<control type="group"><!-- TMDb not-in-library dim --><include>TMDbNotInLibraryDim</include>
 						<control type="label">
 							<animation effect="fade" end="70" condition="true">conditional</animation>
 							<top>15</top>
 							<right>78</right>
 							<height>30</height>
 							<align>right</align>
-							<label>$INFO[ListItem.Title]</label>
+							<label>$VAR[SpoilerTitleVar]</label>
 							<font>Font32_Reg</font>
 							<textcolor>$VAR[PanelTextColorVar]</textcolor>
 						</control>
@@ -329,8 +507,10 @@
 							<aspectratio align="right">keep</aspectratio>
 							<texture colordiffuse="$VAR[PanelHighlightColorVar]">$VAR[ListOverlayIconVar]</texture>
 						</control>
-					</itemlayout>
-					<focusedlayout height="250" condition="Container.Content(movies)">
+					</control>
+</itemlayout>
+					<focusedlayout height="250" condition="Container.Content(movies) + !Skin.HasSetting(View58Modern)">
+<control type="group"><!-- TMDb not-in-library dim --><include>TMDbNotInLibraryDimFocused</include>
 						<control type="group">
 							<right>68</right>
 							<width>173</width>
@@ -345,7 +525,7 @@
 							<control type="label">
 								<height>30</height>
 								<align>right</align>
-								<label>$INFO[ListItem.Label]</label>
+								<label>$VAR[SpoilerLabelVar]</label>
 								<font>Font32_Reg</font>
 								<textcolor>$VAR[PanelTextColorVar]</textcolor>
 							</control>
@@ -429,8 +609,10 @@
 							<aspectratio align="right">keep</aspectratio>
 							<texture colordiffuse="$VAR[PanelHighlightColorVar]">$VAR[ListOverlayIconVar]</texture>
 						</control>
-					</focusedlayout>
-					<focusedlayout height="250" condition="Container.Content(sets)">
+					</control>
+</focusedlayout>
+					<focusedlayout height="250" condition="Container.Content(sets) + !Skin.HasSetting(View58Modern)">
+<control type="group"><!-- TMDb not-in-library dim --><include>TMDbNotInLibraryDimFocused</include>
 						<control type="group">
 							<right>68</right>
 							<width>173</width>
@@ -445,7 +627,7 @@
 							<control type="label">
 								<height>30</height>
 								<align>right</align>
-								<label>$INFO[ListItem.Label]</label>
+								<label>$VAR[SpoilerLabelVar]</label>
 								<font>Font32_Reg</font>
 								<textcolor>$VAR[PanelTextColorVar]</textcolor>
 							</control>
@@ -517,8 +699,10 @@
 							<aspectratio align="right">keep</aspectratio>
 							<texture colordiffuse="$VAR[PanelHighlightColorVar]">$VAR[ListOverlayIconVar]</texture>
 						</control>
-					</focusedlayout>
-					<focusedlayout height="250" condition="Container.Content(tvshows)">
+					</control>
+</focusedlayout>
+					<focusedlayout height="250" condition="Container.Content(tvshows) + !Skin.HasSetting(View58Modern)">
+<control type="group"><!-- TMDb not-in-library dim --><include>TMDbNotInLibraryDimFocused</include>
 						<control type="group">
 							<right>68</right>
 							<width>173</width>
@@ -533,7 +717,7 @@
 							<control type="label">
 								<height>30</height>
 								<align>right</align>
-								<label>$INFO[ListItem.Label]</label>
+								<label>$VAR[SpoilerLabelVar]</label>
 								<font>Font32_Reg</font>
 								<textcolor>$VAR[PanelTextColorVar]</textcolor>
 							</control>
@@ -616,8 +800,10 @@
 							<aspectratio align="right">keep</aspectratio>
 							<texture colordiffuse="$VAR[PanelHighlightColorVar]">$VAR[ListOverlayIconVar]</texture>
 						</control>
-					</focusedlayout>
-					<focusedlayout height="250" condition="Container.Content(seasons)">
+					</control>
+</focusedlayout>
+					<focusedlayout height="250" condition="Container.Content(seasons) + !Skin.HasSetting(View58Modern)">
+<control type="group"><!-- TMDb not-in-library dim --><include>TMDbNotInLibraryDimFocused</include>
 						<control type="group">
 							<right>68</right>
 							<width>173</width>
@@ -632,7 +818,7 @@
 							<control type="label">
 								<height>30</height>
 								<align>right</align>
-								<label>$INFO[ListItem.Label]</label>
+								<label>$VAR[SpoilerLabelVar]</label>
 								<font>Font32_Reg</font>
 								<textcolor>$VAR[PanelTextColorVar]</textcolor>
 							</control>
@@ -681,8 +867,10 @@
 							<aspectratio align="right">keep</aspectratio>
 							<texture colordiffuse="$VAR[PanelHighlightColorVar]">$VAR[ListOverlayIconVar]</texture>
 						</control>
-					</focusedlayout>
-					<focusedlayout height="250" condition="Container.Content(episodes)">
+					</control>
+</focusedlayout>
+					<focusedlayout height="250" condition="Container.Content(episodes) + !Skin.HasSetting(View58Modern)">
+<control type="group"><!-- TMDb not-in-library dim --><include>TMDbNotInLibraryDimFocused</include>
 						<control type="group">
 							<right>68</right>
 							<width>429</width>
@@ -698,7 +886,7 @@
 							<control type="label">
 								<height>30</height>
 								<align>right</align>
-								<label>$VAR[BigListEpisodeNumberLabelVar,,. ]$INFO[ListItem.Title]</label>
+								<label>$VAR[BigListEpisodeNumberLabelVar,,. ]$VAR[SpoilerTitleVar]</label>
 								<font>Font32_Reg</font>
 								<textcolor>$VAR[PanelTextColorVar]</textcolor>
 							</control>
@@ -781,8 +969,10 @@
 							<aspectratio align="right">keep</aspectratio>
 							<texture colordiffuse="$VAR[PanelHighlightColorVar]">$VAR[ListOverlayIconVar]</texture>
 						</control>
-					</focusedlayout>
-					<focusedlayout height="250" condition="Container.Content(artists)">
+					</control>
+</focusedlayout>
+					<focusedlayout height="250" condition="Container.Content(artists) + !Skin.HasSetting(View58Modern)">
+<control type="group"><!-- TMDb not-in-library dim --><include>TMDbNotInLibraryDimFocused</include>
 						<control type="group">
 							<right>10</right>
 							<width>250</width>
@@ -797,7 +987,7 @@
 							<control type="label">
 								<height>30</height>
 								<align>right</align>
-								<label>$INFO[ListItem.Label]</label>
+								<label>$VAR[SpoilerLabelVar]</label>
 								<font>Font32_Reg</font>
 								<textcolor>$VAR[PanelTextColorVar]</textcolor>
 							</control>
@@ -842,8 +1032,10 @@
 								<label>$VAR[ViewPlotVar]</label>
 							</control>
 						</control>
-					</focusedlayout>
-					<focusedlayout height="250" condition="Container.Content(albums)">
+					</control>
+</focusedlayout>
+					<focusedlayout height="250" condition="Container.Content(albums) + !Skin.HasSetting(View58Modern)">
+<control type="group"><!-- TMDb not-in-library dim --><include>TMDbNotInLibraryDimFocused</include>
 						<control type="group">
 							<right>10</right>
 							<width>250</width>
@@ -858,7 +1050,7 @@
 							<control type="label">
 								<height>30</height>
 								<align>right</align>
-								<label>$INFO[ListItem.Label]</label>
+								<label>$VAR[SpoilerLabelVar]</label>
 								<font>Font32_Reg</font>
 								<textcolor>$VAR[PanelTextColorVar]</textcolor>
 							</control>
@@ -926,8 +1118,10 @@
 								<label>$VAR[ViewPlotVar]</label>
 							</control>
 						</control>
-					</focusedlayout>
-					<focusedlayout height="250" condition="Container.Content(songs)">
+					</control>
+</focusedlayout>
+					<focusedlayout height="250" condition="Container.Content(songs) + !Skin.HasSetting(View58Modern)">
+<control type="group"><!-- TMDb not-in-library dim --><include>TMDbNotInLibraryDimFocused</include>
 						<control type="group">
 							<right>10</right>
 							<width>250</width>
@@ -1003,8 +1197,10 @@
 								<label>$VAR[ViewPlotVar]</label>
 							</control>
 						</control>
-					</focusedlayout>
-					<focusedlayout height="250" condition="Container.Content(musicvideos)">
+					</control>
+</focusedlayout>
+					<focusedlayout height="250" condition="Container.Content(musicvideos) + !Skin.HasSetting(View58Modern)">
+<control type="group"><!-- TMDb not-in-library dim --><include>TMDbNotInLibraryDimFocused</include>
 						<control type="group">
 							<right>68</right>
 							<width>250</width>
@@ -1086,11 +1282,15 @@
 							<aspectratio align="right">keep</aspectratio>
 							<texture colordiffuse="$VAR[PanelHighlightColorVar]">$VAR[ListOverlayIconVar]</texture>
 						</control>
-					</focusedlayout>
+					</control>
+</focusedlayout>
 				</control>
 			</control>
 			<control type="scrollbar" id="6058">
-				<animation effect="slide" end="-15" time="200" condition="Control.HasFocus(6058)">Conditional</animation>
+				<include>ModernScrollTrack</include>
+				<animation effect="slide" end="-15" time="200" condition="[Control.HasFocus(6058)] + $EXP[MotionFull]">Conditional</animation>
+				<animation type="Conditional" condition="[Control.HasFocus(6058)] + $EXP[MotionReduced]"><effect type="slide" end="-15" time="1" /></animation>
+				<animation type="Conditional" condition="[Control.HasFocus(6058)] + $EXP[MotionStill]"><effect type="slide" end="-15" time="1" /></animation>
 				<right>-20</right>
 				<top>80</top>
 				<bottom>150</bottom>
@@ -1099,9 +1299,107 @@
 				<texturesliderbackground border="2">buttons/scrollbar-nib-back-vertical.png</texturesliderbackground>
 			</control>
 		</control>
-		<!-- Art Panel -->
+		<!-- ============================================================ -->
+		<!--  Modern style (View58Modern): logo over the fanart top-left, -->
+		<!--  poster with back light, disc rising from behind it;         -->
+		<!--  trailers play in the poster rect.                           -->
+		<!-- ============================================================ -->
+		<control type="group">
+			<visible>Control.IsVisible(58) + Skin.HasSetting(View58Modern) + !ListItem.IsParentFolder</visible>
+			<include content="AnimationSlideLeftWindow">
+				<param name="slide">510</param>
+			</include>
+			<include content="AnimationSlideLeftVisible">
+				<param name="slide">510</param>
+			</include>
+			<include content="ModernBanner">
+				<param name="id">58</param>
+				<param name="left">10</param>
+				<param name="top">93</param>
+				<param name="width">580</param>
+				<param name="height">123</param>
+				<param name="diffuse">diffuse/rounded10-560x103.png</param>
+			</include>
+			<include content="ModernLogo">
+				<param name="id">58</param>
+				<param name="left">20</param>
+				<param name="top">60</param>
+				<param name="width">560</param>
+				<param name="height">190</param>
+				<param name="aligny">center</param>
+				<param name="font">Font_Index_List</param>
+			</include>
+			<control type="group">
+				<visible>!Skin.HasSetting(View58HideCover) + [$EXP[ModernVideoContent]]</visible>
+				<include content="ModernHalo">
+					<param name="id">58</param>
+					<param name="left">-104</param>
+					<param name="top">251</param>
+					<param name="width">664</param>
+					<param name="height">995</param>
+				</include>
+				<include content="PackDisc">
+					<param name="id">58</param>
+					<param name="left">30</param>
+					<param name="top">240</param>
+					<param name="size">395</param>
+					<param name="slide">0,180</param>
+					<param name="delay">400</param>
+				</include>
+				<include content="ModernArt">
+					<param name="left">10</param>
+					<param name="top">428</param>
+					<param name="width">435</param>
+					<param name="height">642</param>
+					<param name="diffuse">diffuse/rounded10-415x622.png</param>
+					<param name="aspect">keep</param>
+					<param name="scalediffuse">true</param>
+					<param name="visible">String.IsEmpty(Window(Home).Property(IsPlayingTrailer))</param>
+				</include>
+				<include content="ModernTrailer">
+					<param name="left">20</param>
+					<param name="top">438</param>
+					<param name="width">415</param>
+					<param name="height">622</param>
+					<param name="diffuse">diffuse/rounded10-415x622.png</param>
+					<param name="fanart">Skin.HasSetting(View58AnimatedFanart)</param>
+					<param name="visible">!String.IsEmpty(Window(Home).Property(IsPlayingTrailer))</param>
+				</include>
+			</control>
+			<control type="group">
+				<visible>!Skin.HasSetting(View58HideCover) + ![$EXP[ModernVideoContent]]</visible>
+				<include content="ModernHalo">
+					<param name="id">58</param>
+					<param name="left">-124</param>
+					<param name="top">436</param>
+					<param name="width">768</param>
+					<param name="height">768</param>
+				</include>
+				<include content="PackDisc">
+					<param name="id">58</param>
+					<param name="left">30</param>
+					<param name="top">400</param>
+					<param name="size">460</param>
+					<param name="slide">0,160</param>
+					<param name="delay">400</param>
+				</include>
+				<include content="ModernArt">
+					<param name="left">10</param>
+					<param name="top">570</param>
+					<param name="width">500</param>
+					<param name="height">500</param>
+					<param name="art">$VAR[PackCoverVar]</param>
+					<param name="aspect">keep</param>
+					<param name="scalediffuse">true</param>
+					<param name="fallback">DefaultFolder.png</param>
+					<param name="diffuse">diffuse/rounded10-480x480.png</param>
+				</include>
+			</control>
+		</control>
+		<!-- Art Panel (Classic only) -->
 		<control type="group">
 			<visible>Control.IsVisible(58)</visible>
+			<visible>!Skin.HasSetting(View58Modern)</visible>
 			<include content="AnimationSlideLeftWindow">
 				<param name="slide">510</param>
 			</include>
@@ -1165,7 +1463,7 @@
 							</control>
 							<control type="videowindow">
 								<visible>Player.HasVideo</visible>
-								<animation effect="fade" time="400" delay="200">Visible</animation>
+								<animation effect="fade" time="400" delay="200" condition="$EXP[MotionNotStill]">Visible</animation>
 								<colordiffuse>FFA0A0A0</colordiffuse>
 							</control>
 						</control>
@@ -1215,7 +1513,7 @@
 								<!-- Video Window cropped naturally by the inset group -->
 								<control type="videowindow">
 									<visible>Player.HasVideo</visible>
-									<animation effect="fade" time="400" delay="200">Visible</animation>
+									<animation effect="fade" time="400" delay="200" condition="$EXP[MotionNotStill]">Visible</animation>
 									<aspectratio>keep</aspectratio>
 									<colordiffuse>FFA0A0A0</colordiffuse>
 								</control>
@@ -1293,7 +1591,7 @@
 							<shadowcolor>ff000000</shadowcolor>
 							<align>left</align>
 							<aligny>center</aligny>
-							<label>$INFO[ListItem.Label]</label>
+							<label>$VAR[SpoilerLabelVar]</label>
 							<wrapmultiline>true</wrapmultiline>
 						</control>
 					</control>
@@ -1351,7 +1649,7 @@
 							<shadowcolor>ff000000</shadowcolor>
 							<align>left</align>
 							<aligny>center</aligny>
-							<label>$INFO[ListItem.Label]</label>
+							<label>$VAR[SpoilerLabelVar]</label>
 							<wrapmultiline>true</wrapmultiline>
 						</control>
 					</control>
@@ -1471,7 +1769,7 @@
 				</include>
 			</control>
 			<control type="group">
-				<visible>Control.IsVisible(58) + !String.Contains(ListItem.DBType, "season") &amp; String.Contains(ListItem.DBType, "episode")</visible>
+				<visible>Control.IsVisible(58) + !String.Contains(ListItem.DBType, "season") + String.Contains(ListItem.DBType, "episode")</visible>
 				<include condition="Window.IsVisible(MyVideoNav.xml)" content="MediaFlagsVideos8">
 					<param name="right">30</param>
 					<param name="bottom">20</param>

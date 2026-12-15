@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8" ?>
+<?xml version="1.0" encoding="utf-8" ?>
 <window>
 	<defaultcontrol always="true">20</defaultcontrol>
 	<include>AnimationDialogPopupWindow</include>
@@ -29,7 +29,12 @@
 				<include>ContainerScrollTime</include>
 				<itemlayout height="75">
 					<control type="image">
+						<visible>!Skin.HasSetting(SettingsModern)</visible>
 						<texture border="30" colordiffuse="$VAR[PanelListSeparatorColorVar]">buttons/list-select-nofocus.png</texture>
+					</control>
+					<control type="image">
+						<visible>Skin.HasSetting(SettingsModern)</visible>
+						<texture border="54,30,54,30" colordiffuse="1AFFFFFF">buttons/modern-settings-line.png</texture>
 					</control>
 					<control type="group">
 						<animation effect="fade" end="70" condition="true">conditional</animation>
@@ -61,8 +66,16 @@
 				</itemlayout>
 				<focusedlayout height="75">
 					<control type="image">
+						<visible>!Skin.HasSetting(SettingsModern)</visible>
 						<texture border="10" colordiffuse="$VAR[PanelHighlightColorVar]">buttons/list-select-focus.png</texture>
-						<animation effect="fade" start="100" end="30" time="100" condition="!Control.HasFocus(20)">Conditional</animation>
+						<animation effect="fade" start="100" end="30" time="100" condition="[!Control.HasFocus(20)] + $EXP[MotionNotStill]">Conditional</animation>
+						<animation type="Conditional" condition="[!Control.HasFocus(20)] + $EXP[MotionStill]"><effect type="fade" start="100" end="30" time="1" /></animation>
+					</control>
+					<control type="image">
+						<visible>Skin.HasSetting(SettingsModern)</visible>
+						<texture border="54,30,54,30" colordiffuse="$VAR[PanelHighlightColorVar]">buttons/modern-settings-row.png</texture>
+						<animation effect="fade" start="100" end="30" time="100" condition="[!Control.HasFocus(20)] + $EXP[MotionNotStill]">Conditional</animation>
+						<animation type="Conditional" condition="[!Control.HasFocus(20)] + $EXP[MotionStill]"><effect type="fade" start="100" end="30" time="1" /></animation>
 					</control>
 					<control type="image">
 						<visible>String.IsEmpty(Window.Property(IsRadio))</visible>
@@ -91,6 +104,8 @@
 				</focusedlayout>
 			</control>
 			<control type="scrollbar" id="60">
+				<!-- on the list / buttons divider (was unpositioned: drawn at the dialog's left edge) -->
+				<left>561</left>
 				<onright>20</onright>
 				<include>DialogScrollBar</include>
 			</control>

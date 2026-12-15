@@ -46,6 +46,7 @@
 			</control>
 			<!-- Right -->
 			<control type="label">
+				<include condition="Skin.HasSetting(SettingsModern)">SettingsModernInstruction</include>
 				<description>path label</description>
 				<top>90</top>
 				<left>362</left>
@@ -68,6 +69,7 @@
 				</include>
 			</control>
 			<control type="label">
+				<include condition="Skin.HasSetting(SettingsModern)">SettingsModernInstruction</include>
 				<description>path label</description>
 				<top>465</top>
 				<left>362</left>

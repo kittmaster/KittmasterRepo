@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <includes>
 	<include name="View59Spotlight">
+		<!-- Mouse catcher: stops the trailer when the mouse leaves the view (see Includes_Views.xml) -->
+		<include content="ViewTrailerMouseCatcher">
+			<param name="id">59</param>
+		</include>
 		<!-- ============================================================ -->
 		<!--  SPOTLIGHT VIEW — View 059                                   -->
 		<!--  Cinematic streaming-style hero browse                       -->
@@ -47,8 +51,8 @@
 			<!-- STATE 1: BANNER OVERRIDE (High-Res Zoom Method) -->
 			<control type="group">
 				<visible>Skin.HasSetting(View59UseBanner) + [!String.IsEmpty(ListItem.Art(banner)) | !String.IsEmpty(ListItem.Art(tvshow.banner))]</visible>
-				<animation effect="fade" start="0" end="100" time="480" delay="80">Visible</animation>
-				<animation effect="fade" start="100" end="0" time="240">Hidden</animation>
+				<animation effect="fade" start="0" end="100" time="480" delay="80" condition="$EXP[MotionNotStill]">Visible</animation>
+				<animation effect="fade" start="100" end="0" time="240" condition="$EXP[MotionNotStill]">Hidden</animation>
 				<left>60</left>
 				<top>150</top>
 				<width>1000</width>
@@ -69,8 +73,8 @@
 			<!-- STATE 2: CLEARLOGO (Raw Floating Image) -->
 			<control type="group">
 				<visible>[!String.IsEmpty(ListItem.Art(clearlogo)) | !String.IsEmpty(ListItem.Art(tvshow.clearlogo)) | !String.IsEmpty(ListItem.Art(artist.clearlogo))] + ![Skin.HasSetting(View59UseBanner) + [!String.IsEmpty(ListItem.Art(banner)) | !String.IsEmpty(ListItem.Art(tvshow.banner))]]</visible>
-				<animation effect="fade" start="0" end="100" time="480" delay="80">Visible</animation>
-				<animation effect="fade" start="100" end="0" time="240">Hidden</animation>
+				<animation effect="fade" start="0" end="100" time="480" delay="80" condition="$EXP[MotionNotStill]">Visible</animation>
+				<animation effect="fade" start="100" end="0" time="240" condition="$EXP[MotionNotStill]">Hidden</animation>
 				<control type="image">
 					<left>60</left>
 					<top>150</top>
@@ -91,12 +95,12 @@
 					<width>600</width>
 					<height>180</height>
 					<font>Font44_Bold</font>
-					<!-- <textcolor>ffffffff</textcolor> -->
+					<!-- <textcolor>$VAR[ModernTextFFVar]</textcolor> -->
 					<textcolor>$VAR[PanelHighlightColorVar]</textcolor>
 					<shadowcolor>ff000000</shadowcolor>
 					<align>left</align>
 					<aligny>center</aligny>
-					<label>$INFO[ListItem.Label]</label>
+					<label>$VAR[SpoilerLabelVar]</label>
 					<wrapmultiline>true</wrapmultiline>
 				</control>
 			</control>
@@ -108,10 +112,10 @@
 				<width>600</width>
 				<height>32</height>
 				<font>Font28_Cond_Bold</font>
-				<textcolor>CCffffff</textcolor>
+				<textcolor>$VAR[ModernSubCCVar]</textcolor>
 				<shadowcolor>ff000000</shadowcolor>
 				<aligny>center</aligny>
-				<label>$INFO[ListItem.Year]  ·  $INFO[ListItem.Duration(hh:mm)]$INFO[ListItem.Rating(2),  ·  ,]</label>
+				<label>$INFO[ListItem.Year]$INFO[ListItem.Duration(hh:mm),  ·  ,]$VAR[SpoilerRatingVar,  ·  ,]</label>
 			</control>
 
 			<!-- Genre -->
@@ -143,7 +147,7 @@
 				<width>540</width>
 				<height>260</height>
 				<font>Font26_Reg</font>
-				<textcolor>CCffffff</textcolor>
+				<textcolor>$VAR[ModernSubCCVar]</textcolor>
 				<shadowcolor>ff000000</shadowcolor>
 				<align>left</align>
 				<label>$VAR[ViewPlotVar]</label>
@@ -160,9 +164,11 @@
 			<include>AnimationZoomVisible</include>
 
 			<!-- Trailer slide-out -->
-			<animation type="Conditional" condition="!String.IsEmpty(Window(Home).Property(IsPlayingTrailer))" reversible="true">
+			<animation type="Conditional" condition="[!String.IsEmpty(Window(Home).Property(IsPlayingTrailer))] + $EXP[MotionFull]" reversible="true">
 				<effect type="slide" end="-440,0" time="400" tween="cubic" easing="out" />
 			</animation>
+			<animation type="Conditional" reversible="true" condition="[!String.IsEmpty(Window(Home).Property(IsPlayingTrailer))] + $EXP[MotionReduced]"><effect type="slide" end="-440,0" tween="cubic" easing="out" time="1" /></animation>
+			<animation type="Conditional" reversible="true" condition="[!String.IsEmpty(Window(Home).Property(IsPlayingTrailer))] + $EXP[MotionStill]"><effect type="slide" end="-440,0" tween="cubic" easing="out" time="1" /></animation>
 
 			<!-- 
 				Expanded container to fix 250px disc clipping. 
@@ -177,9 +183,7 @@
 				<onfocus>RunScript(script.skin.madnox, action=trailer_rolling)</onfocus>
 				<!-- Global Collection View Sync: backup enforcer fires when list gains focus -->
 				<onfocus>RunScript(script.skin.madnox, action=collection_view_sync, mode=focus)</onfocus>
-				<onunfocus>RunScript(script.skin.madnox, action=trailer_cleanup)</onunfocus>
 				<onleft>9050</onleft>
-				<onright>59</onright>
 				<onup>9050</onup>
 				<ondown>6059</ondown>
 				<pagecontrol>6059</pagecontrol>
@@ -190,6 +194,7 @@
 
 				<!-- ── Unfocused item: 280px wide slot ── -->
 				<itemlayout height="650" width="280">
+<control type="group"><!-- TMDb not-in-library dim --><include>TMDbNotInLibraryDim</include>
 					<control type="group">
 						<!-- Pushed down 100px (225 -> 325) to account for container shift -->
 						<left>7</left>
@@ -233,9 +238,11 @@
 							</include>
 						</control>
 					</control>
-				</itemlayout>
+				</control>
+</itemlayout>
 				<!-- ── Focused item: 560px wide slot, exact 2x scale ── -->
 				<focusedlayout height="650" width="560">
+<control type="group"><!-- TMDb not-in-library dim --><include>TMDbNotInLibraryDimFocused</include>
 					<!-- Disc art — slides UP from behind the landscape card -->
 					<control type="group">
 						<visible>!ListItem.IsParentFolder + Container.Content(movies) + !String.IsEmpty(ListItem.Art(discart))</visible>
@@ -244,11 +251,9 @@
 						<width>250</width>
 						<height>250</height>
 
-						<animation effect="slide" start="0,130" end="0,0" time="300" tween="sine" easing="out">focus</animation>
-						<animation effect="fade" start="0" end="100" time="300">focus</animation>
-
-						<animation effect="slide" start="0,0" end="0,130" time="240" tween="sine" easing="in">unfocus</animation>
-						<animation effect="fade" start="100" end="0" time="240">unfocus</animation>
+						<animation effect="slide" start="0,130" end="0,0" time="300" tween="sine" easing="out" condition="$EXP[MotionFull]">focus</animation>
+						<animation effect="fade" start="0" end="100" time="300" condition="$EXP[MotionNotStill]">focus</animation>
+						<animation type="focus" condition="$EXP[MotionStill]"><effect type="fade" start="0" end="100" time="1" /></animation>
 
 						<control type="image">
 							<texture>$INFO[ListItem.Art(discart)]</texture>
@@ -361,7 +366,8 @@
 							</include>
 						</control>
 					</control>
-				</focusedlayout>
+				</control>
+</focusedlayout>
 			</control>
 
 			<!-- Horizontal scrollbar -->
@@ -382,9 +388,11 @@
 				<param name="slide">220</param>
 			</include>
 
-			<animation type="Conditional" condition="!String.IsEmpty(Window(Home).Property(IsPlayingTrailer))" reversible="true">
+			<animation type="Conditional" condition="[!String.IsEmpty(Window(Home).Property(IsPlayingTrailer))] + $EXP[MotionFull]" reversible="true">
 				<effect type="slide" end="-850,0" time="400" tween="cubic" easing="out" />
 			</animation>
+			<animation type="Conditional" reversible="true" condition="[!String.IsEmpty(Window(Home).Property(IsPlayingTrailer))] + $EXP[MotionReduced]"><effect type="slide" end="-850,0" tween="cubic" easing="out" time="1" /></animation>
+			<animation type="Conditional" reversible="true" condition="[!String.IsEmpty(Window(Home).Property(IsPlayingTrailer))] + $EXP[MotionStill]"><effect type="slide" end="-850,0" tween="cubic" easing="out" time="1" /></animation>
 
 			<!-- Movies / Episodes / Music Videos -->
 			<control type="grouplist">
@@ -414,7 +422,7 @@
 				<control type="image">
 					<visible>!String.IsEmpty(ListItem.VideoAspect)</visible>
 					<texture>$VAR[MediaFlagsPathVar]videoaspect/$VAR[MediaFlagsPathExpandedAspectRatioVar]$INFO[ListItem.VideoAspect,,.png]</texture>
-					<include>MediaFlagImage</include>
+					<include>MediaFlagImageAspect</include>
 				</control>
 				<!-- Source / Format -->
 				<control type="image">
@@ -479,8 +487,9 @@
 				<control type="label">
 					<visible>!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Next_Aired)) | !String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Last_Aired))</visible>
 					<top>-2</top>
-					<width>251</width>
-					<align>center</align>
+					<!-- Fit the text (max 2 slots); left-aligned or Kodi aligns inside the max and spills onto the next flag -->
+					<width max="251">auto</width>
+					<align>left</align>
 					<include>MediaFlagLabelFull</include>
 					<label>$VAR[TVShowAirDateLabelVar]</label>
 				</control>
@@ -492,7 +501,7 @@
 				</control>
 				<control type="image">
 					<visible>!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Status))</visible>
-					<left>-145.5</left>
+					<left>-155.5</left>
 					<width>135.5</width>
 					<include>MediaFlagImage</include>
 					<texture>$VAR[MediaFlagsPathVar]nextaired/$INFO[Window(Home).Property(TMDbHelper.ListItem.Status)].png</texture>
@@ -515,14 +524,14 @@
 				<width>700</width>
 				<height>394</height>
 				<control type="image">
-					<texture>colors/black.png</texture>
+					<texture diffuse="diffuse/rounded5-700x394.png">colors/black.png</texture>
 				</control>
 				<control type="videowindow">
 					<colordiffuse>FFA0A0A0</colordiffuse>
 				</control>
 				<control type="image">
-					<bordersize>-15</bordersize>
-					<texture border="20" colordiffuse="$VAR[PanelHighlightColorVar]">thumbs/overlay.png</texture>
+					<bordersize>-10</bordersize>
+					<texture border="20">thumbs/overlay2.png</texture>
 				</control>
 			</control>
 
@@ -531,18 +540,18 @@
 				<control type="image">
 					<width>700</width>
 					<height>400</height>
-					<texture colordiffuse="bb2a2a2a">colors/black.png</texture>
+					<texture>colors/black80.png</texture>
 				</control>
 				<control type="label">
 					<left>20</left>
 					<width>660</width>
 					<height>90</height>
 					<font>Font28_Bold</font>
-					<textcolor>ff00aaff</textcolor>
+					<textcolor>$VAR[PanelHighlightColorVar]</textcolor>
 					<shadowcolor>ff000000</shadowcolor>
 					<align>left</align>
 					<aligny>top</aligny>
-					<label>$INFO[ListItem.Title]</label>
+					<label>$VAR[SpoilerTitleVar]</label>
 					<scroll>true</scroll>
 				</control>
 				<control type="image">
@@ -558,11 +567,11 @@
 					<width>660</width>
 					<height>280</height>
 					<font>Font28_Reg</font>
-					<textcolor>ffcccccc</textcolor>
+					<textcolor>$VAR[PanelTextColorVar]</textcolor>
 					<shadowcolor>ff000000</shadowcolor>
 					<align>justify</align>
 					<label>$INFO[ListItem.Plot]</label>
-					<animation effect="scroll" time="20000" delay="5000" end="100%" condition="true" loop="true" reversible="false">Conditional</animation>
+					<include>AutoScrollPlot</include>
 				</control>
 				<control type="image">
 					<top>390</top>

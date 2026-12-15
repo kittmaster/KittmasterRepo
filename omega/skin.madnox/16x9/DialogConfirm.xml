@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8" ?>
+<?xml version="1.0" encoding="utf-8"?>
 <window>
 	<defaultcontrol>9000</defaultcontrol>
 	<include>AnimationDialogPopupWindow</include>
@@ -10,7 +10,7 @@
 				<height>470</height>
 				<!-- Use the skin's native dialog shape with an opaque color to block bleed-through perfectly -->
 				<texture colordiffuse="FF080808" border="40">$VAR[DialogStyleVar]</texture>
-				<animation effect="fade" time="400">WindowOpen</animation>
+				<animation effect="fade" time="400" condition="$EXP[MotionNotStill]">WindowOpen</animation>
 			</control>
 			<include content="DialogBackground">
 				<param name="width" value="955" />

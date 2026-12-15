@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8" ?>
+<?xml version="1.0" encoding="utf-8"?>
 <includes>
 	<!-- Now Playing Home/Video OSD -->
 	<include name="NowPlayingHomePortraitContent">
@@ -13,9 +13,13 @@
 				<right>$PARAM[right]</right>
 				<height>388</height>
 				<control type="group">
-					<animation effect="slide" end="97,0" time="300" condition="!Player.Paused + $PARAM[discart] + Skin.String(NowPlayingVideoDiscArtFallback,none) + !String.IsEmpty(Player.Art(discart))">Conditional</animation>
-					<animation effect="slide" end="97,0" time="300" condition="!Player.Paused + $PARAM[discart] + !Skin.String(NowPlayingVideoDiscArtFallback,none)">Conditional</animation>
-					<control type="fadelabel" id="9052">
+					<animation effect="slide" end="97,0" time="300" condition="[!Player.Paused + $PARAM[discart] + Skin.String(NowPlayingVideoDiscArtFallback,none) + !String.IsEmpty(Player.Art(discart))] + $EXP[MotionFull]">Conditional</animation>
+					<animation type="Conditional" condition="[!Player.Paused + $PARAM[discart] + Skin.String(NowPlayingVideoDiscArtFallback,none) + !String.IsEmpty(Player.Art(discart))] + $EXP[MotionReduced]"><effect type="slide" end="97,0" time="1" /></animation>
+					<animation type="Conditional" condition="[!Player.Paused + $PARAM[discart] + Skin.String(NowPlayingVideoDiscArtFallback,none) + !String.IsEmpty(Player.Art(discart))] + $EXP[MotionStill]"><effect type="slide" end="97,0" time="1" /></animation>
+					<animation effect="slide" end="97,0" time="300" condition="[!Player.Paused + $PARAM[discart] + !Skin.String(NowPlayingVideoDiscArtFallback,none)] + $EXP[MotionFull]">Conditional</animation>
+					<animation type="Conditional" condition="[!Player.Paused + $PARAM[discart] + !Skin.String(NowPlayingVideoDiscArtFallback,none)] + $EXP[MotionReduced]"><effect type="slide" end="97,0" time="1" /></animation>
+					<animation type="Conditional" condition="[!Player.Paused + $PARAM[discart] + !Skin.String(NowPlayingVideoDiscArtFallback,none)] + $EXP[MotionStill]"><effect type="slide" end="97,0" time="1" /></animation>
+					<control type="fadelabel" id="9057">
 						<visible>!VideoPlayer.Content(movies)</visible>
 						<top>26</top>
 						<left>50</left>
@@ -78,10 +82,12 @@
 			</control>
 			<control type="image">
 				<visible>$PARAM[discart]</visible>
-				<animation effect="slide" end="112,0" time="300" condition="!Player.Paused">Conditional</animation>
-				<animation effect="rotate" end="360" center="auto" time="800" loop="true" condition="Player.Rewinding">Conditional</animation>
-				<animation effect="rotate" end="-360" center="auto" time="800" loop="true" condition="Player.Forwarding">Conditional</animation>
-				<animation effect="rotate" end="-360" center="auto" time="4800" loop="true" condition="!Player.Paused + !Player.Forwarding + !Player.Rewinding">Conditional</animation>
+				<animation effect="slide" end="112,0" time="300" condition="[!Player.Paused] + $EXP[MotionFull]">Conditional</animation>
+				<animation type="Conditional" condition="[!Player.Paused] + $EXP[MotionReduced]"><effect type="slide" end="112,0" time="1" /></animation>
+				<animation type="Conditional" condition="[!Player.Paused] + $EXP[MotionStill]"><effect type="slide" end="112,0" time="1" /></animation>
+				<animation effect="rotate" end="360" center="auto" time="800" loop="true" condition="[Player.Rewinding] + $EXP[MotionFull]">Conditional</animation>
+				<animation effect="rotate" end="-360" center="auto" time="800" loop="true" condition="[Player.Forwarding] + $EXP[MotionFull]">Conditional</animation>
+				<animation effect="rotate" end="-360" center="auto" time="4800" loop="true" condition="[!Player.Paused + !Player.Forwarding + !Player.Rewinding] + $EXP[MotionFull]">Conditional</animation>
 				<include>AnimationVisibleFade</include>
 				<top>10</top>
 				<left>10</left>
@@ -135,9 +141,13 @@
 				<right>$PARAM[right]</right>
 				<height>347</height>
 				<animation effect="slide" end="27,0" condition="$PARAM[case]">Conditional</animation>
-				<animation effect="slide" end="115,0" time="300" condition="!Player.Paused + $PARAM[discart] + Skin.String(NowPlayingMusicDiscArtFallback,none) + [!String.IsEmpty(Player.Art(discart)) | !String.IsEmpty(Player.Art(album.discart))]">Conditional</animation>
-				<animation effect="slide" end="115,0" time="300" condition="!Player.Paused + $PARAM[discart] + !Skin.String(NowPlayingMusicDiscArtFallback,none)">Conditional</animation>
-				<control type="fadelabel" id="9052">
+				<animation effect="slide" end="115,0" time="300" condition="[!Player.Paused + $PARAM[discart] + Skin.String(NowPlayingMusicDiscArtFallback,none) + [!String.IsEmpty(Player.Art(discart)) | !String.IsEmpty(Player.Art(album.discart))]] + $EXP[MotionFull]">Conditional</animation>
+				<animation type="Conditional" condition="[!Player.Paused + $PARAM[discart] + Skin.String(NowPlayingMusicDiscArtFallback,none) + [!String.IsEmpty(Player.Art(discart)) | !String.IsEmpty(Player.Art(album.discart))]] + $EXP[MotionReduced]"><effect type="slide" end="115,0" time="1" /></animation>
+				<animation type="Conditional" condition="[!Player.Paused + $PARAM[discart] + Skin.String(NowPlayingMusicDiscArtFallback,none) + [!String.IsEmpty(Player.Art(discart)) | !String.IsEmpty(Player.Art(album.discart))]] + $EXP[MotionStill]"><effect type="slide" end="115,0" time="1" /></animation>
+				<animation effect="slide" end="115,0" time="300" condition="[!Player.Paused + $PARAM[discart] + !Skin.String(NowPlayingMusicDiscArtFallback,none)] + $EXP[MotionFull]">Conditional</animation>
+				<animation type="Conditional" condition="[!Player.Paused + $PARAM[discart] + !Skin.String(NowPlayingMusicDiscArtFallback,none)] + $EXP[MotionReduced]"><effect type="slide" end="115,0" time="1" /></animation>
+				<animation type="Conditional" condition="[!Player.Paused + $PARAM[discart] + !Skin.String(NowPlayingMusicDiscArtFallback,none)] + $EXP[MotionStill]"><effect type="slide" end="115,0" time="1" /></animation>
+				<control type="fadelabel" id="9057">
 					<top>26</top>
 					<left>50</left>
 					<height>40</height>
@@ -146,14 +156,14 @@
 					<textcolor>$VAR[PanelTextColorVar]</textcolor>
 				</control>
 				<control type="image">
-					<visible>!String.IsEmpty(Control.GetLabel(9052)) | !String.IsEmpty(Control.GetLabel(9053))</visible>
+					<visible>!String.IsEmpty(Control.GetLabel(9057)) | !String.IsEmpty(Control.GetLabel(9058))</visible>
 					<top>72</top>
 					<left>0</left>
 					<width>500</width>
 					<height>4</height>
 					<texture colordiffuse="$VAR[PanelListSeparatorColorVar]">panels/separator.png</texture>
 				</control>
-				<control type="fadelabel" id="9053">
+				<control type="fadelabel" id="9058">
 					<top>74</top>
 					<left>50</left>
 					<height>40</height>
@@ -203,10 +213,12 @@
 				<animation effect="slide" end="27,0" condition="$PARAM[case]">Conditional</animation>
 				<control type="image">
 					<visible>$PARAM[discart]</visible>
-					<animation effect="slide" end="143,0" time="300" condition="!Player.Paused">Conditional</animation>
-					<animation effect="rotate" end="360" center="auto" time="800" loop="true" condition="Player.Rewinding">Conditional</animation>
-					<animation effect="rotate" end="-360" center="auto" time="800" loop="true" condition="Player.Forwarding">Conditional</animation>
-					<animation effect="rotate" end="-360" center="auto" time="4800" loop="true" condition="!Player.Paused + !Player.Forwarding + !Player.Rewinding">Conditional</animation>
+					<animation effect="slide" end="143,0" time="300" condition="[!Player.Paused] + $EXP[MotionFull]">Conditional</animation>
+					<animation type="Conditional" condition="[!Player.Paused] + $EXP[MotionReduced]"><effect type="slide" end="143,0" time="1" /></animation>
+					<animation type="Conditional" condition="[!Player.Paused] + $EXP[MotionStill]"><effect type="slide" end="143,0" time="1" /></animation>
+					<animation effect="rotate" end="360" center="auto" time="800" loop="true" condition="[Player.Rewinding] + $EXP[MotionFull]">Conditional</animation>
+					<animation effect="rotate" end="-360" center="auto" time="800" loop="true" condition="[Player.Forwarding] + $EXP[MotionFull]">Conditional</animation>
+					<animation effect="rotate" end="-360" center="auto" time="4800" loop="true" condition="[!Player.Paused + !Player.Forwarding + !Player.Rewinding] + $EXP[MotionFull]">Conditional</animation>
 					<include>AnimationVisibleFade</include>
 					<left>20</left>
 					<width>347</width>
@@ -418,7 +430,7 @@
 			<right>10</right>
 			<control type="image">
 				<height>281</height>
-				<texture>colors/black.png</texture>
+				<texture diffuse="diffuse/rounded5-500x281.png">colors/black.png</texture>
 			</control>
 			<control type="videowindow">
 				<height>281</height>
@@ -441,7 +453,9 @@
 		<height>303</height>
 		<align>right</align>
 		<usecontrolcoords>true</usecontrolcoords>
-		<animation effect="slide" end="0,9" time="200" condition="String.IsEmpty(MusicPlayer.Duration)">Conditional</animation>
+		<animation effect="slide" end="0,9" time="200" condition="[String.IsEmpty(MusicPlayer.Duration)] + $EXP[MotionFull]">Conditional</animation>
+		<animation type="Conditional" condition="[String.IsEmpty(MusicPlayer.Duration)] + $EXP[MotionReduced]"><effect type="slide" end="0,9" time="1" /></animation>
+		<animation type="Conditional" condition="[String.IsEmpty(MusicPlayer.Duration)] + $EXP[MotionStill]"><effect type="slide" end="0,9" time="1" /></animation>
 		<control type="image">
 			<right>0</right>
 			<width>125</width>
@@ -597,9 +611,13 @@
 				<right>$PARAM[right]</right>
 				<height>400</height>
 				<animation effect="slide" end="30,0" condition="$PARAM[case]">Conditional</animation>
-				<animation effect="slide" end="125,0" time="300" condition="!Player.Paused + $PARAM[discart] + Skin.String(NowPlayingMusicDiscArtFallback,none) + [!String.IsEmpty(Player.Art(discart)) | !String.IsEmpty(Player.Art(album.discart))]">Conditional</animation>
-				<animation effect="slide" end="125,0" time="300" condition="!Player.Paused + $PARAM[discart] + !Skin.String(NowPlayingMusicDiscArtFallback,none)">Conditional</animation>
-				<control type="fadelabel" id="9052">
+				<animation effect="slide" end="125,0" time="300" condition="[!Player.Paused + $PARAM[discart] + Skin.String(NowPlayingMusicDiscArtFallback,none) + [!String.IsEmpty(Player.Art(discart)) | !String.IsEmpty(Player.Art(album.discart))]] + $EXP[MotionFull]">Conditional</animation>
+				<animation type="Conditional" condition="[!Player.Paused + $PARAM[discart] + Skin.String(NowPlayingMusicDiscArtFallback,none) + [!String.IsEmpty(Player.Art(discart)) | !String.IsEmpty(Player.Art(album.discart))]] + $EXP[MotionReduced]"><effect type="slide" end="125,0" time="1" /></animation>
+				<animation type="Conditional" condition="[!Player.Paused + $PARAM[discart] + Skin.String(NowPlayingMusicDiscArtFallback,none) + [!String.IsEmpty(Player.Art(discart)) | !String.IsEmpty(Player.Art(album.discart))]] + $EXP[MotionStill]"><effect type="slide" end="125,0" time="1" /></animation>
+				<animation effect="slide" end="125,0" time="300" condition="[!Player.Paused + $PARAM[discart] + !Skin.String(NowPlayingMusicDiscArtFallback,none)] + $EXP[MotionFull]">Conditional</animation>
+				<animation type="Conditional" condition="[!Player.Paused + $PARAM[discart] + !Skin.String(NowPlayingMusicDiscArtFallback,none)] + $EXP[MotionReduced]"><effect type="slide" end="125,0" time="1" /></animation>
+				<animation type="Conditional" condition="[!Player.Paused + $PARAM[discart] + !Skin.String(NowPlayingMusicDiscArtFallback,none)] + $EXP[MotionStill]"><effect type="slide" end="125,0" time="1" /></animation>
+				<control type="fadelabel" id="9057">
 					<top>26</top>
 					<left>50</left>
 					<height>40</height>
@@ -608,14 +626,14 @@
 					<textcolor>$VAR[PanelTextColorVar]</textcolor>
 				</control>
 				<control type="image">
-					<visible>!String.IsEmpty(Control.GetLabel(9052)) | !String.IsEmpty(Control.GetLabel(9053))</visible>
+					<visible>!String.IsEmpty(Control.GetLabel(9057)) | !String.IsEmpty(Control.GetLabel(9058))</visible>
 					<top>72</top>
 					<left>0</left>
 					<width>500</width>
 					<height>4</height>
 					<texture colordiffuse="$VAR[PanelListSeparatorColorVar]">panels/separator.png</texture>
 				</control>
-				<control type="fadelabel" id="9053">
+				<control type="fadelabel" id="9058">
 					<top>74</top>
 					<left>50</left>
 					<height>40</height>
@@ -665,10 +683,12 @@
 				<animation effect="slide" end="30,0" condition="$PARAM[case]">Conditional</animation>
 				<control type="image">
 					<visible>$PARAM[discart]</visible>
-					<animation effect="slide" end="170,0" time="300" condition="!Player.Paused">Conditional</animation>
-					<animation effect="rotate" end="360" center="auto" time="800" loop="true" condition="Player.Rewinding">Conditional</animation>
-					<animation effect="rotate" end="-360" center="auto" time="800" loop="true" condition="Player.Forwarding">Conditional</animation>
-					<animation effect="rotate" end="-360" center="auto" time="4800" loop="true" condition="!Player.Paused + !Player.Forwarding + !Player.Rewinding">Conditional</animation>
+					<animation effect="slide" end="170,0" time="300" condition="[!Player.Paused] + $EXP[MotionFull]">Conditional</animation>
+					<animation type="Conditional" condition="[!Player.Paused] + $EXP[MotionReduced]"><effect type="slide" end="170,0" time="1" /></animation>
+					<animation type="Conditional" condition="[!Player.Paused] + $EXP[MotionStill]"><effect type="slide" end="170,0" time="1" /></animation>
+					<animation effect="rotate" end="360" center="auto" time="800" loop="true" condition="[Player.Rewinding] + $EXP[MotionFull]">Conditional</animation>
+					<animation effect="rotate" end="-360" center="auto" time="800" loop="true" condition="[Player.Forwarding] + $EXP[MotionFull]">Conditional</animation>
+					<animation effect="rotate" end="-360" center="auto" time="4800" loop="true" condition="[!Player.Paused + !Player.Forwarding + !Player.Rewinding] + $EXP[MotionFull]">Conditional</animation>
 					<include>AnimationVisibleFade</include>
 					<left>20</left>
 					<width>400</width>
@@ -910,7 +930,7 @@
 	</include>
 
 	<include name="NowPlayingMusicOSDFanart">
-		<animation type="Conditional" pulse="true" condition="Skin.HasSetting(MusicOSDAnimatedBackground)">
+		<animation type="Conditional" pulse="true" condition="[Skin.HasSetting(MusicOSDAnimatedBackground)] + $EXP[MotionFull]">
 			<effect type="zoom" start="110" end="120" center="auto" time="12000" tween="sine" easing="inout" />
 			<effect type="slide" start="-20,-20" end="20,20" time="6000" tween="sine" easing="inout" />
 		</animation>
@@ -931,7 +951,7 @@
 	<variable name="NowPlayingCaseVar">
 		<value condition="VideoPlayer.IsStereoscopic | String.Contains(Player.Filename,3D)">thumbs/case/portrait/3d.png</value>
 		<value condition="String.Contains(Player.Filename,webdl) | String.Contains(Player.Filename,web-dl)">thumbs/case/portrait/webdl.png</value>
-		<value condition="String.Contains(Player.Filename,4K)">thumbs/case/portrait/4Kp.png</value>
+		<value condition="String.Contains(Player.Filename,4K)">thumbs/case/portrait/4kp.png</value>
 		<value>thumbs/case/portrait/$INFO[VideoPlayer.VideoResolution]p.png</value>
 	</variable>
 
@@ -1046,6 +1066,7 @@
 	<variable name="NowPlayingMusicDiscArtVar">
 		<value condition="!String.IsEmpty(Player.Art(discart))">$INFO[Player.Art(discart)]</value>
 		<value condition="!String.IsEmpty(Player.Art(album.discart))">$INFO[Player.Art(album.discart)]</value>
+		<value condition="[String.IsEqual(Window(Home).Property(NowPlayingTurntable),true) | String.IsEqual(Container.Viewmode,$LOCALIZE[31621])]">thumbs/disc/vinyl.png</value>
 		<value condition="Skin.String(NowPlayingMusicDiscArtFallback,none)" />
 		<value condition="Skin.String(NowPlayingMusicDiscArtFallback,vinyl)">thumbs/disc/vinyl.png</value>
 		<value condition="Skin.String(NowPlayingMusicDiscArtFallback,bd)">thumbs/disc/bd.png</value>

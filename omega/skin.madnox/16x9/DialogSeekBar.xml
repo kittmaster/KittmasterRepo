@@ -14,7 +14,10 @@
 				<param name="slide">120</param>
 			</include>
 			<control type="group">
-				<animation effect="slide" end="0,-84" time="480" condition="Window.IsActive(videoosd) + !Window.IsActive(1111)">Conditional</animation>
+				<visible>!$EXP[OSDModern]</visible>
+				<animation effect="slide" end="0,-84" time="480" condition="[Window.IsActive(videoosd) + !Window.IsActive(1111)] + $EXP[MotionFull]">Conditional</animation>
+				<animation type="Conditional" condition="[Window.IsActive(videoosd) + !Window.IsActive(1111)] + $EXP[MotionReduced]"><effect type="slide" end="0,-84" time="1" /></animation>
+				<animation type="Conditional" condition="[Window.IsActive(videoosd) + !Window.IsActive(1111)] + $EXP[MotionStill]"><effect type="slide" end="0,-84" time="1" /></animation>
 				<control type="image">
 					<visible>!String.IsEqual(Window(home).Property(CustomSelectGroup),$LOCALIZE[13395]) + !Skin.String(VideoOSDInfo,off) + [Player.ShowInfo | Skin.String(VideoOSDInfo,persistant)]</visible>
 					<include>AnimationVisibleFade</include>
@@ -42,13 +45,18 @@
 					<param name="heighttexture">200</param>
 				</include>
 			</control>
+			<include>OSDModernSeekLine</include>
+			<include>OSDModernTitleBlock</include>
 			<!-- Clearart Is Visible -->
 			<control type="label">
+				<visible>!$EXP[OSDModern]</visible>
 				<visible>!Skin.HasSetting(VideoOSDDisableGenreInfo) + !Skin.HasSetting(VideoOSDDisableClearArt) + !VideoPlayer.HasEpg + [!String.IsEmpty(Player.Art(clearart)) | !String.IsEmpty(Player.Art(tvshow.clearart)) | !String.IsEmpty(Player.Art(artist.clearart)) | !String.IsEmpty(Player.Art(clearlogo)) | !String.IsEmpty(Player.Art(tvshow.poster)) | !String.IsEmpty(Player.Art(artist.clearlogo))] + [Skin.String(VideoOSDInfo,off) | ![Skin.String(VideoOSDInfo,persistant) | Player.ShowInfo]]</visible>
-				<animation effect="fade" time="200">Visible</animation>
-				<animation effect="fade" end="0" time="200">Hidden</animation>
+				<animation effect="fade" time="200" condition="$EXP[MotionNotStill]">Visible</animation>
+				<animation effect="fade" end="0" time="200" condition="$EXP[MotionNotStill]">Hidden</animation>
 				<animation effect="fade" end="100" delay="480" time="0" condition="!Player.HasPerformedSeek(3)">visible</animation>
-				<animation effect="slide" end="0,-84" time="480" condition="Window.IsActive(videoosd) + !Window.IsActive(1111)">Conditional</animation>
+				<animation effect="slide" end="0,-84" time="480" condition="[Window.IsActive(videoosd) + !Window.IsActive(1111)] + $EXP[MotionFull]">Conditional</animation>
+				<animation type="Conditional" condition="[Window.IsActive(videoosd) + !Window.IsActive(1111)] + $EXP[MotionReduced]"><effect type="slide" end="0,-84" time="1" /></animation>
+				<animation type="Conditional" condition="[Window.IsActive(videoosd) + !Window.IsActive(1111)] + $EXP[MotionStill]"><effect type="slide" end="0,-84" time="1" /></animation>
 				<left>440</left>
 				<bottom>110</bottom>
 				<width>800</width>
@@ -62,11 +70,14 @@
 
 			<!-- Clearart Is Hidden / Missing -->
 			<control type="label">
+				<visible>!$EXP[OSDModern]</visible>
 				<visible>!Skin.HasSetting(VideoOSDDisableGenreInfo) + [Skin.HasSetting(VideoOSDDisableClearArt) | VideoPlayer.HasEpg | [String.IsEmpty(Player.Art(clearart)) + String.IsEmpty(Player.Art(tvshow.clearart)) + String.IsEmpty(Player.Art(artist.clearart)) + String.IsEmpty(Player.Art(clearlogo)) + String.IsEmpty(Player.Art(tvshow.poster)) + String.IsEmpty(Player.Art(artist.clearlogo))]] + [Skin.String(VideoOSDInfo,off) | ![Skin.String(VideoOSDInfo,persistant) | Player.ShowInfo]]</visible>
-				<animation effect="fade" time="200">Visible</animation>
-				<animation effect="fade" end="0" time="200">Hidden</animation>
+				<animation effect="fade" time="200" condition="$EXP[MotionNotStill]">Visible</animation>
+				<animation effect="fade" end="0" time="200" condition="$EXP[MotionNotStill]">Hidden</animation>
 				<animation effect="fade" end="100" delay="480" time="0" condition="!Player.HasPerformedSeek(3)">visible</animation>
-				<animation effect="slide" end="0,-84" time="480" condition="Window.IsActive(videoosd) + !Window.IsActive(1111)">Conditional</animation>
+				<animation effect="slide" end="0,-84" time="480" condition="[Window.IsActive(videoosd) + !Window.IsActive(1111)] + $EXP[MotionFull]">Conditional</animation>
+				<animation type="Conditional" condition="[Window.IsActive(videoosd) + !Window.IsActive(1111)] + $EXP[MotionReduced]"><effect type="slide" end="0,-84" time="1" /></animation>
+				<animation type="Conditional" condition="[Window.IsActive(videoosd) + !Window.IsActive(1111)] + $EXP[MotionStill]"><effect type="slide" end="0,-84" time="1" /></animation>
 				<left>20</left>
 				<bottom>110</bottom>
 				<width>800</width>
@@ -79,6 +90,7 @@
 			</control>
 
 			<control type="group">
+				<visible>!$EXP[OSDModern]</visible>
 				<left>25</left>
 				<right>25</right>
 				<bottom>41</bottom>
@@ -101,7 +113,7 @@
 					<height>20</height>
 					<texturebg border="1" colordiffuse="00FFFFFF">buttons/cutlist.png</texturebg>
 					<midtexture colordiffuse="FFBC544B">buttons/cutlist.png</midtexture>
-					<info>Player.Cutlist</info>
+					<info>Player.Editlist</info>
 				</control>
 				<control type="ranges">
 					<height>20</height>
@@ -110,6 +122,8 @@
 					<info>Player.Chapters</info>
 				</control>
 				<control type="slider" id="401">
+					<!-- 2026-10-05: no info = Kodi left the nib at 0 (second nib in Classic) -->
+					<info>Player.SeekBar</info>
 					<visible>Player.SeekEnabled + !VideoPlayer.HasEpg + !Player.ChannelPreviewActive</visible>
 					<bottom>14</bottom>
 					<width>1870</width>
@@ -120,6 +134,8 @@
 					<textureslidernibfocus>buttons/slider-focus.png</textureslidernibfocus>
 				</control>
 				<control type="slider" id="402">
+					<!-- 2026-10-05: no info = Kodi left the nib at 0 (second nib in Classic) -->
+					<info>PVR.EpgEventProgress</info>
 					<visible>Player.SeekEnabled + VideoPlayer.HasEpg + !Player.ChannelPreviewActive</visible>
 					<bottom>14</bottom>
 					<width>1870</width>
@@ -172,7 +188,9 @@
 				</control>
 			</control>
 		</control>
+		<include>OSDModernCentre</include>
 		<control type="grouplist">
+			<visible>!$EXP[OSDModern]</visible>
 			<visible>!Skin.HasSetting(VideoOSDDisableSeekIcon) + !Player.Caching + [Player.Paused | Player.Forwarding | Player.Rewinding | Player.HasPerformedSeek(3)]</visible>
 			<include>AnimationVisibleFade</include>
 			<itemgap>20</itemgap>
@@ -196,13 +214,17 @@
 		</control>
 		<control type="group">
 			<visible>![Window.IsActive(videobookmarks) | Window.IsActive(sliderdialog) | Window.IsActive(pvrosdchannels) | Window.IsActive(pvrchannelguide) | Window.IsActive(teletext) | String.IsEqual(Window(home).Property(CustomSelectGroup),$LOCALIZE[13395])]</visible>
-			<animation effect="slide" end="0,-84" time="480" condition="Window.IsActive(videoosd) + !Window.IsActive(1111)">Conditional</animation>
+			<animation effect="slide" end="0,-84" time="480" condition="[Window.IsActive(videoosd) + !Window.IsActive(1111)] + $EXP[MotionFull]">Conditional</animation>
+			<animation type="Conditional" condition="[Window.IsActive(videoosd) + !Window.IsActive(1111)] + $EXP[MotionReduced]"><effect type="slide" end="0,-84" time="1" /></animation>
+			<animation type="Conditional" condition="[Window.IsActive(videoosd) + !Window.IsActive(1111)] + $EXP[MotionStill]"><effect type="slide" end="0,-84" time="1" /></animation>
 			<include>AnimationVisibleFade</include>
-			<animation effect="fade" end="100" time="480">WindowOpen</animation>
+			<animation effect="fade" end="100" time="480" condition="$EXP[MotionNotStill]">WindowOpen</animation>
 			<animation effect="fade" start="100" end="0" time="0">WindowClose</animation>
+			<include>OSDModernInfo</include>
 			<!-- Info Left-->
 			<control type="group">
 				<visible>!Skin.String(VideoOSDInfo,off) + [Player.ShowInfo | Skin.String(VideoOSDInfo,persistant)]</visible>
+				<visible>!$EXP[OSDModern]</visible>
 				<include>AnimationVisibleFade</include>
 				<control type="group">
 					<top>571</top>
@@ -297,6 +319,7 @@
 			<!-- Info Right-->
 			<control type="group">
 				<visible>!Skin.String(VideoOSDInfo,off) + [Player.ShowInfo | Skin.String(VideoOSDInfo,persistant)]</visible>
+				<visible>!$EXP[OSDModern]</visible>
 				<include>AnimationVisibleFade</include>
 				<control type="group">
 					<top>571</top>
@@ -337,14 +360,18 @@
 				<include content="AnimationSlideTopVisible">
 					<param name="slide">120</param>
 				</include>
-				<include content="PanelWide">
-					<param name="top">0</param>
-					<param name="toptexture">0</param>
-					<param name="topshadow">100</param>
-					<param name="height">120</param>
-					<param name="heighttexture">100</param>
-					<param name="flipy">true</param>
-				</include>
+				<include>OSDModernFlagsBack</include>
+				<control type="group">
+					<visible>!$EXP[OSDModern]</visible>
+					<include content="PanelWide">
+						<param name="top">0</param>
+						<param name="toptexture">0</param>
+						<param name="topshadow">100</param>
+						<param name="height">120</param>
+						<param name="heighttexture">100</param>
+						<param name="flipy">true</param>
+					</include>
+				</control>
 				<include>MediaFlagsVideoFullscreen</include>
 				<!-- VideoOSD -->
 			</control>

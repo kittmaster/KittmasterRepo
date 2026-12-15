@@ -1,14 +1,23 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <includes>
 	<include name="View573PanelSquare">
+		<!-- Mouse catcher: stops the trailer when the mouse leaves the view (see Includes_Views.xml) -->
+		<include content="ViewTrailerMouseCatcher">
+			<param name="id">57</param>
+		</include>
+		<!-- Modern style background (View57Modern) -->
+		<include content="ModernBackdrop">
+			<param name="id">57</param>
+		</include>
 		<!-- Floor -->
 		<include content="Floor">
 			<param name="visible">Skin.HasSetting(View57HideFloor) + Control.IsVisible(57)</param>
 			<param name="highlight">FloorHighlightRight</param>
 		</include>
-		<!-- Info -->
+		<!-- Info (Classic only) -->
 		<control type="group">
 			<visible>Control.IsVisible(57)</visible>
+			<visible>!Skin.HasSetting(View57Modern)</visible>
 			<include>AnimationSlidePanel</include>
 			<include content="PanelSideBlade">
 				<param name="top">439</param>
@@ -88,9 +97,10 @@
 				<showonepage>false</showonepage>
 			</control>
 		</control>
-		<!-- Art -->
+		<!-- Art (Classic only) -->
 		<control type="group">
 			<visible>Control.IsVisible(57)</visible>
+			<visible>!Skin.HasSetting(View57Modern)</visible>
 			<include>AnimationSlidePanel</include>
 			<!-- =============================================================== -->
 			<!-- Restored detailed art groups from old file                      -->
@@ -246,6 +256,97 @@
 				<texture background="true">$VAR[ClearLogoVar]</texture>
 			</control>
 		</control>
+		<!-- ============================================================ -->
+		<!--  Modern style (View57Modern): info across the top (artist,   -->
+		<!--  title, meta, genre / label, plot); the record slides out of -->
+		<!--  the sleeve to the right and spins (Turntable recipe);       -->
+		<!--  back light from the cover. See Includes_ViewsModern.xml     -->
+		<!-- ============================================================ -->
+		<control type="group">
+			<visible>Control.IsVisible(57) + Skin.HasSetting(View57Modern) + !ListItem.IsParentFolder</visible>
+			<include>AnimationSlidePanel</include>
+			<control type="label">
+				<left>880</left>
+				<top>104</top>
+				<width>960</width>
+				<height>40</height>
+				<font>Font28_Cond_Bold</font>
+				<textcolor>AAFFFFFF</textcolor>
+				<shadowcolor>ff000000</shadowcolor>
+				<aligny>center</aligny>
+				<label>[UPPERCASE]$VAR[Modern57KickerVar][/UPPERCASE]</label>
+			</control>
+			<control type="label">
+				<left>880</left>
+				<top>144</top>
+				<width>960</width>
+				<height>70</height>
+				<font>Font44_Bold</font>
+				<textcolor>FFFFFFFF</textcolor>
+				<shadowcolor>ff000000</shadowcolor>
+				<aligny>center</aligny>
+				<label>$VAR[Modern57TitleVar]</label>
+			</control>
+			<include content="ModernMetaLines">
+				<param name="left">880</param>
+				<param name="top">220</param>
+				<param name="width">960</param>
+			</include>
+			<control type="textbox">
+				<left>880</left>
+				<top>304</top>
+				<width>960</width>
+				<height>106</height>
+				<font>Font26_Reg</font>
+				<textcolor>CCFFFFFF</textcolor>
+				<shadowcolor>ff000000</shadowcolor>
+				<label>$VAR[ViewPlotVar]</label>
+				<include>AutoScrollPlot</include>
+			</control>
+			<include content="ModernHalo">
+				<param name="id">57</param>
+				<param name="left">712</param>
+				<param name="top">302</param>
+				<param name="width">775</param>
+				<param name="height">775</param>
+			</include>
+			<!-- The record: slides out from behind the sleeve once you settle, then spins -->
+			<control type="group">
+				<visible>!Skin.HasSetting(View57HideDiscArt) + [$EXP[PackDiscContent]] + !Container(57).Scrolling</visible>
+				<left>1110</left>
+				<top>450</top>
+				<width>480</width>
+				<height>480</height>
+				<animation effect="slide" start="-250,0" end="0,0" time="700" delay="250" tween="cubic" easing="out" condition="$EXP[MotionFull]">Visible</animation>
+				<animation type="Visible" condition="$EXP[MotionReduced]"><effect type="fade" start="0" end="100" time="150" /></animation>
+				<animation effect="fade" start="0" end="100" time="250" delay="250" condition="$EXP[MotionNotStill]">Visible</animation>
+				<animation effect="fade" start="100" end="0" time="150" condition="$EXP[MotionNotStill]">Hidden</animation>
+				<control type="image">
+					<animation effect="rotate" end="-360" center="auto" time="8000" loop="true" condition="[Control.IsVisible(57)] + $EXP[MotionFull]">Conditional</animation>
+					<texture diffuse="diffuse/disc.png" background="true">$VAR[PackDiscArtVar]</texture>
+					<aspectratio>keep</aspectratio>
+					<fadetime>TextureFadeTime</fadetime>
+				</control>
+			</control>
+			<include content="ModernArt">
+				<param name="left">840</param>
+				<param name="top">430</param>
+				<param name="width">520</param>
+				<param name="height">520</param>
+				<param name="art">$VAR[PackCoverVar]</param>
+				<param name="fallback">DefaultAudio.png</param>
+				<param name="diffuse">diffuse/rounded10-500x500.png</param>
+				<param name="visible">$EXP[PackMusic] | Container.Content(musicvideos)</param>
+			</include>
+			<include content="ModernArt">
+				<param name="left">840</param>
+				<param name="top">430</param>
+				<param name="width">520</param>
+				<param name="height">520</param>
+				<param name="diffuse">diffuse/rounded10-500x500.png</param>
+				<param name="visible">![$EXP[PackMusic] | Container.Content(musicvideos)]</param>
+			</include>
+		</control>
 		<!-- List -->
 		<control type="group">
 			<visible>Control.IsVisible(57)</visible>
@@ -264,12 +365,16 @@
 				<param name="heighttexture">581</param>
 				<param name="diffusetexture">diffuse/rounded20-732x581.png</param>
 				<param name="reflect">!Skin.HasSetting(View57HideReflect)</param>
+				<param name="visible">!Skin.HasSetting(View57Modern)</param>
 			</include>
 			<control type="list" id="57">
 				<left>100</left>
 				<top>440</top>
 				<width>732</width>
 				<height>500</height>
+				<include content="ModernColourOnFocus">
+					<param name="id">57</param>
+				</include>
 				<onleft>9050</onleft>
 				<onright>6057</onright>
 				<pagecontrol>6057</pagecontrol>
@@ -280,8 +385,14 @@
 					<param name="listheight">71.4</param>
 					<param name="biglistvisible">Skin.HasSetting(View57BigList)</param>
 				</include>
+				<include content="ModernListRows">
+					<param name="id">57</param>
+					<param name="listheight">71.4</param>
+					<param name="biglistvisible">Skin.HasSetting(View57BigList)</param>
+				</include>
 			</control>
 			<!-- <control type="scrollbar" id="6057">
+	<include>ModernScrollTrack</include>
 				<left>812</left>
 				<top>430</top>
 				<bottom>140</bottom>
@@ -291,6 +402,7 @@
 				<onright condition="Container.Content(artists)">60573</onright>
 			</control> -->
 			<control type="scrollbar" id="6057">
+				<include>ModernScrollTrack</include>
 				<left>812</left>
 				<top>430</top>
 				<bottom>140</bottom>
