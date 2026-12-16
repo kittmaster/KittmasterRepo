@@ -25,12 +25,17 @@ import xbmc
 import xbmcgui
 import xbmcvfs
 
+from resources.lib.texts import T
+
 LOG = "[Madnox Dev]"
-HEADING = "Madnox dev"
 SKIN_SETTINGS = "special://profile/addon_data/skin.madnox/settings.xml"
 SS_DIR = "special://profile/addon_data/script.skinshortcuts/"
 SS_FILES = ("skin.madnox.userdata.json", "skin.madnox.hash", "skin.madnox.hashes")
 SNAP_DIR = "special://profile/addon_data/script.skin.madnox/dev_snapshots/"
+
+
+def _heading():
+    return T(32600)
 
 
 def _log(msg, level=xbmc.LOGINFO):
@@ -78,7 +83,7 @@ def snapshot(label=""):
             json.dump({"label": label or "manual", "time": name, "addons": _installed_addons()}, fh, indent=1)
     except OSError as e:
         _log(f"snapshot failed: {e}", xbmc.LOGERROR)
-        xbmcgui.Dialog().notification(HEADING, "Snapshot failed, see the log", xbmcgui.NOTIFICATION_ERROR)
+        xbmcgui.Dialog().notification(_heading(), T(32601), xbmcgui.NOTIFICATION_ERROR)
         return None
     _log(f"snapshot {name} ({label})")
     return name
@@ -103,7 +108,7 @@ def _list():
 def _pick(title):
     items = _list()
     if not items:
-        xbmcgui.Dialog().ok(HEADING, "No snapshots yet.")
+        xbmcgui.Dialog().ok(_heading(), T(32602))
         return None
     labels = [f"{n.replace('_', '  ')}   [COLOR FF999999]{i.get('label', '')}[/COLOR]" for n, i in items]
     idx = xbmcgui.Dialog().select(title, labels)
@@ -137,20 +142,19 @@ def apply_settings(snap):
 
 def restore(name=None, confirm=True):
     if name is None:
-        picked = _pick("Restore snapshot")
+        picked = _pick(T(32603))
         if not picked:
             return
         name, info = picked
     else:
         info = {}
     folder = os.path.join(_p(SNAP_DIR), name)
-    if confirm and not xbmcgui.Dialog().yesno(HEADING, f"Restore the snapshot from {name.replace('_', ' ')}?[CR][CR]"
-                                           "Skin settings, menus and widgets go back to that point. The skin reloads."):
+    if confirm and not xbmcgui.Dialog().yesno(_heading(), T(32604, name.replace('_', ' '))):
         return
 
     snap = _read_settings(os.path.join(folder, "skin_settings.xml"))
     if not snap:
-        xbmcgui.Dialog().ok(HEADING, "This snapshot has no readable skin settings. Nothing changed.")
+        xbmcgui.Dialog().ok(_heading(), T(32605))
         return
     apply_settings(snap)
     _log(f"restored {len(snap)} skin settings from {name}")
@@ -181,8 +185,7 @@ def restore(name=None, confirm=True):
     new = [a for a in _installed_addons() if before and a not in before]
     if new:
         _log(f"add-ons installed since the snapshot: {new}")
-        xbmcgui.Dialog().ok(HEADING, "Installed since this snapshot (left in place, uninstall them in "
-                                     "Add-ons if you want them gone):[CR]" + ", ".join(new))
+        xbmcgui.Dialog().ok(_heading(), T(32606) + "[CR]" + ", ".join(new))
 
     if rebuilt and xbmc.getCondVisibility("System.HasAddon(script.skinshortcuts)"):
         xbmc.executebuiltin("RunScript(script.skinshortcuts,type=buildxml&force=true)")
@@ -199,9 +202,8 @@ def ask():
     if not name or not os.path.isdir(os.path.join(_p(SNAP_DIR), name)):
         return
     # yes = Restore: a dismissed / auto-closed dialog returns False, which must mean Keep (never undo unasked)
-    undo = xbmcgui.Dialog().yesno(HEADING, "The setup wizard's changes are applied.[CR][CR]"
-                                           f"Keep them, or restore the snapshot from {name.replace('_', ' ')}?",
-                                  nolabel="Keep", yeslabel="Restore")
+    undo = xbmcgui.Dialog().yesno(_heading(), T(32607, name.replace('_', ' ')),
+                                  nolabel=T(32608), yeslabel=T(32609))
     if undo:
         restore(name, confirm=False)
     else:
@@ -211,14 +213,14 @@ def ask():
 def delete():
     items = _list()
     if not items:
-        xbmcgui.Dialog().ok(HEADING, "No snapshots yet.")
+        xbmcgui.Dialog().ok(_heading(), T(32602))
         return
     labels = [f"{n.replace('_', '  ')}   [COLOR FF999999]{i.get('label', '')}[/COLOR]" for n, i in items]
-    picks = xbmcgui.Dialog().multiselect("Delete snapshots", labels)
+    picks = xbmcgui.Dialog().multiselect(T(32610), labels)
     for idx in picks or []:
         shutil.rmtree(os.path.join(_p(SNAP_DIR), items[idx][0]), ignore_errors=True)
     if picks:
-        xbmcgui.Dialog().notification(HEADING, f"{len(picks)} snapshot(s) deleted")
+        xbmcgui.Dialog().notification(_heading(), T(32611, len(picks)))
 
 
 TAPS = 7
@@ -246,7 +248,7 @@ def toggle():
     """Flip dev mode. The 7-click count lives in the skin (row 802 + DevTapNextVar, Includes_Settings.xml)."""
     on = not xbmc.getCondVisibility("Skin.HasSetting(Madnox.DevMode)")
     xbmc.executebuiltin("Skin.SetBool(Madnox.DevMode)" if on else "Skin.Reset(Madnox.DevMode)")
-    xbmcgui.Dialog().notification(HEADING, "Dev mode on" if on else "Dev mode off")
+    xbmcgui.Dialog().notification(_heading(), T(32612) if on else T(32613))
     _log(f"dev mode {'on' if on else 'off'}")
 
 
@@ -265,13 +267,13 @@ def run(params=None):
     if cmd == "snapshot":
         label = params.get("label")
         if label is None:
-            kb = xbmc.Keyboard("", "Snapshot label (optional)")
+            kb = xbmc.Keyboard("", T(32614))
             kb.doModal()
             if not kb.isConfirmed():
                 return
             label = kb.getText().strip()
         if snapshot(label):
-            xbmcgui.Dialog().notification(HEADING, "Snapshot saved")
+            xbmcgui.Dialog().notification(_heading(), T(32615))
     elif cmd == "restore":
         restore(params.get("name"))
     elif cmd == "simulate":

@@ -25,12 +25,13 @@ UNWATCHED = {'field': 'playcount', 'operator': 'is', 'value': '0'}
 def _settings():
     """Add-on settings (resources/settings.xml) as a plain dict."""
     a = xbmcaddon.Addon()
-    cfg = {k: a.getSettingInt(k) for k in ('source', 'interval', 'night_start', 'night_end', 'night_when', 'night_look')}
-    cfg.update({k: a.getSettingBool(k) for k in ('show_featured', 'show_clock', 'show_weather', 'show_nowplaying',
+    s = a.getSettings()
+    cfg = {k: s.getInt(k) for k in ('source', 'interval', 'night_start', 'night_end', 'night_when', 'night_look')}
+    cfg.update({k: s.getBool(k) for k in ('show_featured', 'show_clock', 'show_weather', 'show_nowplaying',
                                                  'show_nextaired', 'drift', 'night_dim', 'night_badge')})
     cfg['unwatched'], cfg['resume'], cfg['watched'] = (a.getLocalizedString(32001), a.getLocalizedString(32002),
                                                        a.getLocalizedString(32004))
-    del a
+    del a, s
     cfg['interval'] = max(6, cfg['interval'] or 12)
     return cfg
 
@@ -69,7 +70,7 @@ def _night_state(cfg):
     return _is_night(start, end, now.tm_hour), until
 
 
-def _log(msg, level=xbmc.LOGINFO):
+def _log(msg, level=xbmc.LOGDEBUG):
     xbmc.log(f'[Madnox Ambient] {msg}', level)
 
 

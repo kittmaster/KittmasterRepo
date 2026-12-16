@@ -243,8 +243,10 @@ class MyColorDialog(xbmcgui.WindowXMLDialog):
         super().close()
 
     def monitor_mycolorfile(self):
+        monitor = xbmc.Monitor()
         while not self._monitor_stop:
-            time.sleep(1.2)
+            if monitor.waitForAbort(1.2):
+                break
             current_path = xbmc.getInfoLabel("Skin.String(mycolorfile)")
             current_path = xbmcvfs.translatePath(current_path) if current_path else xbmcvfs.translatePath(DEFAULT_PALETTE)
             if current_path != self._last_palette_path:

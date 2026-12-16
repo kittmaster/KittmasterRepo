@@ -3,7 +3,7 @@
 # Addon id: script.madnox.strings
 # Addon Provider: Kittmaster
 # ALL NEW MADNOX STRINGS GO HERE (not in skin.madnox 31000-31999). Id range 32000-32999.
-# Next free: 32600 (32000 = add-on self-test). Add every new id to all language folders too; keep Piers + Omega identical.
+# Next free: 32616 (32000 = add-on self-test). Add every new id to all language folders too; keep Piers + Omega identical.
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
@@ -2960,4 +2960,84 @@ msgstr ""
 #: script.skin.madnox:/resources/lib/madnox_cinema.py
 msgctxt "#32590"
 msgid "Add your videos"
+msgstr ""
+
+#: script.skin.madnox:/resources/lib/dev_snapshot.py
+msgctxt "#32600"
+msgid "Madnox dev"
+msgstr ""
+
+#: script.skin.madnox:/resources/lib/dev_snapshot.py
+msgctxt "#32601"
+msgid "Snapshot failed, see the log"
+msgstr ""
+
+#: script.skin.madnox:/resources/lib/dev_snapshot.py
+msgctxt "#32602"
+msgid "No snapshots yet."
+msgstr ""
+
+#: script.skin.madnox:/resources/lib/dev_snapshot.py
+msgctxt "#32603"
+msgid "Restore snapshot"
+msgstr ""
+
+#: script.skin.madnox:/resources/lib/dev_snapshot.py
+msgctxt "#32604"
+msgid "Restore the snapshot from {0}?[CR][CR]Skin settings, menus and widgets go back to that point. The skin reloads."
+msgstr ""
+
+#: script.skin.madnox:/resources/lib/dev_snapshot.py
+msgctxt "#32605"
+msgid "This snapshot has no readable skin settings. Nothing changed."
+msgstr ""
+
+#: script.skin.madnox:/resources/lib/dev_snapshot.py
+msgctxt "#32606"
+msgid "Installed since this snapshot (left in place, uninstall them in Add-ons if you want them gone):"
+msgstr ""
+
+#: script.skin.madnox:/resources/lib/dev_snapshot.py
+msgctxt "#32607"
+msgid "The setup wizard's changes are applied.[CR][CR]Keep them, or restore the snapshot from {0}?"
+msgstr ""
+
+#: script.skin.madnox:/resources/lib/dev_snapshot.py
+msgctxt "#32608"
+msgid "Keep"
+msgstr ""
+
+#: script.skin.madnox:/resources/lib/dev_snapshot.py
+msgctxt "#32609"
+msgid "Restore"
+msgstr ""
+
+#: script.skin.madnox:/resources/lib/dev_snapshot.py
+msgctxt "#32610"
+msgid "Delete snapshots"
+msgstr ""
+
+#: script.skin.madnox:/resources/lib/dev_snapshot.py
+msgctxt "#32611"
+msgid "{0} snapshot(s) deleted"
+msgstr ""
+
+#: script.skin.madnox:/resources/lib/dev_snapshot.py
+msgctxt "#32612"
+msgid "Dev mode on"
+msgstr ""
+
+#: script.skin.madnox:/resources/lib/dev_snapshot.py
+msgctxt "#32613"
+msgid "Dev mode off"
+msgstr ""
+
+#: script.skin.madnox:/resources/lib/dev_snapshot.py
+msgctxt "#32614"
+msgid "Snapshot label (optional)"
+msgstr ""
+
+#: script.skin.madnox:/resources/lib/dev_snapshot.py
+msgctxt "#32615"
+msgid "Snapshot saved"
 msgstr ""

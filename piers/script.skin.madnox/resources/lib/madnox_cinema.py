@@ -1163,7 +1163,8 @@ class CinemaMode(object):
                 return
             if dialog.yesno(S(31295), '%s[CR]%s' % (warns[choice][0], T(32527))):
                 xbmc.executebuiltin(warns[choice][1])
-                xbmc.sleep(300)
+                if xbmc.Monitor().waitForAbort(0.3):
+                    return
                 self.__init__(self.params)  # settings changed: re-read them, scan again
             else:
                 return
@@ -1276,7 +1277,7 @@ class CinemaMode(object):
 
     def add_to_playlist(self, playlist, url, title, index):
         li = xbmcgui.ListItem(title, offscreen=True)
-        li.setInfo('video', {'Title': title})
+        li.getVideoInfoTag().setTitle(title)
         url = play_path(url)
         li.setPath(url)
         playlist.add(url=url, listitem=li, index=index)
@@ -1597,7 +1598,7 @@ class CinemaMode(object):
             for f in files[:self.trailer_count]:
                 title = '%s (Trailer)' % os.path.splitext(f)[0]
                 li = xbmcgui.ListItem(title, offscreen=True)
-                li.setInfo('video', {'Title': title})
+                li.getVideoInfoTag().setTitle(title)
                 items.append({'url': play_path(path + f), 'listitem': li, 'title': title})
         if items: log('Source: Trailers folder (%s)' % len(items))
         return items
@@ -1624,7 +1625,9 @@ class CinemaMode(object):
                         trailer_url = self.resolve_online_trailer(tmdb_id)
                         if trailer_url:
                             li = xbmcgui.ListItem(title, offscreen=True)
-                            li.setInfo('video', {'Title': title, 'plot': item.get('plot', '')})
+                            tag = li.getVideoInfoTag()
+                            tag.setTitle(title)
+                            tag.setPlot(item.get('plot', ''))
                             li.setArt(item.get('art', {}))
                             valid_items.append({'url': trailer_url, 'listitem': li, 'title': title})
                             count += 1
@@ -1678,7 +1681,9 @@ class CinemaMode(object):
             trailer_url = item.get('trailer')
             if trailer_url:
                 li = xbmcgui.ListItem(title, offscreen=True)
-                li.setInfo('video', {'Title': title, 'plot': item.get('plot', '')})
+                tag = li.getVideoInfoTag()
+                tag.setTitle(title)
+                tag.setPlot(item.get('plot', ''))
                 li.setArt(item.get('art', {}))
                 processed.append({'url': trailer_url, 'listitem': li, 'title': title, 'dbid': item.get('movieid')})
         return processed
