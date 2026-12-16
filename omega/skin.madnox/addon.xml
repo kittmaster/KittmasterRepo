@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<addon id="skin.madnox" version="21.40.04" name="Madnox" provider-name="Kittmaster">
+<addon id="skin.madnox" version="21.40.05" name="Madnox" provider-name="Kittmaster">
 	<requires>
 		<import addon="xbmc.gui" version="5.17.0" />
-		<import addon="script.skin.madnox" version="1.0.12" />
+		<import addon="script.skin.madnox" version="1.0.15" />
 		<import addon="script.madnox.strings" version="1.0.1" />
 		<import addon="screensaver.madnox" version="1.0.0" />
 		<import addon="resource.images.skin.madnox" version="1.0.2" />
@@ -273,14 +273,11 @@
 			<screenshot>resources/screenshots/screenshot-10.jpg</screenshot>
 		</assets>
 		<news>
+v21.40.05 (Kodi Omega)
+- Search, info screens and Favourites find titles with &amp; and other special characters; Kodi repo skin-check fixes
+
 v21.40.04 (Kodi Omega)
 - German and Spanish translations from Kodi Weblate volunteers
-
-v21.40.03 (Kodi Omega)
-- Kodi repo clean-up (line endings, 8-bit images, SPDX licence); the Kodi log is read only when you open the viewer
-
-v21.40.02 (Kodi Omega)
-- Removed 620 unused record label images (they come from resource.images.recordlabels.white)
 
 v21.40.01 (Kodi Omega)
 - Maintenance and extras moved to the separate Madnox Tools add-on; Advanced settings offers "Get Madnox Tools"

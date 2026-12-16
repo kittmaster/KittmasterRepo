@@ -228,8 +228,8 @@
 	<include name="DialogButtonAction">
 		<param name="id" />
 		<param name="label" />
-		<param name="onclick" />
-		<param name="onclick2" />
+		<param name="onclick">noop</param>
+		<param name="onclick2">noop</param>
 		<param name="width">280</param>
 		<param name="visible">true</param>
 		<definition>
@@ -259,7 +259,7 @@
 		<param name="label" />
 		<param name="altlabel" />
 		<param name="usealt" />
-		<param name="onclick" />
+		<param name="onclick">noop</param>
 		<param name="width">280</param>
 		<param name="visible">true</param>
 		<definition>
@@ -290,7 +290,7 @@
 	<include name="DialogRadioButtonAction">
 		<param name="id" />
 		<param name="label" />
-		<param name="onclick" />
+		<param name="onclick">noop</param>
 		<param name="width">280</param>
 		<param name="visible">true</param>
 		<definition>

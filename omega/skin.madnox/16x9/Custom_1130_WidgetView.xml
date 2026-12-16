@@ -107,13 +107,7 @@
 								<visible>![String.Contains(Window(Home).Property(MadnoxWidgetPath),query=genres) | String.EndsWith(Window(Home).Property(MadnoxWidgetPath),/genres/) | String.Contains(Window(Home).Property(MadnoxWidgetPath),info=genres)]</visible>
 								<control type="group">
 									<visible>!String.IsEqual(Window(Home).Property(MadnoxWidgetCaseVideo),true)</visible>
-									<include content="ViewArtwork">
-										<param name="art" value="$VAR[DialogWidgetArtVar]" />
-										<param name="texturefadetime" value="0" />
-										<param name="watchedstatusvisible" value="String.IsEqual(Window(Home).Property(MadnoxWidgetWatchedStatus),true)" />
-										<param name="diffuse" value="$VAR[DialogWidgetDiffuseVar]" />
-										<param name="aspect" value="$VAR[DialogWidgetAspectVar]" />
-									</include>
+									<include>DialogWidgetArtwork</include>
 								</control>
 								<control type="group">
 									<visible>String.IsEqual(Window(Home).Property(MadnoxWidgetCaseVideo),true)</visible>
@@ -198,13 +192,7 @@
 								<visible>![String.Contains(Window(Home).Property(MadnoxWidgetPath),query=genres) | String.EndsWith(Window(Home).Property(MadnoxWidgetPath),/genres/) | String.Contains(Window(Home).Property(MadnoxWidgetPath),info=genres)]</visible>
 								<control type="group">
 									<visible>!String.IsEqual(Window(Home).Property(MadnoxWidgetCaseVideo),true)</visible>
-									<include content="ViewArtwork">
-										<param name="art" value="$VAR[DialogWidgetArtVar]" />
-										<param name="texturefadetime" value="0" />
-										<param name="watchedstatusvisible" value="String.IsEqual(Window(Home).Property(MadnoxWidgetWatchedStatus),true)" />
-										<param name="diffuse" value="$VAR[DialogWidgetDiffuseVar]" />
-										<param name="aspect" value="$VAR[DialogWidgetAspectVar]" />
-									</include>
+									<include>DialogWidgetArtwork</include>
 								</control>
 								<control type="group">
 									<visible>String.IsEqual(Window(Home).Property(MadnoxWidgetCaseVideo),true)</visible>
@@ -316,13 +304,7 @@
 							<!-- Fallback For All Other Widgets -->
 							<control type="group">
 								<visible>![[String.Contains(Window(Home).Property(MadnoxWidgetPath),info=all_studios) | String.Contains(Window(Home).Property(MadnoxWidgetPath),info=all_networks)] | [String.Contains(Window(Home).Property(MadnoxWidgetPath),query=genres) | String.EndsWith(Window(Home).Property(MadnoxWidgetPath),/genres/) | String.Contains(Window(Home).Property(MadnoxWidgetPath),info=genres)] | String.Contains(Window(Home).Property(MadnoxWidgetPath),info=watch_providers)]</visible>
-								<include content="ViewArtwork">
-									<param name="art" value="$VAR[DialogWidgetArtVar]" />
-									<param name="texturefadetime" value="0" />
-									<param name="watchedstatusvisible" value="String.IsEqual(Window(Home).Property(MadnoxWidgetWatchedStatus),true)" />
-									<param name="diffuse" value="$VAR[DialogWidgetDiffuseVar]" />
-									<param name="aspect" value="$VAR[DialogWidgetAspectVar]" />
-								</include>
+								<include>DialogWidgetArtwork</include>
 							</control>
 
 							<!-- Common (On Top) -->
@@ -400,13 +382,7 @@
 							<!-- Fallback For All Other Widgets -->
 							<control type="group">
 								<visible>![[String.Contains(Window(Home).Property(MadnoxWidgetPath),info=all_studios) | String.Contains(Window(Home).Property(MadnoxWidgetPath),info=all_networks)] | [String.Contains(Window(Home).Property(MadnoxWidgetPath),query=genres) | String.EndsWith(Window(Home).Property(MadnoxWidgetPath),/genres/) | String.Contains(Window(Home).Property(MadnoxWidgetPath),info=genres)] | String.Contains(Window(Home).Property(MadnoxWidgetPath),info=watch_providers)]</visible>
-								<include content="ViewArtwork">
-									<param name="art" value="$VAR[DialogWidgetArtVar]" />
-									<param name="texturefadetime" value="0" />
-									<param name="watchedstatusvisible" value="String.IsEqual(Window(Home).Property(MadnoxWidgetWatchedStatus),true)" />
-									<param name="diffuse" value="$VAR[DialogWidgetDiffuseVar]" />
-									<param name="aspect" value="$VAR[DialogWidgetAspectVar]" />
-								</include>
+								<include>DialogWidgetArtwork</include>
 							</control>
 
 							<!-- Common (On Top) -->

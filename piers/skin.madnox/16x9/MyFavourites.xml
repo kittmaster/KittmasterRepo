@@ -7,6 +7,8 @@
 	<onload condition="System.AddonIsEnabled(plugin.video.themoviedb.helper)">SetProperty(TMDbHelper.Blur.SourceImage,Art(fanart)|Art(tvshow.fanart)|Art(landscape)|Art(thumb)|Icon,Home)</onload>
 	<onload condition="System.AddonIsEnabled(plugin.video.themoviedb.helper)">SetProperty(TMDbHelper.Blur.Fallback,$VAR[FavouritesBackgroundVar],Home)</onload>
 	<onload>SetProperty(ActiveWindow,favourites,Home)</onload>
+	<!-- URL-safe focused label for the hidden library lookups 9901/9902 (script.skin.madnox url_values.py) -->
+	<onload>RunScript(script.skin.madnox,action=url_values,set=favourites)</onload>
 
 	<controls>
 		<!-- ============================================== -->
@@ -19,7 +21,7 @@
 			<height>10</height>
 			<itemlayout height="10" width="10" />
 			<focusedlayout height="10" width="10" />
-			<content limit="1">videodb://movies/titles/?xsp=%7B%22rules%22%3A%7B%22and%22%3A%5B%7B%22field%22%3A%22title%22%2C%22operator%22%3A%22is%22%2C%22value%22%3A%5B%22$INFO[ListItem.Label]%22%5D%7D%5D%7D%2C%22type%22%3A%22movies%22%7D</content>
+			<content limit="1">videodb://movies/titles/?xsp=%7B%22rules%22%3A%7B%22and%22%3A%5B%7B%22field%22%3A%22title%22%2C%22operator%22%3A%22is%22%2C%22value%22%3A%5B%22$VAR[MadnoxXspFavLabelVar]%22%5D%7D%5D%7D%2C%22type%22%3A%22movies%22%7D</content>
 		</control>
 		<control type="list" id="9902">
 			<left>-9999</left>
@@ -28,7 +30,7 @@
 			<height>10</height>
 			<itemlayout height="10" width="10" />
 			<focusedlayout height="10" width="10" />
-			<content limit="1">videodb://tvshows/titles/?xsp=%7B%22rules%22%3A%7B%22and%22%3A%5B%7B%22field%22%3A%22title%22%2C%22operator%22%3A%22is%22%2C%22value%22%3A%5B%22$INFO[ListItem.Label]%22%5D%7D%5D%7D%2C%22type%22%3A%22tvshows%22%7D</content>
+			<content limit="1">videodb://tvshows/titles/?xsp=%7B%22rules%22%3A%7B%22and%22%3A%5B%7B%22field%22%3A%22title%22%2C%22operator%22%3A%22is%22%2C%22value%22%3A%5B%22$VAR[MadnoxXspFavLabelVar]%22%5D%7D%5D%7D%2C%22type%22%3A%22tvshows%22%7D</content>
 		</control>
 
 		<!-- BULLETPROOF HIDDEN LABEL FOR CLEARLOGO -->

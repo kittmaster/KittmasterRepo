@@ -10,12 +10,15 @@ URL-encoded here, so spaces and & are safe.
 """
 import json
 import threading
+import time
 from urllib.parse import quote_plus
 
 import xbmc
 import xbmcaddon
 import xbmcgui
 import xbmcvfs
+
+from resources.lib import url_values
 
 HOME = xbmcgui.Window(10000)
 PROP = 'Madnox.Search.'
@@ -92,18 +95,41 @@ def _remember(term):
         _set_skin_string(RECENT.format(i + 1), terms[i] if i < len(terms) else '')
 
 
+LOADING = PROP + 'Loading'
+LOADING_MIN = 2.0  # seconds: time for the library rows to start loading the new filter
+
+
 def run(params=None):
     params = params or {}
     if params.get('clear_recent'):
         for i in range(2, RECENT_SLOTS + 1):
             _set_skin_string(RECENT.format(i), '')
         return
+    # The result rows hide at 0 items, and a hidden list stops updating (Kodi): with the term published after the
+    # window opens, a row that loaded the "pending" filter would stay hidden for good. Madnox.Search.Loading keeps
+    # every row visible while a search is prepared, so each one loads the new filter (Includes.xml, 2026-12-16).
+    HOME.setProperty(LOADING, 'true')
+    started = time.monotonic()
+    try:
+        _run(params)
+    finally:
+        left = LOADING_MIN - (time.monotonic() - started)
+        if left > 0:
+            xbmc.Monitor().waitForAbort(left)
+        HOME.clearProperty(LOADING)
+
+
+def _run(params):
     slot = params.get('recent', '')
     if slot.isdigit():
         _set_skin_string('SearchTerm', xbmc.getInfoLabel(f'Skin.String({RECENT.format(slot)})'))
     term = xbmc.getInfoLabel('Skin.String(SearchTerm)').strip()
     if term:
+        # first, so the library rows (Madnox.Xsp.SearchTerm in their xsp filters) can load at once
+        url_values.publish('SearchTerm', term)
         _remember(term)
+    else:
+        url_values.clear('SearchTerm')
     for key in SOURCES:
         HOME.clearProperty(PROP + key)
     if not term:

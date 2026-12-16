@@ -258,19 +258,6 @@
 		</definition>
 	</include>
 
-	<include name="FloorShadow">
-		<param name="visible">true</param>
-		<definition>
-			<control type="image">
-				<visible>$PARAM[visible]</visible>
-				<top>780</top>
-				<width>1920</width>
-				<height>300</height>
-				<texture border="1">panels/background-gradient.png</texture>
-			</control>
-		</definition>
-	</include>
-
 	<include name="FloorShadowWall">
 		<control type="image">
 			<top>900</top>
@@ -946,6 +933,14 @@
 	</include>
 
 	<!-- Search -->
+	<!-- The search term inside the library rows' xsp filters, URL-encoded by script.skin.madnox (search_prepare.py ->
+	     url_values.py). Until the script has published it, a term that matches nothing, so the rows never load the
+	     whole library (an empty "contains" value matches every item). -->
+	<variable name="SearchTermXspVar">
+		<value condition="!String.IsEmpty(Window(Home).Property(Madnox.Xsp.SearchTerm))">$INFO[Window(Home).Property(Madnox.Xsp.SearchTerm)]</value>
+		<value>madnox%20search%20pending</value>
+	</variable>
+
 	<include name="Custom1112PortraitSearchContainer">
 		<param name="id" />
 		<param name="case">false</param>
@@ -953,7 +948,7 @@
 		<param name="infoclick">false</param>
 		<definition>
 			<control type="list" id="$PARAM[id]">
-				<visible>Integer.IsGreater(Container($PARAM[id]).NumItems,0) | Container($PARAM[id]).IsUpdating</visible>
+				<visible>Integer.IsGreater(Container($PARAM[id]).NumItems,0) | Container($PARAM[id]).IsUpdating | !String.IsEmpty(Window(Home).Property(Madnox.Search.Loading))</visible>
 				<top>10</top>
 				<left>30</left>
 				<right>30</right>
@@ -1117,7 +1112,7 @@
 		<param name="content" />
 		<definition>
 			<control type="panel" id="$PARAM[id]">
-				<visible>Integer.IsGreater(Container($PARAM[id]).NumItems,0) | Container($PARAM[id]).IsUpdating</visible>
+				<visible>Integer.IsGreater(Container($PARAM[id]).NumItems,0) | Container($PARAM[id]).IsUpdating | !String.IsEmpty(Window(Home).Property(Madnox.Search.Loading))</visible>
 				<top>10</top>
 				<left>30</left>
 				<right>30</right>

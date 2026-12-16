@@ -126,8 +126,6 @@
 						<include>ColorPickerButton</include>
 						<!-- The Label Is Now Just The Text Part -->
 						<label>$LOCALIZE[31425]</label>
-						<texturefocus />
-						<texturenofocus />
 						<onclick>noop</onclick>
 					</control>
 
@@ -160,8 +158,6 @@
 						<label>$LOCALIZE[424] [LOWERCASE]$LOCALIZE[31025][/LOWERCASE]</label>
 						<!-- We'll reload colors in Python after user picks a new file.
 							This button won't automatically reload them from here. -->
-						<texturefocus />
-						<texturenofocus />
 						<onclick>noop</onclick>
 					</control>
 					<!-- The Static Red 'X' Icon, Layered On Top Of The Button -->
@@ -191,8 +187,6 @@
 						<width>350</width>
 						<include>ColorPickerButton</include>
 						<label>$LOCALIZE[571] / $LOCALIZE[13007]</label>
-						<texturefocus />
-						<texturenofocus />
 						<!-- <onclick>RunScript(special://home/addons/skin.madnox/extras/scripts/core_color_helper.py, reset)</onclick> -->
 						<onclick>RunScript(script.skin.madnox, action=core_color_helper, mode=reset)</onclick>
 						<onclick>SetFocus(3011)</onclick>
@@ -267,9 +261,6 @@
 							<include>DialogInlineButton45</include>
 							<label />
 							<!-- Label Must Be Empty -->
-							<!-- Label Must Be Empty -->
-							<texturefocus />
-							<texturenofocus />
 							<onclick>noop</onclick>
 						</control>
 
@@ -612,7 +603,6 @@
 				<ondown>3040</ondown>
 				<include>ContainerScrollTime</include>
 				<preloaditems>4</preloaditems>
-				<scrolltime tween="sine" easing="out">200</scrolltime>
 				<itemgap>0</itemgap>
 				<autoscroll>false</autoscroll>
 				<itemlayout height="84" width="84" condition="!Skin.HasSetting(ColorPickerModern)">

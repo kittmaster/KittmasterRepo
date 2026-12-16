@@ -64,12 +64,12 @@
 		<control type="list" id="7011">
 			<visible>String.IsEqual(ListItem.DBTYPE,movie) + !String.IsEmpty(ListItem.Title)</visible>
 			<include>HiddenList</include>
-			<content limit="1">videodb://movies/titles/?xsp=%7B%22rules%22%3A%7B%22and%22%3A%5B%7B%22field%22%3A%22title%22%2C%22operator%22%3A%22is%22%2C%22value%22%3A%5B%22$INFO[ListItem.Title]%22%5D%7D%5D%7D%2C%22type%22%3A%22movies%22%7D</content>
+			<content limit="1">videodb://movies/titles/?xsp=%7B%22rules%22%3A%7B%22and%22%3A%5B%7B%22field%22%3A%22title%22%2C%22operator%22%3A%22is%22%2C%22value%22%3A%5B%22$VAR[MadnoxXspTitleVar]%22%5D%7D%5D%7D%2C%22type%22%3A%22movies%22%7D</content>
 		</control>
 		<control type="list" id="7012">
 			<visible>String.IsEqual(ListItem.DBTYPE,tvshow) + !String.IsEmpty(ListItem.Title)</visible>
 			<include>HiddenList</include>
-			<content limit="1">videodb://tvshows/titles/?xsp=%7B%22rules%22%3A%7B%22and%22%3A%5B%7B%22field%22%3A%22title%22%2C%22operator%22%3A%22is%22%2C%22value%22%3A%5B%22$INFO[ListItem.Title]%22%5D%7D%5D%7D%2C%22type%22%3A%22tvshows%22%7D</content>
+			<content limit="1">videodb://tvshows/titles/?xsp=%7B%22rules%22%3A%7B%22and%22%3A%5B%7B%22field%22%3A%22title%22%2C%22operator%22%3A%22is%22%2C%22value%22%3A%5B%22$VAR[MadnoxXspTitleVar]%22%5D%7D%5D%7D%2C%22type%22%3A%22tvshows%22%7D</content>
 		</control>
 		<!-- Check if Studio Image exists -->
 		<control type="image" id="811115">
@@ -446,8 +446,8 @@
 						<param name="art">$VAR[PosterVar]</param>
 						<param name="overlayiconvisible">true</param>
 					</include>
-					<content sortby="year" sortorder="descending">videodb://movies/titles/?xsp=%7B%22rules%22%3A%7B%22and%22%3A%5B%7B%22field%22%3A%22actor%22%2C%22operator%22%3A%22is%22%2C%22value%22%3A%5B%22$INFO[Container(50).ListItem.Label]%22%5D%7D%2C%7B%22field%22%3A%22title%22%2C%22operator%22%3A%22isnot%22%2C%22value%22%3A%5B%22$INFO[Window(home).Property(TitleEncoded)]%22%5D%7D%5D%7D%2C%22type%22%3A%22movies%22%7D</content>
-					<content sortby="year" sortorder="descending">videodb://tvshows/titles/?xsp=%7B%22rules%22%3A%7B%22and%22%3A%5B%7B%22field%22%3A%22actor%22%2C%22operator%22%3A%22is%22%2C%22value%22%3A%5B%22$INFO[Container(50).ListItem.Label]%22%5D%7D%2C%7B%22field%22%3A%22title%22%2C%22operator%22%3A%22isnot%22%2C%22value%22%3A%5B%22$INFO[Window(home).Property(TVShowTitleEncoded)]%22%5D%7D%5D%7D%2C%22type%22%3A%22tvshows%22%7D</content>
+					<content sortby="year" sortorder="descending">videodb://movies/titles/?xsp=%7B%22rules%22%3A%7B%22and%22%3A%5B%7B%22field%22%3A%22actor%22%2C%22operator%22%3A%22is%22%2C%22value%22%3A%5B%22$VAR[MadnoxXspCastNameVar]%22%5D%7D%2C%7B%22field%22%3A%22title%22%2C%22operator%22%3A%22isnot%22%2C%22value%22%3A%5B%22$INFO[Window(Home).Property(Madnox.Xsp.Title)]%22%5D%7D%5D%7D%2C%22type%22%3A%22movies%22%7D</content>
+					<content sortby="year" sortorder="descending">videodb://tvshows/titles/?xsp=%7B%22rules%22%3A%7B%22and%22%3A%5B%7B%22field%22%3A%22actor%22%2C%22operator%22%3A%22is%22%2C%22value%22%3A%5B%22$VAR[MadnoxXspCastNameVar]%22%5D%7D%2C%7B%22field%22%3A%22title%22%2C%22operator%22%3A%22isnot%22%2C%22value%22%3A%5B%22$INFO[Window(Home).Property(Madnox.Xsp.TVShowTitle)]%22%5D%7D%5D%7D%2C%22type%22%3A%22tvshows%22%7D</content>
 				</control>
 				<!-- Next Up -->
 				<control type="panel" id="1040">
@@ -497,7 +497,7 @@
 						<param name="art">$VAR[PosterVar]</param>
 						<param name="overlayiconvisible">true</param>
 					</include>
-					<content sortby="year" sortorder="descending">plugin://script.skinvariables/?info=get_filter_dir&amp;library=video&amp;filter_key=director&amp;filter_value=$INFO[ListItem.Director]&amp;exclude_key=title&amp;exclude_value=$INFO[ListItem.Title]&amp;&amp;videodb://movies/titles/</content>
+					<content sortby="year" sortorder="descending">plugin://script.skinvariables/?info=get_filter_dir&amp;library=video&amp;filter_key=director&amp;filter_value=$VAR[MadnoxUrlDirectorVar]&amp;exclude_key=title&amp;exclude_value=$INFO[Window(Home).Property(Madnox.Url.Title)]&amp;&amp;videodb://movies/titles/</content>
 				</control>
 				<!-- Writer -->
 				<control type="panel" id="1080">
@@ -509,7 +509,7 @@
 						<param name="art">$VAR[PosterVar]</param>
 						<param name="overlayiconvisible">true</param>
 					</include>
-					<content sortby="year" sortorder="descending">plugin://script.skinvariables/?info=get_filter_dir&amp;library=video&amp;filter_key=writer&amp;filter_value=$INFO[ListItem.Writer]&amp;exclude_key=title&amp;exclude_value=$INFO[ListItem.Title]&amp;&amp;videodb://movies/titles/</content>
+					<content sortby="year" sortorder="descending">plugin://script.skinvariables/?info=get_filter_dir&amp;library=video&amp;filter_key=writer&amp;filter_value=$VAR[MadnoxUrlWriterVar]&amp;exclude_key=title&amp;exclude_value=$INFO[Window(Home).Property(Madnox.Url.Title)]&amp;&amp;videodb://movies/titles/</content>
 				</control>
 				<!-- Similar -->
 				<control type="panel" id="1090">
@@ -2544,7 +2544,7 @@
 						<param name="containerheight">305</param>
 						<param name="label2">$INFO[ListItem.Year]</param>
 					</include>
-					<content target="music" sortby="year" sortorder="descending">musicdb://albums/?xsp=%7B%22order%22%3A%7B%22direction%22%3A%22ascending%22%2C%22ignorefolders%22%3A0%2C%22method%22%3A%22sorttitle%22%7D%2C%22rules%22%3A%7B%22and%22%3A%5B%7B%22field%22%3A%22albumartist%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22$INFO[ListItem.Artist]%22%5D%7D%5D%7D%2C%22type%22%3A%22albums%22%7D</content>
+					<content target="music" sortby="year" sortorder="descending">musicdb://albums/?xsp=%7B%22order%22%3A%7B%22direction%22%3A%22ascending%22%2C%22ignorefolders%22%3A0%2C%22method%22%3A%22sorttitle%22%7D%2C%22rules%22%3A%7B%22and%22%3A%5B%7B%22field%22%3A%22albumartist%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22$VAR[MadnoxXspArtistVar]%22%5D%7D%5D%7D%2C%22type%22%3A%22albums%22%7D</content>
 				</control>
 				<!-- Tracks -->
 				<control type="panel" id="9050">
@@ -5599,11 +5599,54 @@
 		<value condition="Container(9000).HasFocus(104) | Container(9000).HasFocus(105)">More music videos by $INFO[ListItem.Artist]</value>
 	</variable>
 
+	<!-- URL-safe info values for the library filters and plugin URLs of the info dialogs (kdk xml.xsp-unencoded /
+	     xml.plugin-unencoded, 2026-12-16). script.skin.madnox url_values.py (action=url_values&set=info, started in
+	     DialogVideoInfo.xml / DialogMusicInfo.xml onload) keeps Window(Home).Property(Madnox.Xsp.<name>) and
+	     Madnox.Url.<name> current. Until it has, and for an empty value, a term that matches nothing: an empty
+	     "contains" value would match every item. -->
+	<variable name="MadnoxXspTitleVar">
+		<value condition="!String.IsEmpty(Window(Home).Property(Madnox.Xsp.Title))">$INFO[Window(Home).Property(Madnox.Xsp.Title)]</value>
+		<value>madnox%20pending</value>
+	</variable>
+	<variable name="MadnoxXspArtistVar">
+		<value condition="!String.IsEmpty(Window(Home).Property(Madnox.Xsp.Artist))">$INFO[Window(Home).Property(Madnox.Xsp.Artist)]</value>
+		<value>madnox%20pending</value>
+	</variable>
+	<variable name="MadnoxXspAlbumVar">
+		<value condition="!String.IsEmpty(Window(Home).Property(Madnox.Xsp.Album))">$INFO[Window(Home).Property(Madnox.Xsp.Album)]</value>
+		<value>madnox%20pending</value>
+	</variable>
+	<variable name="MadnoxXspFocusArtistVar">
+		<value condition="!String.IsEmpty(Window(Home).Property(Madnox.Xsp.FocusArtist))">$INFO[Window(Home).Property(Madnox.Xsp.FocusArtist)]</value>
+		<value>madnox%20pending</value>
+	</variable>
+	<variable name="MadnoxXspFocusAlbumVar">
+		<value condition="!String.IsEmpty(Window(Home).Property(Madnox.Xsp.FocusAlbum))">$INFO[Window(Home).Property(Madnox.Xsp.FocusAlbum)]</value>
+		<value>madnox%20pending</value>
+	</variable>
+	<variable name="MadnoxXspCastNameVar">
+		<value condition="!String.IsEmpty(Window(Home).Property(Madnox.Xsp.CastName))">$INFO[Window(Home).Property(Madnox.Xsp.CastName)]</value>
+		<value>madnox%20pending</value>
+	</variable>
+	<variable name="MadnoxXspFavLabelVar">
+		<!-- MyFavourites.xml (action=url_values&set=favourites) -->
+		<value condition="!String.IsEmpty(Window(Home).Property(Madnox.Xsp.Label))">$INFO[Window(Home).Property(Madnox.Xsp.Label)]</value>
+		<value>madnox%20pending</value>
+	</variable>
+	<variable name="MadnoxUrlDirectorVar">
+		<value condition="!String.IsEmpty(Window(Home).Property(Madnox.Url.Director))">$INFO[Window(Home).Property(Madnox.Url.Director)]</value>
+		<value>madnox%20pending</value>
+	</variable>
+	<variable name="MadnoxUrlWriterVar">
+		<value condition="!String.IsEmpty(Window(Home).Property(Madnox.Url.Writer))">$INFO[Window(Home).Property(Madnox.Url.Writer)]</value>
+		<value>madnox%20pending</value>
+	</variable>
+
 	<variable name="MusicInfoMusicVideoContent">
 		<!-- Combined Artist and MusicVideo conditions to pull all videos by the active Artist -->
-		<value condition="String.IsEqual(ListItem.DBType,musicvideo) | String.IsEqual(ListItem.DBType,artist)">videodb://musicvideos/titles/?xsp=%7B%22rules%22%3A%7B%22and%22%3A%5B%7B%22field%22%3A%22artist%22%2C%22operator%22%3A%22is%22%2C%22value%22%3A%5B%22$INFO[ListItem.Artist]%22%5D%7D%5D%7D%2C%22type%22%3A%22musicvideos%22%7D</value>
-		<value condition="String.IsEqual(ListItem.DBType,album)">videodb://musicvideos/titles/?xsp=%7B%22rules%22%3A%7B%22and%22%3A%5B%7B%22field%22%3A%22Artist%22%2C%22operator%22%3A%22is%22%2C%22value%22%3A%5B%22$INFO[ListItem.Artist]%22%5D%7D%2C%7B%22field%22%3A%22Album%22%2C%22operator%22%3A%22is%22%2C%22value%22%3A%5B%22$INFO[ListItem.Album]%22%5D%7D%5D%7D%2C%22type%22%3A%22musicvideos%22%7D</value>
-		<value condition="String.IsEqual(ListItem.DBType,song)">videodb://musicvideos/titles/?xsp=%7B%22rules%22%3A%7B%22and%22%3A%5B%7B%22field%22%3A%22Artist%22%2C%22operator%22%3A%22is%22%2C%22value%22%3A%5B%22$INFO[ListItem.Artist]%22%5D%7D%2C%7B%22field%22%3A%22title%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22$INFO[ListItem.Title]%22%5D%7D%5D%7D%2C%22type%22%3A%22musicvideos%22%7D</value>
+		<value condition="String.IsEqual(ListItem.DBType,musicvideo) | String.IsEqual(ListItem.DBType,artist)">videodb://musicvideos/titles/?xsp=%7B%22rules%22%3A%7B%22and%22%3A%5B%7B%22field%22%3A%22artist%22%2C%22operator%22%3A%22is%22%2C%22value%22%3A%5B%22$VAR[MadnoxXspArtistVar]%22%5D%7D%5D%7D%2C%22type%22%3A%22musicvideos%22%7D</value>
+		<value condition="String.IsEqual(ListItem.DBType,album)">videodb://musicvideos/titles/?xsp=%7B%22rules%22%3A%7B%22and%22%3A%5B%7B%22field%22%3A%22Artist%22%2C%22operator%22%3A%22is%22%2C%22value%22%3A%5B%22$VAR[MadnoxXspArtistVar]%22%5D%7D%2C%7B%22field%22%3A%22Album%22%2C%22operator%22%3A%22is%22%2C%22value%22%3A%5B%22$VAR[MadnoxXspAlbumVar]%22%5D%7D%5D%7D%2C%22type%22%3A%22musicvideos%22%7D</value>
+		<value condition="String.IsEqual(ListItem.DBType,song)">videodb://musicvideos/titles/?xsp=%7B%22rules%22%3A%7B%22and%22%3A%5B%7B%22field%22%3A%22Artist%22%2C%22operator%22%3A%22is%22%2C%22value%22%3A%5B%22$VAR[MadnoxXspArtistVar]%22%5D%7D%2C%7B%22field%22%3A%22title%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22$VAR[MadnoxXspTitleVar]%22%5D%7D%5D%7D%2C%22type%22%3A%22musicvideos%22%7D</value>
 		<value />
 	</variable>
 
@@ -5638,18 +5681,18 @@
 	</variable>
 
 	<variable name="MusicInfoAlbumsPanelContentVar">
-		<value condition="String.IsEqual(ListItem.DBTYPE,artist)">musicdb://albums/?xsp=%7B%22rules%22%3A%7B%22and%22%3A%5B%7B%22field%22%3A%22artist%22%2C%22operator%22%3A%22is%22%2C%22value%22%3A%5B%22$INFO[ListItem.Artist]%22%5D%7D%5D%7D%2C%22type%22%3A%22albums%22%7D</value>
-		<value condition="String.IsEqual(ListItem.DBTYPE,album)">musicdb://albums/?xsp=%7B%22rules%22%3A%7B%22and%22%3A%5B%7B%22field%22%3A%22artist%22%2C%22operator%22%3A%22is%22%2C%22value%22%3A%5B%22$INFO[ListItem.Artist]%22%5D%7D%2C%7B%22field%22%3A%22album%22%2C%22operator%22%3A%22isnot%22%2C%22value%22%3A%5B%22$INFO[ListItem.Album]%22%5D%7D%5D%7D%2C%22type%22%3A%22albums%22%7D</value>
+		<value condition="String.IsEqual(ListItem.DBTYPE,artist)">musicdb://albums/?xsp=%7B%22rules%22%3A%7B%22and%22%3A%5B%7B%22field%22%3A%22artist%22%2C%22operator%22%3A%22is%22%2C%22value%22%3A%5B%22$VAR[MadnoxXspArtistVar]%22%5D%7D%5D%7D%2C%22type%22%3A%22albums%22%7D</value>
+		<value condition="String.IsEqual(ListItem.DBTYPE,album)">musicdb://albums/?xsp=%7B%22rules%22%3A%7B%22and%22%3A%5B%7B%22field%22%3A%22artist%22%2C%22operator%22%3A%22is%22%2C%22value%22%3A%5B%22$VAR[MadnoxXspArtistVar]%22%5D%7D%2C%7B%22field%22%3A%22album%22%2C%22operator%22%3A%22isnot%22%2C%22value%22%3A%5B%22$VAR[MadnoxXspAlbumVar]%22%5D%7D%5D%7D%2C%22type%22%3A%22albums%22%7D</value>
 	</variable>
 
 	<variable name="MusicInfoAlbumContentVar">
-		<value condition="Control.HasFocus(1010) | Control.HasFocus(1060) | Control.HasFocus(1090)">musicdb://albums/?xsp=%7B%22rules%22%3A%7B%22and%22%3A%5B%7B%22field%22%3A%22artist%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22$INFO[Container.ListItem.Artist]%22%5D%7D%2C%7B%22field%22%3A%22album%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22$INFO[Container.ListItem.Album]%22%5D%7D%5D%7D%2C%22type%22%3A%22albums%22%7D%0A</value>
-		<value>musicdb://albums/?xsp=%7B%22rules%22%3A%7B%22and%22%3A%5B%7B%22field%22%3A%22artist%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22$INFO[ListItem.Artist]%22%5D%7D%2C%7B%22field%22%3A%22album%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22$INFO[ListItem.Album]%22%5D%7D%5D%7D%2C%22type%22%3A%22albums%22%7D%0A</value>
+		<value condition="Control.HasFocus(1010) | Control.HasFocus(1060) | Control.HasFocus(1090)">musicdb://albums/?xsp=%7B%22rules%22%3A%7B%22and%22%3A%5B%7B%22field%22%3A%22artist%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22$VAR[MadnoxXspFocusArtistVar]%22%5D%7D%2C%7B%22field%22%3A%22album%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22$VAR[MadnoxXspFocusAlbumVar]%22%5D%7D%5D%7D%2C%22type%22%3A%22albums%22%7D%0A</value>
+		<value>musicdb://albums/?xsp=%7B%22rules%22%3A%7B%22and%22%3A%5B%7B%22field%22%3A%22artist%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22$VAR[MadnoxXspArtistVar]%22%5D%7D%2C%7B%22field%22%3A%22album%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22$VAR[MadnoxXspAlbumVar]%22%5D%7D%5D%7D%2C%22type%22%3A%22albums%22%7D%0A</value>
 	</variable>
 
 	<variable name="MusicInfoArtistContentVar">
-		<value condition="Control.HasFocus(1010) | Control.HasFocus(1060) | Control.HasFocus(1090)">musicdb://artists/?xsp=%7B%22rules%22%3A%7B%22and%22%3A%5B%7B%22field%22%3A%22artist%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22$INFO[Container.ListItem.Artist]%22%5D%7D%5D%7D%2C%22type%22%3A%22artists%22%7D</value>
-		<value>musicdb://artists/?xsp=%7B%22rules%22%3A%7B%22and%22%3A%5B%7B%22field%22%3A%22artist%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22$INFO[ListItem.Artist]%22%5D%7D%5D%7D%2C%22type%22%3A%22artists%22%7D</value>
+		<value condition="Control.HasFocus(1010) | Control.HasFocus(1060) | Control.HasFocus(1090)">musicdb://artists/?xsp=%7B%22rules%22%3A%7B%22and%22%3A%5B%7B%22field%22%3A%22artist%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22$VAR[MadnoxXspFocusArtistVar]%22%5D%7D%5D%7D%2C%22type%22%3A%22artists%22%7D</value>
+		<value>musicdb://artists/?xsp=%7B%22rules%22%3A%7B%22and%22%3A%5B%7B%22field%22%3A%22artist%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22$VAR[MadnoxXspArtistVar]%22%5D%7D%5D%7D%2C%22type%22%3A%22artists%22%7D</value>
 	</variable>
 
 	<variable name="MusicInfoTrackContentVar">

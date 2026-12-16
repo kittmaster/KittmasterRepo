@@ -112,6 +112,9 @@ def main():
             preset_manager.run_looks()
         elif action == "search_prepare":
             search_prepare.run(params)
+        elif action == "url_values":
+            from resources.lib import url_values
+            url_values.run(params)
         elif action == "whatsnew":
             whats_new.run(params)
         elif action == "collection_view_sync":

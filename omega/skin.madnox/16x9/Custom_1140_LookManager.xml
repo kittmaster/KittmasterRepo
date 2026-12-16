@@ -368,7 +368,6 @@
 					<width>380</width>
 					<include>DialogButton</include>
 					<label>$ADDON[script.madnox.strings 32297]</label>
-					<textcolor>FF00FF00</textcolor>
 					<visible>String.IsEmpty(Window.Property(Sel.Active))</visible>
 				</control>
 				<control type="button" id="9108">

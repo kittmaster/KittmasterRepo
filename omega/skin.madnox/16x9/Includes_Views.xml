@@ -2339,13 +2339,10 @@
 						<height>185</height>
 						<width>1000</width>
 
-						<!-- ANIMATION FOR CENTER-ALIGNED BANNERS -->
-						<animation type="Conditional" condition="String.IsEqual($PARAM[align],center)">
-							<effect type="zoom" end="60" center="960,980" time="0" />
-						</animation>
-
-						<!-- ANIMATION FOR LEFT-ALIGNED BANNERS -->
-						<animation type="Conditional" condition="!String.IsEqual($PARAM[align],center)">
+						<!-- Banner zoom. There used to be a second zoom (center 960,980) for align=center, picked by
+						     String.IsEqual($PARAM[align],center); Kodi reads the first argument as an info label, so that
+						     test was always false and every view has always used this one (kdk xml.unknown-info-argument). -->
+						<animation type="Conditional" condition="true">
 							<effect type="zoom" end="60" center="300,125" time="0" />
 						</animation>
 

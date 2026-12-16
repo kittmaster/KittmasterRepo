@@ -49,93 +49,80 @@
 					<control type="button" id="309">
 						<description>Layout</description>
 						<width>210</width>
-						<onup condition="!Integer.IsGreater(Container(8010).NumItems,0)">312</onup>
-						<onup condition="Integer.IsGreater(Container(8010).NumItems,0)">8010</onup>
+						<onup>312</onup>
 						<ondown>307</ondown>
 						<font>Font25_Cond</font>
 						<include>DialogKeyboardButton</include>
 					</control>
 					<control type="button" id="100">
 						<description>(0,0) key button</description>
-						<onup condition="!Integer.IsGreater(Container(8010).NumItems,0)">312</onup>
-						<onup condition="Integer.IsGreater(Container(8010).NumItems,0)">8010</onup>
+						<onup>312</onup>
 						<ondown>120</ondown>
 						<include>DialogKeyboardButton</include>
 					</control>
 					<control type="button" id="101">
 						<description>(0,1) key button</description>
-						<onup condition="!Integer.IsGreater(Container(8010).NumItems,0)">312</onup>
-						<onup condition="Integer.IsGreater(Container(8010).NumItems,0)">8010</onup>
+						<onup>312</onup>
 						<ondown>121</ondown>
 						<include>DialogKeyboardButton</include>
 					</control>
 					<control type="button" id="102">
 						<description>(0,2) key button</description>
-						<onup condition="!Integer.IsGreater(Container(8010).NumItems,0)">312</onup>
-						<onup condition="Integer.IsGreater(Container(8010).NumItems,0)">8010</onup>
+						<onup>312</onup>
 						<ondown>122</ondown>
 						<include>DialogKeyboardButton</include>
 					</control>
 					<control type="button" id="103">
 						<description>(0,3) key button</description>
-						<onup condition="!Integer.IsGreater(Container(8010).NumItems,0)">312</onup>
-						<onup condition="Integer.IsGreater(Container(8010).NumItems,0)">8010</onup>
+						<onup>312</onup>
 						<ondown>123</ondown>
 						<include>DialogKeyboardButton</include>
 					</control>
 					<control type="button" id="104">
 						<description>(0,4) key button</description>
-						<onup condition="!Integer.IsGreater(Container(8010).NumItems,0)">312</onup>
-						<onup condition="Integer.IsGreater(Container(8010).NumItems,0)">8010</onup>
+						<onup>312</onup>
 						<ondown>124</ondown>
 						<include>DialogKeyboardButton</include>
 					</control>
 					<control type="button" id="105">
 						<description>(0,5) key button</description>
-						<onup condition="!Integer.IsGreater(Container(8010).NumItems,0)">312</onup>
-						<onup condition="Integer.IsGreater(Container(8010).NumItems,0)">8010</onup>
+						<onup>312</onup>
 						<ondown>125</ondown>
 						<include>DialogKeyboardButton</include>
 					</control>
 					<control type="button" id="106">
 						<description>(0,6) key button</description>
-						<onup condition="!Integer.IsGreater(Container(8010).NumItems,0)">312</onup>
-						<onup condition="Integer.IsGreater(Container(8010).NumItems,0)">8010</onup>
+						<onup>312</onup>
 						<ondown>126</ondown>
 						<include>DialogKeyboardButton</include>
 					</control>
 					<control type="button" id="107">
 						<description>(0,7) key button</description>
-						<onup condition="!Integer.IsGreater(Container(8010).NumItems,0)">312</onup>
-						<onup condition="Integer.IsGreater(Container(8010).NumItems,0)">8010</onup>
+						<onup>312</onup>
 						<ondown>127</ondown>
 						<include>DialogKeyboardButton</include>
 					</control>
 					<control type="button" id="108">
 						<description>(0,8) key button</description>
-						<onup condition="!Integer.IsGreater(Container(8010).NumItems,0)">312</onup>
-						<onup condition="Integer.IsGreater(Container(8010).NumItems,0)">8010</onup>
+						<onup>312</onup>
 						<ondown>128</ondown>
 						<include>DialogKeyboardButton</include>
 					</control>
 					<control type="button" id="109">
 						<description>(0,9) key button</description>
-						<onup condition="!Integer.IsGreater(Container(8010).NumItems,0)">312</onup>
-						<onup condition="Integer.IsGreater(Container(8010).NumItems,0)">8010</onup>
+						<onup>312</onup>
 						<ondown>129</ondown>
 						<include>DialogKeyboardButton</include>
 					</control>
 					<control type="button" id="110">
 						<description>(0,10) key button</description>
-						<onup condition="!Integer.IsGreater(Container(8010).NumItems,0)">312</onup>
-						<onup condition="Integer.IsGreater(Container(8010).NumItems,0)">8010</onup>
+						<onup>312</onup>
 						<ondown>130</ondown>
 						<include>DialogKeyboardButton</include>
 					</control>
 					<control type="button" id="111">
 						<description>(0,11) key button</description>
-						<onup condition="!Integer.IsGreater(Container(8010).NumItems,0)">312</onup>
-						<onup condition="Integer.IsGreater(Container(8010).NumItems,0)">8010</onup>
+						<onup>312</onup>
 						<ondown>131</ondown>
 						<include>DialogKeyboardButton</include>
 					</control>
@@ -427,7 +414,7 @@
 					</control>
 					<control type="button" id="171">
 						<description>(3,11) key button</description>
-						<onup>501</onup>
+						<onup>151</onup>
 						<ondown>308</ondown>
 						<include>DialogKeyboardButton</include>
 					</control>

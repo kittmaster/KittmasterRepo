@@ -6,6 +6,8 @@
 	<onload condition="System.AddonIsEnabled(plugin.video.themoviedb.helper) + Skin.HasSetting(MusicBlurEnabled)">SetProperty(TMDbHelper.Blur.Fallback,special://home/addons/resource.images.skin.madnox/resources/backgrounds/default_livecases.jpg,Home)</onload>
 	<onload condition="System.AddonIsEnabled(plugin.video.themoviedb.helper) + Skin.HasSetting(MusicBlurEnabled)">Skin.SetBool(TMDbHelper.EnableBlur)</onload>
 	<onload>SetFocus(9000,0)</onload>
+	<!-- URL-safe title/artist/album values for the library rows (Includes_InfoDialogs.xml MadnoxXsp*Var) -->
+	<onload>RunScript(script.skin.madnox,action=url_values,set=info)</onload>
 	<controls>
 		<!-- BASE TEMPLATE: Backgrounds and Blur -->
 		<control type="group">

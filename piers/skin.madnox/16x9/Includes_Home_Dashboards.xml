@@ -2070,7 +2070,7 @@
 		####################################################################################
 		#                                                                                  #
 		# CORRECTED BLOCK v2:                                                              #
-		# DialogWidgetAspectVar:                                                           #
+		# DialogWidgetKeepAspect / DialogWidgetArtwork (was DialogWidgetAspectVar):        #
 		#   scale = portrait, fanart, landscape, thumb, squareicon (fill the cell)         #
 		#   keep  = clearart, clearlogo, landscapeicon (transparent/non-standard ratio)    #
 		#                                                                                  #
@@ -2080,15 +2080,33 @@
 		#                                                                                  #
 		####################################################################################
 	-->
-	<variable name="DialogWidgetAspectVar">
-		<!-- clearart and clearlogo are transparent PNGs — keep to avoid stretching empty areas -->
-		<value condition="String.IsEqual(Window(Home).Property(MadnoxWidgetArtwork),clearart)">keep</value>
-		<value condition="String.IsEqual(Window(Home).Property(MadnoxWidgetArtwork),clearlogo)">keep</value>
-		<!-- landscapeicon may be non-standard; keep to preserve source ratio -->
-		<value condition="String.IsEqual(Window(Home).Property(MadnoxWidgetArtwork),landscapeicon)">keep</value>
-		<!-- All other types (portrait, fanart, landscape, thumb, squareicon, empty) fill the cell -->
-		<value>scale</value>
-	</variable>
+	<!-- Art that keeps its own shape: clearart and clearlogo are transparent PNGs (keep avoids stretching empty areas),
+	     landscapeicon may be non-standard. All other types (portrait, fanart, landscape, thumb, squareicon, empty) fill
+	     the cell. <aspectratio> does not expand $VAR[], so DialogWidgetArtwork shows a keep copy and a scale copy. -->
+	<expression name="DialogWidgetKeepAspect">String.IsEqual(Window(Home).Property(MadnoxWidgetArtwork),clearart) | String.IsEqual(Window(Home).Property(MadnoxWidgetArtwork),clearlogo) | String.IsEqual(Window(Home).Property(MadnoxWidgetArtwork),landscapeicon)</expression>
+
+	<include name="DialogWidgetArtwork">
+		<control type="group">
+			<visible>$EXP[DialogWidgetKeepAspect]</visible>
+			<include content="ViewArtwork">
+				<param name="art" value="$VAR[DialogWidgetArtVar]" />
+				<param name="texturefadetime" value="0" />
+				<param name="watchedstatusvisible" value="String.IsEqual(Window(Home).Property(MadnoxWidgetWatchedStatus),true)" />
+				<param name="diffuse" value="$VAR[DialogWidgetDiffuseVar]" />
+				<param name="aspect" value="keep" />
+			</include>
+		</control>
+		<control type="group">
+			<visible>!$EXP[DialogWidgetKeepAspect]</visible>
+			<include content="ViewArtwork">
+				<param name="art" value="$VAR[DialogWidgetArtVar]" />
+				<param name="texturefadetime" value="0" />
+				<param name="watchedstatusvisible" value="String.IsEqual(Window(Home).Property(MadnoxWidgetWatchedStatus),true)" />
+				<param name="diffuse" value="$VAR[DialogWidgetDiffuseVar]" />
+				<param name="aspect" value="scale" />
+			</include>
+		</control>
+	</include>
 
 	<variable name="DialogWidgetDiffuseVar">
 		<!-- Only apply rounded-corner mask for portrait art — dimensions must match itemlayout size -->

@@ -25,7 +25,6 @@
 				<left>40</left>
 				<right>40</right>
 				<height>80</height>
-				<onup condition="Container(9000).Hasfocus(105)">SetFocus(50)</onup>
 				<include>InfoDialogButtons</include>
 				<content>
 					<item id="101">

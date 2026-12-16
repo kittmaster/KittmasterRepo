@@ -1571,12 +1571,6 @@
 
 	<!-- Cascade / showcase cards: depth dimming and the accent edge on the front card (item 0).
 	     Picked per card by $VAR[ModernDepth$PARAM[item]Var] / $VAR[ModernEdge$PARAM[item]Var]. -->
-	<variable name="ModernDepth-9Var">
-		<value>FF767676</value>
-	</variable>
-	<variable name="ModernDepth-8Var">
-		<value>FF7C7C7C</value>
-	</variable>
 	<variable name="ModernDepth-7Var">
 		<value>FF848484</value>
 	</variable>
@@ -1627,12 +1621,6 @@
 	</variable>
 	<variable name="ModernDepth9Var">
 		<value>FF767676</value>
-	</variable>
-	<variable name="ModernEdge-9Var">
-		<value>ff000000</value>
-	</variable>
-	<variable name="ModernEdge-8Var">
-		<value>ff000000</value>
 	</variable>
 	<variable name="ModernEdge-7Var">
 		<value>ff000000</value>

@@ -5,9 +5,10 @@
 	<!-- defaultcontrol does not support condition=; last tag wins. Conditional focus is handled via onload below. -->
 	<defaultcontrol always="true">9000</defaultcontrol>
 	<onload condition="!Window.IsVisible(1190)">SetFocus(9000,0)</onload>
-	<onload condition="Window.IsVisible(1190)">SetFocus(5000,0)</onload>
 	<!-- Clear the ready flag before script runs (ensures the grouplist hides first) -->
 	<onload>ClearProperty(InfoDialog.Ratings.Ready,Home)</onload>
+	<!-- URL-safe title/artist/cast values for the library rows (Includes_InfoDialogs.xml MadnoxXsp*Var) -->
+	<onload>RunScript(script.skin.madnox,action=url_values,set=info)</onload>
 
 	<!-- Updated RunScript calls — add output_ready param to both -->
 	<onload>RunScript(script.skin.madnox, action=process_ratings, output_tmdb=InfoDialog.TMDb.Percent, output_imdb=InfoDialog.IMDb.Percent, output_user=InfoDialog.User.Formatted, output_ready=InfoDialog.Ratings.Ready)</onload>

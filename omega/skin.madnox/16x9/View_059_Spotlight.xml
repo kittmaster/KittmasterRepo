@@ -219,7 +219,7 @@
 							<control type="group">
 								<visible>String.IsEmpty(ListItem.Art(landscape)) + String.IsEmpty(ListItem.Art(tvshow.landscape))</visible>
 								<include content="ViewBannerFallback">
-									<param name="font">Font26_Bold</param>
+									<param name="font">Font25_Bold</param>
 									<param name="watchedstatusvisible">false</param>
 									<param name="diffuse">diffuse/rounded5-323x182.png</param>
 								</include>

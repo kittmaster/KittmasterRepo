@@ -3,8 +3,7 @@
 	<onload>RunScript(script.skin.madnox, action=skip_parent_item, window_id=programs)</onload>
 	<defaultcontrol always="true">50</defaultcontrol>
 	<views>50,51,53,54,55,57,501,505,507,509,521,531,541</views>
-	<include condition="!Skin.HasSetting(KioskDisableMediaMenu)">9050MenuControl</include>
-	<include condition="!Skin.HasSetting(DisableShortcuts) + Skin.HasSetting(KioskDisableMediaMenu)">9090MenuControl</include>
+	<menucontrol>9050</menucontrol>
 	<controls>
 		<!-- Background -->
 		<include content="BackgroundDefault">

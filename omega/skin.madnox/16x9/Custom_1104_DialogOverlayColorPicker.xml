@@ -551,7 +551,6 @@
 				<ondown>3040</ondown>
 				<include>ContainerScrollTime</include>
 				<preloaditems>4</preloaditems>
-				<scrolltime tween="sine" easing="out">200</scrolltime>
 				<itemgap>0</itemgap>
 				<autoscroll>false</autoscroll>
 				<itemlayout height="84" width="84" condition="!Skin.HasSetting(ColorPickerModern)">
