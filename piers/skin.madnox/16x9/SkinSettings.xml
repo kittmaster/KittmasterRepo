@@ -2819,6 +2819,8 @@
 							<include condition="Skin.HasSetting(SettingsModern)">SettingsModernButton</include>
 							<label>$LOCALIZE[31518]</label>
 							<onclick>ActivateWindow(1109)</onclick>
+							<!-- the extras installer lives in Madnox Tools (script.madnox.tools, KittmasterRepo only) -->
+							<visible>System.AddonIsEnabled(script.madnox.tools)</visible>
 							<include>SettingsButton</include>
 						</control>
 						<control type="button" id="808">
@@ -2839,8 +2841,18 @@
 							<onclick>SetProperty(CustomSelectPage,maintenance,home)</onclick>
 							<!-- RunScript BEFORE ActivateWindow: 1111 opens modally, so anything after it only runs once the page closes.
 							     The scan waits for the page to appear (maintenance.py scan) -->
-							<onclick>RunScript(script.skin.madnox,action=maintenance,cmd=scan)</onclick>
+							<onclick>RunScript(script.madnox.tools,action=maintenance,cmd=scan)</onclick>
 							<onclick>ActivateWindow(1111)</onclick>
+							<!-- the maintenance engine lives in Madnox Tools (script.madnox.tools, KittmasterRepo only) -->
+							<visible>System.AddonIsEnabled(script.madnox.tools)</visible>
+							<include>SettingsButton</include>
+						</control>
+						<!-- Get Madnox Tools: KittmasterRepo users without Tools (Maintenance + extras moved there for Kodi's repo) -->
+						<control type="button" id="826">
+							<include condition="Skin.HasSetting(SettingsModern)">SettingsModernButton</include>
+							<label>$ADDON[script.madnox.strings 32616]</label>
+							<onclick>InstallAddon(script.madnox.tools)</onclick>
+							<visible>System.HasAddon(repository.kittmaster) + !System.HasAddon(script.madnox.tools)</visible>
 							<include>SettingsButton</include>
 						</control>
 						<!-- 4 Master reset: cannot be undone, alone at the bottom -->

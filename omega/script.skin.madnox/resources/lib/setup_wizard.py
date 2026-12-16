@@ -79,7 +79,10 @@ def _steps():
     restoring = _get("HasOmegaMenus") == "1" and _get(f"Sel{MENUS}") == "1"
     if not restoring and _get("IsV3") == "1" and (_get("Rerun") == "1" or _get("First") == "1" or _get("HasWidgets") != "1"):
         steps.append(WIDGETS)
-    steps += [COMFORT, SAVER, EXTRAS]
+    steps += [COMFORT, SAVER]
+    # Extras step only with Madnox Tools installed (the installer is not part of the helper in Kodi's repo)
+    if _cond("System.AddonIsEnabled(script.madnox.tools)"):
+        steps.append(EXTRAS)
     if _get("HasImport") == "1":
         steps.append(IMPORT)
     steps += [FIRST, DONE]
@@ -399,9 +402,10 @@ def _finish(params):
         # Dev mode: add-ons are the one thing a snapshot can't undo, so only report
         _log("dev mode: extras dry run, nothing installed")
         xbmc.executebuiltin('Notification(Madnox dev,Extras dry run: nothing installed,5000)')
-    elif not cancelled and sel.get(EXTRAS) == "1":
-        from resources.lib import install_extras
-        install_extras.run({"confirmed": "1"})
+    elif not cancelled and sel.get(EXTRAS) == "1" and _cond("System.AddonIsEnabled(script.madnox.tools)"):
+        # The extras installer lives in Madnox Tools (KittmasterRepo only, not in Kodi's repo). Run it in-line
+        # (the wait flag): it shows its own progress dialog and may offer to close Kodi
+        xbmc.executebuiltin("RunScript(script.madnox.tools,action=install_extras,confirmed=1)", True)
 
     # 7. User guide: asked after the reload (an alarm survives ReloadSkin), so the chosen Home style is already
     # behind the question and not the old one
@@ -455,3 +459,6 @@ def run(params=None):
         _finish(params)
     elif cmd == "guide":
         _guide()
+    elif cmd == "first_steps":
+        # Madnox Tools (script.madnox.tools) runs this after its guided repository step
+        more.first_steps()

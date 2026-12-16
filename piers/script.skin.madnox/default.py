@@ -7,7 +7,6 @@ from resources.lib import apply_template
 from resources.lib import color_loader
 from resources.lib import core_color_helper
 from resources.lib import intro_preview
-from resources.lib import install_extras
 from resources.lib import jump_to_letter
 from resources.lib import madnox_cinema
 from resources.lib import play_album_songs
@@ -107,9 +106,6 @@ def main():
             check_widgets.run(params)
         elif action == "smsjump":
             jump_to_letter.run(params)
-        elif action == 'install_extras':
-            from resources.lib.install_extras import run
-            run(params)
         elif action == "manage_presets":
             preset_manager.run()
         elif action == "looks":
@@ -148,9 +144,6 @@ def main():
         elif action == "support_pack":
             from resources.lib import support_pack
             support_pack.run(params)
-        elif action == "maintenance":
-            from resources.lib import maintenance
-            maintenance.run(params)
         elif action == "settings_search":
             from resources.lib import settings_search
             settings_search.run(params)

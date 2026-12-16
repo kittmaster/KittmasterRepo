@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<addon id="script.madnox.tools"
+       name="Madnox Tools"
+       version="1.0.0"
+       provider-name="Kittmaster">
+
+    <requires>
+        <import addon="xbmc.python" version="3.0.1"/>
+        <import addon="script.madnox.strings" version="1.0.0"/>
+        <import addon="script.skin.madnox" version="1.0.10"/>
+    </requires>
+    <extension point="xbmc.python.script" library="default.py">
+        <provides>executable</provides>
+    </extension>
+    <extension point="xbmc.addon.metadata">
+        <summary lang="en_GB">Maintenance and optional extras for the Madnox skin.</summary>
+        <description lang="en_GB">Adds the Maintenance page (clean packages, cache and thumbnails, database sizes, a daily check) and the optional extras installer to the Madnox skin. The skin shows these features only when Madnox Tools is installed.</description>
+        <license>GPL-2.0-or-later</license>
+        <source>https://github.com/kittmaster/KittmasterRepo</source>
+        <website>https://github.com/kittmaster/KittmasterRepo</website>
+        <platform>all</platform>
+        <news>v1.0.0 - First release: the Maintenance page engine and the optional extras installer, moved out of the Madnox Skin Helper</news>
+        <assets>
+            <icon>icon.png</icon>
+            <fanart>fanart.jpg</fanart>
+        </assets>
+    </extension>
+</addon>

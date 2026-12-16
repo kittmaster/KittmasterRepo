@@ -6,7 +6,7 @@
 	<defaultcontrol always="true">10</defaultcontrol>
 	<include>AnimationDialogPopupWindow</include>
 	<onunload>Skin.SetBool(Madnox.StyleChosen)</onunload>
-	<onunload condition="!Skin.HasSetting(madnox.extrasinstalled)">AlarmClock(MadnoxExtrasDelay,RunScript(script.skin.madnox,action=install_extras),00:00:04,true,true)</onunload>
+	<onunload condition="System.AddonIsEnabled(script.madnox.tools) + !Skin.HasSetting(madnox.extrasinstalled)">AlarmClock(MadnoxExtrasDelay,RunScript(script.madnox.tools,action=install_extras),00:00:04,true,true)</onunload>
 	<onunload condition="!Skin.HasSetting(Madnox_Widgets_Initialized)">AlarmClock(MadnoxWidgetCheck,RunScript(script.skin.madnox,action=check_widgets),00:00:07,true,true)</onunload>
 	<controls>
 		<control type="group">

@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<addon id="skin.madnox" version="21.40.00" name="Madnox" provider-name="Kittmaster">
+<addon id="skin.madnox" version="21.40.01" name="Madnox" provider-name="Kittmaster">
 	<requires>
 		<import addon="xbmc.gui" version="5.17.0" />
-		<import addon="script.skin.madnox" version="1.0.9" />
+		<import addon="script.skin.madnox" version="1.0.10" />
 		<import addon="script.madnox.strings" version="1.0.0" />
 		<import addon="screensaver.madnox" version="1.0.0" />
 		<import addon="resource.images.skin.madnox" version="1.0.2" />
@@ -273,6 +273,9 @@
 			<screenshot>resources/screenshots/screenshot-10.jpg</screenshot>
 		</assets>
 		<news>
+v21.40.01 (Kodi Omega)
+- Maintenance and the optional extras installer moved to the separate Madnox Tools add-on (KittmasterRepo). Skin settings > Advanced shows them only when Tools is installed, and offers "Get Madnox Tools" otherwise
+
 v21.40.00 - Madnox 4 (Kodi Omega)
 - Madnox 4: every screen comes in two styles, Classic (the original look, unchanged) and Modern (glass panels, cleaner menus, more on screen), with a style choice on first run and one-click Looks
 - Home: Hub menus, Hub Home tile grid and new widget row layouts (Card, Placard, Circle, Banner, Flyer)

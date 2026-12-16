@@ -120,6 +120,29 @@ v0.4.0 (2025-03-23)
             <icon>icon.png</icon>
         </assets>
     </extension>
+</addon><addon id="script.madnox.tools" name="Madnox Tools" version="1.0.0" provider-name="Kittmaster">
+
+    <requires>
+        <import addon="xbmc.python" version="3.1.1" />
+        <import addon="script.madnox.strings" version="1.0.0" />
+        <import addon="script.skin.madnox" version="1.1.1" />
+    </requires>
+    <extension point="xbmc.python.script" library="default.py">
+        <provides>executable</provides>
+    </extension>
+    <extension point="xbmc.addon.metadata">
+        <summary lang="en_GB">Maintenance and optional extras for the Madnox skin.</summary>
+        <description lang="en_GB">Adds the Maintenance page (clean packages, cache and thumbnails, database sizes, a daily check) and the optional extras installer to the Madnox skin. The skin shows these features only when Madnox Tools is installed.</description>
+        <license>GPL-2.0-or-later</license>
+        <source>https://github.com/kittmaster/KittmasterRepo</source>
+        <website>https://github.com/kittmaster/KittmasterRepo</website>
+        <platform>all</platform>
+        <news>v1.0.0 - First release: the Maintenance page engine and the optional extras installer, moved out of the Madnox Skin Helper</news>
+        <assets>
+            <icon>icon.png</icon>
+            <fanart>fanart.jpg</fanart>
+        </assets>
+    </extension>
 </addon><addon id="script.preshowexperience" name="PreShow Experience" version="0.3.2.1" provider-name="PreShowExperience">
     <requires>
         <import addon="xbmc.python" version="3.0.0" />
@@ -153,7 +176,7 @@ v0.4.0 (2025-03-23)
         </assets>
         <news>Added TMDB language options</news>
     </extension>
-</addon><addon id="script.skin.madnox" name="Madnox Skin Helper" version="1.1.0" provider-name="Kittmaster">
+</addon><addon id="script.skin.madnox" name="Madnox Skin Helper" version="1.1.1" provider-name="Kittmaster">
 
     <requires>
         <import addon="xbmc.python" version="3.1.1" />
@@ -211,7 +234,8 @@ v0.4.0 (2025-03-23)
         <website>https://github.com/kittmaster/KittmasterRepo</website>
 
         <platform>all</platform>
-		<news>v1.1.0 - First release in the Kodi repository: the background scripts of the Madnox skin - setup wizard, looks and presets, widget tools, maintenance, cinema mode, trailers and collection tools</news>
+		<news>v1.1.1 - Maintenance and the optional extras installer moved to the separate Madnox Tools add-on (script.madnox.tools)
+v1.1.0 - First release in the Kodi repository: the background scripts of the Madnox skin - setup wizard, looks and presets, widget tools, cinema mode, trailers and collection tools</news>
 		<assets>
 			<icon>icon.png</icon>
 			<fanart>fanart.jpg</fanart>
@@ -303,10 +327,10 @@ v0.4.0 (2025-03-23)
 			<logo>resources/logo.png</logo>
 		</assets>
 	</extension>
-</addon><addon id="skin.madnox" version="22.40.00" name="Madnox" provider-name="Kittmaster">
+</addon><addon id="skin.madnox" version="22.40.01" name="Madnox" provider-name="Kittmaster">
 	<requires>
 		<import addon="xbmc.gui" version="5.18.0" />
-		<import addon="script.skin.madnox" version="1.1.0" />
+		<import addon="script.skin.madnox" version="1.1.1" />
 		<import addon="script.madnox.strings" version="1.0.0" />
 		<import addon="screensaver.madnox" version="1.0.0" />
 		<import addon="resource.images.skin.madnox" version="1.1.0" />
@@ -577,6 +601,9 @@ v0.4.0 (2025-03-23)
 			<screenshot>resources/screenshots/screenshot-10.jpg</screenshot>
 		</assets>
 		<news>
+v22.40.01 (Kodi Piers)
+- Maintenance and the optional extras installer moved to the separate Madnox Tools add-on (KittmasterRepo). Skin settings &gt; Advanced shows them only when Tools is installed, and offers "Get Madnox Tools" otherwise
+
 v22.40.00 - Madnox 4 (Kodi Piers)
 - Madnox 4: every screen comes in two styles, Classic (the original look, unchanged) and Modern (glass panels, cleaner menus, more on screen), with a style choice on first run and one-click Looks
 - Home: Hub menus, Hub Home tile grid and new widget row layouts (Card, Placard, Circle, Banner, Flyer)

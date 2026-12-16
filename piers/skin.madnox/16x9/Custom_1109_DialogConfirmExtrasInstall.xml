@@ -64,7 +64,7 @@
 					<onclick>Close</onclick>
 					<onclick>Skin.SetBool(Madnox.ExtrasInstalled)</onclick>
 					<onclick>Skin.ToggleSetting(Madnox.ExtrasInstalled)</onclick>
-					<onclick>RunScript(script.skin.madnox,action=install_extras,confirmed=1)</onclick>
+					<onclick>RunScript(script.madnox.tools,action=install_extras,confirmed=1)</onclick>
 				</control>
 
 				<!-- No Button -->

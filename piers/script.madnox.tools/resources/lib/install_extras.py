@@ -203,8 +203,8 @@ def run(params=None):
     if params.get('cmd') == 'repos':
         _repos()
         # Closing Kodi for the new sources came before the setup wizard's First steps: do them now
-        from resources.lib import wizard_more
-        wizard_more.first_steps()
+        # wizard_more lives in the helper (script.skin.madnox): ask it, never import across add-ons
+        xbmc.executebuiltin('RunScript(script.skin.madnox,action=setup_wizard,cmd=first_steps)')
         return
     # Setup wizard / Advanced > Re-run: confirmed=1 means the user already said yes there
     if params.get('confirmed') != '1':

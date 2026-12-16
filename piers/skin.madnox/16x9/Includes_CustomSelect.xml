@@ -4172,32 +4172,32 @@
 			<label>$ADDON[script.madnox.strings 32003]</label>
 			<label2>$VAR[MaintPackagesLabel]</label2>
 			<include>DialogRadioButton</include>
-			<onclick>RunScript(script.skin.madnox,action=maintenance,cmd=clean,target=packages)</onclick>
+			<onclick>RunScript(script.madnox.tools,action=maintenance,cmd=clean,target=packages)</onclick>
 		</control>
 		<control type="button" id="402">
 			<label>$ADDON[script.madnox.strings 32004]</label>
 			<label2>$INFO[Window(Home).Property(Madnox.Maint.Cache)]</label2>
 			<include>DialogRadioButton</include>
-			<onclick>RunScript(script.skin.madnox,action=maintenance,cmd=clean,target=cache)</onclick>
+			<onclick>RunScript(script.madnox.tools,action=maintenance,cmd=clean,target=cache)</onclick>
 		</control>
 		<control type="button" id="403">
 			<label>$ADDON[script.madnox.strings 32005]</label>
 			<label2>$INFO[Window(Home).Property(Madnox.Maint.OldThumbs)]</label2>
 			<include>DialogRadioButton</include>
-			<onclick>RunScript(script.skin.madnox,action=maintenance,cmd=clean,target=oldthumbs)</onclick>
+			<onclick>RunScript(script.madnox.tools,action=maintenance,cmd=clean,target=oldthumbs)</onclick>
 		</control>
 		<control type="button" id="404">
 			<label>$ADDON[script.madnox.strings 32006]</label>
 			<label2>$VAR[MaintThumbsLabel]</label2>
 			<include>DialogRadioButton</include>
 			<!-- every Clean row asks yes/no in the script first (No focused: there is no undo) -->
-			<onclick>RunScript(script.skin.madnox,action=maintenance,cmd=clean,target=thumbs)</onclick>
+			<onclick>RunScript(script.madnox.tools,action=maintenance,cmd=clean,target=thumbs)</onclick>
 		</control>
 		<control type="button" id="405">
 			<label>&gt;&gt; $ADDON[script.madnox.strings 32007]</label>
 			<label2>$INFO[Window(Home).Property(Madnox.Maint.Total)]</label2>
 			<include>DialogRadioButton</include>
-			<onclick>RunScript(script.skin.madnox,action=maintenance,cmd=clean,target=all)</onclick>
+			<onclick>RunScript(script.madnox.tools,action=maintenance,cmd=clean,target=all)</onclick>
 		</control>
 		<control type="label" id="410">
 			<label>$ADDON[script.madnox.strings 32008]</label>
@@ -4218,14 +4218,14 @@
 			<label2>$VAR[MaintAlertPackagesLabel]</label2>
 			<include>DialogRadioButton</include>
 			<onclick>Skin.SetNumeric(MaintAlertPackages)</onclick>
-			<onclick>RunScript(script.skin.madnox,action=maintenance,cmd=scan)</onclick>
+			<onclick>RunScript(script.madnox.tools,action=maintenance,cmd=scan)</onclick>
 		</control>
 		<control type="button" id="408">
 			<label>$ADDON[script.madnox.strings 32015]</label>
 			<label2>$VAR[MaintAlertThumbsLabel]</label2>
 			<include>DialogRadioButton</include>
 			<onclick>Skin.SetNumeric(MaintAlertThumbs)</onclick>
-			<onclick>RunScript(script.skin.madnox,action=maintenance,cmd=scan)</onclick>
+			<onclick>RunScript(script.madnox.tools,action=maintenance,cmd=scan)</onclick>
 		</control>
 		<control type="radiobutton" id="409">
 			<label>$ADDON[script.madnox.strings 32016]</label>

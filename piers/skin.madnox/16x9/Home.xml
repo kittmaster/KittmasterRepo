@@ -60,9 +60,9 @@
 	<onload condition="System.HasAddon(script.skin.madnox) + !System.AddonIsEnabled(plugin.video.themoviedb.helper) + !String.IsEqual(Window(Home).Property(Madnox.HomeInitDone),true)">AlarmClock(MadnoxTMDbCheck,RunScript(script.skin.madnox,action=validate_tmdb_helper),00:00:04,true,true)</onload>
 
 	<!-- Optional extras: only on first Home load per session -->
-	<onload condition="System.HasAddon(script.skin.madnox) + Skin.HasSetting(Madnox.Settings.Initialized) + Skin.HasSetting(Madnox.SetupDone) + [Skin.HasSetting(Madnox.StyleChosen) | $EXP[ModernAnyOn]] + !Skin.HasSetting(madnox.extrasinstalled) + !String.IsEqual(Window(Home).Property(Madnox.HomeInitDone),true)">AlarmClock(MadnoxExtrasDelay,RunScript(script.skin.madnox,action=install_extras),00:00:05,true,true)</onload>
+	<onload condition="System.AddonIsEnabled(script.madnox.tools) + Skin.HasSetting(Madnox.Settings.Initialized) + Skin.HasSetting(Madnox.SetupDone) + [Skin.HasSetting(Madnox.StyleChosen) | $EXP[ModernAnyOn]] + !Skin.HasSetting(madnox.extrasinstalled) + !String.IsEqual(Window(Home).Property(Madnox.HomeInitDone),true)">AlarmClock(MadnoxExtrasDelay,RunScript(script.madnox.tools,action=install_extras),00:00:05,true,true)</onload>
 	<!-- After the restart that shows the new file manager sources: help with installing the two repositories (once) -->
-	<onload condition="System.HasAddon(script.skin.madnox) + Skin.HasSetting(Madnox.SetupDone) + Skin.HasSetting(Madnox.RepoSetup) + !String.IsEqual(Window(Home).Property(Madnox.HomeInitDone),true)">AlarmClock(MadnoxRepoSetup,RunScript(script.skin.madnox,action=install_extras,cmd=repos),00:00:10,true,false)</onload>
+	<onload condition="System.AddonIsEnabled(script.madnox.tools) + Skin.HasSetting(Madnox.SetupDone) + Skin.HasSetting(Madnox.RepoSetup) + !String.IsEqual(Window(Home).Property(Madnox.HomeInitDone),true)">AlarmClock(MadnoxRepoSetup,RunScript(script.madnox.tools,action=install_extras,cmd=repos),00:00:10,true,false)</onload>
 
 	<!-- Widget setup: fires once if no v3 userdata.json found; last in sequence -->
 	<onload condition="System.HasAddon(script.skin.madnox) + Skin.HasSetting(Madnox.Settings.Initialized) + Skin.HasSetting(Madnox.SetupDone) + [Skin.HasSetting(Madnox.StyleChosen) | $EXP[ModernAnyOn]] + !Skin.HasSetting(Madnox_Widgets_Initialized) + !String.IsEqual(Window(Home).Property(Madnox.HomeInitDone),true)">AlarmClock(MadnoxWidgetCheck,RunScript(script.skin.madnox,action=check_widgets),00:00:07,true,true)</onload>
@@ -71,7 +71,7 @@
 	<!-- (2026-10-15) The 1133 Classic/Modern question moved into the setup wizard (see the First run block above). -->
 	<!-- Maintenance check (item 19): once per session, 30 s after the first Home. The script waits for idle + nothing playing,
 	     auto-cleans when due and sets the Skin settings badge; toasts only, never a modal (EZ Maintenance+ hung boots) -->
-	<onload condition="System.HasAddon(script.skin.madnox) + !String.IsEqual(Window(Home).Property(Madnox.HomeInitDone),true)">AlarmClock(MadnoxMaintCheck,RunScript(script.skin.madnox,action=maintenance,cmd=check),00:00:30,true,false)</onload>
+	<onload condition="System.AddonIsEnabled(script.madnox.tools) + !String.IsEqual(Window(Home).Property(Madnox.HomeInitDone),true)">AlarmClock(MadnoxMaintCheck,RunScript(script.madnox.tools,action=maintenance,cmd=check),00:00:30,true,false)</onload>
 	<onload>SetProperty(Madnox.HomeInitDone,true,Home)</onload>
 
 	<!-- Modern home menu, Artwork accent: TMDbHelper colour of the focused item (reset on unload, like MyVideoNav) -->
