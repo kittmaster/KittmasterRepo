@@ -27,7 +27,7 @@ msgstr "Elementos"
 #: /16x9/Custom_1111_CustomSelectGrouplist.xml /16x9/Includes_CustomSelect.xml /16x9/Includes_MediaMenu.xml /16x9/Includes_NowPlaying.xml /16x9/screensaver-madnox.xml /16x9/SkinSettings.xml
 msgctxt "#31002"
 msgid "Now playing"
-msgstr "En reproducción"
+msgstr "Reproduciendo"
 
 #: /16x9/SmartPlaylistEditor.xml
 msgctxt "#31003"
@@ -37,7 +37,7 @@ msgstr "Orden"
 #: /16x9/SkinSettings.xml
 msgctxt "#31004"
 msgid "Weather background"
-msgstr "Fondo del tiempo"
+msgstr "Fondo de clima"
 
 #: /16x9/Includes_Settings.xml
 msgctxt "#31005"
@@ -62,17 +62,17 @@ msgstr "Múltiples imágenes"
 #: /16x9/Custom_1110_CustomSelectContainer.xml /16x9/Includes_CustomSelect.xml /16x9/Includes_MediaMenu.xml /16x9/SkinSettings.xml
 msgctxt "#31009"
 msgid "Music discart fallback"
-msgstr "Disco de música de respaldo"
+msgstr "Arte de disco por defecto"
 
 #: /16x9/SmartPlaylistEditor.xml
 msgctxt "#31010"
 msgid "Set the type and add rules to create a smart playlist. These playlists are dynamic and include all media items from your database which apply to your chosen rules."
-msgstr "Establece el tipo y añade reglas para crear una lista de reproducción inteligente. Estas listas de reproducción son dinámicas e incluyen todos los elementos multimedia de tu base de datos que se ajustan a las reglas elegidas."
+msgstr "Ajusta el tipo y añade reglas para crear una lista inteligente. Estas listas son dinámicas e incluyen todos los contenido de la colección que cumplan las reglas escogidas."
 
 #: /16x9/Includes_MediaFlags.xml
 msgctxt "#31011"
 msgid "Returning"
-msgstr "Regresando"
+msgstr "Volviendo"
 
 #: /16x9/Includes_Settings.xml
 msgctxt "#31012"
@@ -97,7 +97,7 @@ msgstr "Vídeo de introducción"
 #: /16x9/SkinSettings.xml
 msgctxt "#31016"
 msgid "Smaller pop-up notifications"
-msgstr "Notificaciones emergentes más pequeñas"
+msgstr "Notificaciones emergentes pequeñas"
 
 #: /16x9/DialogButtonMenu.xml /16x9/Includes_MediaMenu.xml /16x9/SkinSettings.xml
 msgctxt "#31017"
@@ -112,12 +112,12 @@ msgstr "Elija un vídeo para reproducirlo al inicio."
 #: /16x9/SkinSettings.xml
 msgctxt "#31019"
 msgid "Show scroll letter"
-msgstr "Mostrar letra de desplazamiento"
+msgstr "Mostrar letra al desplazar"
 
 #: /16x9/SkinSettings.xml
 msgctxt "#31020"
 msgid "Dim screen on dialog popup"
-msgstr "Atenuar pantalla en ventana emergente"
+msgstr "Atenuar pantalla en mensaje emergente"
 
 #: /16x9/Includes_MediaMenu.xml
 msgctxt "#31021"
@@ -167,7 +167,7 @@ msgstr "Se encontraron menús y widgets de la configuración de Kodi Omega."
 #: /16x9/Custom_1110_CustomSelectContainer.xml /16x9/Includes_CustomSelect.xml /16x9/Includes_MediaMenu.xml /16x9/SkinSettings.xml
 msgctxt "#31030"
 msgid "Music now playing background"
-msgstr "Fondo de música en reproducción"
+msgstr "Fondo de música reproduciéndose"
 
 #: /16x9/Includes_Settings.xml
 msgctxt "#31031"
@@ -187,7 +187,7 @@ msgstr "Comience con nuevos menús"
 #: /16x9/SkinSettings.xml
 msgctxt "#31034"
 msgid "Weather icons"
-msgstr "Iconos del tiempo"
+msgstr "Iconos de clima"
 
 #: /16x9/Includes.xml /16x9/Includes_CustomSelect.xml /16x9/Includes_NowPlaying.xml /16x9/Includes_Settings.xml
 msgctxt "#31035"
@@ -212,7 +212,7 @@ msgstr "Fondo animado"
 #: /16x9/Custom_1134_SetupWizard.xml /16x9/Includes_MediaMenu.xml /16x9/Includes_Settings.xml /16x9/SkinSettings.xml
 msgctxt "#31039"
 msgid "Widgets"
-msgstr "widgets"
+msgstr "Widgets"
 
 #: /16x9/Includes_CustomSelect.xml
 msgctxt "#31040"
@@ -227,7 +227,7 @@ msgstr "Menú principal"
 #: /16x9/Custom_1111_CustomSelectGrouplist.xml /16x9/Includes_MediaMenu.xml /16x9/SkinSettings.xml
 msgctxt "#31042"
 msgid "Top bar"
-msgstr "barra superior"
+msgstr "Barra superior"
 
 #: /16x9/Includes.xml /16x9/Includes_MediaMenu.xml
 msgctxt "#31043"
@@ -247,7 +247,7 @@ msgstr "Widgets en la pantalla de inicio"
 #: /16x9/Includes_CustomSelect.xml
 msgctxt "#31046"
 msgid "Item Count"
-msgstr "Conteo de elementos"
+msgstr "Número de Elementos"
 
 #: /16x9/Includes.xml /16x9/Includes_MediaMenu.xml /16x9/SkinSettings.xml
 msgctxt "#31047"
@@ -267,7 +267,7 @@ msgstr "Resaltar"
 #: /16x9/Includes_MediaMenu.xml /16x9/script-skinshortcuts.xml
 msgctxt "#31050"
 msgid "Info line"
-msgstr "Línea de información"
+msgstr "Línea de info"
 
 #: /16x9/Includes_CustomSelect.xml /16x9/Includes_MediaMenu.xml /16x9/SkinSettings.xml
 msgctxt "#31051"
@@ -292,7 +292,7 @@ msgstr "Las filas de películas y programas en su pantalla de inicio."
 #: /shortcuts/backgrounds.xml /shortcuts/overrides.xml
 msgctxt "#31055"
 msgid "Weather fanart"
-msgstr "Fanart del tiempo"
+msgstr "Fanart de clima"
 
 #: /16x9/Includes_MediaMenu.xml /16x9/SkinSettings.xml
 msgctxt "#31056"
@@ -332,12 +332,12 @@ msgstr "Películas y programas de TV: agregados recientemente. Primero se realiz
 #: /16x9/Includes_MediaFlags.xml
 msgctxt "#31063"
 msgid "On air"
-msgstr "En el aire"
+msgstr "En directo"
 
 #: /16x9/Includes_MediaFlags.xml
 msgctxt "#31064"
 msgid "Last aired"
-msgstr "Última emisión"
+msgstr "Último emitido"
 
 #: /16x9/Includes_Settings.xml
 msgctxt "#31065"
@@ -362,7 +362,7 @@ msgstr "Banderas, íconos de estudio, arte de género, letras, melodías de TV y
 #: /16x9/Includes_CustomSelect.xml
 msgctxt "#31069"
 msgid "Lyrics add-on settings"
-msgstr "Ajustes del complemento de letras"
+msgstr "Ajustes de add-on de letras"
 
 #: /16x9/Includes_Settings.xml
 msgctxt "#31070"
@@ -397,7 +397,7 @@ msgstr "Decodificando"
 #: /16x9/Includes_CustomSelect.xml
 msgctxt "#31076"
 msgid "Movie set cover background"
-msgstr "Fondo de portada del set de películas"
+msgstr "Fondo de portada de saga de películas"
 
 #: /16x9/DialogPlayerProcessInfo.xml
 msgctxt "#31077"
@@ -407,7 +407,7 @@ msgstr "Señal"
 #: /16x9/SkinSettings.xml
 msgctxt "#31078"
 msgid "Furniture"
-msgstr "Elementos de pantalla"
+msgstr "Mobiliario"
 
 #: /16x9/Includes_Settings.xml
 msgctxt "#31079"
@@ -422,7 +422,7 @@ msgstr "Ahora no"
 #: /16x9/SkinSettings.xml
 msgctxt "#31081"
 msgid "Media menu buttons"
-msgstr "Botones del menú multimedia"
+msgstr "Botones del menú de contenido"
 
 #: /16x9/Includes_CustomSelect.xml /16x9/SkinSettings.xml
 msgctxt "#31082"
@@ -507,7 +507,7 @@ msgstr "Abre nuevamente el asistente de configuración: valores predeterminados,
 #: /16x9/Custom_1111_CustomSelectGrouplist.xml /16x9/Includes.xml /16x9/SkinSettings.xml
 msgctxt "#31098"
 msgid "Kiosk mode"
-msgstr "Modo quiosco"
+msgstr "Modo kiosko"
 
 #: /16x9/Custom_1134_SetupWizard.xml
 msgctxt "#31099"
@@ -552,7 +552,7 @@ msgstr "fondo"
 #: /16x9/Includes_CustomSelect.xml /16x9/Includes_MediaMenu.xml
 msgctxt "#31108"
 msgid "Disc art"
-msgstr "Arte de disco"
+msgstr "Arte disco"
 
 #: /16x9/Includes_Settings.xml
 msgctxt "#31109"
@@ -582,7 +582,7 @@ msgstr "Papeles de TV"
 #: /16x9/Includes_CustomSelect.xml /16x9/Includes_Themes.xml
 msgctxt "#31114"
 msgid "Carbon"
-msgstr "fibra de carbono"
+msgstr "Carbón"
 
 #: /16x9/Includes_CustomSelect.xml /16x9/Includes_Themes.xml
 msgctxt "#31115"
@@ -597,7 +597,7 @@ msgstr "Placa de acero"
 #: /16x9/Includes_CustomSelect.xml /16x9/Includes_Themes.xml
 msgctxt "#31117"
 msgid "Wallpaper"
-msgstr "Fondo de pantalla"
+msgstr "Papel tapiz"
 
 #: /16x9/Includes_CustomSelect.xml /16x9/Includes_Themes.xml
 msgctxt "#31118"
@@ -667,7 +667,7 @@ msgstr "Cuadrado"
 #: /16x9/SkinSettings.xml
 msgctxt "#31131"
 msgid "Emboss"
-msgstr "Relieve"
+msgstr "Realzar"
 
 #: /16x9/Includes_CustomSelect.xml
 msgctxt "#31132"
@@ -702,7 +702,7 @@ msgstr "Subtexto"
 #: /16x9/SkinSettings.xml
 msgctxt "#31138"
 msgid "Focus text"
-msgstr "Texto de enfoque"
+msgstr "Texto seleccionado"
 
 #: /16x9/SkinSettings.xml
 msgctxt "#31139"
@@ -717,7 +717,7 @@ msgstr "madera azul"
 #: /16x9/DialogAddonInfo.xml /16x9/Includes_MediaMenu.xml /16x9/SkinSettings.xml
 msgctxt "#31141"
 msgid "System bar"
-msgstr "Barra del sistema"
+msgstr "Barra de sistema"
 
 #: /16x9/Includes_MediaMenu.xml /16x9/SkinSettings.xml
 msgctxt "#31142"
@@ -727,7 +727,7 @@ msgstr "Barra de submenú"
 #: /16x9/Includes_MediaMenu.xml /16x9/SkinSettings.xml
 msgctxt "#31143"
 msgid "RSS bar"
-msgstr "Barra RSS"
+msgstr "Barra de RSS"
 
 #: /16x9/Includes_Settings.xml
 msgctxt "#31144"
@@ -767,7 +767,7 @@ msgstr "Hormigón"
 #: /16x9/Includes_CustomSelect.xml
 msgctxt "#31151"
 msgid "Media menu"
-msgstr "Menú multimedia"
+msgstr "Menú de contenido"
 
 #: /16x9/Custom_1128_PVR.xml /16x9/Includes_Home.xml
 msgctxt "#31153"
@@ -797,7 +797,7 @@ msgstr "El menú original de Madnox con filas de widgets."
 #: /16x9/Includes_CustomSelect.xml
 msgctxt "#31159"
 msgid "Now playing progress"
-msgstr "Progreso de reproducción actual"
+msgstr "Progreso reproduciendo"
 
 #: /16x9/SkinSettings.xml
 msgctxt "#31160"
@@ -817,17 +817,17 @@ msgstr "Un título grande para el elemento enfocado con una serie de widgets."
 #: /16x9/Includes_CustomSelect.xml
 msgctxt "#31164"
 msgid "Blur background"
-msgstr "fondo borroso"
+msgstr "Difuminar fondo"
 
 #: /16x9/Includes.xml /16x9/Includes_CustomSelect.xml /16x9/Includes_Dialogs.xml /16x9/Includes_ViewsVariables.xml /shortcuts/overrides.xml /shortcuts/properties.xml
 msgctxt "#31165"
 msgid "Clear art"
-msgstr "Arte claro"
+msgstr "Clear art"
 
 #: /16x9/Includes_CustomSelect.xml
 msgctxt "#31166"
 msgid "Replace play with cinema mode"
-msgstr "Reemplazar reproducción con modo cine"
+msgstr "Reemplazar reproducir con modo cine"
 
 #: /16x9/Custom_1134_SetupWizard.xml
 msgctxt "#31168"
@@ -857,17 +857,17 @@ msgstr "Un videoclip de bienvenida de Theater Intro abre la proyección del cine
 #: /16x9/Includes_Topbar.xml /16x9/script-skinshortcuts-includes.xml /shortcuts/mainmenu.DATA.xml /shortcuts/menus.xml /shortcuts/overrides.xml /shortcuts/widgets.xml script.skin.madnox:/resources/lib/migrate_core.py
 msgctxt "#31173"
 msgid "Live TV"
-msgstr "TV en vivo"
+msgstr "TV en directo"
 
 #: /16x9/SkinSettings.xml
 msgctxt "#31174"
 msgid "Disabled text"
-msgstr "Texto deshabilitado"
+msgstr "Texto desactivado"
 
 #: /16x9/SkinSettings.xml
 msgctxt "#31175"
 msgid "Default texture"
-msgstr "Textura predeterminada"
+msgstr "Textura por defecto"
 
 #: /16x9/Includes.xml
 msgctxt "#31176"
@@ -897,7 +897,7 @@ msgstr "Activado"
 #: /16x9/Includes_CustomSelect.xml /16x9/Includes_MediaMenu.xml /16x9/SkinSettings.xml
 msgctxt "#31181"
 msgid "Video background"
-msgstr "Fondo de vídeo"
+msgstr "Vídeo de fondo"
 
 #: /16x9/Includes_CustomSelect.xml /16x9/Includes_NowPlaying.xml /16x9/Includes_ViewsVariables.xml
 msgctxt "#31182"
@@ -957,7 +957,7 @@ msgstr "Salud de la biblioteca"
 #: /16x9/Includes_NowPlaying.xml
 msgctxt "#31193"
 msgid "On info"
-msgstr "Al abrir la ventana de información"
+msgstr "En info"
 
 #: /16x9/Includes_NowPlaying.xml
 msgctxt "#31194"
@@ -972,7 +972,7 @@ msgstr "Animado"
 #: /16x9/Includes_CustomSelect.xml
 msgctxt "#31196"
 msgid "Background now playing info"
-msgstr "Fondo de información de reproducción actual"
+msgstr "Info de reproduciendo ahora de fondo"
 
 #: /16x9/Includes_InfoDialogs.xml /16x9/SkinSettings.xml
 msgctxt "#31197"
@@ -982,7 +982,7 @@ msgstr "Más reconocido como"
 #: /16x9/Includes.xml /16x9/Includes_NowPlaying.xml /16x9/Includes_PlayerModern.xml
 msgctxt "#31198"
 msgid "Forward"
-msgstr "Adelante"
+msgstr "Adelantar"
 
 #: /16x9/Includes.xml /16x9/Includes_NowPlaying.xml /16x9/Includes_PlayerModern.xml
 msgctxt "#31199"
@@ -992,17 +992,17 @@ msgstr "Rebobinar"
 #: /16x9/Includes_NowPlaying.xml
 msgctxt "#31200"
 msgid "Internet stream"
-msgstr "Transmisión por Internet"
+msgstr "Flujo de internet"
 
 #: /16x9/Custom_1116_ViewMode.xml /16x9/Includes.xml /16x9/Includes_CustomSelect.xml /16x9/Includes_Dialogs.xml /16x9/Includes_ViewsVariables.xml /shortcuts/overrides.xml /shortcuts/properties.xml
 msgctxt "#31201"
 msgid "Landscape"
-msgstr "Paisaje"
+msgstr "Apaisado"
 
 #: /16x9/Includes.xml /16x9/Includes_Dialogs.xml /shortcuts/overrides.xml /shortcuts/properties.xml
 msgctxt "#31202"
 msgid "Clear logo"
-msgstr "Borrarlogo"
+msgstr "Clear logo"
 
 #: /16x9/Custom_1116_ViewMode.xml /16x9/Includes_CustomSelect.xml
 msgctxt "#31203"
@@ -1012,7 +1012,7 @@ msgstr "Retrato"
 #: /shortcuts/overrides.xml /shortcuts/widgets.xml
 msgctxt "#31204"
 msgid "Recently released"
-msgstr "Lanzado recientemente"
+msgstr "Estrenadas recientemente"
 
 #: /16x9/Includes_InfoDialogs.xml /16x9/script-cu-lrclyrics-main.xml /16x9/SkinSettings.xml /shortcuts/overrides.xml /shortcuts/widgets.xml
 msgctxt "#31205"
@@ -1022,7 +1022,7 @@ msgstr "Recomendado"
 #: /shortcuts/overrides.xml /shortcuts/widgets.xml
 msgctxt "#31206"
 msgid "Most played"
-msgstr "Más reproducidos"
+msgstr "Más reproducidas"
 
 #: /16x9/Includes.xml
 msgctxt "#31207"
@@ -1047,7 +1047,7 @@ msgstr "Grande"
 #: /16x9/Includes_CustomSelect.xml /16x9/Includes_MediaMenu.xml
 msgctxt "#31211"
 msgid "Movie/TV show info"
-msgstr "Información de película/programa de TV"
+msgstr "Info Película/Programa de TV"
 
 #: /16x9/Includes_Settings.xml
 msgctxt "#31212"
@@ -1062,7 +1062,7 @@ msgstr "Cuenta los clips de cada etapa y enumera lo que falta. Sólo lectura. Se
 #: /16x9/Includes.xml /16x9/Includes_MediaMenu.xml
 msgctxt "#31214"
 msgid "Reflect"
-msgstr "reflejo de espejo"
+msgstr "Reflejar"
 
 #: /16x9/Custom_1115_ViewSettings.xml /16x9/View_051_SimpleList.xml
 msgctxt "#31215"
@@ -1087,7 +1087,7 @@ msgstr "Errores"
 #: /16x9/Custom_1115_ViewSettings.xml /16x9/View_053_InfoList1.xml
 msgctxt "#31219"
 msgid "Info list 1"
-msgstr "Lista de información 1"
+msgstr "Lista info 1"
 
 #: /16x9/Custom_1138_KodiLog.xml
 msgctxt "#31220"
@@ -1097,7 +1097,7 @@ msgstr "Advertencias"
 #: /16x9/Custom_1115_ViewSettings.xml /16x9/View_054_InfoList2.xml
 msgctxt "#31221"
 msgid "Info list 2"
-msgstr "Lista de información 2"
+msgstr "Lista info 2"
 
 #: /16x9/Custom_1138_KodiLog.xml
 msgctxt "#31222"
@@ -1137,7 +1137,7 @@ msgstr "Vista previa del tráiler"
 #: /16x9/Includes_MediaMenu.xml
 msgctxt "#31229"
 msgid "Icon size"
-msgstr "Tamaño del icono"
+msgstr "Tamaño de iconos"
 
 #: /16x9/Custom_1115_ViewSettings.xml /16x9/Custom_1116_ViewMode.xml /16x9/Includes_CustomSelect.xml /16x9/View_508_Showcase.xml
 msgctxt "#31230"
@@ -1157,12 +1157,12 @@ msgstr "4 miniaturas"
 #: /16x9/Custom_1115_ViewSettings.xml /16x9/Custom_1116_ViewMode.xml /16x9/Includes_CustomSelect.xml /16x9/View_057_3PanelSquare.xml
 msgctxt "#31233"
 msgid "3 panel square"
-msgstr "Panel cuadrado de 3"
+msgstr "3 paneles cuadrados"
 
 #: /16x9/Custom_1111_CustomSelectGrouplist.xml /16x9/Includes.xml /16x9/Includes_MediaMenu.xml /16x9/SkinSettings.xml
 msgctxt "#31234"
 msgid "Media flags"
-msgstr "Banderas de medios"
+msgstr "Banderas de contenido"
 
 #: /16x9/Includes.xml /16x9/Includes_MediaMenu.xml
 msgctxt "#31235"
@@ -1172,22 +1172,22 @@ msgstr "Iconos pequeños"
 #: /16x9/Includes.xml /16x9/Includes_MediaMenu.xml
 msgctxt "#31236"
 msgid "Album case"
-msgstr "Caja de álbum"
+msgstr "Funda del álbum"
 
 #: /16x9/Includes.xml /16x9/Includes_MediaMenu.xml /16x9/Includes_Settings.xml
 msgctxt "#31237"
 msgid "Video case"
-msgstr "Caja de vídeo"
+msgstr "Funda del vídeo"
 
 #: /16x9/Custom_1115_ViewSettings.xml /16x9/View_050_CoverList.xml
 msgctxt "#31238"
 msgid "Cover list"
-msgstr "Lista de portada"
+msgstr "Lista de portadas"
 
 #: /16x9/Custom_1115_ViewSettings.xml /16x9/View_500_Portrait.xml
 msgctxt "#31239"
 msgid "Cover flow portrait"
-msgstr "Portada en modo retrato"
+msgstr "Flujo de portadas retrato"
 
 #: /16x9/EventLog.xml
 msgctxt "#31240"
@@ -1197,27 +1197,27 @@ msgstr "¿Solo ves \"comenzado\"? Active el registro de notificaciones para mant
 #: /16x9/Custom_1115_ViewSettings.xml /16x9/View_501_Square.xml
 msgctxt "#31241"
 msgid "Cover flow square"
-msgstr "Portada en modo cuadrado"
+msgstr "Flujo de portadas cuadrado"
 
 #: /16x9/Custom_1115_ViewSettings.xml /16x9/View_502_Banner.xml
 msgctxt "#31242"
 msgid "Cover flow banner"
-msgstr "Portada en modo pancarta"
+msgstr "Flujo de portadas pancarta"
 
 #: /16x9/Custom_1115_ViewSettings.xml /16x9/Includes_Views.xml /16x9/View_503_Landscape.xml
 msgctxt "#31243"
 msgid "Cover flow landscape"
-msgstr "Portada en modo paisaje"
+msgstr "Flujo de portadas apaisado"
 
 #: /16x9/Includes.xml /16x9/Includes_MediaMenu.xml
 msgctxt "#31244"
 msgid "Open case"
-msgstr "Caja de DVD abierta"
+msgstr "Caja abierta"
 
 #: /16x9/Custom_1115_ViewSettings.xml /16x9/Custom_1116_ViewMode.xml /16x9/Includes_CustomSelect.xml /16x9/View_504_Focus.xml
 msgctxt "#31245"
 msgid "Focus"
-msgstr "Foco"
+msgstr "Enfocar"
 
 #: /16x9/Custom_1115_ViewSettings.xml /16x9/Custom_1116_ViewMode.xml /16x9/Includes_CustomSelect.xml /16x9/View_506_Cascade.xml
 msgctxt "#31246"
@@ -1232,37 +1232,37 @@ msgstr "Kodiflix"
 #: /16x9/Custom_1115_ViewSettings.xml /16x9/Includes.xml /16x9/Includes_Dialogs.xml /16x9/View_520_PortraitIcon.xml /shortcuts/overrides.xml /shortcuts/properties.xml
 msgctxt "#31248"
 msgid "Portrait icon"
-msgstr "Icono vertical"
+msgstr "Icono retrato"
 
 #: /16x9/Custom_1115_ViewSettings.xml /16x9/View_522_BannerIcon.xml
 msgctxt "#31249"
 msgid "Banner icon"
-msgstr "Icono de banner"
+msgstr "Icono pancarta"
 
 #: /16x9/Custom_1115_ViewSettings.xml /16x9/Includes.xml /16x9/Includes_Dialogs.xml /16x9/View_523_LandscapeIcon.xml /shortcuts/overrides.xml /shortcuts/properties.xml
 msgctxt "#31250"
 msgid "Landscape icon"
-msgstr "Icono horizontal"
+msgstr "Icono apaisado"
 
 #: /16x9/Custom_1115_ViewSettings.xml /16x9/View_530_PortraitIconInfo.xml
 msgctxt "#31251"
 msgid "Portrait icon info"
-msgstr "Información de icono vertical"
+msgstr "Info icono retrato"
 
 #: /16x9/Custom_1115_ViewSettings.xml /16x9/View_532_BannerIconInfo.xml
 msgctxt "#31252"
 msgid "Banner icon info"
-msgstr "Información de icono de banner"
+msgstr "Info icono pancarta"
 
 #: /16x9/Custom_1115_ViewSettings.xml /16x9/View_533_LandscapeIconInfo.xml
 msgctxt "#31253"
 msgid "Landscape icon info"
-msgstr "Información de icono horizontal"
+msgstr "Info icono apaisado"
 
 #: /16x9/Custom_1115_ViewSettings.xml /16x9/View_540_PortraitWall.xml
 msgctxt "#31254"
 msgid "Portrait wall"
-msgstr "Muro vertical"
+msgstr "Muro retrato"
 
 #: /16x9/Custom_1115_ViewSettings.xml /16x9/View_541_SquareWall.xml
 msgctxt "#31255"
@@ -1272,17 +1272,17 @@ msgstr "Muro cuadrado"
 #: /16x9/Custom_1115_ViewSettings.xml /16x9/View_542_BannerWall.xml
 msgctxt "#31256"
 msgid "Banner wall"
-msgstr "Muro de banner"
+msgstr "Muro pancarta"
 
 #: /16x9/Custom_1115_ViewSettings.xml /16x9/View_543_LandscapeWall.xml
 msgctxt "#31257"
 msgid "Landscape wall"
-msgstr "Muro horizontal"
+msgstr "Muro apaisado"
 
 #: /16x9/Custom_1115_ViewSettings.xml /16x9/Custom_1116_ViewMode.xml /16x9/Includes_CustomSelect.xml /16x9/View_505_FocusSquare.xml
 msgctxt "#31258"
 msgid "Focus square"
-msgstr "Cuadrado de enfoque"
+msgstr "Foco cuadrado"
 
 #: /16x9/Custom_1116_ViewMode.xml /16x9/Custom_1118_ViewModePVR.xml /16x9/Custom_1119_ViewSettingsPVR.xml /16x9/Includes_MediaMenu.xml /16x9/Includes_PVR.xml /16x9/Includes_ViewsVariables.xml
 msgctxt "#31259"
@@ -1297,27 +1297,27 @@ msgstr "Icono cuadrado"
 #: /16x9/Custom_1115_ViewSettings.xml /16x9/View_531_SquareIconInfo.xml
 msgctxt "#31261"
 msgid "Square icon info"
-msgstr "Información de icono cuadrado"
+msgstr "Info icono cuadrado"
 
 #: /16x9/Custom_1115_ViewSettings.xml /16x9/Custom_1116_ViewMode.xml /16x9/Includes_CustomSelect.xml /16x9/View_511_KodiFlixSquare.xml
 msgctxt "#31262"
 msgid "Kodiflix square"
-msgstr "Cuadrado Kodiflix"
+msgstr "Kodiflix cuadrado"
 
 #: /16x9/Custom_1115_ViewSettings.xml /16x9/Custom_1116_ViewMode.xml /16x9/Includes_CustomSelect.xml /16x9/View_507_CascadeSquare.xml
 msgctxt "#31263"
 msgid "Cascade square"
-msgstr "Cuadrado en cascada"
+msgstr "Cascada cuadrado"
 
 #: /16x9/Custom_1115_ViewSettings.xml /16x9/Custom_1116_ViewMode.xml /16x9/Includes_CustomSelect.xml /16x9/View_509_ShowcaseSquare.xml
 msgctxt "#31264"
 msgid "Showcase square"
-msgstr "Cuadrado de escaparate"
+msgstr "Escaparate cuadrado"
 
 #: /16x9/Custom_1115_ViewSettings.xml /16x9/Custom_1116_ViewMode.xml /16x9/Includes_CustomSelect.xml /16x9/Includes_Views.xml /16x9/View_512_KodiFlixLandscape.xml
 msgctxt "#31265"
 msgid "Kodiflix landscape"
-msgstr "Paisaje Kodiflix"
+msgstr "Kodiflix apaisado"
 
 #: /16x9/Custom_1116_ViewMode.xml
 msgctxt "#31266"
@@ -1327,12 +1327,12 @@ msgstr "Simple"
 #: /16x9/Custom_1116_ViewMode.xml /16x9/Includes_CustomSelect.xml
 msgctxt "#31267"
 msgid "Info 1"
-msgstr "Información 1"
+msgstr "Info 1"
 
 #: /16x9/Custom_1116_ViewMode.xml /16x9/Includes_CustomSelect.xml
 msgctxt "#31268"
 msgid "Info 2"
-msgstr "Información 2"
+msgstr "Info 2"
 
 #: /16x9/Custom_1116_ViewMode.xml /16x9/Includes_CustomSelect.xml
 msgctxt "#31269"
@@ -1347,7 +1347,7 @@ msgstr "Activar/Desactivar vistas"
 #: /16x9/Custom_1116_ViewMode.xml /16x9/Includes_CustomSelect.xml
 msgctxt "#31271"
 msgid "Icon info"
-msgstr "Información del icono"
+msgstr "Info icono"
 
 #: /16x9/Custom_1116_ViewMode.xml /16x9/Custom_1118_ViewModePVR.xml /16x9/Custom_1119_ViewSettingsPVR.xml /16x9/Includes_CustomSelect.xml /16x9/Includes_PVR.xml
 msgctxt "#31272"
@@ -1357,27 +1357,27 @@ msgstr "Muro"
 #: /16x9/Includes.xml /16x9/Includes_MediaMenu.xml
 msgctxt "#31273"
 msgid "Info delay"
-msgstr "Retraso de información"
+msgstr "Retardo de info"
 
 #: /16x9/Includes_MediaMenu.xml
 msgctxt "#31274"
 msgid "Install genre icons"
-msgstr "Instalar iconos de género"
+msgstr "Instalar iconos de géneros"
 
 #: /16x9/Includes_MediaMenu.xml
 msgctxt "#31275"
 msgid "B/W genre icons"
-msgstr "Iconos de género B/N"
+msgstr "Iconos de géneros monocromos"
 
 #: /16x9/Includes_MediaMenu.xml
 msgctxt "#31276"
 msgid "Install colour genre icons"
-msgstr "Instalar iconos de género a color"
+msgstr "Instalar iconos de géneros en color"
 
 #: /16x9/Includes_MediaMenu.xml
 msgctxt "#31277"
 msgid "Install B/W genre icons"
-msgstr "Instalar iconos de género B/N"
+msgstr "Instalar iconos de géneros monocromos"
 
 #: /16x9/EventLog.xml
 msgctxt "#31278"
@@ -1392,7 +1392,7 @@ msgstr "Temporada de programas de TV y texto de retorno"
 #: /16x9/Custom_1102_NextAired.xml /16x9/script-skinshortcuts-includes.xml /shortcuts/menus.xml /shortcuts/tvshows.DATA.xml
 msgctxt "#31280"
 msgid "Next aired"
-msgstr "Próximo a emitirse"
+msgstr "Siguiente emitido"
 
 #: /16x9/SkinSettings.xml
 msgctxt "#31281"
@@ -1407,7 +1407,7 @@ msgstr "Barro"
 #: /16x9/Includes_CustomSelect.xml /16x9/Includes_Themes.xml
 msgctxt "#31283"
 msgid "Plain"
-msgstr "Sencillo"
+msgstr "Plano"
 
 #: /16x9/SkinSettings.xml
 msgctxt "#31284"
@@ -1417,7 +1417,7 @@ msgstr "Textura de sombra"
 #: /16x9/Includes_MediaMenu.xml /16x9/SkinSettings.xml
 msgctxt "#31285"
 msgid "Themes & Colours"
-msgstr "Temas y colores"
+msgstr "Temas y Colores"
 
 #: /16x9/Custom_1134_SetupWizard.xml /16x9/Includes_MediaMenu.xml
 msgctxt "#31286"
@@ -1427,7 +1427,7 @@ msgstr "Menús"
 #: /16x9/Includes_Home.xml /16x9/Includes_HomeModern.xml /16x9/Includes_MediaMenu.xml
 msgctxt "#31287"
 msgid "Shortcut menu"
-msgstr "Menú de acceso directo"
+msgstr "Menú de atajos"
 
 #: /16x9/Includes_MediaMenu.xml
 msgctxt "#31288"
@@ -1462,7 +1462,7 @@ msgstr "Favorito"
 #: /16x9/Custom_1110_CustomSelectContainer.xml /16x9/SkinSettings.xml /shortcuts/overrides.xml /shortcuts/widgets.xml
 msgctxt "#31294"
 msgid "Custom favourite addons"
-msgstr "Complementos favoritos personalizados"
+msgstr "Add-ons favoritos personalizados"
 
 #: /16x9/Custom_1111_CustomSelectGrouplist.xml /16x9/Includes.xml /16x9/Includes_CustomSelect.xml /16x9/Includes_InfoDialogs.xml /16x9/SkinSettings.xml
 msgctxt "#31295"
@@ -1472,7 +1472,7 @@ msgstr "Modo cine"
 #: /16x9/Includes_CustomSelect.xml
 msgctxt "#31296"
 msgid "Trailer count"
-msgstr "Recuento de tráileres"
+msgstr "Contador de tráiler"
 
 #: /16x9/Includes_CustomSelect.xml
 msgctxt "#31297"
@@ -1482,12 +1482,12 @@ msgstr "Ruta de introducción"
 #: /16x9/SkinSettings.xml
 msgctxt "#31298"
 msgid "Select theme"
-msgstr "Seleccionar tema"
+msgstr "Elegir tema"
 
 #: /16x9/Custom_1110_CustomSelectContainer.xml /16x9/Includes_CustomSelect.xml /16x9/Includes_MediaMenu.xml /16x9/SkinSettings.xml
 msgctxt "#31299"
 msgid "Video discart fallback"
-msgstr "Respaldo de disco de video"
+msgstr "Respaldo de arte de disco de vídeo"
 
 #: /16x9/Custom_1105_DialogVideoCodecFlagPicker.xml
 msgctxt "#31300"
@@ -1502,7 +1502,7 @@ msgstr "Número de canal"
 #: /16x9/Includes_MediaMenu.xml
 msgctxt "#31302"
 msgid "Channel name"
-msgstr "Nombre del canal"
+msgstr "Nombre de canal"
 
 #: /16x9/Includes_InfoDialogs.xml
 msgctxt "#31303"
@@ -1522,7 +1522,7 @@ msgstr "Aplicar"
 #: /16x9/Includes_CustomSelect.xml
 msgctxt "#31306"
 msgid "TV Show season cover background"
-msgstr "Fondo de portada de temporada de programa de TV"
+msgstr "Fondo de portada de temporada de Programa de TV"
 
 #: /16x9/Includes_CustomSelect.xml
 msgctxt "#31307"
@@ -1532,7 +1532,7 @@ msgstr "Fondo de portada de género"
 #: /16x9/Includes_CustomSelect.xml
 msgctxt "#31308"
 msgid "Artist album cover background"
-msgstr "Fondo de portada de álbum de artista"
+msgstr "Fondo de portada de intérprete del álbum"
 
 #: /16x9/SkinSettings.xml
 msgctxt "#31309"
@@ -1542,7 +1542,7 @@ msgstr "Complemento de salvapantallas Madnox"
 #: /16x9/Custom_1110_CustomSelectContainer.xml /16x9/SkinSettings.xml
 msgctxt "#31310"
 msgid "Fanart rotation speed"
-msgstr "Velocidad de rotación de fanart"
+msgstr "Velocidad de rotación del fanart"
 
 #: /16x9/Includes_CustomSelect.xml /16x9/Includes_Settings.xml
 msgctxt "#31311"
@@ -1552,12 +1552,12 @@ msgstr "segundos"
 #: /16x9/SkinSettings.xml
 msgctxt "#31312"
 msgid "Fullscreen audio"
-msgstr "Audio en pantalla completa"
+msgstr "Audio a pantalla completa"
 
 #: /16x9/SkinSettings.xml
 msgctxt "#31313"
 msgid "Jump to letter"
-msgstr "Saltar a la letra"
+msgstr "Ir a letra"
 
 #: /16x9/Includes.xml /16x9/Includes_CustomSelect.xml
 msgctxt "#31314"
@@ -1587,7 +1587,7 @@ msgstr "Estado de TV"
 #: /16x9/Includes_Home.xml /shortcuts/overrides.xml /shortcuts/properties.xml
 msgctxt "#31319"
 msgid "Radio status"
-msgstr "Estado de radio"
+msgstr "Estado de Radio"
 
 #: /16x9/Includes_Home.xml /16x9/Includes_HomeModern.xml /16x9/script-skinshortcuts-includes.xml /shortcuts/backgrounds.xml /shortcuts/menus.xml /shortcuts/properties.xml
 msgctxt "#31320"
@@ -1612,17 +1612,17 @@ msgstr "Texto del temporizador de cuenta regresiva de metadatos de películas y 
 #: /16x9/Includes_MediaMenu.xml
 msgctxt "#31324"
 msgid "Movie/Episode case"
-msgstr "Estuche de película/episodio"
+msgstr "Caja de Película/Episodio"
 
 #: /16x9/Includes_CustomSelect.xml
 msgctxt "#31325"
 msgid "Movie/TV show case"
-msgstr "Estuche de película/programa de TV"
+msgstr "Caja de Película/Programa de TV"
 
 #: /16x9/Includes_CustomSelect.xml
 msgctxt "#31326"
 msgid "Music video case"
-msgstr "Estuche de video musical"
+msgstr "Caja de vídeo musical"
 
 #: /16x9/Includes_NowPlaying.xml
 msgctxt "#31327"
@@ -1632,7 +1632,7 @@ msgstr "Especial"
 #: /16x9/Includes_CustomSelect.xml
 msgctxt "#31328"
 msgid "Show media flags"
-msgstr "Mostrar banderas de medios"
+msgstr "Mostrar banderas de contenido"
 
 #: /16x9/Includes_Home.xml
 msgctxt "#31329"
@@ -1642,7 +1642,7 @@ msgstr "Elija una película o programa por género, sin ver y la hora a la que d
 #: /16x9/Custom_1111_CustomSelectGrouplist.xml /16x9/Includes.xml /16x9/Includes_InfoDialogs.xml /16x9/SkinSettings.xml /16x9/Timers.xml
 msgctxt "#31330"
 msgid "Video info settings"
-msgstr "Ajustes de información de video"
+msgstr "Ajustes de info de vídeo"
 
 #: /16x9/Custom_1132_PresetManager.xml /16x9/VideoOSDBookmarks.xml
 msgctxt "#31331"
@@ -1682,7 +1682,7 @@ msgstr "Ajustes de vista de audio"
 #: /16x9/Custom_1111_CustomSelectGrouplist.xml /16x9/Includes.xml /16x9/SkinSettings.xml /16x9/VideoOSD.xml
 msgctxt "#31338"
 msgid "Video view settings"
-msgstr "Ajustes de vista de video"
+msgstr "Ajustes de vista de vídeo"
 
 #: /16x9/Includes_CustomSelect.xml /16x9/Includes_InfoDialogs.xml
 msgctxt "#31339"
@@ -1692,17 +1692,17 @@ msgstr "Colaboradores"
 #: /16x9/Includes_InfoDialogs.xml
 msgctxt "#31340"
 msgid "Rate"
-msgstr "Calificar"
+msgstr "Valoración"
 
 #: /16x9/Includes_InfoDialogs.xml
 msgctxt "#31341"
 msgid "Next episode"
-msgstr "Próximo episodio"
+msgstr "Siguiente episodio"
 
 #: /16x9/Includes_InfoDialogs.xml
 msgctxt "#31342"
 msgid "Movies and TV Shows starring"
-msgstr "Películas y programas de TV protagonizados por"
+msgstr "Películas y Programas de TV protagonizadas"
 
 #: /16x9/Includes_InfoDialogs.xml
 msgctxt "#31343"
@@ -1717,7 +1717,7 @@ msgstr "Más películas dirigidas por"
 #: /16x9/Includes_InfoDialogs.xml
 msgctxt "#31345"
 msgid "Written by"
-msgstr "Escrito por"
+msgstr "Escrita por"
 
 #: /16x9/Includes_InfoDialogs.xml
 msgctxt "#31346"
@@ -1732,7 +1732,7 @@ msgstr "Más como esto"
 #: /16x9/Includes_InfoDialogs.xml
 msgctxt "#31348"
 msgid "No information available."
-msgstr "No hay información disponible."
+msgstr "No se dispone de información."
 
 #: /16x9/Custom_1110_CustomSelectContainer.xml /16x9/SkinSettings.xml
 msgctxt "#31349"
@@ -1742,27 +1742,27 @@ msgstr "Estilo de los iconos de estado."
 #: /16x9/Custom_1111_CustomSelectGrouplist.xml /16x9/Includes.xml /16x9/Includes_InfoDialogs.xml /16x9/SkinSettings.xml
 msgctxt "#31350"
 msgid "Music info settings"
-msgstr "Ajustes de información musical"
+msgstr "Ajustes de info de música"
 
 #: /16x9/Includes_CustomSelect.xml /16x9/Includes_InfoDialogs.xml
 msgctxt "#31351"
 msgid "TMDb info"
-msgstr "Información de TMDb"
+msgstr "Info TMDb"
 
 #: /16x9/Includes_CustomSelect.xml
 msgctxt "#31352"
 msgid "TMDb actor info"
-msgstr "Información del actor de TMDb"
+msgstr "Info de actor en TMDb"
 
 #: /16x9/Includes_CustomSelect.xml /16x9/Includes_NowPlaying.xml /16x9/Includes_Settings.xml
 msgctxt "#31353"
 msgid "Artist slideshow"
-msgstr "Presentación de diapositivas del artista"
+msgstr "Presentación de intérprete"
 
 #: /16x9/Includes_CustomSelect.xml /16x9/Includes_MediaMenu.xml /16x9/SkinSettings.xml
 msgctxt "#31354"
 msgid "Artist slideshow settings"
-msgstr "Ajustes de presentación de diapositivas del artista"
+msgstr "Ajustes de presentación de intérprete"
 
 #: /16x9/Includes_CustomSelect.xml /16x9/Includes_ViewsVariables.xml
 msgctxt "#31355"
@@ -1772,12 +1772,12 @@ msgstr "Piso"
 #: /16x9/Includes_CustomSelect.xml
 msgctxt "#31356"
 msgid "Global now playing"
-msgstr "Reproducción global"
+msgstr "Reproduciendo ahora global"
 
 #: /16x9/Custom_1110_CustomSelectContainer.xml /16x9/Includes_MediaMenu.xml /16x9/SkinSettings.xml
 msgctxt "#31357"
 msgid "Panel texture"
-msgstr "Textura del panel"
+msgstr "Textura de panel"
 
 #: /16x9/Custom_1110_CustomSelectContainer.xml /16x9/Includes_CustomSelect.xml /16x9/SkinSettings.xml
 msgctxt "#31358"
@@ -1787,7 +1787,7 @@ msgstr "Textura de fondo"
 #: /16x9/Custom_1110_CustomSelectContainer.xml /16x9/Includes_MediaMenu.xml /16x9/SkinSettings.xml
 msgctxt "#31359"
 msgid "Main menu texture"
-msgstr "Textura del menú principal"
+msgstr "Textura de menú principal"
 
 #: /16x9/Includes_Topbar.xml
 msgctxt "#31360"
@@ -1797,12 +1797,12 @@ msgstr "Filtrado"
 #: /16x9/Custom_1110_CustomSelectContainer.xml /16x9/Includes_CustomSelect.xml /16x9/Includes_MediaMenu.xml
 msgctxt "#31361"
 msgid "Now playing music discart fallback"
-msgstr "Respaldo de disco de música en reproducción"
+msgstr "Arte de disco de respaldo en Reproduciendo ahora de música"
 
 #: /16x9/Custom_1110_CustomSelectContainer.xml /16x9/Includes_CustomSelect.xml /16x9/Includes_MediaMenu.xml
 msgctxt "#31362"
 msgid "Now playing video discart fallback"
-msgstr "Respaldo de disco de video en reproducción"
+msgstr "Arte de disco de respaldo en Reproduciendo ahora de vídeo"
 
 #: /16x9/Custom_1111_CustomSelectGrouplist.xml /16x9/Includes_MediaMenu.xml /16x9/Includes_Settings.xml /16x9/SkinSettings.xml
 msgctxt "#31363"
@@ -1812,22 +1812,22 @@ msgstr "Estado de visto"
 #: /16x9/Includes_CustomSelect.xml
 msgctxt "#31364"
 msgid "Unwatched episode count"
-msgstr "Recuento de episodios no vistos"
+msgstr "Cuenta de episodios no vistos"
 
 #: /16x9/Custom_1111_CustomSelectGrouplist.xml /16x9/Includes_MediaMenu.xml
 msgctxt "#31365"
 msgid "Widget watched status"
-msgstr "Estado de widget visto"
+msgstr "Estado de widget de vistos"
 
 #: /16x9/Includes_InfoDialogs.xml
 msgctxt "#31366"
 msgid "Movies starring"
-msgstr "Películas protagonizadas por"
+msgstr "Películas protagonizadas"
 
 #: /16x9/Includes_InfoDialogs.xml
 msgctxt "#31367"
 msgid "TV Shows starring"
-msgstr "Programas de TV protagonizados por"
+msgstr "Programas de TV protagonizadas"
 
 #: /16x9/SkinSettings.xml
 msgctxt "#31368"
@@ -1847,7 +1847,7 @@ msgstr "Resultados de búsqueda para"
 #: /16x9/Custom_1112_Search.xml
 msgctxt "#31371"
 msgid "Music video artists"
-msgstr "Artistas de videos musicales"
+msgstr "Intérpretes de vídeo musical"
 
 #: /16x9/Includes_CustomSelect.xml
 msgctxt "#31372"
@@ -1867,12 +1867,12 @@ msgstr "Ajustes de fondo de portada"
 #: /16x9/Settings.xml
 msgctxt "#31375"
 msgid "Management"
-msgstr "Gestión"
+msgstr "Administración"
 
 #: /16x9/Includes_MediaMenu.xml
 msgctxt "#31376"
 msgid "Next button"
-msgstr "Botón: siguiente"
+msgstr "Botón siguiente"
 
 #: /16x9/Includes_CustomSelect.xml
 msgctxt "#31377"
@@ -1882,37 +1882,37 @@ msgstr "HDR/SDR"
 #: /16x9/Includes_CustomSelect.xml
 msgctxt "#31378"
 msgid "Bit depth"
-msgstr "Profundidad de bits"
+msgstr "Profundidad de bit"
 
 #: /16x9/Includes_CustomSelect.xml
 msgctxt "#31379"
 msgid "Dim background"
-msgstr "Fondo oscuro"
+msgstr "Oscurecer fondo"
 
 #: /16x9/Custom_1110_CustomSelectContainer.xml /16x9/Includes_CustomSelect.xml
 msgctxt "#31380"
 msgid "Now playing dim background"
-msgstr "Fondo oscuro en reproducción"
+msgstr "Oscurecer fondo en reproduciendo ahora"
 
 #: /16x9/Includes_InfoDialogs.xml
 msgctxt "#31381"
 msgid "Appeared in"
-msgstr "También visto en"
+msgstr "Aparece en"
 
 #: /16x9/Includes_InfoDialogs.xml
 msgctxt "#31382"
 msgid "Press up for actor info"
-msgstr "Presione arriba para información del actor"
+msgstr "Pulsar arriba para info de actor"
 
 #: /16x9/Includes_InfoDialogs.xml
 msgctxt "#31383"
 msgid "Press up for library items by actor"
-msgstr "Presione arriba para elementos de la biblioteca por actor"
+msgstr "Pulsar arriba para elementos de la colección por actor"
 
 #: /16x9/Includes_CustomSelect.xml
 msgctxt "#31384"
 msgid "Source flags"
-msgstr "Banderas de origen"
+msgstr "Banderas de fuente"
 
 #: /16x9/Includes_Settings.xml /shortcuts/overrides.xml /shortcuts/properties.xml
 msgctxt "#31385"
@@ -4433,7 +4433,7 @@ msgstr "Clip de apertura antes de la película."
 #: /16x9/Includes_Settings.xml
 msgctxt "#31901"
 msgid "Customisation of the home screen, widgets and shortcuts menu."
-msgstr "Personalización de la pantalla de inicio, widgets y menú de accesos directos."
+msgstr "Personalización de la pantalla inicial, widgets y atajos."
 
 #: /16x9/Includes_CustomSelect.xml
 msgctxt "#31902"
@@ -4453,7 +4453,7 @@ msgstr "Script para desolladores que permite a los usuarios seleccionar un compl
 #: /16x9/Includes_Settings.xml
 msgctxt "#31905"
 msgid "Automatically adds extra artwork for media in your media libraries."
-msgstr "Añade automáticamente ilustraciones adicionales para los medios en sus bibliotecas de medios."
+msgstr "Automáticamente añade arte extra para los contenidos de las colecciones."
 
 #: /16x9/Includes.xml
 msgctxt "#31906"
@@ -4463,12 +4463,12 @@ msgstr "Sin comerciales."
 #: /16x9/Includes_Settings.xml
 msgctxt "#31907"
 msgid "Lyrics for music. Required to enable animated lyrics."
-msgstr "Letras de canciones. Necesario para habilitar letras animadas."
+msgstr "Letras para música. Requerido para activar letras animadas."
 
 #: /16x9/Includes_Settings.xml
 msgctxt "#31908"
 msgid "Sync your collection and watched status with trakt.tv."
-msgstr "Sincroniza tu colección y el estado de visualización con trakt.tv."
+msgstr "Sincroniza la colección y el estado de visto con trakt.tv."
 
 #: /16x9/Includes.xml
 msgctxt "#31909"
@@ -4478,87 +4478,87 @@ msgstr "Antes de la cuenta atrás se reproduce un cortometraje de Cortometraje, 
 #: /16x9/Includes_Settings.xml
 msgctxt "#31910"
 msgid "Create a custom favourite from selected kodi favourites."
-msgstr "Crea un favorito personalizado a partir de los favoritos seleccionados de Kodi."
+msgstr "Crea favoritos personalizados de favoritos de kodi seleccionados."
 
 #: /16x9/Includes_Settings.xml
 msgctxt "#31911"
 msgid "Edit the home screen menu, widgets, backgrounds and infolines."
-msgstr "Edita el menú de la pantalla de inicio, los widgets, los fondos y las líneas de información."
+msgstr "Editar el menú inicial, widgets, fondos y líneas de información."
 
 #: /16x9/Includes_Settings.xml
 msgctxt "#31912"
 msgid "Reset the home screen menu, widgets, backgrounds and infolines to default."
-msgstr "Restablecer el menú de la pantalla de inicio, los widgets, los fondos y las líneas de información a los valores predeterminados."
+msgstr "Restaura el menú inicial, widgets, fondos y líneas de información a sus valores por defecto."
 
 #: /16x9/Includes_Settings.xml
 msgctxt "#31913"
 msgid "Create a custom favourite from selected kodi favourites. For use in main menu widgets. Requires script favourites to be installed."
-msgstr "Crea un favorito personalizado a partir de los favoritos seleccionados de Kodi. Para usar en los widgets del menú principal. Requiere que el script de favoritos esté instalado."
+msgstr "Crea favoritos personalizados de favoritos de kodi seleccionados. Para usarlo en los widgets del menú principal. Requiere instalación del script favoritos."
 
 #: /16x9/Includes_Settings.xml
 msgctxt "#31914"
 msgid "Create a custom addon favourite from installed addons. For use in main menu widgets."
-msgstr "Crea un complemento favorito personalizado a partir de los complementos instalados. Para usar en los widgets del menú principal."
+msgstr "Crea add-ons favoritos personalizados de los add-ons instalados. Para usar en widgets del menú principal."
 
 #: /16x9/Includes_Settings.xml
 msgctxt "#31915"
 msgid "Reset the skin theme and colours to default."
-msgstr "Restablezca el tema y los colores de Madnox a sus valores predeterminados."
+msgstr "Restaura el tema y los colores de la skin a sus valores por defecto."
 
 #: /16x9/Includes_Settings.xml
 msgctxt "#31916"
 msgid "Select from a list of pre-defined themes."
-msgstr "Seleccione de una lista de temas predefinidos."
+msgstr "Elegir de una lista de temas predefinidos."
 
 #: /16x9/Includes_Settings.xml
 msgctxt "#31917"
 msgid "Lock preferences to disable view mode, view options, info dialog and fullscreen settings."
-msgstr "Bloquear preferencias para deshabilitar el modo de vista, las opciones de vista, el diálogo de información y la configuración de pantalla completa."
+msgstr "Bloquea las preferencias para desactivar modos y opciones de vista, diálogos de información y ajustes de pantalla completa."
 
 #: /16x9/Includes_Settings.xml
 msgctxt "#31918"
 msgid "Customise the home screen, favourites, predefined themes and kiosk mode."
-msgstr "Personaliza la pantalla de inicio, los favoritos, los temas predefinidos y el modo quiosco."
+msgstr "Personaliza la pantalla principal, favoritos, temas predefinidos y el modo kiosko."
 
 #: /16x9/Includes_Settings.xml
 msgctxt "#31919"
 msgid "Change skin theme textures."
-msgstr "Cambia las texturas del tema Madnox."
+msgstr "Cambiar texturas del tema de la skin."
 
 #: /16x9/Includes_Settings.xml
 msgctxt "#31920"
 msgid "Customise the skin texture colours."
-msgstr "Personaliza los colores de textura de Madnox."
+msgstr "Personalizar los colores de la textura de la skin."
 
 #: /16x9/Includes_Settings.xml
 msgctxt "#31921"
 msgid "Customise the background and fallbacks for specific skin areas."
-msgstr "Personaliza el fondo y los respaldos para áreas específicas de Madnox."
+msgstr "Personalizar los fondos de áreas específicas de la skin."
 
 #: /16x9/Includes_Settings.xml
 msgctxt "#31922"
 msgid "Enable or disable various skin features."
-msgstr "Habilite o deshabilite varias funciones Madnox."
+msgstr "Activar o desactivar varias opciones de la skin."
 
 #: /16x9/Includes_Settings.xml
 msgctxt "#31923"
 msgid "Customise artwork and install supported artwork packs."
-msgstr "Personaliza las ilustraciones e instala paquetes de ilustraciones compatibles."
+msgstr "Personalizar el arte e instalar packs de arte soportados."
 
 #: /16x9/Includes_Settings.xml
 msgctxt "#31924"
 msgid "Install and configure supported addons."
-msgstr "Instalar y configurar complementos compatibles."
+msgstr "Instalar y configurar addons soportados."
 
 #: /16x9/Includes_Settings.xml
 msgctxt "#31925"
 msgid "Enable and disable library views. Disabling library views on low spec systems may improve performance."
-msgstr "Habilita y deshabilita las vistas de la biblioteca. Deshabilitar las vistas de la biblioteca en sistemas de bajas especificaciones puede mejorar el rendimiento."
+msgstr "Activar y desactivar vistas de la colección. Desactivar vistas en sistemas de bajos recursos puede mejorar el rendimiento."
 
 #: /16x9/Includes_Settings.xml
 msgctxt "#31926"
 msgid "Shows scroll letter when scrolling in library views."
-msgstr "Muestra la letra de desplazamiento al desplazarse en las vistas de la biblioteca."
+msgstr "Muestra la letra en el desplazamiento de la vista."
 
 #: /16x9/Includes_Settings.xml
 msgctxt "#31927"
@@ -4568,57 +4568,57 @@ msgstr "Muestra el alfabeto para saltar a una posición del contenedor. Solo fun
 #: /16x9/Includes_Settings.xml
 msgctxt "#31928"
 msgid "Shows plot outline for tv shows and movies if available, otherwise will display the default plot."
-msgstr "Muestra el resumen de la trama para programas de televisión y películas si está disponible, de lo contrario, mostrará la trama predeterminada."
+msgstr "Muestra el argumento para los programas y películas si está disponible. Si no, mostrará el argumento por defecto."
 
 #: /16x9/Includes_Settings.xml
 msgctxt "#31929"
 msgid "Auto scroll the plot if it does not fit the control dimensions."
-msgstr "Desplazamiento automático de la trama si no se ajusta a las dimensiones del control."
+msgstr "Desplaza automáticamente el texto del argumento si no cupiera."
 
 #: /16x9/Includes_Settings.xml
 msgctxt "#31930"
 msgid "Enable the shortcut menu for instant access to specific skin areas. In the media menu click left to open or click on the shortcut icon."
-msgstr "Habilite el menú contextual para acceder instantáneamente a áreas Madnox específicas. En el menú multimedia, haga clic hacia la izquierda para abrir o haga clic en el icono de acceso directo."
+msgstr "Activa el menú de atajos para acceder instantáneamente a áreas específicas de la skin. Pulsando izquierda en el menú de contenido o pulsando el icono del atajo."
 
 #: /16x9/Includes_Settings.xml
 msgctxt "#31931"
 msgid "Edit the shortcut menu."
-msgstr "Editar el menú de acceso directo."
+msgstr "Editar el menú de atajos."
 
 #: /16x9/Includes_Settings.xml
 msgctxt "#31932"
 msgid "Enable and disable the topbar elements."
-msgstr "Habilitar y deshabilitar los elementos de la barra superior."
+msgstr "Activar y desactivar elementos de la barra superior."
 
 #: /16x9/Includes_Settings.xml
 msgctxt "#31933"
 msgid "Change video info settings."
-msgstr "Cambiar la configuración de información de video."
+msgstr "Cambiar ajustes de la info de vídeo."
 
 #: /16x9/Includes_Settings.xml
 msgctxt "#31934"
 msgid "Change music info settings."
-msgstr "Cambiar la configuración de información musical."
+msgstr "Cambiar ajustes de la info de música."
 
 #: /16x9/Includes_Settings.xml
 msgctxt "#31935"
 msgid "Change fullscreen video settings."
-msgstr "Cambiar la configuración de video en pantalla completa."
+msgstr "Cambiar ajustes de pantalla completa en vídeo."
 
 #: /16x9/Includes_Settings.xml
 msgctxt "#31936"
 msgid "Change fullscreen audio settings."
-msgstr "Cambiar la configuración de audio en pantalla completa."
+msgstr "Cambiar ajustes de pantalla completa en audio."
 
 #: /16x9/Includes_Settings.xml
 msgctxt "#31937"
 msgid "Reduce the size of pop up notifications."
-msgstr "Reduce el tamaño de las notificaciones emergentes."
+msgstr "Reducir el tamaño de las notificaciones emergentes."
 
 #: /16x9/Includes_Settings.xml
 msgctxt "#31938"
 msgid "Darkens the screen behind dialog popups. Not applicable for fullscreen video or audio."
-msgstr "Oscurece la pantalla detrás de los diálogos emergentes. No aplicable para video o audio en pantalla completa."
+msgstr "Oscurece la pantalla detrás del diálogo emergente. No es aplicable a vídeo o audio a pantalla completa."
 
 #: /16x9/Includes_SettingsModern.xml
 msgctxt "#31939"
@@ -4628,12 +4628,12 @@ msgstr "Inicia un recorrido guiado por las nuevas pantallas Modernas: Inicio, Pe
 #: /16x9/Includes_Settings.xml
 msgctxt "#31940"
 msgid "Enable coloured icons for the topbar, media information and library views."
-msgstr "Habilitar iconos de colores para la barra superior, la información multimedia y las vistas de la biblioteca."
+msgstr "Activa iconos con color en la barra superior, información del contenido y vistas de colección."
 
 #: /16x9/Includes_Settings.xml
 msgctxt "#31941"
 msgid "Enable coloured, HDR, bit depth and language media flags."
-msgstr "Habilitar banderas multimedia de color, HDR, profundidad de bits e idioma."
+msgstr "Activa banderas de contenido con color, HDR y profundidad de bit."
 
 #: /16x9/SkinSettings.xml
 msgctxt "#31942"
@@ -4643,67 +4643,67 @@ msgstr "Desarrollador"
 #: /16x9/Includes_Settings.xml
 msgctxt "#31943"
 msgid "Audio cd art fallback skin wide."
-msgstr "CD de audio de respaldo de arte en toda la interfaz."
+msgstr "Arte de respaldo de CD de audio general."
 
 #: /16x9/Includes_Settings.xml
 msgctxt "#31944"
 msgid "Video cd art fallback skin wide."
-msgstr "CD de video de respaldo de arte en toda la interfaz."
+msgstr "Arte de respaldo de CD de vídeo general."
 
 #: /16x9/Includes_Settings.xml
 msgctxt "#31945"
 msgid "Select and install a weather icon pack for the topbar, widgets and weather."
-msgstr "Seleccione e instale un paquete de iconos meteorológicos para la barra superior, los widgets y el clima."
+msgstr "Elegir e instalar un pack de iconos del tiempo para la barra superior, widgets y el tiempo."
 
 #: /16x9/Includes_Settings.xml
 msgctxt "#31946"
 msgid "Select and install a weather fanart pack for the backgrounds, widgets and weather."
-msgstr "Seleccione e instale un paquete de fanart de clima para los fondos, widgets y el clima."
+msgstr "Elegir e instalar un pack de fanart del tiempo para los fondos, widgets y el tiempo."
 
 #: /16x9/Includes_Settings.xml
 msgctxt "#31947"
 msgid "Install white studio icons for use throughout the skin."
-msgstr "Instale íconos de estudio blancos para usar en todo Madnox."
+msgstr "Instalar iconos blancos de estudio para usar en toda la skin."
 
 #: /16x9/Includes_Settings.xml
 msgctxt "#31948"
 msgid "Install coloured studio icons for use throughout the skin."
-msgstr "Instale íconos de estudio de colores para usar en todo Madnox."
+msgstr "Instalar iconos en color de estudio para usar en toda la skin."
 
 #: /16x9/Includes_Settings.xml
 msgctxt "#31949"
 msgid "Install record label icons for use throughout the skin."
-msgstr "Instale íconos de etiquetas discográficas para usar en todo Madnox."
+msgstr "Instalar iconos de discográfica para usar en toda la skin."
 
 #: /16x9/Includes_Settings.xml
 msgctxt "#31950"
 msgid "Install language flags for library views and subtitle selection."
-msgstr "Instalar banderas de idioma para las vistas de la biblioteca y la selección de subtítulos."
+msgstr "Instalar banderas de idioma para las vistas de colección y la selección de subtítulos."
 
 #: /16x9/Includes_Settings.xml
 msgctxt "#31951"
 msgid "Install music genre icons for music and music videos."
-msgstr "Instala iconos de género musical para música y videos musicales."
+msgstr "Instalar iconos de géneros musicales para la música y los vídeos musicales."
 
 #: /16x9/Includes_Settings.xml
 msgctxt "#31952"
 msgid "Install coloured movie genre icons for movies and tv shows."
-msgstr "Instalar iconos de género de películas de colores para películas y programas de televisión."
+msgstr "Instalar iconos en color de géneros de películas para las películas y programas de TV."
 
 #: /16x9/Includes_Settings.xml
 msgctxt "#31953"
 msgid "Install black and white movie genre icons for movies and tv shows."
-msgstr "Instalar iconos de género de películas en blanco y negro para películas y programas de televisión."
+msgstr "Instalar iconos en blanco y negro de géneros de películas para las películas y programas de TV."
 
 #: /16x9/Includes_Settings.xml
 msgctxt "#31954"
 msgid "Install country icons for movies country node."
-msgstr "Instalar iconos de país para el nodo de país de películas."
+msgstr "Instalar iconos de país para la información de país de películas."
 
 #: /16x9/Includes_Settings.xml
 msgctxt "#31955"
 msgid "Set the delay between fanart transitions skin wide."
-msgstr "Establezca el retraso entre las transiciones de fanart en toda la interfaz."
+msgstr "Establece el retardo entre transiciones de fanart en general."
 
 #: /16x9/Includes_Settings.xml
 msgctxt "#31956"
@@ -4713,22 +4713,22 @@ msgstr "Efectos de fondo que caen. Nieve, hojas, etc."
 #: /16x9/Includes_Settings.xml
 msgctxt "#31957"
 msgid "Show music fanart of currently playing item skin wide. Overrides library fanart."
-msgstr "Muestra el fanart de la música del elemento que se está reproduciendo en toda la interfaz. Anula el fanart de la biblioteca."
+msgstr "Mostrar fanart de música del contenido reproduciéndose en toda la skin. Reemplaza el fanart de colección."
 
 #: /16x9/Includes_Settings.xml
 msgctxt "#31958"
 msgid "Enables music visualisation in background while playing music. Requires visualisation to be enabled in settings - Player settings/Music."
-msgstr "Habilita la visualización de música en segundo plano mientras se reproduce música. Requiere que la visualización esté habilitada en la configuración - Configuración del reproductor/Música."
+msgstr "Activa la visualización de música en el fondo mientras se reproduce música. Requiere que la visualización este activada en ajustes - Ajustes de reproductor/Música."
 
 #: /16x9/Includes_Settings.xml
 msgctxt "#31959"
 msgid "Show now playing video in background while browsing library. Overrides library fanart."
-msgstr "Mostrar el video en reproducción en segundo plano mientras se navega por la biblioteca. Anula el fanart de la biblioteca."
+msgstr "Mostrar el vídeo reproduciéndose en el fondo mientras se navega por la colección. Reemplaza fanart de colección."
 
 #: /16x9/Includes_Settings.xml
 msgctxt "#31960"
 msgid "Download images and additional information from fanart.tv and theaudiodb.com of the currently playing artist. For fullscreen music, internet streams and radio."
-msgstr "Descarga imágenes e información adicional de fanart.tv y theaudiodb.com del artista que se está reproduciendo. Para música a pantalla completa, transmisiones de internet y radio."
+msgstr "Descargar imágenes e información adicional de fanart.tv y theaudiodb.com del intérprete que está sonando. Para música a pantalla completa, emisiones de internet y radio."
 
 #: /16x9/SkinSettings.xml
 msgctxt "#31961"
@@ -4738,32 +4738,32 @@ msgstr "Guardar una instantánea"
 #: /16x9/Includes_Settings.xml
 msgctxt "#31962"
 msgid "Artist slideshow script settings."
-msgstr "Ajustes del script de presentación de diapositivas del artista."
+msgstr "Ajustes de script de presentación de intérprete."
 
 #: /16x9/Includes_Settings.xml
 msgctxt "#31963"
 msgid "A shortcut to the video playlist if not empty."
-msgstr "Un acceso directo a la lista de reproducción de video si no está vacía."
+msgstr "Un atajo a la lista de reproducción de vídeo si no está vacía."
 
 #: /16x9/Includes_Settings.xml
 msgctxt "#31964"
 msgid "A shortcut to the music playlist if not empty."
-msgstr "Un acceso directo a la lista de reproducción de música si no está vacía."
+msgstr "Un atajo a la lista de reproducción de música si no está vacía."
 
 #: /16x9/Includes_Settings.xml
 msgctxt "#31965"
 msgid "Shortcut to fullscreen when media is playing."
-msgstr "Acceso directo a pantalla completa cuando se está reproduciendo contenido multimedia."
+msgstr "Atajo a pantalla completa cuando se reproduce algo."
 
 #: /16x9/Includes_Settings.xml
 msgctxt "#31966"
 msgid "Click to open shortcut menu."
-msgstr "Haga clic para abrir el menú de acceso directo."
+msgstr "Pulsar para abrir el menú atajos."
 
 #: /16x9/Includes_Settings.xml
 msgctxt "#31967"
 msgid "Player controls when media is playing."
-msgstr "Controles del reproductor cuando se está reproduciendo contenido multimedia."
+msgstr "Controles del reproductor cuando se reproduce algo."
 
 #: /16x9/Includes_Settings.xml
 msgctxt "#31968"
@@ -4773,7 +4773,7 @@ msgstr "Reproducir el siguiente episodio de TV automáticamente."
 #: /16x9/Includes_Settings.xml
 msgctxt "#31969"
 msgid "Play themes while navigating TV Shows, Movies and Music Videos."
-msgstr "Reproducir temas mientras navega por programas de TV, películas y videos musicales."
+msgstr "Reproducir sintonías mientras se navega por Programas de TV, Películas o Vídeos Musicales."
 
 #: /16x9/Includes_Settings.xml
 msgctxt "#31970"

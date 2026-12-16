@@ -333,7 +333,7 @@ v1.0.9 - First release in the Kodi repository: the background scripts of the Mad
 			<logo>resources/logo.png</logo>
 		</assets>
 	</extension>
-</addon><addon id="skin.madnox" version="21.40.03" name="Madnox" provider-name="Kittmaster">
+</addon><addon id="skin.madnox" version="21.40.04" name="Madnox" provider-name="Kittmaster">
 	<requires>
 		<import addon="xbmc.gui" version="5.17.0" />
 		<import addon="script.skin.madnox" version="1.0.12" />
@@ -607,6 +607,9 @@ v1.0.9 - First release in the Kodi repository: the background scripts of the Mad
 			<screenshot>resources/screenshots/screenshot-10.jpg</screenshot>
 		</assets>
 		<news>
+v21.40.04 (Kodi Omega)
+- German and Spanish translations from Kodi Weblate volunteers
+
 v21.40.03 (Kodi Omega)
 - Kodi repo clean-up (line endings, 8-bit images, SPDX licence); the Kodi log is read only when you open the viewer
 
@@ -624,7 +627,7 @@ v21.40.00 - Madnox 4 (Kodi Omega)
 - Kids mode: rating limits, a PIN and a daily time limit
 - Spoiler guard, Collection completion, Reduced motion and Auto Dim
 - Settings search, pinned settings and settings history with undo
-- Library health, Maintenance, Kodi log viewer and Support pack
+- Library health, Kodi log viewer and Support pack
 - Help: the Madnox user guide inside the skin, with screenshots and search
 - 21 font families, and import of your settings from another skin
 - Madnox Ambient screensaver (separate add-on)
