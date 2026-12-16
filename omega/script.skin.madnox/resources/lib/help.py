@@ -47,11 +47,20 @@ def lane():
         return 'piers'
 
 
-def keep_lane(text, mine):
+def keep_lane(text, mine, tools=False):
+    """[[piers]] / [[omega]] blocks: keep the running lane's. [[tools]] blocks: keep only with Madnox Tools on."""
     def block(m):
+        if m.group(1) == 'tools':
+            # written as "line[[tools]][CR]more[[/lane]]": kept = the block with its own line breaks, minus the markers
+            return m.group(0)[len('[[tools]]'):-len('[[/lane]]')] if tools else ''
         return m.group(2) if m.group(1) == mine else ''
-    text = re.sub(r'\[\[(piers|omega)\]\](?:\[CR\])?(.*?)(?:\[CR\])?\[\[/lane\]\]', block, text, flags=re.S)
+    text = re.sub(r'\[\[(piers|omega|tools)\]\](?:\[CR\])?(.*?)(?:\[CR\])?\[\[/lane\]\]', block, text, flags=re.S)
     return re.sub(r'(\[CR\]){3,}', '[CR][CR]', text).strip()
+
+
+def plain_text(text):
+    text = re.sub(r'\[/?(B|I|COLOR[^\]]*|CR)\]', ' ', text)
+    return ' '.join(text.replace('•', ' ').split())
 
 
 def load():
@@ -63,12 +72,21 @@ def load():
         xbmc.log('[help] cannot read help.json in %s: %s' % (folder, e), xbmc.LOGERROR)
         return [], folder
     mine, kids = lane(), xbmc.getCondVisibility('Skin.HasSetting(KidsMode)')
+    tools = xbmc.getCondVisibility('System.AddonIsEnabled(script.madnox.tools)')
     chapters = []
     for ch in data.get('chapters', []):
         if ch.get('lanes', 'both') not in ('both', mine) or (kids and ch.get('kids') == 'hide'):
             continue
+        # sections about the separate Madnox Tools add-on only show when it is installed and enabled
+        ch['sections'] = [s for s in ch['sections'] if not s.get('needs') or
+                          xbmc.getCondVisibility('System.AddonIsEnabled(%s)' % s['needs'])]
+        if not ch['sections']:
+            continue
         for sec in ch['sections']:
-            sec['text'] = keep_lane(sec['text'], mine)
+            full = sec['text']
+            sec['text'] = keep_lane(full, mine, tools)
+            if sec['text'] != full:  # search only what is shown
+                sec['plain'] = plain_text(sec['title'] + ' ' + sec['text'])
         chapters.append(ch)
     return chapters, folder
 
@@ -202,7 +220,9 @@ class HelpWindow(xbmcgui.WindowXML):
                 self.fill(i)
             elif self.term:  # a search hit: open its chapter at that section
                 self.open_ch = i
-                self.fill(i + 1 + int(item.getProperty('Section')))
+                sec = int(item.getProperty('Section'))
+                # a one-section chapter has no sub-rows, so its own row is the target (same rule as onInit)
+                self.fill(i + 1 + sec if len(self.chapters[i]['sections']) > 1 else i)
             else:
                 self.focus_text()
 

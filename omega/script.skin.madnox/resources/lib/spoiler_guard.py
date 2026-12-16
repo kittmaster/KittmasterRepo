@@ -88,11 +88,20 @@ def read_image(url):
         return None
 
 
-FAILED = set()
+FAILED = set()  # images PIL could not decode: saved, skipped until the guard is switched on again / a manual scan
+MISSED = set()  # images that could not be read this run (network not up, NAS asleep): retried next run, never saved
 
 
 def failed_path():
     return os.path.join(out_dir(), 'failed.json')
+
+
+def forget_failed():
+    FAILED.clear()
+    try:
+        os.remove(failed_path())
+    except OSError:
+        pass
 
 
 def load_failed():
@@ -113,7 +122,7 @@ def save_failed():
 
 def blurred(thumb):
     """special:// path of the blurred copy (made once per source thumb), or '' if it cannot be made."""
-    if thumb in FAILED:
+    if thumb in FAILED or thumb in MISSED:
         return ''
     name = '%s-%d.jpg' % (hashlib.md5(thumb.encode('utf-8')).hexdigest(), BLUR_RADIUS)
     dest = os.path.join(out_dir(), name)
@@ -122,7 +131,7 @@ def blurred(thumb):
         return special
     data = read_image(thumb)
     if not data:
-        FAILED.add(thumb)
+        MISSED.add(thumb)  # a read failure can be passing: try again next run
         return ''
     try:
         from PIL import Image, ImageFilter, ImageEnhance
@@ -200,6 +209,7 @@ def scan(show_progress=False, allow_clear=False):
         dlg.create(S(32382), S(32391))
     try:
         t0 = time.time()
+        MISSED.clear()  # every pass retries images that could not be read last time
         load_failed()
         eps = episodes()
         changes = plan(eps, on)
@@ -273,6 +283,7 @@ def cycle():
     xbmc.sleep(300)
     if cur == '':
         HOME.clearProperty('SpoilerBeat')
+        forget_failed()  # switching the guard on retries every image
         scan(show_progress=True)
         xbmc.executebuiltin('AlarmClock(MadnoxSpoiler,RunScript(script.skin.madnox,action=spoiler_watch),00:00:01,silent)')
     elif not nxt:
@@ -291,6 +302,7 @@ def run(params):
     if action == 'spoiler_cycle':
         cycle()
     elif action == 'spoiler_scan':
+        forget_failed()  # a manual scan retries every image
         scan(show_progress=True, allow_clear=params.get('clear') == '1')
     elif action == 'spoiler_watch':
         if mode():

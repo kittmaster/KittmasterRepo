@@ -13,8 +13,10 @@ def run(params):
         if not file_path:
             file_path = xbmc.getInfoLabel('Skin.String(IntroVideoSelectStartupValue)')
 
-        if file_path == 'special://home/addons/script.skin.madnox/resources/extras/intro-omega.mp4':
-            home_window.setProperty('IntroVideo.Label', 'Intro-omega.mp4 - Skin built-in')
+        # the skin's built-in intros ship in the image add-on; the picker stores that path
+        builtin = 'special://home/addons/resource.images.skin.madnox/resources/'
+        if file_path.startswith(builtin) and file_path.lower().endswith('.mp4'):
+            home_window.setProperty('IntroVideo.Label', '%s - Skin built-in' % os.path.basename(file_path))
             
         elif file_path and file_path.lower() != 'none':
             filename = os.path.basename(file_path)

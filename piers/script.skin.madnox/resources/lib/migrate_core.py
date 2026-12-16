@@ -1,3 +1,7 @@
+# SPDX-License-Identifier: GPL-2.0-only
+# v2_local_id(), v2_label_id() and the V2_NICE_NAMES table are adapted from Skin Shortcuts v2's DataFunctions
+# (local(), get_label_id(), create_nice_name()): Copyright (C) 2013-2021 Skin Shortcuts (script.skinshortcuts),
+# licensed GPL-2.0-only. Changes for Madnox: standalone functions with no Kodi imports, used to read v2 menu files.
 """
 migrate_core.py -- pure v2 -> v3 skinshortcuts migration engine for skin.madnox.
 

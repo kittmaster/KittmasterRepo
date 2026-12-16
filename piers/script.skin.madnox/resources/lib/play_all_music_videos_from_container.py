@@ -23,23 +23,25 @@ def playall():
         xbmc.log("[play_all_music_videos] Container is empty or not loaded yet. Aborting.", xbmc.LOGWARNING)
         return
 
+    added = 0
     for i in range(num_items):
         dbid = info(f"Container({container_id}).ListItemAbsolute({i}).DBID")
         url = info(f"Container({container_id}).ListItemAbsolute({i}).Filenameandpath")
 
-        if dbid:
-            json_call("Playlist.Add", playlistid=playlistid, item={"musicvideoid": int(dbid)})
+        if dbid.isdigit():
+            r = json_call("Playlist.Add", playlistid=playlistid, item={"musicvideoid": int(dbid)})
         elif url:
-            json_call("Playlist.Add", playlistid=playlistid, item={"file": url})
+            r = json_call("Playlist.Add", playlistid=playlistid, item={"file": url})
+        else:
+            continue
+        if r.get("result") == "OK":
+            added += 1
 
-    xbmc.sleep(1000) # Changed to xbmc.sleep
-
-    # Get first item in the playlist to play explicitly
-    first_video = info(f"Playlist({playlistid}).File(0)")
-
-    if first_video:
+    # Kodi has no Playlist(n).File(m) label, so decide from the adds themselves
+    if added:
         json_call("Player.Open", item={"playlistid": playlistid, "position": 0}, options={"shuffled": False})
-        xbmc.sleep(500)
+        if xbmc.Monitor().waitForAbort(0.5):
+            return
         xbmc.executebuiltin("Dialog.Close(all,true)") # Instantly kills all open dialogs without animation
         xbmc.executebuiltin("ActivateWindow(fullscreenvideo)") # Forces the video engine to the absolute top layer
 

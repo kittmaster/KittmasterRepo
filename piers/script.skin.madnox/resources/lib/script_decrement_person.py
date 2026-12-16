@@ -33,7 +33,8 @@ def run(params=None):
         return
 
     # Check if logging is disabled
-    logging_enabled = xbmc.getCondVisibility("Skin.HasSetting(disablecounterscriptloggingall)")
+    # the setting is a "disable" switch (on by default), so logging runs only when it is switched off
+    logging_enabled = not xbmc.getCondVisibility("Skin.HasSetting(disablecounterscriptloggingall)")
 
     # Read the current countdown value for persons
     current_str = xbmc.getInfoLabel("Window(Home).Property(ItemListCountDownTimerPerson)")
@@ -78,4 +79,4 @@ def run(params=None):
 
     # Debugging logs for persons (optional):
     if logging_enabled:
-        xbmc.log(f"Person Timer - Seed: {seed_val}, Current: {current_val}", level=xbmc.LOGINFO)
+        xbmc.log(f"Person Timer - Seed: {seed_val}, Current: {current_val}", level=xbmc.LOGDEBUG)

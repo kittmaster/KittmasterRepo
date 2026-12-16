@@ -180,7 +180,9 @@ def scan():
             continue
         f = f[8:].split(' , ')[0] if f.startswith('stack://') else f
         n = f.replace(BS, '/')
-        root = '/'.join(n.split('/')[:6]) + '/' if '://' in n else '/'.join(n.split('/')[:2]) + '/'
+        d = n if n.endswith('/') else n.rsplit('/', 1)[0] + '/'  # the item's folder, never the file itself
+        parts = d.rstrip('/').split('/')
+        root = '/'.join(parts[:6] if '://' in d else parts[:2]) + '/'
         roots.setdefault(root, []).append((i, f))
     t0 = time.time()
     for root, rows in sorted(roots.items()):
@@ -492,6 +494,8 @@ def show():
                 if choice < 0:
                     continue
             open_item(r[res][0])
+            if r[res][0].get('_type') == 'set':
+                return  # leave the health page so the list does not reopen over the set
 
 
 def run(params=None):

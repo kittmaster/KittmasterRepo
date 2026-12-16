@@ -144,7 +144,8 @@ def run(params=None):
     if not picked:
         return
     changes = [changes[i] for i in picked]
-    preset_manager._auto_backup()
+    if params.get('backup') != '0':  # the wizard passes 0 when its Look step already saved the backup
+        preset_manager._auto_backup()
     _apply(changes)
     _log(f'imported {len(changes)} settings from {skin} ({path})')
     xbmcgui.Dialog().notification(_s(31851), name, xbmcgui.NOTIFICATION_INFO)

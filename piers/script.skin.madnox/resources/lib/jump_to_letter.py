@@ -1,8 +1,13 @@
 # coding: utf-8
+# SPDX-License-Identifier: GPL-2.0-only
 # resources/lib/jump_to_letter.py
 #
-# Replicates script.embuary.helper's smsjump logic as a native
-# Madnox helper module. Called via:
+# Adapted from the smsjump action of Embuary Helper (script.embuary.helper),
+# Copyright (C) 2019-2022 sualfred, licensed GPL-2.0-only.
+# Changes for Madnox: a module of this add-on instead of a separate add-on,
+# runs from the skin's own letter bar, list reads on Kodi's main thread.
+#
+# Called via:
 #   RunScript(script.skin.madnox, action=smsjump, letter=A)
 #
 # The XML jump bar panel (container id 61500 vertical / 61600 horizontal)

@@ -82,7 +82,7 @@ def parse(lines):
             index[key] = row
             rows.append(row)
         last = row
-    return rows[-MAX_ROWS:]
+    return rows  # load() counts on all rows, then keeps the last MAX_ROWS for the list
 
 
 def counts(rows):
@@ -142,11 +142,12 @@ class KodiLogWindow(xbmcgui.WindowXML):
     def load(self):
         path = log_path(self.previous)
         lines = read_lines(path)
-        self.rows = parse(lines) if lines else []
-        errors, warnings = counts(self.rows)
+        every = parse(lines) if lines else []
+        errors, warnings = counts(every)  # counted before the cut, so early errors in a long log still count
+        self.rows = every[-MAX_ROWS:]
         self.prop('Errors', str(errors))
         self.prop('Warnings', str(warnings))
-        self.prop('All', str(sum(r['count'] for r in self.rows)))
+        self.prop('All', str(sum(r['count'] for r in every)))
         self.prop('Lines', S(32137) % len(lines) if lines else S(32142))
         self.prop('Session', S(32136) if self.previous else S(32135))
         self.prop('File', os.path.basename(path))

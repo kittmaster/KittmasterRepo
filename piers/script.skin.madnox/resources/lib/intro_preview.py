@@ -47,13 +47,18 @@ class IntroPlayer:
         # --- CORRECTED PLAYBACK COMMAND ---
         # Use PlayMedia with the background flag '1' to target the <videowindow> control.
         xbmc.executebuiltin(f'PlayMedia("{self.video_path}",1,noresume)')
-        xbmc.sleep(300) # Give player time to initialize.
+        # A share or slow drive can take seconds to start: wait up to 5 s, but stop waiting as soon as the user
+        # leaves the row. playback_started stays True, so cleanup() always clears the preview and stops the video.
+        mon = xbmc.Monitor()
+        for _ in range(50):
+            if (self.player.isPlayingVideo() or mon.waitForAbort(0.1)
+                    or not xbmc.getCondVisibility(f'Control.HasFocus({CONTROL_ID})')):
+                break
 
         if self.player.isPlayingVideo():
             xbmc.executebuiltin('PlayerControl(Mute)')
         else:
-            xbmc.log(f"IntroPreview: Player failed to start for {self.video_path}", xbmc.LOGERROR)
-            self.playback_started = False
+            xbmc.log(f"IntroPreview: player did not start for {self.video_path}", xbmc.LOGDEBUG)
             return
 
         # Loop to keep script alive while video plays in the preview window.
@@ -64,9 +69,18 @@ class IntroPlayer:
         # Only perform cleanup if playback was actually initiated.
         if self.playback_started:
             xbmcgui.Window(10000).clearProperty(PROP_SHOW_PLAYER)
+            mon = xbmc.Monitor()
+            if not self.player.isPlayingVideo():
+                mon.waitForAbort(0.5)  # a late start (slow share) still gets caught and stopped
             if self.player.isPlayingVideo():
-                self.player.stop()
-                xbmc.sleep(500) # Delay to prevent addon conflicts.
+                try:
+                    playing = self.player.getPlayingFile()
+                except RuntimeError:
+                    playing = ''
+                name = self.video_path.replace('\\', '/').rsplit('/', 1)[-1]
+                if not playing or playing.replace('\\', '/').endswith(name):
+                    self.player.stop()
+                    mon.waitForAbort(0.5)  # delay to prevent add-on conflicts
         
         # Always clear the master running flag on exit.
         xbmcgui.Window(10000).clearProperty(PROP_RUNNING)

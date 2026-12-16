@@ -106,6 +106,8 @@ def limit_seconds(ends, now=None):
     t = time.localtime(now)
     target = time.mktime((t.tm_year, t.tm_mon, t.tm_mday, hh, mm, 0, 0, 0, -1))
     if target <= now:
+        if now - target < 6 * 3600:
+            return 0  # passed a little while ago (23:00 at 23:15): nothing fits, the shortest match is offered
         target += 86400  # 01:00 picked at 22:00 = tomorrow
     return int(target - now)
 

@@ -147,8 +147,9 @@ class TrailerMonitor(xbmc.Monitor):
                         # without it Kodi pops an "Add-on required - download?" dialog every time.
                         if trailer_url.startswith('plugin://'):
                             plugin_id = trailer_url[len('plugin://'):].split('/', 1)[0]
-                            if not xbmc.getCondVisibility(f'System.HasAddon({plugin_id})'):
-                                log_debug(f"Skipping trailer, {plugin_id} not installed: {trailer_url}")
+                            # AddonIsEnabled: HasAddon is also true for an installed but disabled add-on
+                            if not xbmc.getCondVisibility(f'System.AddonIsEnabled({plugin_id})'):
+                                log_debug(f"Skipping trailer, {plugin_id} not installed or disabled: {trailer_url}")
                                 trailer_url = ""
                         if trailer_url:
                             log_debug(f"Attempting to play: {trailer_url}")

@@ -9,7 +9,7 @@ import threading
 import time
 from typing import cast
 
-DEFAULT_PALETTE = "special://home/addons/script.skin.madnox/resources/extras/colors/madnox-(24-colors).xml"
+DEFAULT_PALETTE = "special://home/addons/resource.images.skin.madnox/resources/colors/madnox-(24-colors).xml"
 
 # Kodi settings this picker may edit through JSON-RPC (setting=... param), with Kodi's defaults
 # and the Home property the Skin Settings rows read (same names as core_color_helper.py).
@@ -65,6 +65,7 @@ class MyColorDialog(xbmcgui.WindowXMLDialog):
         self.color_file = color_file
         self.setting = setting if setting in KODI_SETTINGS else ""
         self._monitor_stop = False
+        self._stop_event = threading.Event()  # wakes the watcher at once on close (Back)
         self._monitor_thread = None
         self._last_palette_path = ""
         self.active_panel_setting = ""
@@ -107,6 +108,7 @@ class MyColorDialog(xbmcgui.WindowXMLDialog):
         xbmc.sleep(300)
         self.reset_sliders()
         self._monitor_stop = False
+        self._stop_event.clear()
         self._monitor_thread = threading.Thread(target=self.monitor_mycolorfile)
         self._monitor_thread.start()
 
@@ -239,13 +241,14 @@ class MyColorDialog(xbmcgui.WindowXMLDialog):
     def close(self):
         self.sync_rgb_copy()
         self._monitor_stop = True
+        self._stop_event.set()
         if self._monitor_thread: self._monitor_thread.join(2.0)
         super().close()
 
     def monitor_mycolorfile(self):
         monitor = xbmc.Monitor()
         while not self._monitor_stop:
-            if monitor.waitForAbort(1.2):
+            if self._stop_event.wait(1.2) or monitor.abortRequested():
                 break
             current_path = xbmc.getInfoLabel("Skin.String(mycolorfile)")
             current_path = xbmcvfs.translatePath(current_path) if current_path else xbmcvfs.translatePath(DEFAULT_PALETTE)

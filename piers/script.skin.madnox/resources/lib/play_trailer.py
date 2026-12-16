@@ -22,13 +22,17 @@ def run(params):
     xbmc.Player().play(trailer_path)
 
     monitor = xbmc.Monitor()
-    xbmc.sleep(1000)
-
-    while not monitor.abortRequested():
-        if not xbmc.getCondVisibility("Player.HasVideo"):
+    # First wait for the trailer to start (a plugin trailer or a cold network start can take many seconds),
+    # then for it to end; only then reopen the info screen.
+    started = False
+    for _ in range(60):  # up to 30 s
+        if xbmc.getCondVisibility("Player.HasVideo"):
+            started = True
             break
-        xbmc.sleep(500)
-
-    if not monitor.abortRequested():
-        xbmc.sleep(500)
+        if monitor.waitForAbort(0.5):
+            return
+    while started and xbmc.getCondVisibility("Player.HasVideo"):
+        if monitor.waitForAbort(0.5):
+            return
+    if not monitor.waitForAbort(0.5):
         xbmc.executebuiltin("Action(Info)")

@@ -141,7 +141,10 @@ def run(params):
                     # Focus is back on the list: start at the first real item. The guard then skips
                     # ".." again if Kodi resets to it a beat later.
                     if xbmc.getCondVisibility(f"Integer.IsGreater(Container({view_id}).NumItems,0)"):
-                        xbmc.executebuiltin(f"SetFocus({view_id},1,absolute)")
+                        # item 1 only when slot 0 is ".." (lists without it start at item 0)
+                        first = 1 if xbmc.getCondVisibility(
+                            f"Container({view_id}).ListItemAbsolute(0).IsParentFolder") else 0
+                        xbmc.executebuiltin(f"SetFocus({view_id},{first},absolute)")
                     moves = 1
                     guard_until = time.time() + GUARD_TIME
                     view_switched = False

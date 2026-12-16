@@ -398,6 +398,8 @@ class PresetManagerUI(xbmcgui.WindowXMLDialog):
             return
         stamp = re.search(STAMP_RE, filename.rsplit('.', 1)[0])
         new_filename = _safe_name(new_name) + (stamp.group(0) if stamp else '') + '.json'
+        if new_filename.lower() == filename.lower():
+            new_filename = filename  # capitals only: same file on Windows/macOS, so never write-then-delete it
         # Always rewritten in the new format; keeps the original created time when there is one
         if _write_text(PRESETS_DIR + new_filename, json.dumps(_preset_data(new_name, parsed[2], parsed[1], parsed[3]), indent=1)):
             if new_filename != filename:

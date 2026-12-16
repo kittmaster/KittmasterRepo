@@ -65,6 +65,20 @@ def library_movies():
     return by_tmdb, by_set
 
 
+def library_untagged():
+    """setid -> {(title, year)} of the set's films that have no TMDb id (matched to collection parts by name)."""
+    res = rpc('VideoLibrary.GetMovies', {'properties': ['uniqueid', 'setid', 'title', 'year']})
+    out = {}
+    for m in res.get('movies', []):
+        if m.get('setid') and not (m.get('uniqueid') or {}).get('tmdb'):
+            out.setdefault(m['setid'], set()).add(((m.get('title') or '').lower(), str(m.get('year') or '')))
+    return out
+
+
+def _owned_part(p, by_tmdb, untagged):
+    return p['tmdb_id'] in by_tmdb or ((p.get('title') or '').lower(), str(p.get('year') or '')) in untagged
+
+
 def collection_parts(tmdb_id):
     """TMDb Helper details for one movie -> (collection id, [parts]) via its set.N.* properties."""
     path = TMDB + '?info=details&tmdb_type=movie&tmdb_id=%s' % tmdb_id
@@ -91,14 +105,17 @@ def scan(params):
         return
     today = time.strftime('%Y-%m-%d')
     by_tmdb, by_set = library_movies()
+    untagged_by_set = library_untagged()
     sets = rpc('VideoLibrary.GetMovieSets', {'properties': ['art']}).get('sets', [])
     bar = xbmcgui.DialogProgressBG()
     bar.create(S(32357), S(32363))
+    old = load_cache()  # a set whose lookup fails this time keeps its earlier result
     cache, done, unmatched, writes = {}, 0, [], []
+    changed = []
     try:
         for n, s in enumerate(sets):
             if xbmc.Monitor().abortRequested():
-                break
+                return  # Kodi is closing: keep the saved results instead of a partial pass
             bar.update(int(n * 100 / max(1, len(sets))), S(32357), s['label'])
             ids = by_set.get(s['setid']) or []
             cid, parts = (None, [])
@@ -107,13 +124,19 @@ def scan(params):
                 if cid:
                     break
             if not cid or not parts:
+                if ids and str(s['setid']) in old:
+                    # lookup failed or came back empty (TMDb Helper / network): keep the earlier result + art
+                    cache[str(s['setid'])] = old[str(s['setid'])]
+                    done += 1
+                    continue
                 writes.append((s, {k: None for k in KEYS}))
                 unmatched.append(s['setid'])
                 continue
+            untagged = untagged_by_set.get(s['setid']) or set()
             released = [p for p in parts if p['premiered'] and p['premiered'] <= today]
-            owned = [p for p in parts if p['tmdb_id'] in by_tmdb]
+            owned = [p for p in parts if _owned_part(p, by_tmdb, untagged)]
             total = len({p['tmdb_id'] for p in released} | {p['tmdb_id'] for p in owned})
-            missing = [p for p in released if p['tmdb_id'] not in by_tmdb]
+            missing = [p for p in released if not _owned_part(p, by_tmdb, untagged)]
             if not total:
                 writes.append((s, {k: None for k in KEYS}))
                 continue
@@ -226,7 +249,9 @@ def list_set(handle, setid):
     entry = load_cache().get(str(setid)) or {}
     by_tmdb, _ = library_movies()
     today = time.strftime('%Y-%m-%d')
-    name = rpc('VideoLibrary.GetMovieSetDetails', {'setid': setid}).get('setdetails', {}).get('label', '')
+    details = rpc('VideoLibrary.GetMovieSetDetails',
+                  {'setid': setid, 'movies': {'properties': MOVIE_PROPS}}).get('setdetails', {})
+    name = details.get('label', '')
     tmdb_items = {}
     if entry.get('collection'):
         res = rpc('Files.GetDirectory', {'directory': TMDB + '?info=collection&tmdb_type=collection&tmdb_id=%s' % entry['collection'],
@@ -234,16 +259,23 @@ def list_set(handle, setid):
         for f in res.get('files') or []:
             t = f.get('file', '').split('tmdb_id=')[-1]
             tmdb_items[t] = f
-    items = []
+    # The set's own films always show (also ones the TMDb collection does not list, or with no TMDb id);
+    # TMDb parts add only what none of them match.
+    owned = details.get('movies') or []
+    have = {str((m.get('uniqueid') or {}).get('tmdb')) for m in owned}
+    names = {((m.get('title') or '').lower(), str(m.get('year') or '')) for m in owned}
+    rows = [(m.get('premiered') or '9999', owned_item(m)) for m in owned]
     for p in entry.get('parts', []):
-        mid = by_tmdb.get(p['tmdb_id'])
-        if mid:
-            m = rpc('VideoLibrary.GetMovieDetails', {'movieid': mid, 'properties': MOVIE_PROPS}).get('moviedetails')
-            if m:
-                items.append((owned_item(m), False))
-                continue
-        f = tmdb_items.get(p['tmdb_id'], {})
-        items.append((missing_item(p, f, today), False))
+        if p['tmdb_id'] in have or ((p.get('title') or '').lower(), str(p.get('year') or '')) in names:
+            continue
+        mid = by_tmdb.get(p['tmdb_id'])  # owned, but filed outside this set
+        m = rpc('VideoLibrary.GetMovieDetails', {'movieid': mid, 'properties': MOVIE_PROPS}).get('moviedetails') if mid else None
+        if m:
+            rows.append((m.get('premiered') or '9999', owned_item(m)))
+        else:
+            rows.append((p.get('premiered') or '9999', missing_item(p, tmdb_items.get(p['tmdb_id'], {}), today)))
+    rows.sort(key=lambda r: r[0])
+    items = [(li, False) for _, li in rows]
     for li, folder in items:
         xbmcplugin.addDirectoryItem(handle, li.getPath(), li, folder)
     xbmcplugin.setContent(handle, 'movies')

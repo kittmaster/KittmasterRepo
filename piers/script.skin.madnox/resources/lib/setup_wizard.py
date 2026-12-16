@@ -363,7 +363,8 @@ def _finish(params):
         # 2b. Import from another skin (item 16): after the Look so its colours win; its own pick + checklist
         if IMPORT in steps and sel.get(IMPORT) == "1":
             from resources.lib import skin_import
-            skin_import.run({"reload": "0"})
+            # a re-run that applied a Look already saved the auto-backup from before the wizard; keep that one
+            skin_import.run({"reload": "0", "backup": "0" if look and not first_run else "1"})
 
         # 3. Startup (intro video string is already set by the picker)
         startup = sel.get(STARTUP)

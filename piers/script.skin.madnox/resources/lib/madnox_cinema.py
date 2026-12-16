@@ -822,6 +822,8 @@ class CinemaMode(object):
             if url: lineup.append({'stage': stage, 'url': url})
             return bool(url)
 
+        self.resolve_theme_lock()
+
         # --- SEQUENCE 1: FEATURE INTRO ---
         if self.intro_path and not self.disabled('FeatureIntro'):
             f_intro = self.select_feature_intro('feature_intro')
@@ -1295,8 +1297,9 @@ class CinemaMode(object):
             dirs = [d for top in dirs for d in with_subfolders(top, self.root.sep, SUBFOLDER_STAGES[stage])]
         return dirs
 
-    def select_feature_intro(self, stage):
-        if not self.root: return None
+    def resolve_theme_lock(self):
+        """Rotate / fixed bumper theme: decided once per line-up, whether or not the Feature intro stage is on."""
+        if not self.root: return
         if self.theme_mode == 'Rotate':
             sets = self.complete_sets()
             if sets:
@@ -1306,6 +1309,9 @@ class CinemaMode(object):
         elif self.theme_mode:
             self.locked_theme = self.theme_mode
             log('Theme locked -> "%s"' % self.locked_theme)
+
+    def select_feature_intro(self, stage):
+        if not self.root: return None
         if self.locked_theme:
             for target_path in self.stage_dirs(stage):
                 hits = [f for f in video_files(target_path) if f.lower().startswith(self.locked_theme.lower() + ' - ')]
@@ -1551,16 +1557,20 @@ class CinemaMode(object):
         sources = {'2': ['library', 'now_playing'], '1': ['upcoming'], '0': ['now_playing']}
         sources = list(sources.get(self.trailer_source, ['now_playing']))
 
-        # Online trailers need TMDb Helper (the list) AND YouTube (the player). Check up front:
-        # Kodi otherwise skips unplayable playlist items silently (2026-10-27: YouTube disabled).
-        online = not ('now_playing' in sources or 'upcoming' in sources) or self.online_trailers_ok()
-        if not online:
-            sources = [s for s in sources if s == 'library']
-            if 'library' not in sources:
-                sources.append('library')  # fill from library trailers that are local files
+        # Online trailers need TMDb Helper (the list) AND YouTube (the player). Checked only when an online source
+        # is about to be used (Kodi otherwise skips unplayable playlist items silently, 2026-10-27), so a show filled
+        # from the Trailers folder or the library never warns about the online add-ons.
+        online = None
         for source in sources:
             remaining = self.trailer_count - len(trailers)
             if remaining <= 0: break
+            if source != 'library':
+                if online is None:
+                    online = self.online_trailers_ok()
+                if not online:
+                    if 'library' not in sources:
+                        sources.append('library')  # fill from library trailers that are local files
+                    continue
             if source == 'library':
                 log('Source: Local Library')
                 found = [t for t in self.get_local_trailers(remaining * 3) if self.playable(t['url'])]
