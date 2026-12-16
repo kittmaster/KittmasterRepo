@@ -9,7 +9,7 @@ from resources.lib.texts import T, toast
 LOG_PREFIX = "check_widgets"
 
 _USERDATA_JSON = "special://profile/addon_data/script.skinshortcuts/skin.madnox.userdata.json"
-_DEFAULT_JSON  = "special://home/addons/script.skin.madnox/resources/lib/skin.madnox.userdata.json"
+_DEFAULT_JSON  = "special://home/addons/script.madnox.tools/resources/lib/skin.madnox.userdata.json"
 _V2_PROPERTIES = "special://profile/addon_data/script.skinshortcuts/skin.madnox.properties"
 
 

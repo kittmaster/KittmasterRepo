@@ -8,7 +8,7 @@ from resources.lib.texts import T, toast
 
 LOG_PREFIX = "deploy_default_widgets"
 
-_SRC  = "special://home/addons/script.skin.madnox/resources/lib/skin.madnox.userdata.json"
+_SRC  = "special://home/addons/script.madnox.tools/resources/lib/skin.madnox.userdata.json"
 _DST  = "special://profile/addon_data/script.skinshortcuts/skin.madnox.userdata.json"
 
 

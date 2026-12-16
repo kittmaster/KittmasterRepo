@@ -28,7 +28,8 @@
 	<onload condition="System.HasAddon(script.skin.madnox) + !Skin.HasSetting(WhatsNewDisabled) + String.IsEmpty(Window(Home).Property(MadnoxWhatsNewChecked))">AlarmClock(MadnoxWhatsNew,RunScript(script.skin.madnox,action=whatsnew),00:00:05,true,true)</onload>
 
 	<!-- Background Migration -->
-	<onload condition="System.HasAddon(script.skin.madnox) + Skin.HasSetting(Madnox.Settings.Initialized) + !Skin.HasSetting(Madnox_Backgrounds_Migrated)">RunScript(script.skin.madnox,action=migrate_bgs,mode=auto)</onload>
+	<!-- Menu writers live in Madnox Tools (KittmasterRepo) since 2026-12-16: Kodi's repo helper may not touch Skin Shortcuts files -->
+	<onload condition="System.AddonIsEnabled(script.madnox.tools) + Skin.HasSetting(Madnox.Settings.Initialized) + !Skin.HasSetting(Madnox_Backgrounds_Migrated)">RunScript(script.madnox.tools,action=migrate_bgs,mode=auto)</onload>
 
 	<!-- Skin Shortcuts -->
 	<onload condition="System.HasAddon(script.skinshortcuts)">RunScript(script.skinshortcuts,type=buildxml&amp;mainmenuID=9000&amp;group=mainmenu|shortcuts)</onload>

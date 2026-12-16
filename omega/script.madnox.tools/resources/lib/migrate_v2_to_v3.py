@@ -29,7 +29,7 @@ HEADING = "Madnox"
 
 _SS_DIR = "special://profile/addon_data/script.skinshortcuts/"
 _USERDATA = "skin.madnox.userdata.json"
-_REPORT = "special://profile/addon_data/script.skin.madnox/v2_migration_report.txt"
+_REPORT = "special://profile/addon_data/script.madnox.tools/v2_migration_report.txt"
 
 
 def _log(msg, level=xbmc.LOGINFO):

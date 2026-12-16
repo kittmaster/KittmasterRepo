@@ -4,10 +4,11 @@ Presets are single JSON files in addon_data/script.skin.madnox/presets/:
     {"format": "madnox-preset", "version": 1, "name": ..., "created": "YYYY-MM-DD HH:MM",
      "skin_version": ..., "settings": {id: [type, value], ...},
      "menus": {"lane": "v3" | "v2", "files": {name: text}}}   <- optional (step 3b)
-"menus" holds this skin's Skin Shortcuts menu/widget files (v3: skin.madnox.userdata.json; v2/Omega:
-skin.madnox-*.DATA.xml etc.). Hash files are left out and deleted on restore so the rebuild is forced.
-Menus only restore into the same lane: v3 files in a v2 install would corrupt the menus.
-Before every load the current setup (settings + menus) is saved as AUTO_BACKUP (one file, overwritten).
+"menus" holds this skin's Skin Shortcuts menu/widget files. Since 2026-12-16 the helper never reads or writes
+Skin Shortcuts' files (the Kodi repository asked, xbmc/repo-scripts#3034): Madnox Tools (script.madnox.tools,
+KittmasterRepo only) adds them to a saved preset and writes them back on load (its menus.py), when it is
+enabled. Without Tools, presets hold and restore skin settings only; a preset's "menus" key is kept as it is.
+Before every load the current setup (settings, + menus with Tools) is saved as AUTO_BACKUP (one file, overwritten).
 
 Looks (step 3d) are shipped partial presets in resources/looks/*.json, offered on Skin settings > Style
 (action=looks -> run_looks()):
@@ -15,7 +16,7 @@ Looks (step 3d) are shipped partial presets in resources/looks/*.json, offered o
 Applying one only sets its listed keys (nothing else is reset, menus are never touched).
 File name: <SafeName>_YYYY-MM-DD_HH-MM.json (no ':' so it is valid on Windows, Linux and Android).
 
-Loading applies each setting with Skin.SetBool / SetString / Reset (dev_snapshot.apply_settings) and reloads
+Loading applies each setting with Skin.SetBool / SetString / Reset (skin_settings.apply_settings) and reloads
 the skin once. Copying settings.xml over the live file is unreliable: Kodi keeps skin settings in memory and
 saves them over the copy.
 
@@ -33,7 +34,7 @@ import xbmcaddon
 import xbmcgui
 import xbmcvfs
 
-from resources.lib import dev_snapshot, lane
+from resources.lib import lane, skin_settings
 
 SKIN_SETTINGS = 'special://profile/addon_data/skin.madnox/settings.xml'
 PRESETS_DIR = 'special://profile/addon_data/script.skin.madnox/presets/'
@@ -41,8 +42,11 @@ FORMAT = 'madnox-preset'
 VERSION = 1
 BAD_CHARS = '\\/:*?"<>|'
 STAMP_RE = r'_\d{4}-\d{2}-\d{2}_\d{2}-\d{2}$'
-SS_DIR = 'special://profile/addon_data/script.skinshortcuts/'
 AUTO_BACKUP = 'Auto-backup before last load.json'
+# A copy of the preset being loaded, for Madnox Tools to read its menus from: the auto-backup written before the
+# load may be the very file being loaded
+PENDING_MENUS = 'special://profile/addon_data/script.skin.madnox/menus_pending.json'
+TOOLS = 'script.madnox.tools'
 LOOKS_DIR = 'special://home/addons/script.skin.madnox/resources/looks/'
 
 
@@ -113,10 +117,8 @@ def _parse_preset(text):
             return None
         if data.get('format') != FORMAT or not isinstance(data.get('settings'), dict):
             return None
+        # menus are only carried along here; Madnox Tools checks the file names before it writes any of them
         menus = data.get('menus') if isinstance(data.get('menus'), dict) else None
-        if menus is not None and not _menus_ok(menus):
-            _log('preset refused: a bundled menu file has an unsafe name')
-            return None
         return data.get('name', ''), data.get('created', ''), data['settings'], menus
     settings = _settings_from_xml(text)
     return ('', '', settings, None) if settings else None
@@ -130,41 +132,15 @@ def _lane():
     return 'v3' if lane.is_v3() else 'v2'
 
 
-def _is_menu_file(name):
-    # A plain file name of this skin's menus only: no folders, no "..", so a shared preset can never write
-    # outside the Skin Shortcuts folder (kodi-review 2026-12-16)
-    return isinstance(name, str) and re.fullmatch(r'skin\.madnox[\w.\-]*\.(?:json|xml|properties)', name, re.I) is not None
+def _tools():
+    """Madnox Tools handles the menu files (System.AddonIsEnabled: HasAddon is true for a disabled add-on too)."""
+    return xbmc.getCondVisibility(f'System.AddonIsEnabled({TOOLS})')
 
 
-def _menus_ok(menus):
-    """True when every bundled menu file has a safe name and text content."""
-    files = menus.get('files') if isinstance(menus, dict) else None
-    return isinstance(files, dict) and all(_is_menu_file(f) and isinstance(t, str) for f, t in files.items())
-
-
-def _current_menus():
-    """{"lane", "files"} for this skin's Skin Shortcuts files, or None when there are none."""
-    if not xbmcvfs.exists(SS_DIR):
-        return None
-    _dirs, files = xbmcvfs.listdir(SS_DIR)
-    bundle = {f: _read_text(SS_DIR + f) for f in files if _is_menu_file(f)}
-    return {'lane': _lane(), 'files': bundle} if bundle else None
-
-
-def _restore_menus(menus):
-    """Write the bundled menu files back (removing ones the bundle lacks) and drop the hashes."""
-    if not _menus_ok(menus):
-        _log('menus not restored: a bundled menu file has an unsafe name')
-        return False
-    _dirs, files = xbmcvfs.listdir(SS_DIR) if xbmcvfs.exists(SS_DIR) else ([], [])
-    hash_file = 'skin.madnox.hashes' if _lane() == 'v3' else 'skin.madnox.hash'  # each lane's own hash only
-    for f in files:
-        if (_is_menu_file(f) and f not in menus['files']) or f.lower() == hash_file:
-            xbmcvfs.delete(SS_DIR + f)
-    xbmcvfs.mkdirs(SS_DIR)
-    ok = all(_write_text(SS_DIR + f, text) for f, text in menus['files'].items())
-    _log(f"menus restored ({len(menus['files'])} files, ok={ok})")
-    return ok
+def _tools_menus(cmd, path):
+    """Madnox Tools: attach the current menus to the preset at path, or restore them from it. Waits until done."""
+    xbmcgui.Window(10000).setProperty('Madnox.Tools.PresetFile', path)
+    xbmc.executebuiltin(f'RunScript({TOOLS},action=menus,cmd={cmd})', True)
 
 
 def _preset_data(name, settings, created=None, menus=None):
@@ -203,7 +179,7 @@ def _apply_partial(settings):
         elif value == '':
             xbmc.executebuiltin(f'Skin.Reset({sid})')
         else:
-            xbmc.executebuiltin(f'Skin.SetString({sid},{dev_snapshot._esc(value)})')
+            xbmc.executebuiltin(f'Skin.SetString({sid},{skin_settings._esc(value)})')
 
 
 def _list_files():
@@ -214,13 +190,15 @@ def _list_files():
 
 
 def _auto_backup():
-    """Safety net before any load or Look: the current setup (settings + menus), overwriting the previous one."""
+    """Safety net before any load or Look: the current setup (settings, + menus with Madnox Tools), overwriting
+    the previous one."""
     current = _current_settings()
     if current:
         xbmcvfs.mkdirs(PRESETS_DIR)  # the folder may not exist yet if Manage Presets was never opened
-        if not _write_text(PRESETS_DIR + AUTO_BACKUP, json.dumps(
-                _preset_data(_s(31776), current, menus=_current_menus()), indent=1)):
+        if not _write_text(PRESETS_DIR + AUTO_BACKUP, json.dumps(_preset_data(_s(31776), current), indent=1)):
             xbmc.log('[script.skin.madnox] preset auto-backup could not be written', xbmc.LOGWARNING)
+        elif _tools():
+            _tools_menus('attach', PRESETS_DIR + AUTO_BACKUP)
 
 
 class PresetManagerUI(xbmcgui.WindowXMLDialog):
@@ -299,16 +277,16 @@ class PresetManagerUI(xbmcgui.WindowXMLDialog):
         if not settings:
             _log('could not read the current skin settings', xbmc.LOGERROR)
             return None
-        menus = _current_menus()
-        if menus and not xbmcgui.Dialog().yesno(_s(31769), _s(31770),
-                                                nolabel=_s(31771), yeslabel=_s(31772)):
-            menus = None
+        # menus (Madnox Tools only): asked first, added by Tools once the settings are written
+        menus = _tools() and xbmcgui.Dialog().yesno(_s(31769), _s(31770), nolabel=_s(31771), yeslabel=_s(31772))
         filename = f'{_safe_name(name)}_{_stamp()}.json'
         path = _join(folder, filename)
         if xbmcvfs.exists(path) and not xbmcgui.Dialog().yesno(_s(31769), _s(31794) % filename):
             return None
-        if not _write_text(path, json.dumps(_preset_data(name, settings, menus=menus), indent=1)):
+        if not _write_text(path, json.dumps(_preset_data(name, settings), indent=1)):
             return None
+        if menus:
+            _tools_menus('attach', path)
         _log(f"saved {len(settings)} settings{' + menus' if menus else ''} to {path}")
         return filename
 
@@ -372,12 +350,16 @@ class PresetManagerUI(xbmcgui.WindowXMLDialog):
         label = self.preset_list_control.getSelectedItem().getLabel()
         if not xbmcgui.Dialog().yesno(_s(31769), _s(31790) % label, autoclose=5000):
             return
-        menus = parsed[3]
+        # Menus need Madnox Tools; without it the preset's settings load and its menus are left out
+        menus = parsed[3] if _tools() else None
         if menus and menus.get('lane') != _lane():
             xbmcgui.Dialog().ok(_s(31769), _s(31775))
             menus = None
         elif menus and not xbmcgui.Dialog().yesno(_s(31769), _s(31773), nolabel=_s(31771), yeslabel=_s(31774)):
             menus = None
+        if menus:
+            # Tools reads them from a copy: the auto-backup below may overwrite the very file being loaded
+            _write_text(PENDING_MENUS, _read_text(PRESETS_DIR + filename))
         _auto_backup()
         # Applied by run() once the window is destroyed: ReloadSkin from inside a Python window's
         # callback (window still alive) crashed Kodi (2026-10-17)
@@ -436,11 +418,12 @@ def run():
             _apply_partial(settings)
             _log(f'applied {filename}: {len(settings)} settings')
         else:
-            reset = dev_snapshot.apply_settings(settings)
+            reset = skin_settings.apply_settings(settings)
             _log(f'loaded {filename}: {len(settings)} settings applied, {reset} newer ones reset')
         xbmcgui.Dialog().notification(_s(31769), _s(31791), xbmcgui.NOTIFICATION_INFO)
-        if menus and _restore_menus(menus) and xbmc.getCondVisibility('System.HasAddon(script.skinshortcuts)'):
-            xbmc.executebuiltin(lane.skinshortcuts_buildxml())
+        if menus and _tools():
+            _tools_menus('restore', PENDING_MENUS)  # Madnox Tools writes them back and starts the menu rebuild
+            xbmcvfs.delete(PENDING_MENUS)
             xbmc.sleep(3000)
         else:
             xbmc.sleep(1000)

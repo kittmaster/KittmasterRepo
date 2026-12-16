@@ -5,7 +5,8 @@ run against skinshortcuts 2.x: they write v3 files that would corrupt an Omega m
 import xbmc
 import xbmcaddon
 
-V3_ONLY_ACTIONS = {"migrate_v2", "deploy_default_widgets", "check_widgets", "widget_label_prompt"}
+# migrate_v2 / deploy_default_widgets / check_widgets moved to Madnox Tools 2026-12-16 (its own lane.py blocks them)
+V3_ONLY_ACTIONS = {"widget_label_prompt"}
 
 
 def skinshortcuts_major():

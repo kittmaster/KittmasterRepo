@@ -16,10 +16,8 @@ from resources.lib import preset_manager
 from resources.lib import search_prepare
 from resources.lib import whats_new
 from resources.lib import process_ratings
-from resources.lib import migrate_bgs
-from resources.lib import migrate_v2_to_v3
-from resources.lib import deploy_default_widgets
-from resources.lib import check_widgets
+# migrate_bgs / migrate_v2 / deploy_default_widgets / check_widgets / dev: moved to Madnox Tools (script.madnox.tools,
+# KittmasterRepo only) 2026-12-16; they change Skin Shortcuts' saved menus, which this add-on may not (repo-scripts#3034)
 from resources.lib import script_decrement_movie as decrement_movie
 from resources.lib import script_decrement_person as decrement_person
 from resources.lib import set_intro_label
@@ -96,14 +94,6 @@ def main():
             madnox_cinema.run(params)
         elif action == "process_ratings":
             process_ratings.run(params)
-        elif action == "migrate_bgs":
-            migrate_bgs.run(params)
-        elif action == "migrate_v2":
-            migrate_v2_to_v3.run(params)
-        elif action == "deploy_default_widgets":
-            deploy_default_widgets.run(params)
-        elif action == "check_widgets":
-            check_widgets.run(params)
         elif action == "smsjump":
             jump_to_letter.run(params)
         elif action == "manage_presets":
@@ -211,9 +201,6 @@ def main():
                 if xbmcgui.Dialog().yesno(xbmc.getLocalizedString(24021), f"{xbmc.getLocalizedString(24021)}: {name}?"):
                     xbmc.executeJSONRPC(json.dumps({"jsonrpc": "2.0", "id": 1, "method": "Addons.SetAddonEnabled",
                                                     "params": {"addonid": addon_id, "enabled": False}}))
-        elif action == "dev":
-            from resources.lib import dev_snapshot
-            dev_snapshot.run(params)
 
     finally:
         home_window.clearProperty('scriptdialog')

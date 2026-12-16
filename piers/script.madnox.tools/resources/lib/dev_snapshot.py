@@ -1,4 +1,6 @@
-"""Hidden dev mode: snapshot / restore the skin setup (2026-10-15).
+"""Hidden dev mode: snapshot / restore the skin setup (2026-10-15). In Madnox Tools since 2026-12-16 (it restores
+Skin Shortcuts menu files, which the Kodi repository's helper may not touch); snapshots live in
+addon_data/script.madnox.tools/dev_snapshots/. RunScript(script.madnox.tools,action=dev,...):
 
 Turned on by clicking the version row (802) in Skin settings > Advanced 7 times; sets Skin bool
 Madnox.DevMode. Snapshots let you run the setup wizard (or anything else) and put everything back.
@@ -31,7 +33,7 @@ LOG = "[Madnox Dev]"
 SKIN_SETTINGS = "special://profile/addon_data/skin.madnox/settings.xml"
 SS_DIR = "special://profile/addon_data/script.skinshortcuts/"
 SS_FILES = ("skin.madnox.userdata.json", "skin.madnox.hash", "skin.madnox.hashes")
-SNAP_DIR = "special://profile/addon_data/script.skin.madnox/dev_snapshots/"
+SNAP_DIR = "special://profile/addon_data/script.madnox.tools/dev_snapshots/"
 
 
 def _heading():
@@ -272,7 +274,11 @@ def run(params=None):
             if not kb.isConfirmed():
                 return
             label = kb.getText().strip()
-        if snapshot(label):
+        name = snapshot(label)
+        if params.get("publish") == "1":
+            # the helper's setup wizard (dev mode) runs this with the wait flag and reads the name back
+            xbmcgui.Window(10000).setProperty("Madnox.Tools.LastSnap", name or "")
+        elif name:
             xbmcgui.Dialog().notification(_heading(), T(32615))
     elif cmd == "restore":
         restore(params.get("name"))

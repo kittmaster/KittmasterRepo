@@ -1,25 +1,26 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <addon id="script.madnox.tools"
        name="Madnox Tools"
-       version="1.0.0"
+       version="1.1.0"
        provider-name="Kittmaster">
 
     <requires>
         <import addon="xbmc.python" version="3.1.1"/>
         <import addon="script.madnox.strings" version="1.0.0"/>
-        <import addon="script.skin.madnox" version="1.1.1"/>
+        <import addon="script.skin.madnox" version="1.1.7"/>
     </requires>
     <extension point="xbmc.python.script" library="default.py">
         <provides>executable</provides>
     </extension>
     <extension point="xbmc.addon.metadata">
-        <summary lang="en_GB">Maintenance and optional extras for the Madnox skin.</summary>
-        <description lang="en_GB">Adds the Maintenance page (clean packages, cache and thumbnails, database sizes, a daily check) and the optional extras installer to the Madnox skin. The skin shows these features only when Madnox Tools is installed.</description>
+        <summary lang="en_GB">Maintenance, menu tools and optional extras for the Madnox skin.</summary>
+        <description lang="en_GB">Adds the Maintenance page (clean packages, cache and thumbnails, database sizes, a daily check), the optional extras installer and the Skin Shortcuts menu tools to the Madnox skin: restore your Omega menus on Piers, set up the default widgets, and keep your menus in saved presets. The skin shows these features only when Madnox Tools is installed.</description>
         <license>GPL-2.0-or-later</license>
         <source>https://github.com/kittmaster/KittmasterRepo</source>
         <website>https://github.com/kittmaster/KittmasterRepo</website>
         <platform>all</platform>
-        <news>v1.0.0 - First release: the Maintenance page engine and the optional extras installer, moved out of the Madnox Skin Helper</news>
+        <news>v1.1.0 - The Skin Shortcuts menu tools moved here from the Madnox Skin Helper: restore Omega menus on Piers, default widgets, menus in presets, fix old menu backgrounds
+v1.0.0 - First release: the Maintenance page engine and the optional extras installer, moved out of the Madnox Skin Helper</news>
         <assets>
             <icon>icon.png</icon>
             <fanart>fanart.jpg</fanart>

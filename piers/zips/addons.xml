@@ -123,24 +123,25 @@ v1.0.0 - First release: the extra on-screen text of the Madnox skin and its help
             <icon>icon.png</icon>
         </assets>
     </extension>
-</addon><addon id="script.madnox.tools" name="Madnox Tools" version="1.0.0" provider-name="Kittmaster">
+</addon><addon id="script.madnox.tools" name="Madnox Tools" version="1.1.0" provider-name="Kittmaster">
 
     <requires>
         <import addon="xbmc.python" version="3.1.1" />
         <import addon="script.madnox.strings" version="1.0.0" />
-        <import addon="script.skin.madnox" version="1.1.1" />
+        <import addon="script.skin.madnox" version="1.1.7" />
     </requires>
     <extension point="xbmc.python.script" library="default.py">
         <provides>executable</provides>
     </extension>
     <extension point="xbmc.addon.metadata">
-        <summary lang="en_GB">Maintenance and optional extras for the Madnox skin.</summary>
-        <description lang="en_GB">Adds the Maintenance page (clean packages, cache and thumbnails, database sizes, a daily check) and the optional extras installer to the Madnox skin. The skin shows these features only when Madnox Tools is installed.</description>
+        <summary lang="en_GB">Maintenance, menu tools and optional extras for the Madnox skin.</summary>
+        <description lang="en_GB">Adds the Maintenance page (clean packages, cache and thumbnails, database sizes, a daily check), the optional extras installer and the Skin Shortcuts menu tools to the Madnox skin: restore your Omega menus on Piers, set up the default widgets, and keep your menus in saved presets. The skin shows these features only when Madnox Tools is installed.</description>
         <license>GPL-2.0-or-later</license>
         <source>https://github.com/kittmaster/KittmasterRepo</source>
         <website>https://github.com/kittmaster/KittmasterRepo</website>
         <platform>all</platform>
-        <news>v1.0.0 - First release: the Maintenance page engine and the optional extras installer, moved out of the Madnox Skin Helper</news>
+        <news>v1.1.0 - The Skin Shortcuts menu tools moved here from the Madnox Skin Helper: restore Omega menus on Piers, default widgets, menus in presets, fix old menu backgrounds
+v1.0.0 - First release: the Maintenance page engine and the optional extras installer, moved out of the Madnox Skin Helper</news>
         <assets>
             <icon>icon.png</icon>
             <fanart>fanart.jpg</fanart>
@@ -179,7 +180,7 @@ v1.0.0 - First release: the extra on-screen text of the Madnox skin and its help
         </assets>
         <news>Added TMDB language options</news>
     </extension>
-</addon><addon id="script.skin.madnox" name="Madnox Skin Helper" version="1.1.6" provider-name="Kittmaster">
+</addon><addon id="script.skin.madnox" name="Madnox Skin Helper" version="1.1.7" provider-name="Kittmaster">
 
     <requires>
         <import addon="xbmc.python" version="3.1.1" />
@@ -237,7 +238,8 @@ v1.0.0 - First release: the extra on-screen text of the Madnox skin and its help
         <website>https://github.com/kittmaster/KittmasterRepo</website>
 
         <platform>all</platform>
-		<news>v1.1.6 - Search, info screens and Favourites find titles, artists and albums with &amp; and other special characters: the skin gets them URL-encoded for its library filters and add-on links
+		<news>v1.1.7 - The Skin Shortcuts menu tools (Omega menu restore, default widgets, menus in presets, old menu backgrounds, dev snapshots) moved to Madnox Tools: this add-on no longer reads or writes Skin Shortcuts' files; presets keep skin settings
+v1.1.6 - Search, info screens and Favourites find titles, artists and albums with &amp; and other special characters: the skin gets them URL-encoded for its library filters and add-on links
 v1.1.5 -Review fixes: the setup wizard keeps the intro video you pick, Library health only offers to ungroup sets TMDb really has no collection for, a slow intro preview is always stopped, and the info screen comes back after a trailer only when it played and you are still on that film
 v1.1.4 - Review fixes: Play all music videos plays again, sets list every film you own, Library health reads network folders correctly, renaming a preset by its capitals keeps it, intro preview stops on slow starts, many smaller fixes (guide, colour picker, cinema themes, trailers, spoiler guard, Surprise me); licence GPL-2.0-only with credits for code adapted from Embuary Helper and Skin Shortcuts
 v1.1.1 - Maintenance and the optional extras installer moved to the separate Madnox Tools add-on (script.madnox.tools)
@@ -333,7 +335,7 @@ v1.1.0 - First release in the Kodi repository: the background scripts of the Mad
 			<logo>resources/logo.png</logo>
 		</assets>
 	</extension>
-</addon><addon id="skin.madnox" version="22.40.05" name="Madnox" provider-name="Kittmaster">
+</addon><addon id="skin.madnox" version="22.40.06" name="Madnox" provider-name="Kittmaster">
 	<requires>
 		<import addon="xbmc.gui" version="5.18.0" />
 		<import addon="script.skin.madnox" version="1.1.6" />

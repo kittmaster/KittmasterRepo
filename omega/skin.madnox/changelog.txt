@@ -1,3 +1,6 @@
+v.21.40.06 (Kodi Omega)
+-The menu tools (restore Omega menus on Piers, default widgets, menus in saved presets, old menu background fix, dev snapshots) now come from Madnox Tools; without Tools the skin hides them and presets keep skin settings only
+
 v.21.40.05 (Kodi Omega)
 -Search, info screens and Favourites now find titles, artists and albums with & and other special characters (needs Madnox Skin Helper 1.0.15, which URL-encodes them)
 -Kodi repo skin checks: removed dead navigation, duplicate tags and unused includes; the widget dialog keeps the shape of clear logos and clear art; Up on the on-screen keyboard always goes to the key above

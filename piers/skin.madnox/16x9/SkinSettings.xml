@@ -2746,7 +2746,7 @@
 							     a script per click raced and dropped fast clicks). One SetProperty per click via DevTapNextVar, so no
 							     conditional cascade. Kodi checks every onclick condition before running any, so the 7th click sees 6. A 4s pause resets (below). dev_snapshot.py cmd=toggle flips the bool. -->
 							<onclick>SetProperty(Madnox.DevTaps,$VAR[DevTapNextVar],home)</onclick>
-							<onclick condition="String.IsEqual(Window(Home).Property(Madnox.DevTaps),6)">RunScript(script.skin.madnox,action=dev,cmd=toggle)</onclick>
+							<onclick condition="System.AddonIsEnabled(script.madnox.tools) + String.IsEqual(Window(Home).Property(Madnox.DevTaps),6)">RunScript(script.madnox.tools,action=dev,cmd=toggle)</onclick>
 							<onclick condition="String.IsEqual(Window(Home).Property(Madnox.DevTaps),6)">ClearProperty(Madnox.DevTaps,home)</onclick>
 							<!-- Reset after 4s without a click (re-armed on every click). Not onunfocus: mouse wobble between clicks
 							     briefly unfocuses the row and wiped the count; a relaxed pace also avoids Kodi's double-click. -->
@@ -2828,7 +2828,9 @@
 							<label>$LOCALIZE[31525]</label>
 							<!-- Piers only: rebuild the Skin Shortcuts 3 menus from the user's Omega (v2) files. Omega keeps migrate_bgs here,
 							     which only patches v2 files that v3 never reads: do not copy this button between the lanes. -->
-							<onclick>RunScript(script.skin.madnox, action=migrate_v2)</onclick>
+							<onclick>RunScript(script.madnox.tools,action=migrate_v2)</onclick>
+							<!-- Madnox Tools (KittmasterRepo) since 2026-12-16: Kodi's repo helper may not write Skin Shortcuts files -->
+							<visible>System.AddonIsEnabled(script.madnox.tools)</visible>
 							<include>SettingsButton</include>
 						</control>
 						<!-- Maintenance page (item 19, replaces EZ Maintenance+): dialog 1111 include MaintenanceSettings.
@@ -2869,37 +2871,37 @@
 						</control>
 						<!-- Dev mode only (Skin.HasSetting(Madnox.DevMode)): snapshot / restore around wizard tests, dev_snapshot.py -->
 						<control type="label" id="815">
-							<visible>Skin.HasSetting(Madnox.DevMode)</visible>
+							<visible>Skin.HasSetting(Madnox.DevMode) + System.AddonIsEnabled(script.madnox.tools)</visible>
 							<include condition="Skin.HasSetting(SettingsModern)">SettingsModernHeading</include>
 							<label>[COLOR FFEEAA33]DEV[/COLOR]  $LOCALIZE[31942]</label>
 							<include>SettingsLabel</include>
 						</control>
 						<control type="button" id="811">
-							<visible>Skin.HasSetting(Madnox.DevMode)</visible>
+							<visible>Skin.HasSetting(Madnox.DevMode) + System.AddonIsEnabled(script.madnox.tools)</visible>
 							<include condition="Skin.HasSetting(SettingsModern)">SettingsModernButton</include>
 							<label>$LOCALIZE[31961]</label>
-							<onclick>RunScript(script.skin.madnox,action=dev,cmd=snapshot)</onclick>
+							<onclick>RunScript(script.madnox.tools,action=dev,cmd=snapshot)</onclick>
 							<include>SettingsButton</include>
 						</control>
 						<control type="button" id="812">
-							<visible>Skin.HasSetting(Madnox.DevMode)</visible>
+							<visible>Skin.HasSetting(Madnox.DevMode) + System.AddonIsEnabled(script.madnox.tools)</visible>
 							<include condition="Skin.HasSetting(SettingsModern)">SettingsModernButton</include>
 							<label>$LOCALIZE[31986]</label>
-							<onclick>RunScript(script.skin.madnox,action=dev,cmd=restore)</onclick>
+							<onclick>RunScript(script.madnox.tools,action=dev,cmd=restore)</onclick>
 							<include>SettingsButton</include>
 						</control>
 						<control type="button" id="813">
-							<visible>Skin.HasSetting(Madnox.DevMode)</visible>
+							<visible>Skin.HasSetting(Madnox.DevMode) + System.AddonIsEnabled(script.madnox.tools)</visible>
 							<include condition="Skin.HasSetting(SettingsModern)">SettingsModernButton</include>
 							<label>$LOCALIZE[31988]</label>
-							<onclick>RunScript(script.skin.madnox,action=dev,cmd=simulate)</onclick>
+							<onclick>RunScript(script.madnox.tools,action=dev,cmd=simulate)</onclick>
 							<include>SettingsButton</include>
 						</control>
 						<control type="button" id="814">
-							<visible>Skin.HasSetting(Madnox.DevMode)</visible>
+							<visible>Skin.HasSetting(Madnox.DevMode) + System.AddonIsEnabled(script.madnox.tools)</visible>
 							<include condition="Skin.HasSetting(SettingsModern)">SettingsModernButton</include>
 							<label>$LOCALIZE[31989]</label>
-							<onclick>RunScript(script.skin.madnox,action=dev,cmd=delete)</onclick>
+							<onclick>RunScript(script.madnox.tools,action=dev,cmd=delete)</onclick>
 							<include>SettingsButton</include>
 						</control>
 					</control>

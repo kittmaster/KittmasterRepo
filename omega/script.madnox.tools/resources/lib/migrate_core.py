@@ -8,7 +8,7 @@ migrate_core.py -- pure v2 -> v3 skinshortcuts migration engine for skin.madnox.
 No Qt, no Kodi imports. Deterministic and unit-testable. Three callers share this one file:
   - the desktop GUI (app.py),
   - the offline test harness (tests/),
-  - the in-Kodi repair action in script.skin.madnox (a vendored copy of this file; keep them identical).
+  - the in-Kodi repair action in script.madnox.tools (a vendored copy of this file; keep them identical).
 
 Inputs:
   - properties_path : .../script.skinshortcuts/skin.madnox.properties

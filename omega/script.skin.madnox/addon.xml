@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <addon id="script.skin.madnox"
        name="Madnox Skin Helper"
-       version="1.0.15"
+       version="1.0.16"
        provider-name="Kittmaster">
 
     <requires>
@@ -60,7 +60,8 @@
         <website>https://github.com/kittmaster/KittmasterRepo</website>
 
         <platform>all</platform>
-		<news>v1.0.15 - Search, info screens and Favourites find titles, artists and albums with &amp; and other special characters: the skin gets them URL-encoded for its library filters and add-on links
+		<news>v1.0.16 - The Skin Shortcuts menu tools (Omega menu restore, default widgets, menus in presets, old menu backgrounds, dev snapshots) moved to Madnox Tools: this add-on no longer reads or writes Skin Shortcuts' files; presets keep skin settings
+v1.0.15 - Search, info screens and Favourites find titles, artists and albums with &amp; and other special characters: the skin gets them URL-encoded for its library filters and add-on links
 v1.0.14 -Review fixes: the setup wizard keeps the intro video you pick, Library health only offers to ungroup sets TMDb really has no collection for, a slow intro preview is always stopped, and the info screen comes back after a trailer only when it played and you are still on that film
 v1.0.13 - Review fixes: Play all music videos plays again, sets list every film you own, Library health reads network folders correctly, renaming a preset by its capitals keeps it, intro preview stops on slow starts, many smaller fixes (guide, colour picker, cinema themes, trailers, spoiler guard, Surprise me); licence GPL-2.0-only with credits for code adapted from Embuary Helper and Skin Shortcuts
 v1.0.10 - Maintenance and the optional extras installer moved to the separate Madnox Tools add-on (script.madnox.tools)

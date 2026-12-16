@@ -7,7 +7,7 @@ import xbmc
 import xbmcgui
 import xbmcvfs
 
-from resources.lib import dev_snapshot, settings_search
+from resources.lib import settings_search, skin_settings
 from resources.lib.apply_template import KEEP_ON_RESET, TEMPLATE_FILENAME
 
 # Settings history + undo (2026-11-05, handoff open item 13a). action=settings_history
@@ -152,7 +152,7 @@ def _apply(key, value, kind):
     if kind == 'bool':
         xbmc.executebuiltin('Skin.SetBool(%s)' % key if value == 'true' else 'Skin.Reset(%s)' % key)
     elif value:
-        xbmc.executebuiltin('Skin.SetString(%s,%s)' % (key, dev_snapshot._esc(value)))  # quoted: a comma would cut it
+        xbmc.executebuiltin('Skin.SetString(%s,%s)' % (key, skin_settings._esc(value)))  # quoted: a comma would cut it
     else:
         xbmc.executebuiltin('Skin.Reset(%s)' % key)
 

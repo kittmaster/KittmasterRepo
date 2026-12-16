@@ -13,7 +13,6 @@ does the navigation (so hidden steps are skipped) and applies everything on Fini
                                              is closed early, so nothing re-prompts)
     action=setup_wizard&cmd=guide            after the reload: offer the user guide
 """
-import os
 import re
 
 import xbmc
@@ -22,10 +21,8 @@ import xbmcgui
 import xbmcvfs
 
 from resources.lib import apply_template
-from resources.lib import check_widgets
 from resources.lib import home_style
 from resources.lib import lane
-from resources.lib import migrate_v2_to_v3
 from resources.lib import preset_manager
 from resources.lib import wizard_more as more
 from resources.lib.texts import T
@@ -48,7 +45,8 @@ DONE_FLAGS = ("Madnox.Settings.Initialized", "Madnox.StyleChosen", "madnox.extra
 DONE_FLAGS_V3 = ("Madnox_V2Menus_Checked", "Madnox_Widgets_Initialized")
 
 _MODERN_INCLUDE = "special://skin/16x9/Includes_CustomSelect.xml"
-_USERDATA = "special://profile/addon_data/script.skinshortcuts/skin.madnox.userdata.json"
+# Madnox Tools (KittmasterRepo only): extras, and everything that changes Skin Shortcuts' saved menus
+TOOLS = "script.madnox.tools"
 
 
 def _log(msg, level=xbmc.LOGINFO):
@@ -73,11 +71,14 @@ def _steps():
     if _get("HasHub") == "1":
         steps.append(HOME)
     steps.append(STARTUP)
-    if _get("HasOmegaMenus") == "1":
+    # Menus + Widgets write Skin Shortcuts' saved menus: Madnox Tools does that (KittmasterRepo only), not the helper
+    tools = _get("Tools") == "1"
+    if tools and _get("HasOmegaMenus") == "1":
         steps.append(MENUS)
     # Not after "Restore them": the restored menus bring their own widgets, so this choice would do nothing
     restoring = _get("HasOmegaMenus") == "1" and _get(f"Sel{MENUS}") == "1"
-    if not restoring and _get("IsV3") == "1" and (_get("Rerun") == "1" or _get("First") == "1" or _get("HasWidgets") != "1"):
+    if tools and not restoring and _get("IsV3") == "1" and (_get("Rerun") == "1" or _get("First") == "1"
+                                                            or _get("HasWidgets") != "1"):
         steps.append(WIDGETS)
     steps += [COMFORT, SAVER]
     # Extras step only with Madnox Tools installed (the installer is not part of the helper in Kodi's repo)
@@ -252,14 +253,20 @@ def _open(params):
         _resume()
         return
     rerun = params.get("rerun") == "1"
-    # Dev mode (dev_snapshot.py): snapshot first so the run can be undone; first=1 simulates a first run
+    # Dev mode (Madnox Tools dev_snapshot.py): snapshot first so the run can be undone; first=1 simulates a first run
     first = _dev() and params.get("first") == "1"
     _set("First", "1" if first else "0")
     WIN.clearProperty(P + "Dev")
     WIN.clearProperty(P + "DevSnap")
-    if _dev():
-        from resources.lib import dev_snapshot
-        snap = params.get("snap") or dev_snapshot.snapshot("before wizard")
+    tools = _cond(f"System.AddonIsEnabled({TOOLS})")
+    _set("Tools", "1" if tools else "0")
+    if _dev() and tools:
+        # dev mode lives in Madnox Tools (its snapshots restore Skin Shortcuts files); it publishes the name
+        snap = params.get("snap")
+        if not snap:
+            WIN.clearProperty("Madnox.Tools.LastSnap")
+            xbmc.executebuiltin(f"RunScript({TOOLS},action=dev,cmd=snapshot,label=before wizard,publish=1)", True)
+            snap = WIN.getProperty("Madnox.Tools.LastSnap")
         if snap:
             _set("Dev", "DEV · snapshot saved")
             _set("DevSnap", snap)
@@ -275,8 +282,13 @@ def _open(params):
     # Menus + Widgets steps are Skin Shortcuts v3 only (the Omega lane runs v2): resources/lib/lane.py
     is_v3 = lane.is_v3()
     _set("IsV3", "1" if is_v3 else "0")
-    _set("HasOmegaMenus", "1" if is_v3 and migrate_v2_to_v3.offer_available() else "0")
-    _set("HasWidgets", "1" if os.path.isfile(xbmcvfs.translatePath(_USERDATA)) else "0")
+    # What Skin Shortcuts already holds: Madnox Tools looks (the helper never reads Skin Shortcuts' files)
+    WIN.clearProperty("Madnox.Tools.HasOmegaMenus")
+    WIN.clearProperty("Madnox.Tools.HasWidgets")
+    if tools:
+        xbmc.executebuiltin(f"RunScript({TOOLS},action=menus,cmd=probe)", True)
+    _set("HasOmegaMenus", "1" if WIN.getProperty("Madnox.Tools.HasOmegaMenus") == "1" else "0")
+    _set("HasWidgets", "1" if WIN.getProperty("Madnox.Tools.HasWidgets") == "1" else "0")
     # Preselect the current state (only shown as the ring; nothing applies until Finish)
     _set("Sel2", "2" if _cond("Skin.HasSetting(SettingsModern)") else "1")
     _set("HasHub", "1" if home_style.has_hub() else "0")
@@ -344,7 +356,7 @@ def _finish(params):
         intro = info("Skin.String(IntroVideoSelectStartupValue)") if not cancelled and sel.get(STARTUP) == "1" else ""
         apply_template.run({"reload": "0"})
         if intro:
-            from resources.lib.dev_snapshot import _esc
+            from resources.lib.skin_settings import _esc
             xbmc.executebuiltin(f"Skin.SetString(IntroVideoSelectStartupValue,{_esc(intro)})")
 
     if not cancelled:
@@ -386,11 +398,12 @@ def _finish(params):
         if later:
             xbmc.executebuiltin(f"Skin.SetString({more.FIRST_STEPS},{later})")
 
-        # 4./5. Menus win over default widgets (both write the same userdata file)
+        # 4./5. Menus win over default widgets (both write the same userdata file). Madnox Tools does both: the
+        # helper never changes Skin Shortcuts' saved menus (xbmc/repo-scripts#3034). The steps only show with Tools.
         if MENUS in steps and sel.get(MENUS) == "1":
-            migrate_v2_to_v3.run({"confirmed": "1"})
+            xbmc.executebuiltin(f"RunScript({TOOLS},action=migrate_v2,confirmed=1)", True)
         elif WIDGETS in steps and sel.get(WIDGETS) == "1":
-            check_widgets.run({"confirmed": "1", "force": "1"})
+            xbmc.executebuiltin(f"RunScript({TOOLS},action=check_widgets,confirmed=1,force=1)", True)
 
     # Closed early with old Omega menus waiting: leave that flag unset, so Home still asks about them after the reload
     keep_offer = cancelled and MENUS in steps
@@ -398,11 +411,12 @@ def _finish(params):
         if not (keep_offer and flag == "Madnox_V2Menus_Checked"):
             xbmc.executebuiltin(f"Skin.SetBool({flag})")
 
-    # Dev mode: after the reload, Home asks Keep / Restore (dev_snapshot.py cmd=ask). Home properties survive ReloadSkin.
+    # Dev mode: after the reload, Home asks Keep / Restore (Madnox Tools dev_snapshot.py cmd=ask). Home properties
+    # survive ReloadSkin.
     if not cancelled and _dev() and _get("DevSnap"):
         WIN.setProperty("Madnox.DevAskRestore", _get("DevSnap"))
         # The reload returns to whatever window was open (often Skin settings, not Home): an alarm survives ReloadSkin
-        xbmc.executebuiltin("AlarmClock(MadnoxDevAsk,RunScript(script.skin.madnox,action=dev,cmd=ask),00:00:05,true,true)")
+        xbmc.executebuiltin(f"AlarmClock(MadnoxDevAsk,RunScript({TOOLS},action=dev,cmd=ask),00:00:05,true,true)")
 
     # 6. Extras last: it shows its own progress dialog (and may offer to close Kodi)
     if not cancelled and sel.get(EXTRAS) == "1" and _dev():

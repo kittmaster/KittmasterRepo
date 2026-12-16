@@ -28,11 +28,12 @@
 	<onload condition="System.HasAddon(script.skin.madnox) + !Skin.HasSetting(WhatsNewDisabled) + String.IsEmpty(Window(Home).Property(MadnoxWhatsNewChecked))">AlarmClock(MadnoxWhatsNew,RunScript(script.skin.madnox,action=whatsnew),00:00:05,true,true)</onload>
 
 	<!-- Background Migration -->
-	<onload condition="System.HasAddon(script.skin.madnox) + Skin.HasSetting(Madnox.Settings.Initialized) + !Skin.HasSetting(Madnox_Backgrounds_Migrated)">RunScript(script.skin.madnox,action=migrate_bgs,mode=auto)</onload>
+	<!-- Menu writers live in Madnox Tools (KittmasterRepo) since 2026-12-16: Kodi's repo helper may not touch Skin Shortcuts files -->
+	<onload condition="System.AddonIsEnabled(script.madnox.tools) + Skin.HasSetting(Madnox.Settings.Initialized) + !Skin.HasSetting(Madnox_Backgrounds_Migrated)">RunScript(script.madnox.tools,action=migrate_bgs,mode=auto)</onload>
 
 	<!-- Omega -> Piers: skinshortcuts v3 ignores v2 menu data. Offer once to restore it (silent when there is
 	     no v2 data or the user already has v3 customisations). Sets Madnox_V2Menus_Checked itself. -->
-	<onload condition="System.HasAddon(script.skin.madnox) + Skin.HasSetting(Madnox.Settings.Initialized) + Skin.HasSetting(Madnox.SetupDone) + !Skin.HasSetting(Madnox_V2Menus_Checked)">RunScript(script.skin.madnox,action=migrate_v2,mode=auto)</onload>
+	<onload condition="System.AddonIsEnabled(script.madnox.tools) + Skin.HasSetting(Madnox.Settings.Initialized) + Skin.HasSetting(Madnox.SetupDone) + !Skin.HasSetting(Madnox_V2Menus_Checked)">RunScript(script.madnox.tools,action=migrate_v2,mode=auto)</onload>
 
 	<!-- Skin Shortcuts — V3: type=buildxml only, no mainmenuID/group params -->
 	<onload condition="System.HasAddon(script.skinshortcuts)">RunScript(script.skinshortcuts,type=buildxml)</onload>
@@ -65,7 +66,7 @@
 	<onload condition="System.AddonIsEnabled(script.madnox.tools) + Skin.HasSetting(Madnox.SetupDone) + Skin.HasSetting(Madnox.RepoSetup) + !String.IsEqual(Window(Home).Property(Madnox.HomeInitDone),true)">AlarmClock(MadnoxRepoSetup,RunScript(script.madnox.tools,action=install_extras,cmd=repos),00:00:10,true,false)</onload>
 
 	<!-- Widget setup: fires once if no v3 userdata.json found; last in sequence -->
-	<onload condition="System.HasAddon(script.skin.madnox) + Skin.HasSetting(Madnox.Settings.Initialized) + Skin.HasSetting(Madnox.SetupDone) + [Skin.HasSetting(Madnox.StyleChosen) | $EXP[ModernAnyOn]] + !Skin.HasSetting(Madnox_Widgets_Initialized) + !String.IsEqual(Window(Home).Property(Madnox.HomeInitDone),true)">AlarmClock(MadnoxWidgetCheck,RunScript(script.skin.madnox,action=check_widgets),00:00:07,true,true)</onload>
+	<onload condition="System.AddonIsEnabled(script.madnox.tools) + Skin.HasSetting(Madnox.Settings.Initialized) + Skin.HasSetting(Madnox.SetupDone) + [Skin.HasSetting(Madnox.StyleChosen) | $EXP[ModernAnyOn]] + !Skin.HasSetting(Madnox_Widgets_Initialized) + !String.IsEqual(Window(Home).Property(Madnox.HomeInitDone),true)">AlarmClock(MadnoxWidgetCheck,RunScript(script.madnox.tools,action=check_widgets),00:00:07,true,true)</onload>
 
 	<!-- Stamp this session so the above one-shot blocks don't re-fire on return -->
 	<!-- (2026-10-15) The 1133 Classic/Modern question moved into the setup wizard (see the First run block above). -->
