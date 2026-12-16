@@ -339,7 +339,13 @@ def _finish(params):
 
     # 1. Defaults: always on a first run (it used to run silently), on a re-run only when asked
     if first_run or (not cancelled and sel.get(WELCOME) == "2"):
+        # the template lists the intro video (empty): keep the one the Startup step's picker just set
+        from resources.lib.gui_labels import info
+        intro = info("Skin.String(IntroVideoSelectStartupValue)") if not cancelled and sel.get(STARTUP) == "1" else ""
         apply_template.run({"reload": "0"})
+        if intro:
+            from resources.lib.dev_snapshot import _esc
+            xbmc.executebuiltin(f"Skin.SetString(IntroVideoSelectStartupValue,{_esc(intro)})")
 
     if not cancelled:
         # 2. Style = a Look (3f). A re-run saves the auto-backup first (Advanced > Preset manager)

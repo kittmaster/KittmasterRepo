@@ -80,23 +80,24 @@ def _owned_part(p, by_tmdb, untagged):
 
 
 def collection_parts(tmdb_id):
-    """TMDb Helper details for one movie -> (collection id, [parts]) via its set.N.* properties."""
+    """TMDb Helper details for one movie -> (collection id, [parts], answered) via its set.N.* properties.
+    answered is False when TMDb Helper gave nothing back (not reachable, network), True when it knows the film."""
     path = TMDB + '?info=details&tmdb_type=movie&tmdb_id=%s' % tmdb_id
     res = rpc('Files.GetDirectory', {'directory': path, 'media': 'video', 'properties': ['customproperties']})
     files = res.get('files') or []
     if not files:
-        return None, []
+        return None, [], False
     p = files[0].get('customproperties') or {}
     cid = p.get('set.tmdb_id')
     if not cid:
-        return None, []
+        return None, [], True
     parts, i = [], 1
     while p.get('set.%d.tmdb_id' % i):
         parts.append({'tmdb_id': p['set.%d.tmdb_id' % i], 'title': p.get('set.%d.title' % i, ''),
                       'premiered': p.get('set.%d.premiered' % i, ''), 'year': p.get('set.%d.year' % i, '')})
         i += 1
     parts.sort(key=lambda x: x['premiered'] or '9999')
-    return cid, parts
+    return cid, parts, True
 
 
 def scan(params):
@@ -118,19 +119,23 @@ def scan(params):
                 return  # Kodi is closing: keep the saved results instead of a partial pass
             bar.update(int(n * 100 / max(1, len(sets))), S(32357), s['label'])
             ids = by_set.get(s['setid']) or []
-            cid, parts = (None, [])
+            cid, parts, answered = None, [], False
             for t in ids[:2]:  # first movie normally answers; second as a fallback
-                cid, parts = collection_parts(t)
+                cid, parts, ok = collection_parts(t)
+                answered = answered or ok
                 if cid:
                     break
             if not cid or not parts:
-                if ids and str(s['setid']) in old:
-                    # lookup failed or came back empty (TMDb Helper / network): keep the earlier result + art
+                if not answered and str(s['setid']) in old:
+                    # lookup failed (TMDb Helper / network): keep the earlier result + art
                     cache[str(s['setid'])] = old[str(s['setid'])]
                     done += 1
                     continue
                 writes.append((s, {k: None for k in KEYS}))
-                unmatched.append(s['setid'])
+                if answered:
+                    # only a set TMDb Helper knows the films of, but puts in no collection, goes to Library health
+                    # ("no TMDb collection", offered to ungroup); films without a TMDb id or a failed lookup prove nothing
+                    unmatched.append(s['setid'])
                 continue
             untagged = untagged_by_set.get(s['setid']) or set()
             released = [p for p in parts if p['premiered'] and p['premiered'] <= today]

@@ -1,3 +1,5 @@
+import time
+
 import xbmc
 import xbmcgui
 import xbmcvfs
@@ -7,7 +9,9 @@ from resources.lib.texts import S, T, toast
 # --- CONSTANTS ---
 PROP_RUNNING = "Madnox.IntroPreview.Running"
 PROP_SHOW_PLAYER = "ShowIntroPreview"
+PROP_TOKEN = "Madnox.IntroPreview.Token"  # the newest preview run; an older run's late-start watch stops when it changes
 CONTROL_ID = 541
+LATE_START_TICKS = 150  # 15 s in 0.1 s steps: how long a sent PlayMedia can still start (slow share, sleeping NAS)
 
 class IntroPlayer:
     def __init__(self):
@@ -47,10 +51,10 @@ class IntroPlayer:
         # --- CORRECTED PLAYBACK COMMAND ---
         # Use PlayMedia with the background flag '1' to target the <videowindow> control.
         xbmc.executebuiltin(f'PlayMedia("{self.video_path}",1,noresume)')
-        # A share or slow drive can take seconds to start: wait up to 5 s, but stop waiting as soon as the user
-        # leaves the row. playback_started stays True, so cleanup() always clears the preview and stops the video.
+        # A share or slow drive can take seconds to start: wait up to 15 s, but stop waiting as soon as the user
+        # leaves the row. playback_started stays True, so cleanup() clears the preview and stops the video, also a late one.
         mon = xbmc.Monitor()
-        for _ in range(50):
+        for _ in range(LATE_START_TICKS):
             if (self.player.isPlayingVideo() or mon.waitForAbort(0.1)
                     or not xbmc.getCondVisibility(f'Control.HasFocus({CONTROL_ID})')):
                 break
@@ -67,29 +71,39 @@ class IntroPlayer:
 
     def cleanup(self):
         # Only perform cleanup if playback was actually initiated.
-        if self.playback_started:
-            xbmcgui.Window(10000).clearProperty(PROP_SHOW_PLAYER)
-            mon = xbmc.Monitor()
-            if not self.player.isPlayingVideo():
-                mon.waitForAbort(0.5)  # a late start (slow share) still gets caught and stopped
+        home = xbmcgui.Window(10000)
+        token = home.getProperty(PROP_TOKEN)
+        # Always clear the master running flag first, so the next preview can start while this one watches below.
+        home.clearProperty(PROP_RUNNING)
+        if not self.playback_started:
+            return
+        home.clearProperty(PROP_SHOW_PLAYER)
+        mon = xbmc.Monitor()
+        name = self.video_path.replace('\\', '/').rsplit('/', 1)[-1]
+        # The PlayMedia already sent can still start after the user left the row: watch for it up to 15 s and stop
+        # it then. Ends early when a newer preview takes over (its own token) or another video is playing.
+        for _ in range(LATE_START_TICKS):
+            if home.getProperty(PROP_TOKEN) != token:
+                return
             if self.player.isPlayingVideo():
                 try:
                     playing = self.player.getPlayingFile()
                 except RuntimeError:
                     playing = ''
-                name = self.video_path.replace('\\', '/').rsplit('/', 1)[-1]
                 if not playing or playing.replace('\\', '/').endswith(name):
                     self.player.stop()
                     mon.waitForAbort(0.5)  # delay to prevent add-on conflicts
-        
-        # Always clear the master running flag on exit.
-        xbmcgui.Window(10000).clearProperty(PROP_RUNNING)
+                return
+            if mon.waitForAbort(0.1):
+                return
 
 def run(params=None):
     # --- SINGLETON CHECK ---
     if xbmcgui.Window(10000).getProperty(PROP_RUNNING) == "true":
         return
     xbmcgui.Window(10000).setProperty(PROP_RUNNING, "true")
+
+    xbmcgui.Window(10000).setProperty(PROP_TOKEN, repr(time.time()))
 
     player_instance = IntroPlayer()
     try:
