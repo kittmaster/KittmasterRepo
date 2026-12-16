@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<addon id="skin.madnox" version="21.40.01" name="Madnox" provider-name="Kittmaster">
+<addon id="skin.madnox" version="21.40.02" name="Madnox" provider-name="Kittmaster">
 	<requires>
 		<import addon="xbmc.gui" version="5.17.0" />
 		<import addon="script.skin.madnox" version="1.0.10" />
@@ -273,6 +273,9 @@
 			<screenshot>resources/screenshots/screenshot-10.jpg</screenshot>
 		</assets>
 		<news>
+v21.40.02 (Kodi Omega)
+- Removed an unused folder of record label images (620 files); record labels come from the resource.images.recordlabels.white add-on
+
 v21.40.01 (Kodi Omega)
 - Maintenance and the optional extras installer moved to the separate Madnox Tools add-on (KittmasterRepo). Skin settings > Advanced shows them only when Tools is installed, and offers "Get Madnox Tools" otherwise
 

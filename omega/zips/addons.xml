@@ -329,7 +329,7 @@ v1.0.9 - First release in the Kodi repository: the background scripts of the Mad
 			<logo>resources/logo.png</logo>
 		</assets>
 	</extension>
-</addon><addon id="skin.madnox" version="21.40.01" name="Madnox" provider-name="Kittmaster">
+</addon><addon id="skin.madnox" version="21.40.02" name="Madnox" provider-name="Kittmaster">
 	<requires>
 		<import addon="xbmc.gui" version="5.17.0" />
 		<import addon="script.skin.madnox" version="1.0.10" />
@@ -603,6 +603,9 @@ v1.0.9 - First release in the Kodi repository: the background scripts of the Mad
 			<screenshot>resources/screenshots/screenshot-10.jpg</screenshot>
 		</assets>
 		<news>
+v21.40.02 (Kodi Omega)
+- Removed an unused folder of record label images (620 files); record labels come from the resource.images.recordlabels.white add-on
+
 v21.40.01 (Kodi Omega)
 - Maintenance and the optional extras installer moved to the separate Madnox Tools add-on (KittmasterRepo). Skin settings &gt; Advanced shows them only when Tools is installed, and offers "Get Madnox Tools" otherwise
 
