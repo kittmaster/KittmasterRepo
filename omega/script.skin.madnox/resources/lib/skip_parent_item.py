@@ -2,6 +2,8 @@ import time
 import xbmc
 import xbmcgui
 
+from resources.lib.gui_labels import info
+
 # Moves focus off the ".." (parent folder) item in the media windows.
 #
 # 1. Entering a folder: Kodi lands on item 0 when it has no remembered selection, and with
@@ -39,7 +41,7 @@ VIEW_IDS = list(range(50, 100)) + list(range(500, 600))
 def _active_view(hint):
     # The focused control is the view almost always, but Kodi can report no focus at all
     # (window opened behind another app), so fall back to whichever view is visible.
-    focused = xbmc.getInfoLabel("System.CurrentControlId")
+    focused = info("System.CurrentControlId")
     if focused.isdigit() and int(focused) in VIEW_IDS:
         return int(focused)
     if hint and xbmc.getCondVisibility(f"Control.IsVisible({hint})"):
@@ -88,8 +90,8 @@ def run(params):
             continue
         invisible_count = 0
 
-        path = xbmc.getInfoLabel("Container.FolderPath")
-        mode = xbmc.getInfoLabel("Container.Viewmode")
+        path = info("Container.FolderPath")
+        mode = info("Container.Viewmode")
         if path != last_path:
             last_path = path
             last_mode = mode

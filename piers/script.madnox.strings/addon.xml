@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<addon id="script.madnox.strings" name="Madnox Strings" version="1.0.0" provider-name="Kittmaster">
+<addon id="script.madnox.strings" name="Madnox Strings" version="1.0.1" provider-name="Kittmaster">
     <requires>
         <import addon="xbmc.python" version="3.1.1"/>
     </requires>
@@ -10,7 +10,8 @@
         <license>GPL-2.0-or-later</license>
         <website>https://github.com/kittmaster/KittmasterRepo</website>
         <platform>all</platform>
-        <news>v1.0.0 - First release: the extra on-screen text of the Madnox skin and its helper, in 77 languages</news>
+        <news>v1.0.1 - Texts for Madnox Tools, the TMDb Helper question and the YouTube search question
+v1.0.0 - First release: the extra on-screen text of the Madnox skin and its helper, in 77 languages</news>
         <assets>
             <icon>icon.png</icon>
         </assets>

@@ -32,6 +32,21 @@ def _log(msg, level=xbmc.LOGINFO):
     xbmc.log(f'[Madnox Search] {msg}', level)
 
 
+def _youtube_allowed():
+    """The YouTube row reads YouTube's own API key setting, so the user is asked once first (kodi-review 2026-12-16).
+    Skin bools SearchYouTube (yes) / SearchYouTubeAsked; a Skin settings reset asks again."""
+    if xbmc.getCondVisibility('Skin.HasSetting(SearchYouTube)'):
+        return True
+    if xbmc.getCondVisibility('Skin.HasSetting(SearchYouTubeAsked)'):
+        return False
+    xbmc.executebuiltin('Skin.SetBool(SearchYouTubeAsked)')
+    text = xbmcaddon.Addon('script.madnox.strings').getLocalizedString(32619)
+    if xbmcgui.Dialog().yesno('YouTube', text):
+        xbmc.executebuiltin('Skin.SetBool(SearchYouTube)')
+        return True
+    return False
+
+
 def _youtube_has_key():
     """YouTube without the user's own API key pops a 'key requirement' dialog on every search (seen in Omega
     2026-10-18), so the row is only probed when a key is set (add-on setting or api_keys.json). Read-only."""
@@ -99,19 +114,23 @@ def run(params=None):
         return
     encoded = quote_plus(term)
     HOME.setProperty(PROP + 'Term', term)
+    # asked here, before the threads, so the one-time question is a normal modal dialog
+    youtube_ok = (xbmc.getCondVisibility('System.AddonIsEnabled(plugin.video.youtube)') and _youtube_allowed()
+                  and _youtube_has_key())
 
     def check(key, addon, build):
         if not xbmc.getCondVisibility(f'System.AddonIsEnabled({addon})'):
             return
-        if key == 'youtube' and not _youtube_has_key():
-            _log('youtube: skipped (no API key set)')
+        if key == 'youtube' and not youtube_ok:
+            _log('youtube: skipped (not allowed or no API key set)', xbmc.LOGDEBUG)
             return
         url = build(encoded)
         found = _has_results(url)
         # a newer search started meanwhile: don't publish a stale URL
         if found and HOME.getProperty(PROP + 'Term') == term:
             HOME.setProperty(PROP + key, url)
-        _log(f'{key}: {"results" if found else "none"} for {term!r}')
+        # never the search term itself: users post kodi.log publicly (kodi-review 2026-12-16)
+        _log(f'{key}: {"results" if found else "none"}', xbmc.LOGDEBUG)
 
     threads = [threading.Thread(target=check, args=(k, a, b)) for k, (a, b) in SOURCES.items()]
     for t in threads:

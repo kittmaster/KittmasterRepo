@@ -2,6 +2,8 @@ import xbmc
 import xbmcgui
 import time
 
+from resources.lib.gui_labels import info
+
 # --- CONFIGURATION ---
 SUPPORTED_VIEWS = {
     50:  "View50VideoPreviewWindow",   51:  "View51VideoPreviewWindow",   52:  "View52VideoPreviewWindow",
@@ -42,7 +44,7 @@ def log_error(msg):
 def is_playing_file(path):
     """True if Kodi is currently playing exactly this file. Uses the infolabel instead of
     Player().getPlayingFile(), which throws (and logs an exception) while playback is ending."""
-    return bool(path) and xbmc.getInfoLabel('Player.FilenameAndPath') == path
+    return bool(path) and info('Player.FilenameAndPath') == path
 
 def is_busy():
     """True while Kodi's busy spinner is up (e.g. a cold NFS trailer start). It is a modal dialog,
@@ -113,7 +115,7 @@ class TrailerMonitor(xbmc.Monitor):
                     continue
 
                 # Check for list item movement
-                current_path = xbmc.getInfoLabel('ListItem.Path')
+                current_path = info('ListItem.Path')
                 
                 if current_path != last_path:
                     log_debug(f"Path changed from '{last_path}' to '{current_path}'. Starting stabilization.")
@@ -130,14 +132,14 @@ class TrailerMonitor(xbmc.Monitor):
                            xbmcgui.getCurrentWindowId() != VIDEOS_WINDOW_ID or \
                            not self.get_active_view() or \
                            not xbmc.getCondVisibility(f'Control.HasFocus({active_view})') or \
-                           xbmc.getInfoLabel('ListItem.Path') != current_path:
+                           info('ListItem.Path') != current_path:
                             log_debug(f"Stability check failed at iteration {i}. Aborting.")
                             stable = False
                             break
                         xbmc.sleep(100)
                     
                     if stable:
-                        trailer_url = xbmc.getInfoLabel('ListItem.Trailer')
+                        trailer_url = info('ListItem.Trailer')
                         log_debug(f"UI Stable. Trailer detected: {trailer_url}")
                         if trailer_url:
                             trailer_url = trailer_url.strip('"')

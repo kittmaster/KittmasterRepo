@@ -12,6 +12,7 @@ SKIN_ADDON_ID = 'skin.madnox'              # Your skin's addon ID
 # so a single check at boot sees it "missing". Wait this long for it to come back before warning.
 GRACE_SECONDS = 90
 RUNNING_PROP = 'Madnox.TMDbCheckRunning'
+SKIP_PROP = 'Madnox.TMDbSkip'
 
 def get_skin_addon():
     """Returns the xbmcaddon.Addon object for the current skin."""
@@ -54,7 +55,8 @@ def show_critical_plugin_dialog(grace=GRACE_SECONDS):
 
     # Home.xml re-fires the check on every Home load; only one waiter at a time
     home = xbmcgui.Window(10000)
-    if home.getProperty(RUNNING_PROP):
+    # The user chose "Continue without it" (or Back) this session: never ask again until Kodi restarts
+    if home.getProperty(SKIP_PROP) or home.getProperty(RUNNING_PROP):
         return
     home.setProperty(RUNNING_PROP, 'true')
     try:
@@ -66,11 +68,18 @@ def show_critical_plugin_dialog(grace=GRACE_SECONDS):
                 return
             xbmc.log(f"[tmdb_validation] Critical plugin '{ADDON_ID}' still NOT enabled. Showing dialog.", xbmc.LOGWARNING)
 
-            if not dialog.yesno(T(32474), T(32473, addon_name), yeslabel=T(32477), nolabel=S(13012)):
-                xbmc.log(f"[tmdb_validation] User chose 'Exit Kodi'. Quitting Kodi.", xbmc.LOGDEBUG)
+            # Three buttons (kodi-review 2026-12-16): Exit only on its own button; Back (-1) or Continue (0) skips the
+            # question for this session, Retry (2) waits again
+            choice = dialog.yesnocustom(T(32474), T(32473, addon_name), T(32477), nolabel=T(32618), yeslabel=S(13012))
+            if choice == 1:
+                xbmc.log("[tmdb_validation] User chose 'Exit Kodi'. Quitting Kodi.", xbmc.LOGDEBUG)
                 xbmc.executebuiltin("Quit()")
                 sys.exit(0)
-            xbmc.log(f"[tmdb_validation] User chose 'Retry'. Waiting again.", xbmc.LOGDEBUG)
+            if choice != 2:
+                xbmc.log("[tmdb_validation] User chose to continue without it this session.", xbmc.LOGDEBUG)
+                home.setProperty(SKIP_PROP, 'true')
+                return
+            xbmc.log("[tmdb_validation] User chose 'Retry'. Waiting again.", xbmc.LOGDEBUG)
         xbmc.log(f"[tmdb_validation] Critical plugin '{ADDON_ID}' is ENABLED. No further action needed.", xbmc.LOGDEBUG)
     finally:
         home.clearProperty(RUNNING_PROP)

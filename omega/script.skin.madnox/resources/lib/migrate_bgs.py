@@ -442,6 +442,10 @@ def run(params=None):
         return
 
     for filename in os.listdir(userdata_dir):
+        # This skin's menus only (skin.madnox.properties, skin.madnox-<group>.DATA.xml): other skins' special://skin/
+        # paths point at their own images and must never be repointed (kodi-review 2026-12-16)
+        if not filename.lower().startswith('skin.madnox'):
+            continue
         file_path = os.path.join(userdata_dir, filename)
 
         # Only touch regular files

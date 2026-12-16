@@ -104,7 +104,7 @@ v0.4.0 (2025-03-23)
 			<icon>icon.png</icon>
 		</assets>
 	</extension>
-</addon><addon id="script.madnox.strings" name="Madnox Strings" version="1.0.0" provider-name="Kittmaster">
+</addon><addon id="script.madnox.strings" name="Madnox Strings" version="1.0.1" provider-name="Kittmaster">
     <requires>
         <import addon="xbmc.python" version="3.1.1" />
     </requires>
@@ -115,7 +115,8 @@ v0.4.0 (2025-03-23)
         <license>GPL-2.0-or-later</license>
         <website>https://github.com/kittmaster/KittmasterRepo</website>
         <platform>all</platform>
-        <news>v1.0.0 - First release: the extra on-screen text of the Madnox skin and its helper, in 77 languages</news>
+        <news>v1.0.1 - Texts for Madnox Tools, the TMDb Helper question and the YouTube search question
+v1.0.0 - First release: the extra on-screen text of the Madnox skin and its helper, in 77 languages</news>
         <assets>
             <icon>icon.png</icon>
         </assets>
@@ -176,11 +177,11 @@ v0.4.0 (2025-03-23)
         </assets>
         <news>Added TMDB language options</news>
     </extension>
-</addon><addon id="script.skin.madnox" name="Madnox Skin Helper" version="1.1.1" provider-name="Kittmaster">
+</addon><addon id="script.skin.madnox" name="Madnox Skin Helper" version="1.1.2" provider-name="Kittmaster">
 
     <requires>
         <import addon="xbmc.python" version="3.1.1" />
-        <import addon="script.madnox.strings" version="1.0.0" />
+        <import addon="script.madnox.strings" version="1.0.1" />
     </requires>
     <extension point="xbmc.python.script" library="default.py" />
     <extension point="xbmc.python.pluginsource" library="plugin.py">
@@ -234,7 +235,8 @@ v0.4.0 (2025-03-23)
         <website>https://github.com/kittmaster/KittmasterRepo</website>
 
         <platform>all</platform>
-		<news>v1.1.1 - Maintenance and the optional extras installer moved to the separate Madnox Tools add-on (script.madnox.tools)
+		<news>v1.1.2 - Review fixes: safe preset import, TMDb Helper question no longer quits Kodi on Back, background repair touches only Madnox menus, search terms kept out of the log, YouTube search asks first, list reads on Kodi's main thread, trailers with a comma in the path play
+v1.1.1 - Maintenance and the optional extras installer moved to the separate Madnox Tools add-on (script.madnox.tools)
 v1.1.0 - First release in the Kodi repository: the background scripts of the Madnox skin - setup wizard, looks and presets, widget tools, cinema mode, trailers and collection tools</news>
 		<assets>
 			<icon>icon.png</icon>

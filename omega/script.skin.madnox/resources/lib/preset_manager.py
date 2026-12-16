@@ -114,6 +114,9 @@ def _parse_preset(text):
         if data.get('format') != FORMAT or not isinstance(data.get('settings'), dict):
             return None
         menus = data.get('menus') if isinstance(data.get('menus'), dict) else None
+        if menus is not None and not _menus_ok(menus):
+            _log('preset refused: a bundled menu file has an unsafe name')
+            return None
         return data.get('name', ''), data.get('created', ''), data['settings'], menus
     settings = _settings_from_xml(text)
     return ('', '', settings, None) if settings else None
@@ -128,8 +131,15 @@ def _lane():
 
 
 def _is_menu_file(name):
-    low = name.lower()
-    return low.startswith('skin.madnox') and low.endswith(('.json', '.xml', '.properties'))
+    # A plain file name of this skin's menus only: no folders, no "..", so a shared preset can never write
+    # outside the Skin Shortcuts folder (kodi-review 2026-12-16)
+    return isinstance(name, str) and re.fullmatch(r'skin\.madnox[\w.\-]*\.(?:json|xml|properties)', name, re.I) is not None
+
+
+def _menus_ok(menus):
+    """True when every bundled menu file has a safe name and text content."""
+    files = menus.get('files') if isinstance(menus, dict) else None
+    return isinstance(files, dict) and all(_is_menu_file(f) and isinstance(t, str) for f, t in files.items())
 
 
 def _current_menus():
@@ -143,6 +153,9 @@ def _current_menus():
 
 def _restore_menus(menus):
     """Write the bundled menu files back (removing ones the bundle lacks) and drop the hashes."""
+    if not _menus_ok(menus):
+        _log('menus not restored: a bundled menu file has an unsafe name')
+        return False
     _dirs, files = xbmcvfs.listdir(SS_DIR) if xbmcvfs.exists(SS_DIR) else ([], [])
     hash_file = 'skin.madnox.hashes' if _lane() == 'v3' else 'skin.madnox.hash'  # each lane's own hash only
     for f in files:

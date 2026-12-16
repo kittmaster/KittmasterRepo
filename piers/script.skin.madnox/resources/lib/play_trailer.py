@@ -18,7 +18,8 @@ def run(params):
 
     # Proceed with playback
     xbmc.executebuiltin("Dialog.Close(MovieInformation)")
-    xbmc.executebuiltin(f"PlayMedia({trailer_path})")
+    # Player().play, not the PlayMedia builtin: a comma in the path ("Good, the Bad ...") cut it there
+    xbmc.Player().play(trailer_path)
 
     monitor = xbmc.Monitor()
     xbmc.sleep(1000)

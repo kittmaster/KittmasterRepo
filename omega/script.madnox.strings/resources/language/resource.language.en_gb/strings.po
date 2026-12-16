@@ -3,7 +3,7 @@
 # Addon id: script.madnox.strings
 # Addon Provider: Kittmaster
 # ALL NEW MADNOX STRINGS GO HERE (not in skin.madnox 31000-31999). Id range 32000-32999.
-# Next free: 32618 (32000 = add-on self-test). Add every new id to all language folders too; keep Piers + Omega identical.
+# Next free: 32620 (32000 = add-on self-test). Add every new id to all language folders too; keep Piers + Omega identical.
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
@@ -3050,4 +3050,14 @@ msgstr ""
 #: skin.madnox:/16x9/Includes_Settings.xml
 msgctxt "#32617"
 msgid "Install Madnox Tools from KittmasterRepo: the Maintenance page (clean packages, cache and thumbnails) and the optional extras installer."
+msgstr ""
+
+#: script.skin.madnox:/resources/lib/tmdb_installed_validation.py
+msgctxt "#32618"
+msgid "Continue without it"
+msgstr ""
+
+#: script.skin.madnox:/resources/lib/search_prepare.py
+msgctxt "#32619"
+msgid "Show YouTube results in Search too? Madnox then reads whether the YouTube add-on has your own API key set, so it never asks you for one during a search. You are asked once; a Skin settings reset asks again."
 msgstr ""

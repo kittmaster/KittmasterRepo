@@ -5,6 +5,8 @@ import xbmc
 import xbmcgui
 import threading
 
+from resources.lib.gui_labels import info
+
 GLOBAL_SET_VIEW_KEY = 'GlobalSetView'
 LAST_APPLIED_KEY    = 'CollectionViewSync.LastApplied'
 LOCK_KEY            = 'CollectionViewSync.Applying'
@@ -18,13 +20,13 @@ def _home():
 
 
 def _get_folder_path():
-    return xbmc.getInfoLabel('Container.FolderPath')
+    return info('Container.FolderPath')
 
 
 def _get_global_view():
     val = _home().getProperty(GLOBAL_SET_VIEW_KEY)
     if not val:
-        val = xbmc.getInfoLabel(f'Skin.String({GLOBAL_SET_VIEW_KEY})')
+        val = info(f'Skin.String({GLOBAL_SET_VIEW_KEY})')
         if val:
             _home().setProperty(GLOBAL_SET_VIEW_KEY, val)
             xbmc.log(f'{TAG} _get_global_view() loaded from Skin.String = "{val}"', xbmc.LOGINFO)

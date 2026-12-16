@@ -2,6 +2,8 @@ import json
 import xbmc
 import time
 
+from resources.lib.gui_labels import info
+
 # Video info dialog: while a related list (Next Up, Sets, Director, Writer, Similar) has focus, the header
 # shows the FOCUSED item (Container.ListItem.*), so its ratings must too. Plain ListItem.* and the
 # TMDbHelper.ListItem.* window properties both stay on the dialog's main item. Seasons (1050) and the
@@ -25,8 +27,8 @@ LIST_RATINGS = {
 def _library_ratings():
     """All named ratings of the focused list item, from the video library (lists built by
     script.skinvariables / TMDb Helper carry only one rating on the item itself). {} if not a library item."""
-    dbid = xbmc.getInfoLabel("Container.ListItem.DBID")
-    kind = xbmc.getInfoLabel("Container.ListItem.DBType").lower()
+    dbid = info("Container.ListItem.DBID")
+    kind = info("Container.ListItem.DBType").lower()
     method = {'movie': ('VideoLibrary.GetMovieDetails', 'movieid', 'moviedetails'),
               'tvshow': ('VideoLibrary.GetTVShowDetails', 'tvshowid', 'tvshowdetails'),
               'episode': ('VideoLibrary.GetEpisodeDetails', 'episodeid', 'episodedetails')}.get(kind)
@@ -50,11 +52,11 @@ def _library_ratings():
 def _item_key():
     """Identity of whatever the ratings should describe right now (main item or focused list item)."""
     if xbmc.getCondVisibility(LIST_FOCUS):
-        return "list|%s|%s|%s|%s" % (xbmc.getInfoLabel("System.CurrentControlID"),
-                                     xbmc.getInfoLabel("Container.ListItem.DBID"),
-                                     xbmc.getInfoLabel("Container.ListItem.Label"),
-                                     xbmc.getInfoLabel("Container.ListItem.Year"))
-    return "main|%s|%s" % (xbmc.getInfoLabel("ListItem.DBID"), xbmc.getInfoLabel("ListItem.Label"))
+        return "list|%s|%s|%s|%s" % (info("System.CurrentControlID"),
+                                     info("Container.ListItem.DBID"),
+                                     info("Container.ListItem.Label"),
+                                     info("Container.ListItem.Year"))
+    return "main|%s|%s" % (info("ListItem.DBID"), info("ListItem.Label"))
 
 
 def calculate_and_set_ratings(params):
@@ -84,7 +86,7 @@ def calculate_and_set_ratings(params):
     li = "Container.ListItem" if on_list else "ListItem"
 
     def helper(name):
-        return "" if on_list else xbmc.getInfoLabel(f'Window(Home).Property(TMDbHelper.ListItem.{name})')
+        return "" if on_list else info(f'Window(Home).Property(TMDbHelper.ListItem.{name})')
 
     def scaled(raw):
         v = float(raw)
@@ -103,11 +105,11 @@ def calculate_and_set_ratings(params):
         v = lib.get(name)
         if v:
             return f"{float(v):.1f}"
-        return xbmc.getInfoLabel(f'{li}.Rating({name})') if on_list else ""
+        return info(f'{li}.Rating({name})') if on_list else ""
 
     want['InfoDialog.List.top250'] = ""
     if on_list:
-        top = lib.get('_top250') or xbmc.getInfoLabel(f'{li}.Top250')
+        top = lib.get('_top250') or info(f'{li}.Top250')
         if str(top) not in ('', '0'):
             want['InfoDialog.List.top250'] = str(top)
         for out, sources in LIST_RATINGS.items():
@@ -138,25 +140,25 @@ def calculate_and_set_ratings(params):
         want['InfoDialog.List.rtaudience.icon'] = 'flags/ratings/popcorn.png' if p >= 60 else 'flags/ratings/popcorn2.png'
 
     # --- 3. TMDb ---
-    tmdb = (xbmc.getInfoLabel(f'{li}.Property(TMDb_Rating)') or helper('TMDb_Rating')
-            or named('themoviedb') or xbmc.getInfoLabel(f'{li}.Rating(themoviedb)'))
+    tmdb = (info(f'{li}.Property(TMDb_Rating)') or helper('TMDb_Rating')
+            or named('themoviedb') or info(f'{li}.Rating(themoviedb)'))
     # Library lists built by script.skinvariables (Director, Writer) carry only Kodi's default rating
     # (the scraper's, TMDb for this library); the stars already use it, so the TMDb chip does too.
     if not tmdb and on_list:
-        tmdb = xbmc.getInfoLabel(f'{li}.Rating')
+        tmdb = info(f'{li}.Rating')
     try:
         if tmdb: want[out_tmdb] = scaled(tmdb)
     except ValueError: pass
 
     # --- 4. IMDb ---
-    imdb = helper('IMDb_Rating') or named('imdb') or xbmc.getInfoLabel(f'{li}.Rating(imdb)')
+    imdb = helper('IMDb_Rating') or named('imdb') or info(f'{li}.Rating(imdb)')
     try:
         if imdb: want[out_imdb] = scaled(imdb)
     except ValueError: pass
 
     # --- 5. User/Star Ratings ---
-    user = (xbmc.getInfoLabel(f'{li}.Property(TMDb_Rating)') or helper('TMDb_Rating')
-            or xbmc.getInfoLabel(f'{li}.Rating(themoviedb)') or xbmc.getInfoLabel(f'{li}.Rating'))
+    user = (info(f'{li}.Property(TMDb_Rating)') or helper('TMDb_Rating')
+            or info(f'{li}.Rating(themoviedb)') or info(f'{li}.Rating'))
     try:
         if user:
             n = float(user)
@@ -169,8 +171,8 @@ def calculate_and_set_ratings(params):
     except ValueError: pass
 
     # Nothing changed and the row is already shown: leave it alone (no hide/redraw flicker).
-    current = {p: xbmc.getInfoLabel(f'Window(Home).Property({p})') for p in want}
-    if current == want and xbmc.getInfoLabel(f'Window(Home).Property({out_ready})') == 'true':
+    current = {p: info(f'Window(Home).Property({p})') for p in want}
+    if current == want and info(f'Window(Home).Property({out_ready})') == 'true':
         return
 
     # CLEAR the ready flag first — this hides the grouplist; setting it again last forces a fresh layout pass
@@ -193,7 +195,7 @@ def run(params):
         # or moving along one. Recalculates twice more after a change, as list items fill in late.
         # Ends when the dialog closes. Its own lock, so the library HUD monitor is not affected.
         lock = 'RatingDialogWatcher'
-        if xbmc.getInfoLabel(f'Window(Home).Property({lock})') == 'true':
+        if info(f'Window(Home).Property({lock})') == 'true':
             return
         xbmc.executebuiltin(f'SetProperty({lock},true,Home)')
         last_key, settle, gone = None, 0, 0
@@ -222,7 +224,7 @@ def run(params):
         window_id = params.get("window_id", "98")
         
         # MUTEX LOCK: Ensure only one monitor loop runs at a time
-        if xbmc.getInfoLabel('Window(Home).Property(RatingScriptIsRunning)') == 'true':
+        if info('Window(Home).Property(RatingScriptIsRunning)') == 'true':
             return
         xbmc.executebuiltin('SetProperty(RatingScriptIsRunning,true,Home)')
         
@@ -240,7 +242,7 @@ def run(params):
                 else:
                     invisible_count = 0
 
-                curr_dbid = xbmc.getInfoLabel("ListItem.DBID")
+                curr_dbid = info("ListItem.DBID")
                 
                 if curr_dbid and curr_dbid != last_dbid:
                     calculate_and_set_ratings(params)
@@ -262,12 +264,12 @@ def run(params):
         # longer on return-from-person path (properties were previously populated)
         # so ListItem has time to restore to movie context.
         out_ready = params.get("output_ready", "InfoDialog.Ratings.Ready")
-        is_return_trip = xbmc.getInfoLabel(f"Window(Home).Property({out_ready})") == 'true'
+        is_return_trip = info(f"Window(Home).Property({out_ready})") == 'true'
         debounce = 0.65 if is_return_trip else 0.15
 
         if not monitor.waitForAbort(debounce):
 
-            current_id = xbmc.getInfoLabel("Window(Home).Property(RatingExecID)")
+            current_id = info("Window(Home).Property(RatingExecID)")
             if current_id != exec_id:
                 return
 
