@@ -21,7 +21,7 @@
 		<platform>all</platform>
 		<license>Creative Commons Attribution 3.0</license>
 	</extension>
-</addon><addon id="resource.images.skin.madnox" version="1.0.3" name="Madnox Skin Image Resources" provider-name="Kittmaster">
+</addon><addon id="resource.images.skin.madnox" version="1.0.4" name="Madnox Skin Image Resources" provider-name="Kittmaster">
     <requires>
         
         <import addon="kodi.resource" version="1.0.0" />
@@ -33,9 +33,11 @@
         <summary lang="en_GB">Image resources and extras for the Madnox skin</summary>
         <description lang="en_GB">This addon contains the extra backgrounds, cdart, icons, and genres required by the Madnox skin. It has been separated to optimize the main skin installation size.</description>
         <platform>all</platform>
-        <license>CC BY-SA 4.0, GNU GENERAL PUBLIC LICENSE Version 2.0</license>
+        <license>GPL-2.0-only AND CC-BY-SA-4.0</license>
         <forum>https://forum.kodi.tv/forumdisplay.php?fid=314</forum>
         <source>https://github.com/kittmaster/KittmasterRepo</source>
+        <news>v1.0.4
+- Added the licence file, written the licence as SPDX and saved text files with Unix line endings</news>
         <assets>
             <icon>icon.png</icon>
             <fanart>fanart.jpg</fanart>
@@ -177,7 +179,7 @@ v1.0.0 - First release: the extra on-screen text of the Madnox skin and its help
         </assets>
         <news>Added TMDB language options</news>
     </extension>
-</addon><addon id="script.skin.madnox" name="Madnox Skin Helper" version="1.0.11" provider-name="Kittmaster">
+</addon><addon id="script.skin.madnox" name="Madnox Skin Helper" version="1.0.12" provider-name="Kittmaster">
 
     <requires>
         <import addon="xbmc.python" version="3.0.1" />
@@ -235,7 +237,8 @@ v1.0.0 - First release: the extra on-screen text of the Madnox skin and its help
         <website>https://github.com/kittmaster/KittmasterRepo</website>
 
         <platform>all</platform>
-		<news>v1.0.11 - Review fixes: safe preset import, TMDb Helper question no longer quits Kodi on Back, background repair touches only Madnox menus, search terms kept out of the log, YouTube search asks first, list reads on Kodi's main thread, trailers with a comma in the path play
+		<news>v1.0.12 - Review fixes: Kids mode reads full ratings ("Rated R for ...") correctly, Looks always save an undo backup, the Kodi log is read only when you open the viewer, letter jump, Hub arrows and Play all read lists on Kodi's main thread, settings search no longer logs what you type, reopening a set after leaving it with Home shows it, undo keeps text with a comma
+v1.0.11 - Review fixes: safe preset import, TMDb Helper question no longer quits Kodi on Back, background repair touches only Madnox menus, search terms kept out of the log, YouTube search asks first, list reads on Kodi's main thread, trailers with a comma in the path play
 v1.0.10 - Maintenance and the optional extras installer moved to the separate Madnox Tools add-on (script.madnox.tools)
 v1.0.9 - First release in the Kodi repository: the background scripts of the Madnox skin - setup wizard, looks and presets, widget tools, cinema mode, trailers and collection tools</news>
 		<assets>
@@ -329,11 +332,11 @@ v1.0.9 - First release in the Kodi repository: the background scripts of the Mad
 			<logo>resources/logo.png</logo>
 		</assets>
 	</extension>
-</addon><addon id="skin.madnox" version="21.40.02" name="Madnox" provider-name="Kittmaster">
+</addon><addon id="skin.madnox" version="21.40.03" name="Madnox" provider-name="Kittmaster">
 	<requires>
 		<import addon="xbmc.gui" version="5.17.0" />
-		<import addon="script.skin.madnox" version="1.0.10" />
-		<import addon="script.madnox.strings" version="1.0.0" />
+		<import addon="script.skin.madnox" version="1.0.12" />
+		<import addon="script.madnox.strings" version="1.0.1" />
 		<import addon="screensaver.madnox" version="1.0.0" />
 		<import addon="resource.images.skin.madnox" version="1.0.2" />
 		<import addon="script.skinshortcuts" version="1.0.17" />
@@ -584,7 +587,7 @@ v1.0.9 - First release in the Kodi repository: the background scripts of the Mad
 		<disclaimer lang="zh_HK">Madnox 是由 Mike_Doc、schimi2k 和 MeowMoo 開發的 Aeon Madnox 的繼承者。這是一款基於 djh_ 的 Aeon 以及 BigNoid 和 phil65 的 Aeon Nox 4 設計的面板（Skin）。特別鳴謝 Mr. V。所有功勞歸於這些面板和模組的創作者。</disclaimer>
 		<disclaimer lang="zh_TW">Madnox 是由 Mike_Doc、schimi2k 和 MeowMoo 開發的 Aeon Madnox 的繼承者。這是一款基於 djh_ 的 Aeon 以及 BigNoid 和 phil65 的 Aeon Nox 4 設計的面板（Skin）。特別鳴謝 Mr. V。所有功勞歸於這些面板和模組的創作者。</disclaimer>
 		<platform>all</platform>
-		<license>CC BY-SA 4.0, GNU GENERAL PUBLIC LICENSE Version 2.0</license>
+		<license>GPL-2.0-only AND CC-BY-SA-4.0</license>
 		<forum>https://forum.kodi.tv/forumdisplay.php?fid=314</forum>
 		<source>https://github.com/kittmaster/KittmasterRepo</source>
 		<website>https://github.com/kittmaster/KittmasterRepo</website>
@@ -603,11 +606,14 @@ v1.0.9 - First release in the Kodi repository: the background scripts of the Mad
 			<screenshot>resources/screenshots/screenshot-10.jpg</screenshot>
 		</assets>
 		<news>
+v21.40.03 (Kodi Omega)
+- Kodi repo clean-up (line endings, 8-bit images, SPDX licence); the Kodi log is read only when you open the viewer
+
 v21.40.02 (Kodi Omega)
-- Removed an unused folder of record label images (620 files); record labels come from the resource.images.recordlabels.white add-on
+- Removed 620 unused record label images (they come from resource.images.recordlabels.white)
 
 v21.40.01 (Kodi Omega)
-- Maintenance and the optional extras installer moved to the separate Madnox Tools add-on (KittmasterRepo). Skin settings &gt; Advanced shows them only when Tools is installed, and offers "Get Madnox Tools" otherwise
+- Maintenance and extras moved to the separate Madnox Tools add-on; Advanced settings offers "Get Madnox Tools"
 
 v21.40.00 - Madnox 4 (Kodi Omega)
 - Madnox 4: every screen comes in two styles, Classic (the original look, unchanged) and Modern (glass panels, cleaner menus, more on screen), with a style choice on first run and one-click Looks

@@ -9,8 +9,8 @@ import re
 # Kodi log viewer + System tile count (Event Log page > "Kodi log" pill).
 # Window = Custom_1138_KodiLog.xml opened as a WindowXML over the Event log, so Back / "Events" returns to it.
 #   cmd=open   (default) the viewer
-#   cmd=count  Settings.xml onload: counts this session's errors/warnings into Home properties
-#              MadnoxLog.Errors / MadnoxLog.Warnings / MadnoxLog.TileText (the Event log tile subtitle)
+#   The Event log tile subtitle (Home property MadnoxLog.TileText) is set when the viewer loads the log;
+#   the log is read only when the user opens the viewer (Kodi repo review, 2026-12-16).
 #   cmd=notify_on  Event log hint: switch on Kodi's event + notification logging
 #   cmd=notify_off Event log pill: stop logging pop-ups again
 # Lines are grouped by level + text, so a message repeated 40 times is one row with Count 40
@@ -102,16 +102,6 @@ def tile_text(errors, warnings):
     if warnings:
         return '%s, [COLOR FFE0B04A]%s[/COLOR]' % (S(32134), plural(warnings, 32132, 32133))
     return S(32134)
-
-
-def count():
-    lines = read_lines(log_path())
-    if lines is None:
-        return
-    errors, warnings = counts(parse(lines))
-    HOME.setProperty('MadnoxLog.Errors', str(errors))
-    HOME.setProperty('MadnoxLog.Warnings', str(warnings))
-    HOME.setProperty('MadnoxLog.TileText', tile_text(errors, warnings))
 
 
 def set_setting(setting, value):
@@ -214,7 +204,7 @@ class KodiLogWindow(xbmcgui.WindowXML):
 def run(params):
     cmd = params.get('cmd', 'open')
     if cmd == 'count':
-        count()
+        return  # old Settings.xml onload; the log is read only when the viewer opens
     elif cmd == 'notify_on':
         notify_on()
     elif cmd == 'notify_off':

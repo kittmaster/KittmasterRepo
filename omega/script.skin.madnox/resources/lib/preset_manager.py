@@ -217,8 +217,10 @@ def _auto_backup():
     """Safety net before any load or Look: the current setup (settings + menus), overwriting the previous one."""
     current = _current_settings()
     if current:
-        _write_text(PRESETS_DIR + AUTO_BACKUP, json.dumps(
-            _preset_data(_s(31776), current, menus=_current_menus()), indent=1))
+        xbmcvfs.mkdirs(PRESETS_DIR)  # the folder may not exist yet if Manage Presets was never opened
+        if not _write_text(PRESETS_DIR + AUTO_BACKUP, json.dumps(
+                _preset_data(_s(31776), current, menus=_current_menus()), indent=1)):
+            xbmc.log('[script.skin.madnox] preset auto-backup could not be written', xbmc.LOGWARNING)
 
 
 class PresetManagerUI(xbmcgui.WindowXMLDialog):

@@ -1361,7 +1361,7 @@
 		<value condition="String.IsEqual(ListItem.Property(Level),debug)">FF7D8794</value>
 		<value>FFC9D1D9</value>
 	</variable>
-	<!-- Event log tile subtitle: this session's error/warning count once kodi_log.py cmd=count has run -->
+	<!-- Event log tile subtitle: this session's error/warning count once the Kodi log viewer has been opened (kodi_log.py load) -->
 	<variable name="EventLogTileSubVar">
 		<value condition="!String.IsEmpty(Window(Home).Property(MadnoxLog.TileText))">$INFO[Window(Home).Property(MadnoxLog.TileText)]</value>
 		<value>$LOCALIZE[31691]</value>

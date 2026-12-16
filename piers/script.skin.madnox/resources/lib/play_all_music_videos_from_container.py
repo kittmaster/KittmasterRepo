@@ -1,6 +1,8 @@
 import xbmc
 import json
 
+from resources.lib.gui_labels import info
+
 def json_call(method, **params):
     query = json.dumps({"jsonrpc": "2.0", "method": method, "params": params, "id": 1})
     response = xbmc.executeJSONRPC(query)
@@ -14,7 +16,7 @@ def playall():
     json_call("Playlist.Clear", playlistid=playlistid)
 
     # SAFEGUARD: Ensure it doesn't crash if the container is empty/loading
-    num_items_str = xbmc.getInfoLabel(f"Container({container_id}).NumItems")
+    num_items_str = info(f"Container({container_id}).NumItems")
     num_items = int(num_items_str) if num_items_str.isdigit() else 0
 
     if num_items == 0:
@@ -22,8 +24,8 @@ def playall():
         return
 
     for i in range(num_items):
-        dbid = xbmc.getInfoLabel(f"Container({container_id}).ListItemAbsolute({i}).DBID")
-        url = xbmc.getInfoLabel(f"Container({container_id}).ListItemAbsolute({i}).Filenameandpath")
+        dbid = info(f"Container({container_id}).ListItemAbsolute({i}).DBID")
+        url = info(f"Container({container_id}).ListItemAbsolute({i}).Filenameandpath")
 
         if dbid:
             json_call("Playlist.Add", playlistid=playlistid, item={"musicvideoid": int(dbid)})
@@ -33,7 +35,7 @@ def playall():
     xbmc.sleep(1000) # Changed to xbmc.sleep
 
     # Get first item in the playlist to play explicitly
-    first_video = xbmc.getInfoLabel(f"Playlist({playlistid}).File(0)")
+    first_video = info(f"Playlist({playlistid}).File(0)")
 
     if first_video:
         json_call("Player.Open", item={"playlistid": playlistid, "position": 0}, options={"shuffled": False})

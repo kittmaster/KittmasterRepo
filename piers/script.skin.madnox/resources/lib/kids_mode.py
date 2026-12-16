@@ -74,11 +74,13 @@ def parse(rating):
     r = re.sub(r'RATED\s*', '', r)
     parts = [p.split(':')[-1].strip() for p in r.split('/')]
     for p in parts:
+        # first word only: 'R FOR VIOLENCE' (full MPAA text) is R; 'NOT RATED' / 'UNRATED' stay unrated
+        head = (p.split() or [''])[0]
         for tok, lvl in TV_TOKENS:
-            if p == tok:
+            if head == tok:
                 return 'tv', lvl
         for tok, lvl in FILM_TOKENS:
-            if p == tok:
+            if head == tok:
                 return 'film', lvl
     return None
 

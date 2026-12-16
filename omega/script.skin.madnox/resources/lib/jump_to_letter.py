@@ -13,6 +13,8 @@
 import xbmc
 import xbmcgui
 
+from resources.lib.gui_labels import info
+
 
 # SMS key map: letter -> jumpsms action name
 _SMS_MAP = {
@@ -61,7 +63,7 @@ def run(params):
     # ------------------------------------------------------------------ #
     if letter in ('#', '0', '1', '2', '3', '4', '5', '6', '7', '8', '9'):
         # Descending sort → lastpage puts numbers at end; ascending → firstpage
-        if xbmc.getInfoLabel('Container.SortOrder') == 'Descending':
+        if info('Container.SortOrder') == 'Descending':
             jumpcmd = 'lastpage'
         else:
             jumpcmd = 'firstpage'
@@ -94,6 +96,6 @@ def run(params):
         )
         xbmc.sleep(50)
 
-        current = xbmc.getInfoLabel('ListItem.SortLetter').upper()
+        current = info('ListItem.SortLetter').upper()
         if current == letter:
             break

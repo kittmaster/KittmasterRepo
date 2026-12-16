@@ -26,6 +26,13 @@
 		<onstart>RunScript(script.skin.madnox,action=collection_open,path=$INFO[Container.FolderPath])</onstart>
 	</timer>
 	<timer>
+		<name>madnox_collection_forget</name>
+		<description>Collection completion: leaving the set listing another way (Home, side menu, widget) forgets it, so reopening the set shows it instead of bouncing to the Sets wall</description>
+		<start reset="true">!String.IsEmpty(Window(Home).Property(madnox.cc.open)) + !Player.HasVideo + !Window.IsVisible(DialogVideoInfo.xml) + [!Window.IsActive(videos) | [!String.StartsWith(Container.FolderPath,videodb://movies/sets/) + !String.StartsWith(Container.FolderPath,plugin://script.skin.madnox/)]]</start>
+		<stop>String.IsEmpty(Window(Home).Property(madnox.cc.open))</stop>
+		<onstart>ClearProperty(madnox.cc.open,Home)</onstart>
+	</timer>
+	<timer>
 		<name>madnox_skipchapter</name>
 		<description>Show the Skip intro / recap pill during intro and recap chapters</description>
 		<start reset="true">Player.HasVideo + !Skin.HasSetting(SkipIntroDisabled) + Window.IsActive(fullscreenvideo) + [String.Contains(Player.ChapterName,intro) | String.Contains(Player.ChapterName,opening) | String.Contains(Player.ChapterName,recap) | String.Contains(Player.ChapterName,previously)]</start>

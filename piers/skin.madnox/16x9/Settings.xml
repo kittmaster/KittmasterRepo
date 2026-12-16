@@ -2,7 +2,6 @@
 <window>
 	<defaultcontrol>8001</defaultcontrol>
 	<menucontrol>9050</menucontrol>
-	<onload>RunScript(script.skin.madnox,action=kodi_log,cmd=count)</onload>
 	<controls>
 		<!-- Background -->
 		<include content="BackgroundDefault">

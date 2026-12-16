@@ -1,6 +1,7 @@
 import xbmc
 
 from resources.lib import lane
+from resources.lib.gui_labels import info
 
 # item 13 hub TODO a: the < > arrows beside the hub title move to the previous / next Home menu item that opens as
 # a hub, without going back to Home.
@@ -16,7 +17,7 @@ MENU = 9130
 
 
 def _prop(i, name):
-    return xbmc.getInfoLabel('Container({}).ListItemAbsolute({}).Property({})'.format(MENU, i, name))
+    return info('Container({}).ListItemAbsolute({}).Property({})'.format(MENU, i, name))
 
 
 def _opens_as_hub(i, hub_on):
@@ -33,7 +34,7 @@ def focus_slot():
     """Hub TODO b: opened from a Home grid tile - focus that tile's row. Only the hub item's rows are visible, so the
     visible list with id 1700<slot><n> is the one (v3 n = menu index, v2 n = mainmenu id)."""
     home = 'Window(Home).Property(HubFocusSlot)'
-    slot = xbmc.getInfoLabel(home)
+    slot = info(home)
     xbmc.executebuiltin('ClearProperty(HubFocusSlot,home)')
     if not slot.isdigit():
         return
@@ -54,12 +55,12 @@ def run(params):
     v3 = lane.is_v3()
     key, action, background = ('name', 'action', 'backgroundPath') if v3 else ('submenuVisibility', 'path', 'background')
     try:
-        count = int(xbmc.getInfoLabel('Container({}).NumItems'.format(MENU)) or 0)
+        count = int(info('Container({}).NumItems'.format(MENU)) or 0)
     except ValueError:
         count = 0
     if count < 2:
         return
-    current = xbmc.getInfoLabel('Window(Home).Property(HubItem)')
+    current = info('Window(Home).Property(HubItem)')
     start = next((i for i in range(count) if _prop(i, key) == current), 0)
     hub_on = xbmc.getCondVisibility('Skin.HasSetting(HubMenus)')
     for n in range(1, count):
@@ -69,8 +70,8 @@ def run(params):
         item = 'Container({}).ListItemAbsolute({})'.format(MENU, i)
         props = {
             'HubItem': _prop(i, key),
-            'HubLabel': xbmc.getInfoLabel(item + '.Label'),
-            'HubIcon': xbmc.getInfoLabel(item + '.Icon'),
+            'HubLabel': info(item + '.Label'),
+            'HubIcon': info(item + '.Icon'),
             'HubAction': _prop(i, action),
             'HubBackground': _prop(i, background),
         }

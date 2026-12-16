@@ -316,7 +316,7 @@
 						<width>100</width>
 						<textoffsetx>6</textoffsetx>
 						<label>$LOCALIZE[31426]</label>
-						<align>Left</align>
+						<align>left</align>
 						<visible>!$EXP[ColorPickerKodiSetting]</visible>
 					</control>
 				</control>
@@ -352,7 +352,7 @@
 						<width>100</width>
 						<textoffsetx>6</textoffsetx>
 						<label>$LOCALIZE[13343]</label>
-						<align>Left</align>
+						<align>left</align>
 					</control>
 				</control>
 
@@ -387,7 +387,7 @@
 						<width>110</width>
 						<textoffsetx>6</textoffsetx>
 						<label>$LOCALIZE[13341]</label>
-						<align>Left</align>
+						<align>left</align>
 					</control>
 				</control>
 
@@ -422,7 +422,7 @@
 						<width>110</width>
 						<textoffsetx>6</textoffsetx>
 						<label>$LOCALIZE[762]</label>
-						<align>Left</align>
+						<align>left</align>
 					</control>
 				</control>
 

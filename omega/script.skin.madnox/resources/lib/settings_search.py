@@ -352,7 +352,7 @@ def run(params=None):
         return
     entries = build_index()
     hits = search(entries, text)
-    log('"%s" -> %d hits: %s' % (text, len(hits), ' | '.join('%s (%s)' % (e['label'], e['page']) for e in hits[:8])))
+    log('%d hits' % len(hits))  # never the typed words
     if hits and params.get('pick', '').isdigit() and 0 < int(params['pick']) <= len(hits):
         e = hits[int(params['pick']) - 1]
         jump(e, is_visible(e))
