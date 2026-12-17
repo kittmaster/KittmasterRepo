@@ -1,7 +1,9 @@
 import xbmc
 
-from resources.lib.gui_labels import info
+from resources.lib.gui_labels import info, labels
 from resources.lib.texts import S, T, toast
+
+ITEM_KEY = ('ListItem.DBID', 'ListItem.Title', 'ListItem.Year')
 
 
 class TrailerPlayer(xbmc.Player):
@@ -37,8 +39,9 @@ def run(params):
         toast(S(20410), T(32471))
         return
 
-    # The film whose info screen comes back afterwards: only reopened on that same item
-    dbid = info('ListItem.DBID')
+    # The film whose info screen comes back afterwards: only reopened on that same item. DBID + title + year, so
+    # items outside the library (TMDb Helper widgets, search: no DBID) come back too.
+    before = labels(*ITEM_KEY)
 
     xbmc.executebuiltin("Dialog.Close(MovieInformation)")
     # Player().play, not the PlayMedia builtin: a comma in the path ("Good, the Bad ...") cut it there
@@ -61,5 +64,5 @@ def run(params):
             return
     if monitor.waitForAbort(0.5):
         return
-    if dbid and info('ListItem.DBID') == dbid:
+    if before['ListItem.Title'] and labels(*ITEM_KEY) == before:
         xbmc.executebuiltin("Action(Info)")

@@ -1,6 +1,8 @@
 # --- START OF FILE script_decrement_person.py ---
 import xbmc
 
+from resources.lib.gui_labels import info
+
 # --- MODULE ENTRY POINT ---
 def run(params=None):
     # 1. Self-Clean Ghost Alarms if the dialogs are closed
@@ -44,7 +46,7 @@ def run(params=None):
         current_val = seed_val
 
     # --- Detect Manual Scroll ---
-    item_9004 = xbmc.getInfoLabel("Container(9004).CurrentItem")
+    item_9004 = info("Container(9004).CurrentItem")  # read on Kodi's main thread
     saved_9004 = xbmc.getInfoLabel("Window(Home).Property(AutoScroll_Saved_Person_9004)")
     script_triggered = xbmc.getInfoLabel("Window(Home).Property(AutoScroll_Script_Triggered_Person)") == "true"
     manual_scroll_detected = False

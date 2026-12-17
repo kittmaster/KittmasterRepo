@@ -217,8 +217,32 @@ def open_set(params):
         home.clearProperty('madnox.cc.open')
         xbmc.executebuiltin('Action(ParentDir)')
         return
-    home.setProperty('madnox.cc.open', '%d|%d' % (setid, time.time()))
+    mark = '%d|%d' % (setid, time.time())
+    home.setProperty('madnox.cc.open', mark)
     xbmc.executebuiltin('Container.Update(plugin://script.skin.madnox/?mode=set&setid=%d)' % setid)
+    _forget_when_left(home, setid, mark)
+
+
+def _forget_when_left(home, setid, mark):
+    """Keep madnox.cc.open only while the user is still on this set's listing (or Back on its way to the Sets wall).
+    Leaving another way (Home, side menu, a widget, another folder) clears it, so opening the same set again later
+    shows the set instead of bouncing to the Sets wall (kodi-review 2026-12-16)."""
+    from resources.lib.gui_labels import info
+    mon = xbmc.Monitor()
+    set_path = 'videodb://movies/sets/%d/' % setid
+    for _ in range(7200):  # 1 h at 0.5 s, the old time limit
+        if mon.waitForAbort(0.5) or home.getProperty('madnox.cc.open') != mark:
+            return  # Kodi stops, or Back already used the mark (open_set cleared it)
+        if xbmc.getCondVisibility('Window.IsActive(fullscreenvideo)'):
+            continue  # playing a film from the listing is not leaving it
+        if not xbmc.getCondVisibility('Window.IsActive(Videos)'):
+            break
+        path = info('Container.FolderPath')  # main-thread read
+        on_listing = path.startswith('plugin://script.skin.madnox/') and ('setid=%d' % setid) in path
+        if path and not (on_listing or path.startswith(set_path)):
+            break
+    if home.getProperty('madnox.cc.open') == mark:
+        home.clearProperty('madnox.cc.open')
 
 
 def cycle(params):

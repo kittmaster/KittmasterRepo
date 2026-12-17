@@ -45,7 +45,11 @@ class IntroPlayer:
 
         # Show the video player window and set our flag.
         self.playback_started = True
-        xbmcgui.Window(10000).setProperty(PROP_SHOW_PLAYER, "true")
+        home = xbmcgui.Window(10000)
+        # This run now owns any late start. Set here, not in run(): a run that stops at the focus check above must
+        # leave an older run's late-start watch going (kodi-review 2026-12-17).
+        home.setProperty(PROP_TOKEN, repr(time.time()))
+        home.setProperty(PROP_SHOW_PLAYER, "true")
         xbmc.sleep(500) # Wait for skin animation.
 
         # --- CORRECTED PLAYBACK COMMAND ---
@@ -102,8 +106,6 @@ def run(params=None):
     if xbmcgui.Window(10000).getProperty(PROP_RUNNING) == "true":
         return
     xbmcgui.Window(10000).setProperty(PROP_RUNNING, "true")
-
-    xbmcgui.Window(10000).setProperty(PROP_TOKEN, repr(time.time()))
 
     player_instance = IntroPlayer()
     try:
