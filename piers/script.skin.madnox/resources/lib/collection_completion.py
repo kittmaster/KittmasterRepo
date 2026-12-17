@@ -213,20 +213,26 @@ def open_set(params):
     # from the plugin listing lands on the plain set folder again, step straight back to the Sets wall.
     home = xbmcgui.Window(10000)
     last = home.getProperty('madnox.cc.open').split('|')
-    if len(last) == 2 and last[0] == str(setid) and time.time() - float(last[1] or 0) < 3600:
+    away = home.getProperty(CC_AWAY) == home.getProperty('madnox.cc.open')
+    if len(last) == 2 and last[0] == str(setid) and not away and time.time() - float(last[1] or 0) < 3600:
         home.clearProperty('madnox.cc.open')
         xbmc.executebuiltin('Action(ParentDir)')
         return
     mark = '%d|%d' % (setid, time.time())
+    home.clearProperty(CC_AWAY)
     home.setProperty('madnox.cc.open', mark)
     xbmc.executebuiltin('Container.Update(plugin://script.skin.madnox/?mode=set&setid=%d)' % setid)
     _forget_when_left(home, setid, mark)
 
 
+CC_AWAY = 'madnox.cc.away'
+
+
 def _forget_when_left(home, setid, mark):
-    """Keep madnox.cc.open only while the user is still on this set's listing (or Back on its way to the Sets wall).
-    Leaving another way (Home, side menu, a widget, another folder) clears it, so opening the same set again later
-    shows the set instead of bouncing to the Sets wall (kodi-review 2026-12-16)."""
+    """While the user is away from this set's listing (Home, Settings, another folder), flag the mark as away, so
+    opening the same set again shows the set instead of bouncing to the Sets wall (kodi-review 2026-12-16). Coming back
+    to the listing (Back from a detour) clears the flag, so Back from the list still steps to the Sets wall
+    (kodi-review 2026-12-17)."""
     from resources.lib.gui_labels import info
     mon = xbmc.Monitor()
     set_path = 'videodb://movies/sets/%d/' % setid
@@ -235,14 +241,14 @@ def _forget_when_left(home, setid, mark):
             return  # Kodi stops, or Back already used the mark (open_set cleared it)
         if xbmc.getCondVisibility('Window.IsActive(fullscreenvideo)'):
             continue  # playing a film from the listing is not leaving it
-        if not xbmc.getCondVisibility('Window.IsActive(Videos)'):
-            break
-        path = info('Container.FolderPath')  # main-thread read
-        on_listing = path.startswith('plugin://script.skin.madnox/') and ('setid=%d' % setid) in path
-        if path and not (on_listing or path.startswith(set_path)):
-            break
+        path = info('Container.FolderPath') if xbmc.getCondVisibility('Window.IsActive(Videos)') else 'away'
+        if path.startswith('plugin://script.skin.madnox/') and ('setid=%d' % setid) in path:
+            home.clearProperty(CC_AWAY)  # on the listing, also after coming back to it
+        elif path and not path.startswith(set_path):
+            home.setProperty(CC_AWAY, mark)  # elsewhere: opening this set again must not bounce
     if home.getProperty('madnox.cc.open') == mark:
         home.clearProperty('madnox.cc.open')
+        home.clearProperty(CC_AWAY)
 
 
 def cycle(params):

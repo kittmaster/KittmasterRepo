@@ -180,7 +180,7 @@ v1.0.0 - First release: the Maintenance page engine and the optional extras inst
         </assets>
         <news>Added TMDB language options</news>
     </extension>
-</addon><addon id="script.skin.madnox" name="Madnox Skin Helper" version="1.1.9" provider-name="Kittmaster">
+</addon><addon id="script.skin.madnox" name="Madnox Skin Helper" version="1.1.10" provider-name="Kittmaster">
 
     <requires>
         <import addon="xbmc.python" version="3.1.1" />
@@ -238,11 +238,11 @@ v1.0.0 - First release: the Maintenance page engine and the optional extras inst
         <website>https://github.com/kittmaster/KittmasterRepo</website>
 
         <platform>all</platform>
-		<news>v1.1.9 - Review fixes: the guide's What's new hides the menu tools without Madnox Tools, Info comes back after a trailer for films outside the library, the intro preview no longer plays on when you pass back over its row, a set opens normally after leaving its list another way, and the info screen auto-scroll reads its lists safely
+		<news>v1.1.10 - Review fixes: Back from a set's list goes to the Sets wall again after a detour to another screen, and the guide's Run setup wizard row mentions widgets and extras only with Madnox Tools
+v1.1.9 - Review fixes: the guide's What's new hides the menu tools without Madnox Tools, Info comes back after a trailer for films outside the library, the intro preview no longer plays on when you pass back over its row, a set opens normally after leaving its list another way, and the info screen auto-scroll reads its lists safely
 v1.1.8 - The user guide shows the Skin Shortcuts menu features (preset menus, wizard Menus and Widgets steps, menu restore, dev snapshots) only when Madnox Tools is installed
 v1.1.7 - The Skin Shortcuts menu tools (Omega menu restore, default widgets, menus in presets, old menu backgrounds, dev snapshots) moved to Madnox Tools: this add-on no longer reads or writes Skin Shortcuts' files; presets keep skin settings
 v1.1.6 - Search, info screens and Favourites find titles, artists and albums with &amp; and other special characters: the skin gets them URL-encoded for its library filters and add-on links
-v1.1.5 - Review fixes: the setup wizard keeps the intro video you pick, Library health only offers to ungroup sets TMDb really has no collection for, a slow intro preview is always stopped, and the info screen comes back after a trailer only when it played and you are still on that film
 v1.1.0 - First release in the Kodi repository: the background scripts of the Madnox skin - setup wizard, looks and presets, widget tools, cinema mode, trailers and collection tools</news>
 		<assets>
 			<icon>icon.png</icon>
